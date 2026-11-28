@@ -50,8 +50,8 @@ _AJ = g.get("april") or {}
 _GJ, _XJ = _AJ.get("gammes", {}), _AJ.get("extras", {})
 _noms = {p["code"][6:]: p["nom"] for c in CATALOGUE["compagnies"] if c["nom"] == "APRIL" for p in c["produits"]}
 _GA = {"label": "APRIL", "resp": False, "ins": "april", "names": {}}
-_KG = ("hospO", "hospN", "honoO", "honoN", "dent", "opt", "aud", "ch", "md")
-_KX = ("imp", "orthR", "orthN", "lentA", "lentR", "optC", "pharR", "pharN", "aud", "plaf")
+_KG = ("hospO", "hospN", "honoO", "honoN", "dent", "opt", "aud", "ch", "md", "honoG")   # honoG, dentS : 28/11/2026
+_KX = ("imp", "orthR", "orthN", "lentA", "lentR", "optC", "pharR", "pharN", "aud", "plaf", "dentS")
 for _k in _KG: _GA[_k] = {}
 _EA = {k: {} for k in _KX}
 APRIL_SOURCE = {}
@@ -71,8 +71,8 @@ for _code in APRIL_ORDRE:
     for _i, _n in enumerate(_g["niv"]):
         _fi = str(_r * 100 + _n)
         _GA["names"][_fi] = _noms.get(_code, _code) + " Niv. " + str(_n)
-        for _k in _KG: _GA[_k][_fi] = _g[_k][_i]
-        for _k in _KX: _EA[_k][_fi] = _x[_k][_i]
+        for _k in _KG: _GA[_k][_fi] = _g[_k][_i] if _k in _g else "n.c."
+        for _k in _KX: _EA[_k][_fi] = _x[_k][_i] if _k in _x else "n.c."
 gammes = dict(gammes, APRIL=_GA)
 extras["APRIL"] = _EA
 APRIL_DATA = {"url": "", "ordre": APRIL_ORDRE, "resp": dict({c: v.get("resp") is True for c, v in APRIL_GAR.items()},

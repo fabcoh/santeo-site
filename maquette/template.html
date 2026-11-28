@@ -1467,12 +1467,12 @@ function lignesDetail(x){
   const lentilles=(a,f)=>NC(a)&&NC(f)?"Non communiqué":NONE(a)&&NONE(f)?"—":v(a)+" / "+v(f);
   const n=s=>s==="n.c."?"Non communiqué":s;
   // Médecin généraliste (Fabrice, 28/11/2026 : « ajoute la ligne généraliste ») : la donnée « honoG » du comparateur de Claude
-  // quand la gamme l'a (Cap NR) ; sinon la même valeur que les consultations OPTAM, comme l'ancienne ligne « Médecins et spécialistes »
-  const gG=G[x.key]&&G[x.key].honoG, gen=gG&&gG[x.fi]!==undefined?gG[x.fi]:x.honoO;
+  // (publiée le 28/11 pour toutes les gammes sauf LPS Hospi et Talis) ; sinon la valeur des consultations OPTAM
+  const gG=G[x.key]&&G[x.key].honoG, g0=gG?gG[x.fi]:undefined, gen=g0!==undefined&&g0!==null&&!NC(g0)?g0:x.honoO;
   return [
     ["Hospitalisation",n(valeur(POSTES[0],x)),[["Honoraires du chirurgien (OPTAM)",v(x.hospO)],["Honoraires du chirurgien (hors OPTAM)",v(x.hospN)],["Chambre particulière",v(x.ch)]]],
     ["Honoraires médicaux",n(valeur(POSTES[1],x)),[["Médecin généraliste (OPTAM)",v(gen)],["Spécialistes (OPTAM)",v(x.honoO)],["Médecins (hors OPTAM)",v(x.honoN)],["Pharmacie remboursée",v(ex(x,"pharR"))],["Pharmacie non remboursée",v(ex(x,"pharN"))]]],
-    ["Dentaire",n(valeur(POSTES[2],x)),[["Prothèses dentaires",v(x.dent)],["Implants",v(ex(x,"imp"))],["Orthodontie enfant",v(ex(x,"orthR"))],["Orthodontie adulte",v(ex(x,"orthN"))]]],
+    ["Dentaire",n(valeur(POSTES[2],x)),[["Soins dentaires",v(ex(x,"dentS"))],["Prothèses dentaires",v(x.dent)],["Implants",v(ex(x,"imp"))],["Orthodontie enfant",v(ex(x,"orthR"))],["Orthodontie adulte",v(ex(x,"orthN"))]]],
     ["Optique",n(valeur(POSTES[3],x)),[["Verres et monture simples",v(x.opt)],["Verres complexes",v(ex(x,"optC"))],["Lentilles (acceptées / refusées)",lentilles(ex(x,"lentA"),ex(x,"lentR"))]]],
     ["Autres",n(valeur(POSTES[4],x)),[["Médecines douces",v(x.md)],["Aides auditives",v(x.aud||ex(x,"aud"))]]],
     ["Contrat responsable",x.resp?"Oui":"Non",[]]];
@@ -1504,7 +1504,7 @@ function compagnieDe(x){
 function logoDe(co){const im=document.querySelector('.logo-box[data-co="'+co+'"] img');return im?im.getAttribute("src"):""}
 const htmlTxt=t=>String(t==null?"":t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
 // Nom affiché d'une offre : « Option N » sans logos ; « Compagnie · formule » avec logos
-function nomOffre(i,x){if(!AVEC_LOGOS)return "Option "+(i+1);const c=compagnieDe(x);return (c?c.co:x.gamme)+" · "+(x.formule||"")}
+function nomOffre(i,x){if(!AVEC_LOGOS)return "Option "+(i+1);const c=compagnieDe(x);return (c?c.co:x.gamme)+" · "+libFormule(x)}
 // Nom de la garantie sans la compagnie (« Santé Mix Proximité · Niv. 2 »), comme sous le logo des cartes
 function libFormule(x){const c=compagnieDe(x);return (c&&c.nom&&!String(x.formule||"").includes(c.nom.split(" ").pop())?c.nom+" · ":"")+(x.formule||"")}
 function teteLogo(x){const c=compagnieDe(x),co=c?c.co:x.gamme,src=logoDe(co);
