@@ -555,6 +555,7 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 @keyframes attire{0%{box-shadow:var(--form-shadow),0 0 0 0 rgba(10,122,165,.55)}70%{box-shadow:var(--form-shadow),0 0 0 14px rgba(10,122,165,0)}100%{box-shadow:var(--form-shadow),0 0 0 0 rgba(10,122,165,0)}}
 #form-panel.attire{animation:attire 1.1s ease-out 2}
 @media (prefers-reduced-motion: reduce){#form-panel.attire{animation:none}}
+.wa-repris{color:var(--muted);margin:.1rem 0 .5rem;font-size:.82rem}
 .consent{display:flex;flex-direction:column;gap:.5rem}
 .accords{border:2px solid var(--accent);border-radius:10px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.5rem}
 /* « Votre accord » : lien souligné sous la case ; un clic affiche le détail (retrait de l'accord, données personnelles) */
@@ -725,6 +726,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
   <section class="panel" aria-labelledby="t-vous">
     <div class="step"><b>1</b><div class="step-textes"><h2 id="t-vous"><span class="accroche">Comparez sans vous dévoiler</span><span class="accroche-suite"> : indiquez juste votre âge, Code Postal, Régime sécu</span></h2>
     <p class="sous-etape">Si une offre vous intéresse, vous pourrez indiquer vos informations afin de recevoir votre devis sur votre boîte mail.</p></div></div>
+    <p class="small wa-repris" id="wa-repris" hidden>Nous avons repris votre date de naissance, votre code postal et votre régime : modifiez-les si besoin.</p>
     <div class="vous-grid">
       <label class="f" for="age" id="f-age"><span class="fl-t"><span class="lab-full">Votre date de naissance</span><span class="lab-short">Date de naissance</span></span>
         <span class="masque"><input id="age" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" aria-describedby="date-aide"><span class="masque-fond" aria-hidden="true"></span></span></label>
@@ -1695,6 +1697,29 @@ const MODE="__MODE__", ENVOI="__ENVOI__", REPLI="__REPLI__";
 const SOURCE=(()=>{let v="";try{const q=new URLSearchParams(location.search);
   v=(q.get("src")||q.get("utm_source")||(q.get("gclid")?"google-ads":"")).toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);
   if(v)sessionStorage.setItem("santeo-source",v);else v=sessionStorage.getItem("santeo-source")||""}catch(e){}return v})();
+/* Lien du modèle WhatsApp « Voir les offres Santéo » (Fabrice, 28/11/2026 : « Lien direct avec les infos du client directement
+   pré-rempli, uniquement date de naissance, CP, régime… » ; offres sans le flou : « oui ») : www.santeo.net/?src=whatsapp&c=CODE.
+   Le code est échangé UNE fois par ouverture de page contre la date de naissance, le code postal et le régime (porte /api/site/profil
+   du CRM, jamais le nom ni le téléphone), puis retiré de la barre d'adresse : un lien copié ne remplit rien chez quelqu'un d'autre.
+   Il repart avec la demande (champ « c ») pour que le CRM la rattache à la conversation. Porte muette : la page reste normale. */
+const CODE_WA=(()=>{let c="";try{const u=new URL(location.href),q=u.searchParams.get("c")||"";
+  if(/^[A-Za-z0-9_-]{8,128}$/.test(q)){c=q;u.searchParams.delete("c");history.replaceState(history.state,"",u.pathname+(u.search||"")+u.hash);sessionStorage.setItem("santeo-c",c)}
+  else c=sessionStorage.getItem("santeo-c")||""}catch(e){}return c})();
+function regimeDuCrm(t){const s=String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),am=/alsace|moselle/.test(s),ind=/tns|independ|non salari|travailleur|artisan|commer|liberal/.test(s);return am&&ind?"TNSRL":am?"RL":ind?"TNS":"SAL"}
+function profilWhatsApp(){
+  if(!CODE_WA||!ENVOI||!/\/api\/site\/demande$/.test(ENVOI)||window.__profilDemande)return; window.__profilDemande=1;
+  fetch(ENVOI.replace(/\/demande$/,"/profil")+"?c="+encodeURIComponent(CODE_WA),{credentials:"omit"}).then(r=>r.ok?r.json():{}).then(p=>{
+    if(!p||typeof p!=="object")return; let rempli=false;
+    const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p.dateNaissance||"");
+    if(d&&!$("age").value.trim()){$("age").value=d[3]+"/"+d[2]+"/"+d[1];rempli=true}
+    if(/^(\d{5}|\d{2}|2[AB]|97[1-6])$/i.test(p.codePostal||"")&&!$("cp").value.trim()){$("cp").value=String(p.codePostal).toUpperCase();rempli=true}
+    if(p.regime){$("reg").value=regimeDuCrm(p.regime);rempli=true}
+    if(!rempli)return;
+    window.mesure("arrivee_whatsapp",{});
+    $("wa-repris").hidden=false; S.devoile=true;
+    ["age","cp","reg"].forEach(id=>{$(id).dispatchEvent(new Event("input",{bubbles:true}));$(id).dispatchEvent(new Event("change",{bubbles:true}))});
+  }).catch(()=>{});
+}
 function provenance(){return SOURCE==="whatsapp"?"Site Santéo – WhatsApp":SOURCE?"Site Santéo – "+SOURCE:"Site Santéo"}
 function texteAccord(){const l=document.querySelector('label[for="c-accord"] span');return l?l.textContent.replace(/\s+/g," ").trim():""}
 function laDemande(){
@@ -1705,7 +1730,7 @@ function laDemande(){
     offre:x?{numero:S.chosen+1,cotisation_mensuelle:Math.round(x.total*100)/100,gamme:x.gamme,formule:x.formule}:null,
     niveaux:Object.assign({},S.need),besoins:besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")).join(" ; "),
     accord_recontact:$("c-accord").checked,texte_accord:$("c-accord").checked?texteAccord():"",date_accord:new Date().toISOString(),
-    provenance:provenance(),version_page:VERSION_PAGE,page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
+    provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
 }
 function messageWhatsApp(d){
   const L=["Bonjour, je demande un devis depuis le site Santéo."];
@@ -1892,7 +1917,7 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
       conversation:etat.conversation,texte:t,
       contexte:{age:c.age,code_postal:c.cp,regime:c.age!=null?c.reg:"",offre:c.offre?{numero:c.offre.numero,cotisation_mensuelle:Math.round(c.offre.prix*100)/100,gamme:c.offre.gamme,formule:c.offre.formule}:null},
       identite:identite&&(identite.fiche||identite.telephone)?identite:null,
-      pseudo:pseudoConnu(),provenance:provenance(),version_page:VERSION_PAGE,page:location.href.split("#")[0],site_web:"",test:ESSAI})})
+      pseudo:pseudoConnu(),provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,page:location.href.split("#")[0],site_web:"",test:ESSAI})})
     .then(j=>{if(!etat.conversation&&j.conversation)window.mesure("tchat_premier_message");
       etat.conversation=j.conversation||etat.conversation;if(j.message)m.id=String(j.message);m.statut="ok"})
     .catch(()=>{m.statut="echec"})
@@ -1940,6 +1965,7 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
 
 /* ---------- Démarrage ---------- */
 ["age","cp","reg"].forEach(id=>{const el=$(id);const maj=()=>{if(el.dataset.vu===el.value)return;el.dataset.vu=el.value;S.shown=6;S.chosen=null;upd()};el.addEventListener("input",maj);el.addEventListener("change",maj)});
+profilWhatsApp();   // lien WhatsApp « Voir les offres Santéo » : un seul appel à la porte du profil par ouverture de page
 renderNeeds(); renderAdmin(); appliquerLogos(); upd(); majWhatsApp(); route();
 /* Réglages de l'espace admin (CRM) : lus à chaque visite ; délai court ; à défaut, ceux déjà appliqués restent. */
 const REGLAGES_URL="__REGLAGES__";
