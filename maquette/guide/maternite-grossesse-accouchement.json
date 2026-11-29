@@ -1,0 +1,33 @@
+{
+ "slug": "maternite-grossesse-accouchement",
+ "chapitre": "situation",
+ "lien": "Maternité : grossesse et accouchement",
+ "ordre": 45,
+ "publie": "2026-11-29",
+ "maj": "2026-11-29",
+ "titre_page": "Maternité : remboursements grossesse et accouchement",
+ "description": "Grossesse et accouchement : ce que l'Assurance maladie prend en charge à 100 % et quand, ce qui reste à payer et le rôle de la mutuelle.",
+ "h1": "Maternité : remboursements de la grossesse et de l'accouchement",
+ "faq": [
+  {
+   "q": "À partir de quand la grossesse est-elle prise en charge à 100 % ?",
+   "r": "Les examens obligatoires du suivi de grossesse sont pris en charge à 100 % dès le début, une fois la grossesse déclarée. À partir du 1er jour du 6e mois et jusqu'au 12e jour après l'accouchement, tous vos frais médicaux remboursables sont pris en charge à 100 %, liés ou non à la grossesse."
+  },
+  {
+   "q": "Les échographies sont-elles remboursées à 100 % ?",
+   "r": "Pas toutes. Les 2 premières, réalisées avant la fin du 5e mois, sont prises en charge à 70 %. La 3e échographie est prise en charge à 100 %. Les dépassements d'honoraires ne sont pas couverts par l'Assurance maladie."
+  },
+  {
+   "q": "L'accouchement est-il gratuit ?",
+   "r": "Dans un hôpital ou une clinique conventionnée, l'accouchement et le séjour sont pris en charge à 100 %, dans la limite de 12 jours. Restent à votre charge les dépassements d'honoraires et le confort personnel, comme la chambre particulière ou la télévision."
+  },
+  {
+   "q": "Le forfait hospitalier est-il payé pour un accouchement ?",
+   "r": "Non. Il est intégralement pris en charge du 1er jour du 6e mois de grossesse jusqu'au 12e jour après l'accouchement. Il n'est pas demandé non plus pour un bébé hospitalisé dans les 30 jours qui suivent sa naissance."
+  },
+  {
+   "q": "La mutuelle rembourse-t-elle la chambre particulière à la maternité ?",
+   "r": "L'Assurance maladie ne la prend pas en charge. Une complémentaire santé peut la rembourser en partie ou en totalité, si le contrat le prévoit. Vérifiez la ligne « chambre particulière » de votre tableau de garanties."
+  }
+ ]
+}
