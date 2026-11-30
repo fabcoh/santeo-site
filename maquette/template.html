@@ -504,6 +504,7 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 /* Fabrice, 28/11/2026 : « mettres les hospita hono sur la meme ligne et la taille du prix moins grande ; tu retires la phrase un
    conseiller… tu laisses juste le titre » */
 #form-panel .form-intro{display:none!important}
+#form-panel .facult{font-weight:400;color:var(--muted);font-size:.68rem}
 #form-panel .ch-gar{flex-wrap:nowrap;gap:.25rem}
 #form-panel .ch-gar span{font-size:.66rem;padding:.06rem .38rem;white-space:nowrap}
 #form-panel .ch-titre .ch-prix{font-size:.88rem}
@@ -790,7 +791,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <form id="lead" novalidate>
       <label class="piege" aria-hidden="true">Ne pas remplir <input id="site_web" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="fields">
-        <label class="f" for="civ">Civilité
+        <label class="f" for="civ">Civilité <span class="facult">(facultatif)</span>
           <select id="civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
         <label class="f" for="prenom">Prénom
           <input id="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
@@ -1672,16 +1673,17 @@ function choose(i){
   document.querySelector("#form-panel .form-intro").hidden=false; $("t-form").textContent="Recevoir mon devis par mail";
   upd(); majWhatsApp();
   const fp=$("form-panel"); if(!fp.open){if(fp.showModal)fp.showModal();else fp.setAttribute("open","")}
-  const c=$("civ"); if(c&&!c.value)c.focus({preventScroll:true});
+  const c=$("prenom"); if(c&&!c.value)c.focus({preventScroll:true});
 }
 $("lead").addEventListener("submit",e=>{
   e.preventDefault();
   const miss=[];
-  if(!$("civ").value)miss.push("la civilité"); if(!$("prenom").value.trim())miss.push("le prénom"); if(!$("nom").value.trim())miss.push("le nom");
+  // Civilité facultative (Fabrice, 30/11/2026 : « retire l'obligation de la civilité »)
+  if(!$("prenom").value.trim())miss.push("le prénom"); if(!$("nom").value.trim())miss.push("le nom");
   if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test($("tel").value.trim()))miss.push("un numéro de téléphone valide");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("mail").value.trim()))miss.push("une adresse e-mail valide");
   ["civ","prenom","nom","tel","mail"].forEach(id=>$(id).classList.remove("manque"));
-  if(!$("civ").value)$("civ").classList.add("manque"); if(!$("prenom").value.trim())$("prenom").classList.add("manque"); if(!$("nom").value.trim())$("nom").classList.add("manque");
+  if(!$("prenom").value.trim())$("prenom").classList.add("manque"); if(!$("nom").value.trim())$("nom").classList.add("manque");
   if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test($("tel").value.trim()))$("tel").classList.add("manque");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("mail").value.trim()))$("mail").classList.add("manque");
   if(miss.length){$("form-err").textContent="Il manque "+miss.join(", ")+".";const m=document.querySelector("#lead .manque");if(m)m.focus();return}
@@ -1739,7 +1741,7 @@ function messageWhatsApp(d){
   if(d.conjoint)L.push("Conjoint né(e) le "+d.conjoint.date_naissance+".");
   if(d.enfants)L.push(d.enfants+" enfant"+(d.enfants>1?"s":"")+".");
   if(d.besoins)L.push("Besoins précis : "+d.besoins+".");
-  L.push(d.civilite+" "+d.prenom+" "+d.nom+", "+d.telephone+", "+d.email+".");
+  L.push((d.civilite?d.civilite+" ":"")+d.prenom+" "+d.nom+", "+d.telephone+", "+d.email+".");
   L.push(d.accord_recontact?"J'accepte d'être recontacté(e) par téléphone et WhatsApp.":"Merci de m'envoyer le devis par e-mail seulement.");
   return L.join("\n");
 }
