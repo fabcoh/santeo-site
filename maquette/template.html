@@ -524,8 +524,16 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 #form-panel .votre-accord summary{font-size:.72rem;color:var(--muted)}
 #form-panel .votre-accord p{font-size:.72rem;color:var(--muted)}
 #form-panel .consent{margin-top:.6rem!important}
-@media (min-width:700px){#lead .fields{grid-template-columns:4.6rem 1fr 1fr!important}#lead label[for=tel]{grid-column:1 / span 2}#lead label[for=mail]{grid-column:auto!important}}
-@media (max-width:599px){.devis-pop{width:calc(100vw - 1rem)!important;max-height:calc(100vh - 1rem);padding:.9rem .8rem 1rem}#form-panel #lead .fields{grid-template-columns:3.9rem 1fr 1fr;gap:.4rem .45rem}#lead label[for=tel],#lead label[for=mail]{grid-column:1 / -1}#form-panel .form-intro{display:none}#form-panel .ch-gar{display:none}#form-panel h2{font-size:1.15rem}#lead input[type=text],#lead input[type=tel],#lead input[type=email],#lead select{min-height:2.7rem;padding:.6rem .7rem}}
+/* Civilité retirée (Fabrice, 30/11/2026 : « RETIRE LA CIVILITE ») : prénom et nom, puis téléphone et e-mail */
+#lead label[for=civ][hidden]{display:none!important}
+/* « Continuer sur WhatsApp » retiré de la fenêtre de devis (Fabrice, 30/11/2026 : « tu laisses juste Recevoir mon devis par mail ») */
+#wa-form[hidden]{display:none!important}
+#form-panel .ch-sel{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.15rem;font-size:.8rem}
+#form-panel .ch-sel li{display:flex;justify-content:space-between;gap:.5rem}
+#form-panel .ch-sel li span:last-child{white-space:nowrap}
+#form-panel .ch-sel li.ch-cette{font-weight:700;color:var(--brand-1)}
+@media (min-width:700px){#lead .fields{grid-template-columns:1fr 1fr!important}#lead label[for=tel],#lead label[for=mail]{grid-column:auto!important}}
+@media (max-width:599px){.devis-pop{width:calc(100vw - 1rem)!important;max-height:calc(100vh - 1rem);padding:.9rem .8rem 1rem}#form-panel #lead .fields{grid-template-columns:1fr 1fr;gap:.4rem .45rem}#lead label[for=tel],#lead label[for=mail]{grid-column:1 / -1}#form-panel .form-intro{display:none}#form-panel .ch-gar{display:none}#form-panel h2{font-size:1.15rem}#lead input[type=text],#lead input[type=tel],#lead input[type=email],#lead select{min-height:2.7rem;padding:.6rem .7rem}}
 .chosen-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.45rem}
 /* Formulaire mis en avant : cadre de couleur, champs plus grands, gros bouton */
 #form-panel{border:2px solid var(--accent);box-shadow:var(--form-shadow);background:linear-gradient(180deg,var(--accent-soft) 0,var(--accent-soft) 4.2rem,var(--surface) 9rem);padding:1.15rem 1.1rem 1.3rem;gap:.9rem;scroll-margin-top:.8rem}
@@ -791,7 +799,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <form id="lead" novalidate>
       <label class="piege" aria-hidden="true">Ne pas remplir <input id="site_web" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="fields">
-        <label class="f" for="civ">Civilité <span class="facult">(facultatif)</span>
+        <label class="f" for="civ" hidden>Civilité
           <select id="civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
         <label class="f" for="prenom">Prénom
           <input id="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
@@ -817,7 +825,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
       <p class="small" id="form-err" role="alert" style="color:var(--warn);margin-top:.6rem"></p>
       <div class="wa" style="margin-top:.8rem">
         <button type="submit" class="btn" id="send">Recevoir mon devis par mail</button>
-        <a class="wa-btn" id="wa-form" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Continuer sur WhatsApp</span></a>
+        <a class="wa-btn" id="wa-form" hidden href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Continuer sur WhatsApp</span></a>
       </div>
     </form>
     <div class="done" id="done" hidden></div>
@@ -1660,8 +1668,13 @@ $("more-offers").onclick=()=>{S.shown=Math.min(LAST.length,S.shown+6);upd()};
 function besoinsPrecis(){
   const L=[]; POSTES.forEach(p=>{p.more.forEach(f=>{if(S.flt[f.id])L.push(f.lb+(f.ok?"":" (à voir avec le conseiller)"))}); const a=(S.autre[p.k]||"").trim(); if(a)L.push(p.nm+" : "+a.replace(/</g,"&lt;"))});
   return L; }
+// Plusieurs offres cochées pour la comparaison : la fenêtre de devis rappelle toute la sélection (Fabrice, 30/11/2026 :
+// « si il a cocher plusieurs offres, recevoir mon devis par mail, tu rappels sa selection ») ; elle part aussi avec la demande
+function selectionDevis(i){const o=offresComparees();return o.length>1&&o.some(e=>e.i===i)?o:[]}
 function afficherChoix(i){
-  const x=LAST[i], bp=besoinsPrecis();
+  const x=LAST[i], bp=besoinsPrecis(), sel=selectionDevis(i);
+  if(sel.length){$("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre sélection</span></div><ul class="ch-sel">'+sel.map(e=>'<li class="'+(e.i===i?'ch-cette':'')+'"><span>'+htmlTxt(nomOffre(e.i,e.x))+'</span><span>'+eur(e.x.total)+' /mois</span></li>').join("")+'</ul>'+
+    (bp.length?'<div class="ch-plus">Vos besoins précis : '+bp.join(", ")+'</div>':"");return}
   $("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre choix</span><strong>'+htmlTxt(nomOffre(i,x))+'</strong><span class="ch-prix">'+eur(x.total)+' <small>/mois</small></span></div>'+
     '<div class="ch-gar">'+postesAffiches().map(p=>'<span>'+p.nm+' <b>'+valeur(p,x)+'</b></span>').join("")+'</div>'+
     (bp.length?'<div class="ch-plus">Vos besoins précis : '+bp.join(", ")+'</div>':"");
@@ -1730,7 +1743,8 @@ function laDemande(){
     date_naissance:$("age").value.trim(),code_postal:$("cp").value.trim().toUpperCase(),regime:$("reg").options[$("reg").selectedIndex].text,
     conjoint:S.cnj!==null?{date_naissance:S.cnj.trim()}:null,enfants:S.kids,
     offre:x?{numero:S.chosen+1,cotisation_mensuelle:Math.round(x.total*100)/100,gamme:x.gamme,formule:x.formule}:null,
-    niveaux:Object.assign({},S.need),besoins:besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")).join(" ; "),
+    niveaux:Object.assign({},S.need),besoins:[...besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")),...(()=>{const sel=S.chosen!=null?selectionDevis(S.chosen):[];return sel.length?["Offres sélectionnées : "+sel.map(e=>nomOffre(e.i,e.x)+" à "+eur(e.x.total)+" par mois").join(", ")]:[]})()].join(" ; "),
+    offres_selectionnees:(S.chosen!=null?selectionDevis(S.chosen):[]).map(e=>({nom:nomOffre(e.i,e.x),cotisation_mensuelle:Math.round(e.x.total*100)/100,gamme:e.x.gamme,formule:e.x.formule})),
     accord_recontact:$("c-accord").checked,texte_accord:$("c-accord").checked?texteAccord():"",date_accord:new Date().toISOString(),
     provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
 }
