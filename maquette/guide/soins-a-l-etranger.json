@@ -1,0 +1,37 @@
+{
+ "slug": "soins-a-l-etranger",
+ "chapitre": "situation",
+ "lien": "Soins à l'étranger et carte européenne",
+ "ordre": 46,
+ "publie": "2026-11-30",
+ "maj": "2026-11-30",
+ "titre_page": "Soins à l'étranger : carte européenne et mutuelle",
+ "description": "Soins à l'étranger : la carte européenne (CEAM), les remboursements en Europe et hors Europe, ce qui reste à payer et le rôle de la mutuelle.",
+ "h1": "Soins à l'étranger : la carte européenne et votre complémentaire",
+ "faq": [
+  {
+   "q": "Combien de temps faut-il pour obtenir la carte européenne d'assurance maladie ?",
+   "r": "Il faut la demander au moins 20 jours avant le départ. Si vous partez plus tôt, un certificat provisoire de remplacement est téléchargeable tout de suite sur votre compte Ameli. Il est valable 3 mois."
+  },
+  {
+   "q": "La CEAM est-elle valable longtemps ?",
+   "r": "En France, elle est valable 2 ans au maximum à partir de sa date d'édition, sans dépasser la durée de vos droits à l'Assurance maladie. Vérifiez la date inscrite sur la carte avant chaque voyage."
+  },
+  {
+   "q": "Faut-il une carte pour chaque membre de la famille ?",
+   "r": "Oui. La carte est individuelle et nominative. La demande se fait pour chaque membre de la famille, y compris les enfants de moins de 16 ans."
+  },
+  {
+   "q": "La CEAM couvre-t-elle le rapatriement ?",
+   "r": "Non. Elle ne couvre ni le sauvetage ni le rapatriement. Pour être rapatrié en cas de maladie grave ou d'accident, il faut une assurance à part. Certaines complémentaires santé proposent une assistance avec rapatriement : vérifiez votre contrat."
+  },
+  {
+   "q": "Mes soins aux États-Unis ou en Asie seront-ils remboursés ?",
+   "r": "Hors Europe, seuls les soins urgents et imprévus peuvent être pris en charge par votre caisse, à votre retour et sur justificatifs. Ce n'est pas une obligation pour elle, et le remboursement se fait dans la limite des tarifs forfaitaires appliqués en France. Votre mutuelle peut compléter, si le contrat le prévoit."
+  },
+  {
+   "q": "J'ai oublié ma CEAM : que faire ?",
+   "r": "Vous payez la totalité des frais sur place. Gardez toutes les factures et les preuves de paiement. À votre retour, demandez le remboursement à votre caisse, en ligne sur votre compte Ameli ou avec le formulaire cerfa n° 12267."
+  }
+ ]
+}
