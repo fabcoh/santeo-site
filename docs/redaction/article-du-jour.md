@@ -77,4 +77,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] L'affection de longue durée (ALD) : ce qui reste à payer (28/11/2026)
 - [x] La maternité : remboursements de la grossesse et de l'accouchement (29/11/2026)
 - [x] Les soins à l'étranger : carte européenne et complémentaire (30/11/2026)
-- [ ] Le dentaire des enfants et des jeunes : examens de prévention
+- [x] Le dentaire des enfants et des jeunes : examens de prévention (01/12/2026)
