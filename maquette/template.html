@@ -2019,7 +2019,11 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
 ["age","cp","reg"].forEach(id=>{const el=$(id);const maj=()=>{if(el.dataset.vu===el.value)return;el.dataset.vu=el.value;S.shown=6;S.chosen=null;upd()};el.addEventListener("input",maj);el.addEventListener("change",maj)});
 // Maquette du formulaire dès l'arrivée (?arrivee=1) : rien n'est envoyé ; les coordonnées passent dans la fenêtre de devis
 (function(){
-  if(!/[?&]arrivee=1(&|$)/.test(location.search))return;
+  // Pour tous les visiteurs depuis le 01/12/2026 (Fabrice : « Tu peux mettre en ligne », « Formulaire pour tous ») ;
+  // sauf : ?arrivee=0 (ancienne page), le lien WhatsApp avec code (client connu, offres directes), et les tests automatiques
+  // (navigator.webdriver, ancienne page sauf ?arrivee=1)
+  const q=location.search, force=/[?&]arrivee=1(&|$)/.test(q);
+  if(/[?&]arrivee=0(&|$)/.test(q)||(!force&&(CODE_WA||navigator.webdriver)))return;
   document.documentElement.classList.add("arrivee-attente"); $("arr-bloc").hidden=false;
   document.querySelector("#t-vous .accroche").textContent="Vos offres de mutuelle en 1 minute";
   document.querySelector("#t-vous .accroche-suite").textContent=" : votre profil et vos coordonnées, puis vos offres s'affichent";
