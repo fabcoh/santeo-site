@@ -486,7 +486,9 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 .o-logo+.o-marque-txt .o-formule{font-size:.68rem;letter-spacing:.01em}
 /* Maquette « formulaire dès l'arrivée » (?arrivee=1, Fabrice, 01/12/2026) */
 .arr-bloc{margin-top:.6rem;border-top:1px solid var(--line);padding-top:.7rem;display:flex;flex-direction:column;gap:.55rem}
-.arr-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .7rem}
+.arr-grid{display:grid;grid-template-columns:5rem 1fr 1fr;gap:.5rem .7rem}
+.arr-grid label[for=arr-tel]{grid-column:1 / span 2}
+.arr-grid select{font-size:1rem;border:1.5px solid var(--field-line);border-radius:10px;padding:.6rem .4rem;background:var(--bg)}
 .arr-grid input{font-size:1rem;border:1.5px solid var(--field-line);border-radius:10px;padding:.6rem .7rem;background:var(--bg)}
 .arr-grid .manque{border-color:#c0392b;background:var(--warn-soft)}
 .arr-accord{display:flex;gap:.45rem;align-items:flex-start;font-size:.7rem;color:var(--muted);line-height:1.35}
@@ -495,7 +497,7 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 .arr-lien{font-size:.72rem;color:var(--muted);text-decoration:underline;align-self:flex-start}
 .arr-go{align-self:center;font-size:1.05rem;padding:.8rem 2.2rem;border-radius:12px}
 html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby="t-res"]{display:none!important}
-@media (max-width:599px){.arr-grid{grid-template-columns:1fr}.arr-go{width:100%}}
+@media (max-width:599px){.arr-grid{grid-template-columns:4.6rem 1fr}.arr-grid label[for=arr-nom],.arr-grid label[for=arr-tel],.arr-grid label[for=arr-mail]{grid-column:1 / -1}.arr-go{width:100%}}
 /* Formulaire */
 /* La demande de devis s'ouvre en fenêtre (Fabrice, 27/11/2026) */
 .devis-pop{border:0;border-radius:16px;margin:auto!important;width:min(31rem,calc(100vw - 2rem))!important;max-width:none;max-height:calc(100vh - 2rem);overflow:auto;color:var(--fg)}
@@ -544,8 +546,8 @@ html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby=
 #form-panel .ch-sel li{display:flex;justify-content:space-between;gap:.5rem}
 #form-panel .ch-sel li span:last-child{white-space:nowrap}
 #form-panel .ch-sel li.ch-cette{font-weight:700;color:var(--brand-1)}
-@media (min-width:700px){#lead .fields{grid-template-columns:1fr 1fr!important}#lead label[for=tel],#lead label[for=mail]{grid-column:auto!important}}
-@media (max-width:599px){.devis-pop{width:calc(100vw - 1rem)!important;max-height:calc(100vh - 1rem);padding:.9rem .8rem 1rem}#form-panel #lead .fields{grid-template-columns:1fr 1fr;gap:.4rem .45rem}#lead label[for=tel],#lead label[for=mail]{grid-column:1 / -1}#form-panel .form-intro{display:none}#form-panel .ch-gar{display:none}#form-panel h2{font-size:1.15rem}#lead input[type=text],#lead input[type=tel],#lead input[type=email],#lead select{min-height:2.7rem;padding:.6rem .7rem}}
+@media (min-width:700px){#lead .fields{grid-template-columns:4.6rem 1fr 1fr!important}#lead label[for=tel]{grid-column:1 / span 2}#lead label[for=mail]{grid-column:auto!important}}
+@media (max-width:599px){.devis-pop{width:calc(100vw - 1rem)!important;max-height:calc(100vh - 1rem);padding:.9rem .8rem 1rem}#form-panel #lead .fields{grid-template-columns:3.9rem 1fr 1fr;gap:.4rem .45rem}#lead label[for=tel],#lead label[for=mail]{grid-column:1 / -1}#lead label[for=tel],#lead label[for=mail]{grid-column:1 / -1}#form-panel .form-intro{display:none}#form-panel .ch-gar{display:none}#form-panel h2{font-size:1.15rem}#lead input[type=text],#lead input[type=tel],#lead input[type=email],#lead select{min-height:2.7rem;padding:.6rem .7rem}}
 .chosen-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.45rem}
 /* Formulaire mis en avant : cadre de couleur, champs plus grands, gros bouton */
 #form-panel{border:2px solid var(--accent);box-shadow:var(--form-shadow);background:linear-gradient(180deg,var(--accent-soft) 0,var(--accent-soft) 4.2rem,var(--surface) 9rem);padding:1.15rem 1.1rem 1.3rem;gap:.9rem;scroll-margin-top:.8rem}
@@ -774,6 +776,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
          visible seulement avec ?arrivee=1 ; les coordonnées d'abord, puis les offres -->
     <div class="arr-bloc" id="arr-bloc" hidden>
       <div class="arr-grid">
+        <label class="f" for="arr-civ">Civilité<select id="arr-civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
         <label class="f" for="arr-prenom">Prénom<input id="arr-prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
         <label class="f" for="arr-nom">Nom<input id="arr-nom" type="text" autocomplete="family-name" placeholder="Votre nom"></label>
         <label class="f" for="arr-tel">Téléphone<input id="arr-tel" type="tel" autocomplete="tel" placeholder="Votre mobile"></label>
@@ -831,7 +834,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <form id="lead" novalidate>
       <label class="piege" aria-hidden="true">Ne pas remplir <input id="site_web" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="fields">
-        <label class="f" for="civ" hidden>Civilité
+        <label class="f" for="civ">Civilité
           <select id="civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
         <label class="f" for="prenom">Prénom
           <input id="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
@@ -1723,12 +1726,13 @@ function choose(i){
 $("lead").addEventListener("submit",e=>{
   e.preventDefault();
   const miss=[];
-  // Civilité facultative (Fabrice, 30/11/2026 : « retire l'obligation de la civilité »)
-  if(!$("prenom").value.trim())miss.push("le prénom"); if(!$("nom").value.trim())miss.push("le nom");
+  // Civilité obligatoire de nouveau (Fabrice, 01/12/2026 vers 19 h : « tampis on le rend obligatoire pour le moment » : le CRM
+  // Santéo refuse une demande sans civilité)
+  if(!$("civ").value)miss.push("la civilité"); if(!$("prenom").value.trim())miss.push("le prénom"); if(!$("nom").value.trim())miss.push("le nom");
   if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test($("tel").value.trim()))miss.push("un numéro de téléphone valide");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("mail").value.trim()))miss.push("une adresse e-mail valide");
   ["civ","prenom","nom","tel","mail"].forEach(id=>$(id).classList.remove("manque"));
-  if(!$("prenom").value.trim())$("prenom").classList.add("manque"); if(!$("nom").value.trim())$("nom").classList.add("manque");
+  if(!$("civ").value)$("civ").classList.add("manque"); if(!$("prenom").value.trim())$("prenom").classList.add("manque"); if(!$("nom").value.trim())$("nom").classList.add("manque");
   if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test($("tel").value.trim()))$("tel").classList.add("manque");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("mail").value.trim()))$("mail").classList.add("manque");
   if(miss.length){$("form-err").textContent="Il manque "+miss.join(", ")+".";const m=document.querySelector("#lead .manque");if(m)m.focus();return}
@@ -2020,13 +2024,14 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   document.querySelector("#t-vous .accroche").textContent="Vos offres de mutuelle en 1 minute";
   document.querySelector("#t-vous .accroche-suite").textContent=" : votre profil et vos coordonnées, puis vos offres s'affichent";
   document.querySelector(".sous-etape").textContent="Vous recevez aussi votre devis par e-mail.";
+  ["arr-civ","arr-prenom","arr-nom","arr-tel","arr-mail"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,()=>$(id).classList.remove("manque"))));
   $("arr-go").onclick=()=>{
     const v=id=>$(id).value.trim(), manque=[];
-    [["arr-prenom",v("arr-prenom")],["arr-nom",v("arr-nom")],["arr-tel",/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(v("arr-tel"))],["arr-mail",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("arr-mail"))]]
+    [["arr-civ",$("arr-civ").value],["arr-prenom",v("arr-prenom")],["arr-nom",v("arr-nom")],["arr-tel",/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(v("arr-tel"))],["arr-mail",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("arr-mail"))]]
       .forEach(([id,ok])=>{$(id).classList.toggle("manque",!ok);if(!ok)manque.push(id)});
     if(!$("age").value.trim()||!$("cp").value.trim())manque.push("profil");
-    if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal et vos coordonnées.";return}
-    $("arr-err").textContent=""; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
+    if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal, votre civilité et vos coordonnées.";return}
+    $("arr-err").textContent=""; $("civ").value=$("arr-civ").value; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
     document.documentElement.classList.remove("arrivee-attente"); S.devoile=true; upd();
     // La demande part dès « Voir mes offres », sans offre choisie (Fabrice, 01/12/2026 : « je veux recevoir sa demande des le
     // départ ») ; une seule fois par visite ; échec silencieux : le visiteur voit ses offres dans tous les cas
