@@ -1778,7 +1778,7 @@ function laDemande(){
     niveaux:Object.assign({},S.need),besoins:[...besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")),...(()=>{const sel=S.chosen!=null?selectionDevis(S.chosen):[];return sel.length?["Offres sélectionnées : "+sel.map(e=>nomOffre(e.i,e.x)+" à "+eur(e.x.total)+" par mois").join(", ")]:[]})()].join(" ; "),
     offres_selectionnees:(S.chosen!=null?selectionDevis(S.chosen):[]).map(e=>({nom:nomOffre(e.i,e.x),cotisation_mensuelle:Math.round(e.x.total*100)/100,gamme:e.x.gamme,formule:e.x.formule})),
     accord_recontact:$("c-accord").checked,texte_accord:$("c-accord").checked?texteAccord():"",date_accord:new Date().toISOString(),
-    provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
+    provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,etape:"offre",page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
 }
 function messageWhatsApp(d){
   const L=["Bonjour, je demande un devis depuis le site Santéo."];
@@ -2028,6 +2028,11 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
     if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal et vos coordonnées.";return}
     $("arr-err").textContent=""; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
     document.documentElement.classList.remove("arrivee-attente"); S.devoile=true; upd();
+    // La demande part dès « Voir mes offres », sans offre choisie (Fabrice, 01/12/2026 : « je veux recevoir sa demande des le
+    // départ ») ; une seule fois par visite ; échec silencieux : le visiteur voit ses offres dans tous les cas
+    if(MODE==="site"&&ENVOI&&!window.__arriveeEnvoyee){window.__arriveeEnvoyee=1;
+      const d=Object.assign(laDemande(),{offre:null,etape:"arrivee"});
+      fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(r=>{if(r.ok)window.mesure("generate_lead",{provenance:provenance(),etape:"arrivee"})}).catch(()=>{})}
     $("t-res").scrollIntoView({behavior:"smooth",block:"start"});
   };
 })();
