@@ -491,6 +491,8 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 .arr-grid .manque{border-color:#c0392b;background:var(--warn-soft)}
 .arr-accord{display:flex;gap:.45rem;align-items:flex-start;font-size:.7rem;color:var(--muted);line-height:1.35}
 .arr-accord input{margin-top:.1rem}
+.arr-mentions{margin-top:0}.arr-mentions summary,.arr-mentions p{font-size:.72rem!important;color:var(--muted)}
+.arr-lien{font-size:.72rem;color:var(--muted);text-decoration:underline;align-self:flex-start}
 .arr-go{align-self:center;font-size:1.05rem;padding:.8rem 2.2rem;border-radius:12px}
 html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby="t-res"]{display:none!important}
 @media (max-width:599px){.arr-grid{grid-template-columns:1fr}.arr-go{width:100%}}
@@ -778,6 +780,13 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
         <label class="f" for="arr-mail">E-mail<input id="arr-mail" type="email" autocomplete="email" placeholder="Votre adresse e-mail"></label>
       </div>
       <label class="arr-accord" for="arr-ok"><input type="checkbox" id="arr-ok"> <span>J'accepte d'être contacté(e) par téléphone ou WhatsApp par un conseiller de Santéo (CAPI FINANCE) au sujet de ma demande, pendant 3 mois, du lundi au vendredi, entre 10 h et 13 h ou entre 14 h et 20 h. Case facultative : sans elle, vous recevez seulement votre devis par e-mail. Vos coordonnées restent chez Santéo, aucune revente.</span></label>
+      <!-- Mentions à cliquer (Fabrice, 01/12/2026 : « Il manque des mentions a clique ») : les mêmes que la fenêtre de devis -->
+      <details class="votre-accord arr-mentions">
+          <summary>Votre accord</summary>
+          <p class="small">Votre devis vous est envoyé par e-mail dans tous les cas. Vous pouvez retirer votre accord à tout moment : répondez « STOP » sur WhatsApp, cliquez sur le lien de désinscription d'un e-mail, ou écrivez à gestion@santeo.net. La date, l'heure et le texte de chaque accord sont enregistrés avec votre demande.</p>
+          <p class="small rgpd">CAPI FINANCE (Santéo), 72 rue du Rendez-vous, 75012 Paris, traite les informations de ce formulaire pour établir votre devis, vous recontacter selon les accords cochés ci-dessus et suivre votre dossier. Elles sont réservées aux conseillers de Santéo et, si vous adhérez, à l'assureur que vous choisissez : elles ne sont ni vendues ni cédées à d'autres sociétés. Elles sont conservées 3 ans après notre dernier contact. Vous pouvez y accéder, les faire corriger ou effacer, et vous opposer à leur utilisation en écrivant à gestion@santeo.net ; vous pouvez aussi adresser une réclamation à la CNIL. Pour en savoir plus : notre politique de confidentialité (page à rédiger).</p>
+        </details>
+      <a class="arr-lien" href="#mentions-legales" target="_blank" rel="noopener">Mentions légales</a>
       <p class="small" id="arr-err" role="alert" style="color:var(--warn)"></p>
       <button type="button" class="btn arr-go" id="arr-go">Voir mes offres</button>
     </div>
