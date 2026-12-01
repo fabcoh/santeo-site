@@ -484,6 +484,16 @@ button{font:inherit;cursor:pointer;border-radius:8px}
    sans logo, le nom de la compagnie reste écrit */
 .o-logo+.o-marque-txt .o-co{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .o-logo+.o-marque-txt .o-formule{font-size:.68rem;letter-spacing:.01em}
+/* Maquette « formulaire dès l'arrivée » (?arrivee=1, Fabrice, 01/12/2026) */
+.arr-bloc{margin-top:.6rem;border-top:1px solid var(--line);padding-top:.7rem;display:flex;flex-direction:column;gap:.55rem}
+.arr-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .7rem}
+.arr-grid input{font-size:1rem;border:1.5px solid var(--field-line);border-radius:10px;padding:.6rem .7rem;background:var(--bg)}
+.arr-grid .manque{border-color:#c0392b;background:var(--warn-soft)}
+.arr-accord{display:flex;gap:.45rem;align-items:flex-start;font-size:.7rem;color:var(--muted);line-height:1.35}
+.arr-accord input{margin-top:.1rem}
+.arr-go{align-self:center;font-size:1.05rem;padding:.8rem 2.2rem;border-radius:12px}
+html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby="t-res"]{display:none!important}
+@media (max-width:599px){.arr-grid{grid-template-columns:1fr}.arr-go{width:100%}}
 /* Formulaire */
 /* La demande de devis s'ouvre en fenêtre (Fabrice, 27/11/2026) */
 .devis-pop{border:0;border-radius:16px;margin:auto!important;width:min(31rem,calc(100vw - 2rem))!important;max-width:none;max-height:calc(100vh - 2rem);overflow:auto;color:var(--fg)}
@@ -758,6 +768,19 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <p class="sr-only" id="date-aide">Date au format jour, mois, année : les barres s'ajoutent toutes seules.</p>
     <p class="sr-only" id="cp-aide">2 chiffres pour le département ou 5 chiffres pour le code postal.</p>
     <p class="small" id="vous-err" role="alert" style="color:var(--warn)"></p>
+    <!-- MAQUETTE (Fabrice, 01/12/2026 : « proposes moi une page en maquette avec formulaire a remplir des son arrivée ») :
+         visible seulement avec ?arrivee=1 ; les coordonnées d'abord, puis les offres -->
+    <div class="arr-bloc" id="arr-bloc" hidden>
+      <div class="arr-grid">
+        <label class="f" for="arr-prenom">Prénom<input id="arr-prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
+        <label class="f" for="arr-nom">Nom<input id="arr-nom" type="text" autocomplete="family-name" placeholder="Votre nom"></label>
+        <label class="f" for="arr-tel">Téléphone<input id="arr-tel" type="tel" autocomplete="tel" placeholder="Votre mobile"></label>
+        <label class="f" for="arr-mail">E-mail<input id="arr-mail" type="email" autocomplete="email" placeholder="Votre adresse e-mail"></label>
+      </div>
+      <label class="arr-accord" for="arr-ok"><input type="checkbox" id="arr-ok"> <span>J'accepte d'être contacté(e) par téléphone ou WhatsApp par un conseiller de Santéo (CAPI FINANCE) au sujet de ma demande, pendant 3 mois, du lundi au vendredi, entre 10 h et 13 h ou entre 14 h et 20 h. Case facultative : sans elle, vous recevez seulement votre devis par e-mail. Vos coordonnées restent chez Santéo, aucune revente.</span></label>
+      <p class="small" id="arr-err" role="alert" style="color:var(--warn)"></p>
+      <button type="button" class="btn arr-go" id="arr-go">Voir mes offres</button>
+    </div>
   </section>
 
   <section class="panel slim besoins-zone" aria-labelledby="t-besoins">
@@ -1981,6 +2004,24 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
 
 /* ---------- Démarrage ---------- */
 ["age","cp","reg"].forEach(id=>{const el=$(id);const maj=()=>{if(el.dataset.vu===el.value)return;el.dataset.vu=el.value;S.shown=6;S.chosen=null;upd()};el.addEventListener("input",maj);el.addEventListener("change",maj)});
+// Maquette du formulaire dès l'arrivée (?arrivee=1) : rien n'est envoyé ; les coordonnées passent dans la fenêtre de devis
+(function(){
+  if(!/[?&]arrivee=1(&|$)/.test(location.search))return;
+  document.documentElement.classList.add("arrivee-attente"); $("arr-bloc").hidden=false;
+  document.querySelector("#t-vous .accroche").textContent="Vos offres de mutuelle en 1 minute";
+  document.querySelector("#t-vous .accroche-suite").textContent=" : votre profil et vos coordonnées, puis vos offres s'affichent";
+  document.querySelector(".sous-etape").textContent="Vous recevez aussi votre devis par e-mail.";
+  $("arr-go").onclick=()=>{
+    const v=id=>$(id).value.trim(), manque=[];
+    [["arr-prenom",v("arr-prenom")],["arr-nom",v("arr-nom")],["arr-tel",/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(v("arr-tel"))],["arr-mail",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("arr-mail"))]]
+      .forEach(([id,ok])=>{$(id).classList.toggle("manque",!ok);if(!ok)manque.push(id)});
+    if(!$("age").value.trim()||!$("cp").value.trim())manque.push("profil");
+    if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal et vos coordonnées.";return}
+    $("arr-err").textContent=""; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
+    document.documentElement.classList.remove("arrivee-attente"); S.devoile=true; upd();
+    $("t-res").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+})();
 profilWhatsApp();   // lien WhatsApp « Voir les offres Santéo » : un seul appel à la porte du profil par ouverture de page
 renderNeeds(); renderAdmin(); appliquerLogos(); upd(); majWhatsApp(); route();
 /* Réglages de l'espace admin (CRM) : lus à chaque visite ; délai court ; à défaut, ceux déjà appliqués restent. */
