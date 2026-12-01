@@ -57,7 +57,7 @@ async function servir(ctx, base, dir) {
 async function remplir(p) {
   await p.fill('#age', '21/07/1981'); await p.fill('#cp', '75012'); await p.waitForTimeout(250);
   await devoiler(p); await p.click('[data-c="0"]'); await p.waitForTimeout(700);
-  await p.fill('#prenom', 'Camille'); await p.fill('#nom', 'Essai');
+  await p.selectOption('#civ', 'Madame'); await p.fill('#prenom', 'Camille'); await p.fill('#nom', 'Essai');
   await p.fill('#tel', '06 12 34 56 78'); await p.fill('#mail', 'camille.essai@exemple.fr');
 }
 
@@ -467,7 +467,7 @@ async function remplir(p) {
       await q.click('.cmp-pop .dp-fermer'); await q.waitForTimeout(200);
       // « Recevoir mon devis par mail » dans le volet : ouvre la fenêtre de devis sur la bonne offre (Fabrice, 27/11/2026)
       await q.click('#cmp-liste [data-devis="4"]'); await q.waitForTimeout(300);
-      const dv = await q.evaluate(() => ({ open: document.getElementById('form-panel').open, opt: (document.querySelector('#chosen-box .ch-sel li.ch-cette') || {}).textContent || '', nb: document.querySelectorAll('#chosen-box .ch-sel li').length, wa: !document.getElementById('wa-form').offsetParent, civ: !document.querySelector('label[for=civ]').offsetParent }));
+      const dv = await q.evaluate(() => ({ open: document.getElementById('form-panel').open, opt: (document.querySelector('#chosen-box .ch-sel li.ch-cette') || {}).textContent || '', nb: document.querySelectorAll('#chosen-box .ch-sel li').length, wa: !document.getElementById('wa-form').offsetParent, civ: !!document.querySelector('label[for=civ]').offsetParent }));
       // Plusieurs offres cochées : la fenêtre rappelle la sélection ; ni civilité ni « Continuer sur WhatsApp » (Fabrice, 30/11/2026)
       doit(dv.open && /^Option 5/.test(dv.opt) && dv.nb === 2 && dv.wa && dv.civ, nom + ' : devis depuis le volet ' + JSON.stringify(dv));
       await q.keyboard.press('Escape'); await q.waitForTimeout(150);
