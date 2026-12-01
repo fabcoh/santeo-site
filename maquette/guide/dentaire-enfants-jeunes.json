@@ -1,0 +1,37 @@
+{
+ "slug": "dentaire-enfants-jeunes",
+ "chapitre": "soins",
+ "lien": "Dentaire des enfants et des jeunes",
+ "ordre": 47,
+ "publie": "2026-12-01",
+ "maj": "2026-12-01",
+ "titre_page": "Dentaire des enfants : M'T dents et orthodontie",
+ "description": "Dentaire des enfants et des jeunes : examen M'T dents de 3 à 24 ans, soins courants, orthodontie avant 16 ans, reste à payer et rôle de la mutuelle.",
+ "h1": "Le dentaire des enfants et des jeunes : examens de prévention et remboursements",
+ "faq": [
+  {
+   "q": "À quel âge mon enfant peut-il bénéficier de « M'T dents tous les ans ! » ?",
+   "r": "De 3 à 24 ans, chaque année. Il suffit d'être rattaché à l'Assurance maladie, au régime général ou au régime agricole, quelle que soit la nationalité."
+  },
+  {
+   "q": "Faut-il attendre l'invitation pour prendre rendez-vous ?",
+   "r": "Non. L'invitation n'est pas obligatoire. Prenez rendez-vous chez un chirurgien-dentiste en précisant qu'il s'agit de « M'T dents tous les ans ! », puis présentez la carte Vitale et la carte de mutuelle."
+  },
+  {
+   "q": "Les soins faits après l'examen sont-ils pris en charge ?",
+   "r": "Oui. Les soins faits dans les 6 mois qui suivent l'examen sont pris en charge à 60 % par l'Assurance maladie et à 40 % par la complémentaire, sans avance de frais. Les inlays-onlays, les prothèses et l'orthodontie sont exclus."
+  },
+  {
+   "q": "L'orthodontie est-elle remboursée après 16 ans ?",
+   "r": "Pour être pris en charge, le traitement doit commencer avant le 16e anniversaire, avec l'accord préalable de la caisse. Exceptionnellement, un semestre de traitement peut être pris en charge avant une opération des mâchoires."
+  },
+  {
+   "q": "Combien rembourse l'Assurance maladie pour un semestre d'orthodontie ?",
+   "r": "193,50 € par semestre, dans la limite de 6 semestres. Les honoraires étant libres, la différence reste à votre charge ou à celle de votre complémentaire, selon votre contrat."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle l'orthodontie de mon enfant ?",
+   "r": "Cela dépend du contrat. Soumettez le devis du praticien à votre complémentaire pour connaître le montant qu'elle prend en charge, et regardez la ligne « orthodontie » de votre tableau de garanties."
+  }
+ ]
+}
