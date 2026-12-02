@@ -1,0 +1,37 @@
+{
+ "slug": "appli-carte-vitale-feuille-de-soins",
+ "chapitre": "comprendre",
+ "lien": "Appli carte Vitale et feuilles de soins",
+ "ordre": 48,
+ "publie": "2026-12-02",
+ "maj": "2026-12-02",
+ "titre_page": "Appli carte Vitale et feuille de soins : être remboursé",
+ "description": "Appli carte Vitale, FranceConnect depuis le 23/11/2026, feuille de soins envoyée par l'appli Compte Ameli : règles, délais et part de la mutuelle.",
+ "h1": "Appli carte Vitale et feuilles de soins : se faire rembourser depuis son smartphone",
+ "faq": [
+  {
+   "q": "L'application carte Vitale remplace-t-elle la carte physique ?",
+   "r": "Elle a les mêmes fonctions, mais elle n'est pas obligatoire. La carte physique reste valable, et l'Assurance maladie recommande de l'avoir aussi sur vous, car tous les professionnels ne sont pas équipés pour lire l'application."
+  },
+  {
+   "q": "Quelles feuilles de soins peut-on envoyer par l'appli Compte Ameli ?",
+   "r": "Seulement celles d'une consultation chez un médecin généraliste ou spécialiste, hors structure de soins comme l'hôpital, dont le montant ne dépasse pas 100 €. Les autres s'envoient par courrier à votre caisse ou se déposent dans un de ses points d'accueil."
+  },
+  {
+   "q": "Combien de feuilles de soins peut-on envoyer par l'application ?",
+   "r": "5 demandes de remboursement au plus sur une période de 30 jours, pour vous et vos ayants droit, comme vos enfants."
+  },
+  {
+   "q": "Faut-il garder la feuille de soins papier après l'avoir envoyée en photo ?",
+   "r": "Oui. Inutile de l'envoyer à votre CPAM, mais conservez-la pendant 27 mois."
+  },
+  {
+   "q": "En combien de temps suis-je remboursé avec la carte Vitale ?",
+   "r": "En principe en une semaine, sans démarche, au régime général comme au régime agricole. Le montant est versé sur votre compte bancaire."
+  },
+  {
+   "q": "Ma mutuelle me rembourse-t-elle automatiquement ?",
+   "r": "Service-Public conseille de mettre en place la télétransmission avec votre mutuelle. Renseignez-vous auprès d'elle pour savoir si elle est en place pour vous."
+  }
+ ]
+}
