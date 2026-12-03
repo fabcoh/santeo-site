@@ -501,7 +501,24 @@ html.arrivee .panel[aria-labelledby="t-vous"]{padding-top:.7rem}
 html.arrivee .vous-grid .f,html.arrivee .arr-grid .f{font-size:.8rem}
 html.arrivee .vous-grid input,html.arrivee .vous-grid select,html.arrivee .arr-grid input,html.arrivee .arr-grid select{font-size:.9rem!important;min-height:2.2rem!important;padding:.35rem .55rem!important;border-radius:8px}
 html.arrivee .arr-go{font-size:.95rem;padding:.6rem 1.8rem}
-html.arrivee .panel[aria-labelledby="t-vous"] .partenaires-bas{margin-top:.6rem}
+html.arrivee-attente .arr-plus{display:flex}
+.arr-plus{flex-direction:column;gap:1.1rem;padding:.4rem 0 1rem}
+.arr-plus[hidden]{display:none!important}
+.arr-plus-t{font-size:1rem;color:var(--brand-1);margin:0;text-align:center}
+.arr-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.4rem}
+.arr-logos .logo-box{width:120px!important;height:48px!important;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-sizing:border-box}
+.arr-logos .logo-box img{transform:none!important;max-width:100%;max-height:100%;object-fit:contain}
+.arr-logos .logo-box[data-co="Avenir Mutuelle"] img{transform:scale(1.75)!important}
+.arr-logos .logo-box{overflow:hidden}
+.arr-atouts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.arr-atouts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.2rem;text-align:center}
+.arr-atouts b{color:var(--brand-1);font-size:1rem}
+.arr-atouts span{color:var(--muted);font-size:.85rem}
+.arr-guide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.arr-guide a{display:block;background:var(--accent-soft);border-radius:12px;padding:.8rem 1rem;color:var(--brand-1);font-weight:700;text-decoration:none;text-align:center}
+.arr-guide a:hover{text-decoration:underline}
+.arr-guide-lien{align-self:center;background:var(--accent-soft);border-radius:12px;padding:.8rem 1.2rem;color:var(--brand-1);font-weight:700;text-decoration:none;text-align:center}
+@media (max-width:699px){.arr-atouts{grid-template-columns:1fr 1fr}.arr-guide{grid-template-columns:1fr}.arr-logos{gap:.7rem .8rem}.arr-logos .logo-box{width:96px!important;height:40px!important}}
 .arr-apparait{animation:arr-in .35s ease-out}
 @keyframes arr-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.arr-apparait{animation:none}}
@@ -802,6 +819,20 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
       <p class="small" id="arr-err" role="alert" style="color:var(--warn)"></p>
       <button type="button" class="btn arr-go" id="arr-go">Voir mes offres</button>
     </div>
+  </section>
+
+  <!-- Page d'arrivée habillée (Fabrice, 03/12/2026 : « Il faut habiller la page… il faut lui faire occuper la page entière ;
+       Logo espace recadrage ») : partenaires, engagements et guide sous le formulaire, seulement avant « Voir mes offres » -->
+  <section class="arr-plus" id="arr-plus" hidden aria-label="Santéo en bref">
+    <h2 class="arr-plus-t">Nos assureurs partenaires</h2>
+    <div class="arr-logos" id="arr-logos"></div>
+    <ul class="arr-atouts">
+      <li><b>Devis gratuit</b><span>envoyé par e-mail, sans engagement</span></li>
+      <li><b>7 assureurs partenaires</b><span>leurs offres comparées pour votre profil</span></li>
+      <li><b>Courtier depuis 1992</b><span>CAPI FINANCE, ORIAS 07 001 983</span></li>
+      <li><b>Un conseiller vous répond</b><span>par le tchat ou sur WhatsApp</span></li>
+    </ul>
+    <a class="arr-guide-lien" href="guide/">Le Guide de la mutuelle : remboursements, garanties, vos droits, expliqués simplement</a>
   </section>
 
   <section class="panel slim besoins-zone" aria-labelledby="t-besoins">
@@ -2038,7 +2069,9 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   // logos des partenaires sous le formulaire, coordonnées dévoilées dès que la date de naissance et le code postal sont bons
   const H=document.documentElement; H.classList.add("arrivee-attente","arrivee");
   const panel1=document.querySelector('.panel[aria-labelledby="t-vous"]'), part=document.querySelector(".partenaires-bas"), partPlace=part&&part.parentNode, partSuiv=part&&part.nextSibling;
-  if(part)panel1.appendChild(part);
+  // Logos recadrés et espacés, sans la vague décorative (copies des logos du bandeau)
+  document.querySelectorAll(".partenaires-bas .logo-box").forEach(b=>{if(!b.hidden)$("arr-logos").appendChild(b.cloneNode(true))});
+  $("arr-plus").hidden=false;
   const devoilerCoord=()=>{if(champComplet("age")&&champComplet("cp")&&$("arr-bloc").hidden){$("arr-bloc").hidden=false;$("arr-bloc").classList.add("arr-apparait")}};
   ["age","cp"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,devoilerCoord))); devoilerCoord();
   window.__remettreLogos=()=>{if(part&&partPlace)partPlace.insertBefore(part,partSuiv)};
@@ -2050,7 +2083,7 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
     if(!$("age").value.trim()||!$("cp").value.trim())manque.push("profil");
     if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal, votre civilité et vos coordonnées.";return}
     $("arr-err").textContent=""; $("civ").value=$("arr-civ").value; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
-    document.documentElement.classList.remove("arrivee-attente"); if(window.__remettreLogos)window.__remettreLogos(); S.devoile=true; upd();
+    document.documentElement.classList.remove("arrivee-attente"); $("arr-plus").hidden=true; S.devoile=true; upd();
     // La demande part dès « Voir mes offres », sans offre choisie (Fabrice, 01/12/2026 : « je veux recevoir sa demande des le
     // départ ») ; une seule fois par visite ; échec silencieux : le visiteur voit ses offres dans tous les cas
     if(MODE==="site"&&ENVOI&&!window.__arriveeEnvoyee){window.__arriveeEnvoyee=1;
