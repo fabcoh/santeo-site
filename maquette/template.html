@@ -496,6 +496,15 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 .arr-mentions{margin-top:0}.arr-mentions summary,.arr-mentions p{font-size:.72rem!important;color:var(--muted)}
 .arr-lien{font-size:.72rem;color:var(--muted);text-decoration:underline;align-self:flex-start}
 .arr-go{align-self:center;font-size:1.05rem;padding:.8rem 2.2rem;border-radius:12px}
+html.arrivee .panel[aria-labelledby="t-vous"]>.step{display:none}
+html.arrivee .panel[aria-labelledby="t-vous"]{padding-top:.7rem}
+html.arrivee .vous-grid .f,html.arrivee .arr-grid .f{font-size:.8rem}
+html.arrivee .vous-grid input,html.arrivee .vous-grid select,html.arrivee .arr-grid input,html.arrivee .arr-grid select{font-size:.9rem!important;min-height:2.2rem!important;padding:.35rem .55rem!important;border-radius:8px}
+html.arrivee .arr-go{font-size:.95rem;padding:.6rem 1.8rem}
+html.arrivee .panel[aria-labelledby="t-vous"] .partenaires-bas{margin-top:.6rem}
+.arr-apparait{animation:arr-in .35s ease-out}
+@keyframes arr-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.arr-apparait{animation:none}}
 html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby="t-res"]{display:none!important}
 @media (max-width:599px){.arr-grid{grid-template-columns:4.6rem 1fr}.arr-grid label[for=arr-nom],.arr-grid label[for=arr-tel],.arr-grid label[for=arr-mail]{grid-column:1 / -1}.arr-go{width:100%}}
 /* Formulaire */
@@ -2024,10 +2033,15 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   // (navigator.webdriver, ancienne page sauf ?arrivee=1)
   const q=location.search, force=/[?&]arrivee=1(&|$)/.test(q);
   if(/[?&]arrivee=0(&|$)/.test(q)||(!force&&(CODE_WA||navigator.webdriver)))return;
-  document.documentElement.classList.add("arrivee-attente"); $("arr-bloc").hidden=false;
-  document.querySelector("#t-vous .accroche").textContent="Vos offres de mutuelle en 1 minute";
-  document.querySelector("#t-vous .accroche-suite").textContent=" : votre profil et vos coordonnées, puis vos offres s'affichent";
-  document.querySelector(".sous-etape").textContent="Vous recevez aussi votre devis par e-mail.";
+  // Allégé (Fabrice, 03/12/2026 : « Retire les titres… Il faut alleger même les champs sont trop grands. Ajoute les logos prévu
+  // en bas du comparateur. Une fois rempli la première partie tu dévoile la seconde ») : pas de titre, champs plus petits,
+  // logos des partenaires sous le formulaire, coordonnées dévoilées dès que la date de naissance et le code postal sont bons
+  const H=document.documentElement; H.classList.add("arrivee-attente","arrivee");
+  const panel1=document.querySelector('.panel[aria-labelledby="t-vous"]'), part=document.querySelector(".partenaires-bas"), partPlace=part&&part.parentNode, partSuiv=part&&part.nextSibling;
+  if(part)panel1.appendChild(part);
+  const devoilerCoord=()=>{if(champComplet("age")&&champComplet("cp")&&$("arr-bloc").hidden){$("arr-bloc").hidden=false;$("arr-bloc").classList.add("arr-apparait")}};
+  ["age","cp"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,devoilerCoord))); devoilerCoord();
+  window.__remettreLogos=()=>{if(part&&partPlace)partPlace.insertBefore(part,partSuiv)};
   ["arr-civ","arr-prenom","arr-nom","arr-tel","arr-mail"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,()=>$(id).classList.remove("manque"))));
   $("arr-go").onclick=()=>{
     const v=id=>$(id).value.trim(), manque=[];
@@ -2036,7 +2050,7 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
     if(!$("age").value.trim()||!$("cp").value.trim())manque.push("profil");
     if(manque.length){$("arr-err").textContent="Complétez votre date de naissance, votre code postal, votre civilité et vos coordonnées.";return}
     $("arr-err").textContent=""; $("civ").value=$("arr-civ").value; $("prenom").value=v("arr-prenom"); $("nom").value=v("arr-nom"); $("tel").value=v("arr-tel"); $("mail").value=v("arr-mail"); $("c-accord").checked=$("arr-ok").checked;
-    document.documentElement.classList.remove("arrivee-attente"); S.devoile=true; upd();
+    document.documentElement.classList.remove("arrivee-attente"); if(window.__remettreLogos)window.__remettreLogos(); S.devoile=true; upd();
     // La demande part dès « Voir mes offres », sans offre choisie (Fabrice, 01/12/2026 : « je veux recevoir sa demande des le
     // départ ») ; une seule fois par visite ; échec silencieux : le visiteur voit ses offres dans tous les cas
     if(MODE==="site"&&ENVOI&&!window.__arriveeEnvoyee){window.__arriveeEnvoyee=1;
