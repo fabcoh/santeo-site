@@ -1,0 +1,33 @@
+{
+ "slug": "releve-annuel-remboursements-ameli",
+ "chapitre": "comprendre",
+ "lien": "Le relevé annuel de l'Assurance maladie",
+ "ordre": 50,
+ "publie": "2026-12-04",
+ "maj": "2026-12-04",
+ "titre_page": "Relevé annuel ameli : lire ses remboursements de santé",
+ "description": "Le nouveau relevé annuel de l'Assurance maladie : où le trouver, ce qu'il montre, franchises, participation de 2 € et part de la mutuelle.",
+ "h1": "Relevé annuel de l'Assurance maladie : lire ses remboursements et ce qui reste à payer",
+ "faq": [
+  {
+   "q": "Où trouver le relevé annuel de l'Assurance maladie ?",
+   "r": "Dans votre compte ameli, rubrique « Frais de santé », puis « relevé annuel »."
+  },
+  {
+   "q": "Que contient ce nouveau relevé annuel ?",
+   "r": "Un graphique des remboursements et des paiements de vos frais de santé de l'année, et éventuellement de ceux de vos enfants, avec le montant annuel pris en charge par l'Assurance maladie. Les dépenses sont classées par catégories : hôpital ou clinique, pharmacie, consultations en ville, soins paramédicaux, analyses et transports, indemnités journalières et allocations de maternité."
+  },
+  {
+   "q": "Peut-on voir le montant d'un séjour à l'hôpital ?",
+   "r": "Oui. Selon Service-Public, le relevé annuel est le seul téléservice qui permet de consulter le montant de vos séjours et soins réalisés à l'hôpital ou en clinique."
+  },
+  {
+   "q": "Pourquoi mon remboursement est-il un peu plus bas que prévu ?",
+   "r": "La participation forfaitaire de 2 € et les franchises médicales sont déduites automatiquement de vos remboursements. Elles sont plafonnées chacune à 70 € par an et par personne."
+  },
+  {
+   "q": "Le relevé de l'Assurance maladie montre-t-il ce qu'a payé ma mutuelle ?",
+   "r": "Il montre ce qu'a pris en charge l'Assurance maladie. Pour la part de votre complémentaire santé, consultez les relevés de votre mutuelle ou votre espace en ligne chez elle."
+  }
+ ]
+}
