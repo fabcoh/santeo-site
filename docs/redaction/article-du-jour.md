@@ -80,3 +80,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Le dentaire des enfants et des jeunes : examens de prévention (01/12/2026)
 - [x] Actualité : l'appli carte Vitale et les feuilles de soins envoyées depuis l'appli Compte Ameli (02/12/2026)
 - [x] Actualité : le remboursement des protections périodiques réutilisables (03/12/2026)
+- [x] Actualité : le nouveau relevé annuel de l'Assurance maladie (04/12/2026)
