@@ -581,6 +581,7 @@ html.arrivee-attente .besoins-zone,html.arrivee-attente section[aria-labelledby=
 #form-panel .step b{font-size:.95rem;background:var(--accent);color:var(--accent-fg);padding:.2rem .7rem}
 #form-panel h2{font-size:1.35rem}
 .form-intro{font-size:.98rem;color:var(--fg)}
+.o-ferme{color:#b42318;font-size:.74rem;font-weight:700;line-height:1.2;margin-top:.15rem}
 .ch-titre{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
 .ch-titre .ch-lib{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .ch-titre strong{font-size:1.05rem}
@@ -1590,6 +1591,9 @@ function compagnieDe(x){
 function logoDe(co){const im=document.querySelector('.logo-box[data-co="'+co+'"] img');return im?im.getAttribute("src"):""}
 const htmlTxt=t=>String(t==null?"":t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
 // Nom affiché d'une offre : « Option N » sans logos ; « Compagnie · formule » avec logos
+// Fermeture de commercialisation annoncée par le moteur (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et
+// RF100 au 31/12 ») : jusqu'à la veille, une ligne rouge sous le prix ; à partir de la date, le moteur ne rend plus l'offre.
+function fermetureDe(x){const c=(x.chips||[]).find(k=>k[0]==="alerte"&&/Fermeture/.test(k[1]));return c?'<div class="o-ferme">'+htmlTxt(c[1])+'</div>':''}
 function nomOffre(i,x){if(!AVEC_LOGOS)return "Option "+(i+1);const c=compagnieDe(x);return (c?c.co:x.gamme)+" · "+libFormule(x)}
 // Nom de la garantie sans la compagnie (« Santé Mix Proximité · Niv. 2 »), comme sous le logo des cartes
 function libFormule(x){const c=compagnieDe(x);return (c&&c.nom&&!String(x.formule||"").includes(c.nom.split(" ").pop())?c.nom+" · ":"")+(x.formule||"")}
@@ -1718,7 +1722,7 @@ function upd(){
     const etoile=S.cmp.includes(idOffre(x));
     o.setAttribute("aria-label",nomOffre(i,x)+(etoile?", choisie pour la comparaison":""));
     o.innerHTML=boutonComparer(i,x)+
-      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois</small></div>'+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
+      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois</small></div>'+fermetureDe(x)+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
       '<div class="o-gar">'+cols.map(p=>{const v=valeur(p,x);return '<div class="o-col"><span class="o-ico" aria-hidden="true">'+picto(p.k)+'</span><span class="o-txt"><span class="lab">'+p.nm+'</span>'+
         '<span class="pc'+(v==="—"||v==="n.c."?'':' pc-oui')+'" aria-label="'+p.nm+' : '+(v==="—"?"non couvert":v==="n.c."?"non communiqué":v)+'">'+v+'</span>'+lignesEnPlus(p,x)+'</span></div>'}).join("")+'</div>'+
       '<div class="o-real" title="Visible seulement dans la maquette et dans la vue de contrôle">'+REEL+x.gamme+' · '+x.formule+'</div>'+
