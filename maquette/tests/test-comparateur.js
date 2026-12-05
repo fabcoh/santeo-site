@@ -151,6 +151,10 @@ const devoiler = async q => { if (await q.isVisible('#voile-tout')) { await q.cl
       await p.fill('#age', ''); await p.fill('#cp', ''); await p.waitForTimeout(150); const m3 = await p.evaluate(() => document.getElementById('count').classList.contains('count-err'));
       if (!/L'année 5966 n'est pas possible/.test(m1.t) || !m1.rouge || !/vérifiez le jour et le mois/.test(m2) || m3) errs.push('calme 320 : messages de date ' + JSON.stringify([m1, m2, m3])); }
     // Conjoint facultatif : pas de rose quand la case est vide, rose seulement si la date est commencée (Fabrice, 26/11/2026)
+    { const reg = await p.evaluate(() => ({ v: document.getElementById('reg').value, rose: document.getElementById('reg').classList.contains('a-remplir') }));
+      if (reg.v !== 'SAL' || reg.rose) errs.push('calme 320 : régime « Sécurité sociale » par défaut et jamais en rose (Fabrice, 05/12/2026) ' + JSON.stringify(reg)); }
+    { const vu = await p.evaluate(() => document.body.innerText);
+      if (/ORIAS|07 001 983|\b7 assureurs/.test(vu)) errs.push('calme 320 : ni numéro ORIAS ni nombre d\'assureurs sur l\'accueil (Fabrice, 05/12/2026)'); }
     { const rose = () => p.evaluate(() => ({ age: document.getElementById('age').classList.contains('a-remplir'), cnj: document.getElementById('cnj').classList.contains('a-remplir') }));
       const r0 = await rose(); await p.fill('#cnj', '10/0'); const r1 = await rose(); await p.fill('#cnj', ''); const r2 = await rose();
       if (!r0.age || r0.cnj || !r1.cnj || r2.cnj) errs.push('calme 320 : conjoint en rose à tort ' + JSON.stringify([r0, r1, r2])); }

@@ -784,7 +784,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
         <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="cp-aide"></label>
       <label class="f" for="reg" id="f-reg"><span class="fl-t">Régime</span>
         <select id="reg">
-          <option value="SAL" title="Salarié, retraité ou sans activité">Sécurité sociale</option>
+          <option value="SAL" title="Salarié, retraité ou sans activité" selected>Sécurité sociale</option>
           <option value="TNS">Indépendant (TNS)</option>
           <option value="RL">Alsace-Moselle</option>
           <option value="TNSRL">Indép. Alsace-Moselle</option>
@@ -829,8 +829,8 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <div class="arr-logos" id="arr-logos"></div>
     <ul class="arr-atouts">
       <li><b>Devis gratuit</b><span>envoyé par e-mail, sans engagement</span></li>
-      <li><b>7 assureurs partenaires</b><span>leurs offres comparées pour votre profil</span></li>
-      <li><b>Courtier depuis 1992</b><span>CAPI FINANCE, ORIAS 07 001 983</span></li>
+      <li><b>Plusieurs assureurs partenaires</b><span>leurs offres comparées pour votre profil</span></li>
+      <li><b>Courtier depuis 1992</b><span>CAPI FINANCE, courtier en assurance</span></li>
       <li><b>Un conseiller vous répond</b><span>par le tchat ou sur WhatsApp</span></li>
     </ul>
     <a class="arr-guide-lien" href="guide/">Le Guide de la mutuelle : remboursements, garanties, vos droits, expliqués simplement</a>
@@ -947,7 +947,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <ul class="cmp-liste" id="cmp-liste"></ul>
     <button type="button" class="btn" id="cmp-go">Comparer les garanties</button>
   </aside>
-  <footer class="pied"><a href="guide/">Guide de la mutuelle</a> · <a href="simulateur-remboursement/">Simulateur de remboursement</a> · <a href="#mentions-legales">Mentions légales</a> · <button type="button" class="lien-cookies" id="cookies-lien" hidden>Cookies</button> · CAPI FINANCE, courtier en assurance, ORIAS 07 001 983</footer>
+  <footer class="pied"><a href="guide/">Guide de la mutuelle</a> · <a href="simulateur-remboursement/">Simulateur de remboursement</a> · <a href="#mentions-legales">Mentions légales</a> · <button type="button" class="lien-cookies" id="cookies-lien" hidden>Cookies</button> · CAPI FINANCE, courtier en assurance</footer>
   </div>
   <main id="vue-mentions" class="mentions" hidden>
     <p><a class="retour" href="#comparateur">← Retour au comparateur</a></p>
@@ -1283,10 +1283,8 @@ function allumageLancer(){
 // La date du conjoint n'est pas obligatoire : rose seulement si elle est commencée sans être complète (Fabrice, 26/11/2026 :
 // « pas de fond rouge sur le conjoint le champs n'est pas obligatoire »)
 function marquerChamps(){["age","cp","cnj"].forEach(id=>{const el=$(id),vide=id==="cnj"?(el.value.replace(/[^0-9]/g,"")!==""&&!champComplet(id)):!champComplet(id);el.classList.toggle("a-remplir",vide);const m=el.closest(".masque");if(m)m.classList.toggle("a-remplir",vide)});
-  $("reg").classList.toggle("a-remplir",!$("reg").dataset.vu);
   if(champComplet("age")&&champComplet("cp"))allumageLancer()}
-/* Régime : rouge pâle aussi, jusqu'à ce que le visiteur l'ait touché (ouvert ou changé) */
-["focus","change","pointerdown"].forEach(ev=>$("reg").addEventListener(ev,()=>{$("reg").dataset.vu="1";marquerChamps()}));
+/* Régime : « Sécurité sociale » par défaut, jamais en rose (Fabrice, 05/12/2026 : « mettre par défaut régime secu et sans être rouge ») */
 ["age","cp","cnj"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,marquerChamps)));
 marquerChamps();
 $("cnj").addEventListener("input",()=>{const v=$("cnj").value.trim();S.cnj=v===""?null:v;S.shown=6;S.chosen=null;upd()});
