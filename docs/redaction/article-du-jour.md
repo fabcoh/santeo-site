@@ -81,3 +81,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Actualité : l'appli carte Vitale et les feuilles de soins envoyées depuis l'appli Compte Ameli (02/12/2026)
 - [x] Actualité : le remboursement des protections périodiques réutilisables (03/12/2026)
 - [x] Actualité : le nouveau relevé annuel de l'Assurance maladie (04/12/2026)
+- [x] Actualité : la bronchiolite du nourrisson, traitements préventifs mieux remboursés (05/12/2026)

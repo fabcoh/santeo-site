@@ -1,0 +1,33 @@
+{
+ "slug": "bronchiolite-nourrisson-remboursement",
+ "chapitre": "situation",
+ "lien": "Bronchiolite du nourrisson",
+ "ordre": 51,
+ "publie": "2026-12-05",
+ "maj": "2026-12-05",
+ "titre_page": "Bronchiolite du nourrisson : traitements remboursés",
+ "description": "Bronchiolite : depuis le 31/08/2026, anticorps et vaccin préventifs remboursés à 65 %, à 100 % à la maternité et pendant la grossesse. Rôle de la mutuelle.",
+ "h1": "Bronchiolite du nourrisson : les traitements préventifs mieux remboursés",
+ "faq": [
+  {
+   "q": "Qu'est-ce qui a changé le 31 août 2026 ?",
+   "r": "Les deux traitements préventifs contre la bronchiolite, l'anticorps pour le nourrisson et le vaccin pour la femme enceinte, sont désormais remboursés à 65 % par l'Assurance maladie, contre 30 % auparavant."
+  },
+  {
+   "q": "L'anticorps donné à la maternité est-il gratuit ?",
+   "r": "Oui. Dans le cadre de la campagne annuelle contre la bronchiolite, il est pris en charge à 100 % par l'Assurance maladie, sans avance de frais."
+  },
+  {
+   "q": "Le vaccin pendant la grossesse est-il remboursé ?",
+   "r": "Oui, à 100 %. À partir du premier jour du 6e mois de grossesse, tous les frais médicaux remboursables de la future maman sont pris en charge à 100 %, et le vaccin se fait entre la fin du 7e et la fin du 8e mois."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle le reste ?",
+   "r": "Quand le traitement est remboursé à 65 %, les 35 % restants peuvent être pris en charge par votre complémentaire santé, selon votre contrat. Regardez la ligne « pharmacie » de votre tableau de garanties."
+  },
+  {
+   "q": "Combien de temps dure la protection ?",
+   "r": "Selon Service-Public, l'anticorps protège dès le sixième jour après l'injection et pendant au moins 5 mois. Avec le vaccin fait pendant la grossesse, l'enfant est protégé de sa naissance jusqu'à ses 6 mois. Votre médecin ou votre sage-femme vous aidera à choisir."
+  }
+ ]
+}
