@@ -510,6 +510,33 @@ html.arrivee-attente .arr-plus{display:flex}
 .arr-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 .arr-logos .logo-box{width:calc((100% - 6 * .7rem) / 7)!important;height:72px!important;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-sizing:border-box;overflow:hidden}
 .arr-logos .logo-box img{transform:none!important;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.arr-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:start}
+.arr-carte{position:relative;background:linear-gradient(160deg,#fff 0%,var(--accent-soft) 140%);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.2rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;box-shadow:0 6px 18px rgba(16,80,120,.08)}
+.arr-ico{font-size:1.9rem;line-height:1}
+.arr-sur{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.arr-carte h3{margin:0;font-size:1.12rem;line-height:1.3;color:var(--brand-1)}
+.arr-plus-d summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--brand-1);font-size:.92rem;padding:.2rem 0}
+.arr-plus-d summary::-webkit-details-marker{display:none}
+.arr-pm{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--brand-1);color:#fff;font-weight:800;transition:transform .2s}
+.arr-plus-d[open] .arr-pm{transform:rotate(45deg)}
+.arr-plus-d ul{margin:.5rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.45rem;font-size:.9rem}
+.arr-avert{margin:.6rem 0 0;font-size:.76rem;color:var(--muted);font-style:italic}
+.arr-btn{align-self:flex-start;margin-top:.3rem;text-decoration:none}
+.acc-comparateur{max-width:1000px;margin:1.6rem auto 0;padding:0 1rem;display:flex;flex-direction:column;gap:.6rem}
+.acc-comparateur h2{margin:0;font-size:1.25rem;color:var(--brand-1);text-align:center}
+.acc-comparateur p{margin:0;color:var(--muted);text-align:center;line-height:1.55}
+.acc-etapes{list-style:none;counter-reset:e;margin:.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.acc-etapes li{counter-increment:e;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.acc-etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:800}
+.acc-etapes b{color:var(--brand-1)}
+.acc-etapes span{color:var(--muted);font-size:.88rem}
+.sim-pop{width:min(900px,calc(100vw - 1rem));height:min(88vh,820px);padding:0;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sim-pop[open]{display:flex;flex-direction:column}
+.sim-pop::backdrop{background:rgba(10,30,50,.55)}
+.sim-pop-tete{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:1px solid var(--line);color:var(--brand-1)}
+.sim-pop iframe{flex:1;width:100%;border:0}
+.sim-pop .arr-avert{margin:0;padding:.5rem .9rem;border-top:1px solid var(--line)}
+@media (max-width:699px){.arr-cartes{grid-template-columns:1fr}.acc-etapes{grid-template-columns:1fr}}
 .arr-atouts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
 .arr-atouts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.2rem;text-align:center}
 .arr-atouts b{color:var(--brand-1);font-size:1rem}
@@ -827,12 +854,55 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
   <section class="arr-plus" id="arr-plus" hidden aria-label="Santéo en bref">
     <h2 class="arr-plus-t">Nos assureurs partenaires</h2>
     <div class="arr-logos" id="arr-logos"></div>
-    <ul class="arr-atouts">
-      <li><b>Devis gratuit</b><span>envoyé par e-mail, sans engagement</span></li>
-      <li><b>Plusieurs assureurs partenaires</b><span>leurs offres comparées pour votre profil</span></li>
-      <li><b>Courtier depuis 1992</b><span>CAPI FINANCE, courtier en assurance</span></li>
-      <li><b>Un conseiller vous répond</b><span>par le tchat ou sur WhatsApp</span></li>
-    </ul>
+    <!-- Trois rectangles qui donnent envie (Fabrice, 05/12/2026 : « Dans les rectangle tu dois essayer d'attirer et pas de dire des
+         banalités » ; simulateur, tchat WhatsApp, CAPI FINANCE Santéo, chacun avec son (+)). Textes : Mon idée. -->
+    <div class="arr-cartes">
+      <article class="arr-carte">
+        <span class="arr-ico" aria-hidden="true">🧮</span>
+        <p class="arr-sur">Simulateur de remboursement</p>
+        <h3>Découvrez notre outil de simulation mutuelle et Sécurité sociale</h3>
+        <details class="arr-plus-d"><summary><span class="arr-pm" aria-hidden="true">+</span> En savoir plus</summary>
+          <ul>
+            <li><b>Le vrai reste à payer, avant de payer</b> : choisissez un soin, indiquez son prix, et voyez ce que rembourse la Sécurité sociale, ce que rembourse la mutuelle, et ce qui reste pour vous.</li>
+            <li><b>Tous les niveaux côte à côte</b> : de 100 % à 400 %, vous voyez tout de suite à partir de quel niveau un soin est bien remboursé.</li>
+            <li><b>Les soins qui coûtent cher</b> : consultations, pharmacie, hospitalisation, dentaire, optique, audition, psychologue et médecines douces.</li>
+            <li><b>Des bases officielles</b> : les tarifs de la Sécurité sociale viennent de ses sources publiques.</li>
+          </ul>
+          <p class="arr-avert">Cette simulation est présentée à titre indicatif et ne saurait engager le site ni CAPI FINANCE.</p>
+        </details>
+        <button type="button" class="btn arr-btn" id="sim-ouvrir">Lancer la simulation</button>
+      </article>
+      <article class="arr-carte">
+        <span class="arr-ico" aria-hidden="true">💬</span>
+        <p class="arr-sur">Tchat sur WhatsApp</p>
+        <h3>Dialogue en temps réel avec un conseiller</h3>
+        <details class="arr-plus-d"><summary><span class="arr-pm" aria-hidden="true">+</span> En savoir plus</summary>
+          <ul>
+            <li><b>À votre rythme</b> : vous écrivez quand vous voulez et vous répondez quand vous pouvez, sans rester pendu au téléphone.</li>
+            <li><b>Discret</b> : au bureau ou dans les transports, personne n'entend ce que vous dites de votre santé.</li>
+            <li><b>Disponible</b> : une question le soir ou le week-end ? Écrivez-la tout de suite, sans attendre l'ouverture d'un standard.</li>
+            <li><b>Traçabilité</b> : garanties, prix et documents restent écrits dans la conversation, vous les relisez quand vous voulez.</li>
+            <li><b>Une IA qui prend le relais</b> : si votre conseiller est déjà occupé, notre assistant IA vous aide à avancer en attendant sa réponse.</li>
+            <li><b>Suivi de vos demandes</b> : tout l'historique est gardé, vous n'avez jamais à tout réexpliquer.</li>
+          </ul>
+        </details>
+        <a class="btn arr-btn" id="arr-wa" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      </article>
+      <article class="arr-carte">
+        <span class="arr-ico" aria-hidden="true">🤝</span>
+        <p class="arr-sur">CAPI FINANCE · Santéo</p>
+        <h3>Le conseil qui vous rassure depuis 1992</h3>
+        <details class="arr-plus-d"><summary><span class="arr-pm" aria-hidden="true">+</span> En savoir plus</summary>
+          <ul>
+            <li><b>Nous comparons pour vous</b> : les offres de nos assureurs partenaires, calculées pour votre âge, votre région et votre famille, en une minute.</li>
+            <li><b>Nous cherchons de nouvelles offres</b> : notre sélection évolue, pour vous proposer les garanties les mieux adaptées à votre situation.</li>
+            <li><b>Des outils modernes et efficaces</b> : comparateur en ligne, simulateur de remboursement, devis par e-mail, conseiller sur WhatsApp épaulé par l'IA.</li>
+            <li><b>Le sérieux dans le suivi</b> : votre dossier est suivi de la comparaison à l'adhésion, et après : un changement de situation, une question sur un remboursement, nous restons là.</li>
+          </ul>
+        </details>
+        <button type="button" class="btn arr-btn" id="arr-comparer">Comparer mes offres</button>
+      </article>
+    </div>
     <a class="arr-guide-lien" href="guide/">Le Guide de la mutuelle : remboursements, garanties, vos droits, expliqués simplement</a>
   </section>
 
@@ -947,6 +1017,22 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     <ul class="cmp-liste" id="cmp-liste"></ul>
     <button type="button" class="btn" id="cmp-go">Comparer les garanties</button>
   </aside>
+  <!-- Le comparateur bien en vue pour Google (Fabrice, 05/12/2026 : « Le comparateur de mutuelle doit figurer en bonne place
+       pour que Google le comprenne ») : section toujours visible. Textes : Mon idée. -->
+  <section class="acc-comparateur" aria-labelledby="t-acc-comp">
+    <h2 id="t-acc-comp">Comparateur de mutuelle santé gratuit</h2>
+    <p>Notre comparateur de mutuelle santé calcule en une minute le prix des offres de nos assureurs partenaires pour votre profil : votre âge, votre code postal, votre régime et votre famille. Vous voyez tout de suite ce que chaque offre rembourse, puis vous recevez votre devis gratuit par e-mail, sans engagement.</p>
+    <ol class="acc-etapes">
+      <li><b>Votre profil</b><span>date de naissance, code postal, conjoint et enfants</span></li>
+      <li><b>Vos besoins</b><span>hospitalisation, dentaire, optique, honoraires : vous réglez le niveau qu'il vous faut</span></li>
+      <li><b>Vos offres</b><span>comparées côte à côte, avec un conseiller pour vous aider à choisir</span></li>
+    </ol>
+  </section>
+  <dialog class="sim-pop" id="sim-pop" aria-label="Simulateur de remboursement">
+    <div class="sim-pop-tete"><b>Simulateur de remboursement</b><button type="button" class="ghost" id="sim-fermer" aria-label="Fermer">✕</button></div>
+    <iframe id="sim-cadre" title="Simulateur de remboursement" loading="lazy"></iframe>
+    <p class="arr-avert">Cette simulation est présentée à titre indicatif et ne saurait engager le site ni CAPI FINANCE.</p>
+  </dialog>
   <footer class="pied"><a href="guide/">Guide de la mutuelle</a> · <a href="simulateur-remboursement/">Simulateur de remboursement</a> · <a href="#mentions-legales">Mentions légales</a> · <button type="button" class="lien-cookies" id="cookies-lien" hidden>Cookies</button> · CAPI FINANCE, courtier en assurance</footer>
   </div>
   <main id="vue-mentions" class="mentions" hidden>
@@ -2074,6 +2160,14 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   // Logos recadrés et espacés, sans la vague décorative (copies des logos du bandeau)
   document.querySelectorAll(".partenaires-bas .logo-box").forEach(b=>{if(!b.hidden)$("arr-logos").appendChild(b.cloneNode(true))});
   $("arr-plus").hidden=false;
+  { const wa=waLien("Bonjour, je souhaite comparer les mutuelles santé."); if(wa)$("arr-wa").href=wa; else $("arr-wa").hidden=true; }
+  // Dans la fenêtre, le simulateur s'affiche seul : sans en-tête, fil d'Ariane, tchat, bandeau des cookies ni pied de page
+  $("sim-cadre").addEventListener("load",()=>{try{const d=$("sim-cadre").contentDocument,st=d.createElement("style");
+    st.textContent=".tete,.fil,.pied,.tchat,.cookies{display:none!important}body{padding-top:.5rem}";d.head.appendChild(st)}catch(_){}});
+  $("sim-ouvrir").onclick=()=>{const c=$("sim-cadre");if(!c.getAttribute("src"))c.src="simulateur-remboursement/";$("sim-pop").showModal()};
+  $("sim-fermer").onclick=()=>$("sim-pop").close();
+  $("sim-pop").addEventListener("click",e=>{if(e.target===$("sim-pop"))$("sim-pop").close()});
+  $("arr-comparer").onclick=()=>{$("age").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("age").focus({preventScroll:true}),400)};
   const devoilerCoord=()=>{if(champComplet("age")&&champComplet("cp")&&$("arr-bloc").hidden){$("arr-bloc").hidden=false;$("arr-bloc").classList.add("arr-apparait")}};
   ["age","cp"].forEach(id=>["input","change"].forEach(ev=>$(id).addEventListener(ev,devoilerCoord))); devoilerCoord();
   window.__remettreLogos=()=>{if(part&&partPlace)partPlace.insertBefore(part,partSuiv)};
