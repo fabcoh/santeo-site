@@ -1,0 +1,33 @@
+{
+ "slug": "fertilite-pma-remboursement",
+ "chapitre": "situation",
+ "lien": "Fertilité et PMA",
+ "ordre": 52,
+ "publie": "2026-12-06",
+ "maj": "2026-12-06",
+ "titre_page": "Fertilité et PMA : ce que rembourse l'Assurance maladie",
+ "description": "PMA prise en charge à 100 % (6 inséminations, 4 FIV), âges, autoconservation dès 29 ans, consultation avant grossesse et rôle de la mutuelle.",
+ "h1": "Fertilité et PMA : ce que rembourse l'Assurance maladie",
+ "faq": [
+  {
+   "q": "Pourquoi ai-je reçu un courriel de l'Assurance maladie sur la fertilité ?",
+   "r": "La semaine du 16 novembre 2026, l'Assurance maladie a écrit à ses affiliés âgés de 29 ans, femmes et hommes, dans le cadre du Plan national de lutte contre l'infertilité. Le courriel informe sur la fertilité, la consultation avant une grossesse et l'autoconservation des gamètes."
+  },
+  {
+   "q": "La PMA est-elle remboursée ?",
+   "r": "Oui. Les actes d'assistance médicale à la procréation sont pris en charge à 100 % par l'Assurance maladie, dans la limite de 6 inséminations (une par cycle) et de 4 fécondations in vitro pour obtenir une grossesse, sur la base de ses tarifs."
+  },
+  {
+   "q": "Le remboursement est-il le même pour un couple de femmes ou une femme seule ?",
+   "r": "Oui. Selon Service-Public, la prise en charge est la même pour un couple formé d'un homme et d'une femme, pour un couple formé de 2 femmes et pour une femme non mariée."
+  },
+  {
+   "q": "Jusqu'à quel âge peut-on faire une PMA ?",
+   "r": "Jusqu'au 45e anniversaire pour la femme qui portera l'enfant, et jusqu'au 60e anniversaire pour le membre du couple qui ne le portera pas. Le prélèvement d'ovocytes est possible jusqu'au 43e anniversaire."
+  },
+  {
+   "q": "Que peut payer ma mutuelle pendant un parcours de PMA ?",
+   "r": "L'Assurance maladie ne rembourse pas les dépassements d'honoraires. Selon votre contrat, votre complémentaire santé peut en prendre en charge tout ou partie, ainsi que la chambre particulière en cas d'hospitalisation. Vérifiez ces lignes dans votre tableau de garanties."
+  }
+ ]
+}
