@@ -83,3 +83,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Actualité : le nouveau relevé annuel de l'Assurance maladie (04/12/2026)
 - [x] Actualité : la bronchiolite du nourrisson, traitements préventifs mieux remboursés (05/12/2026)
 - [x] Actualité : fertilité et PMA, ce que rembourse l'Assurance maladie (courriel aux 29 ans, 06/12/2026)
+- [x] Cure thermale : remboursement et rôle de la mutuelle (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 07/12/2026)
