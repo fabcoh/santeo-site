@@ -1,0 +1,33 @@
+{
+ "slug": "aides-auditives-remboursement",
+ "chapitre": "soins",
+ "lien": "Aides auditives",
+ "ordre": 55,
+ "publie": "2026-12-09",
+ "maj": "2026-12-09",
+ "titre_page": "Aides auditives : remboursement et 100 % santé",
+ "description": "Aides auditives : prescription, devis, classes 1 et 2, montants remboursés selon l'âge, 950 € par oreille en 100 % santé, rôle de la mutuelle.",
+ "h1": "Aides auditives : comment sont-elles remboursées ?",
+ "faq": [
+  {
+   "q": "Peut-on avoir des aides auditives sans reste à charge ?",
+   "r": "Oui, avec un appareil de classe 1 du panier 100 % santé, prescrit par un médecin, et une complémentaire santé qui prend en charge le reste. L'audioprothésiste doit vous proposer au moins une offre 100 % santé par oreille."
+  },
+  {
+   "q": "Combien rembourse l'Assurance maladie pour un adulte ?",
+   "r": "À 20 ans et plus, 60 % d'une base de 400 € par oreille, soit 240 €, que l'appareil soit de classe 1 ou de classe 2."
+  },
+  {
+   "q": "Quel est le prix maximal d'un appareil 100 % santé ?",
+   "r": "950 € par oreille à 20 ans et plus, et 1 400 € par oreille avant 20 ans."
+  },
+  {
+   "q": "Faut-il une ordonnance ?",
+   "r": "Oui. Les prothèses auditives sont prises en charge sur prescription médicale, et l'audioprothésiste doit vous remettre un devis normalisé avant l'achat."
+  },
+  {
+   "q": "Les piles et accessoires sont-ils remboursés ?",
+   "r": "Oui, à 60 %, s'ils sont inscrits sur la liste des produits et prestations remboursables (LPP). Le reste dépend de votre mutuelle."
+  }
+ ]
+}
