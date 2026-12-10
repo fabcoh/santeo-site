@@ -1,0 +1,33 @@
+{
+ "slug": "apa-domicile-participation-2027",
+ "chapitre": "situation",
+ "lien": "APA à domicile en 2027",
+ "ordre": 56,
+ "publie": "2026-12-10",
+ "maj": "2026-12-10",
+ "titre_page": "APA à domicile : votre participation change en 2027",
+ "description": "APA à domicile : nouveau calcul de la participation au 1er janvier 2027, qui est concerné, seuils de 941,37 € et 3 466,83 €, ressources du couple.",
+ "h1": "APA à domicile : votre participation change au 1er janvier 2027",
+ "faq": [
+  {
+   "q": "À partir de quand la nouvelle participation s'applique-t-elle ?",
+   "r": "Aux droits à l'APA ouverts à partir du 1er janvier 2027, et pour les personnes qui touchent déjà l'APA, lors de l'actualisation annuelle de leur participation faite à partir de cette date."
+  },
+  {
+   "q": "Qui est concerné par le changement ?",
+   "r": "Les bénéficiaires de l'APA à domicile dont les ressources mensuelles, calculées selon les règles de l'APA, sont comprises entre 941,37 € et 3 466,83 € inclus."
+  },
+  {
+   "q": "Jusqu'à quel montant de ressources ne paie-t-on rien ?",
+   "r": "En 2027, jusqu'à 941,37 € de ressources par mois, il n'y a aucune participation. Au-delà de 3 466,83 €, la participation est égale à 90 % du plan d'aide accepté."
+  },
+  {
+   "q": "Comment sont comptées les ressources d'un couple ?",
+   "r": "Le total des ressources prises en compte du couple est divisé par 1,7. Par exemple, 3 400 € par mois comptent pour 2 000 €."
+  },
+  {
+   "q": "La mutuelle prend-elle en charge la participation à l'APA ?",
+   "r": "Non, ce ne sont pas les mêmes dépenses : la mutuelle rembourse les soins, l'APA finance le plan d'aide. Une bonne couverture des soins limite toutefois vos autres dépenses."
+  }
+ ]
+}
