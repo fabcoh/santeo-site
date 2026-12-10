@@ -86,3 +86,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Cure thermale : remboursement et rôle de la mutuelle (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 07/12/2026)
 - [x] Fauteuil roulant : prise en charge intégrale par l'Assurance maladie (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 08/12/2026)
 - [x] Aides auditives : remboursement et 100 % santé (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 09/12/2026)
+- [x] APA à domicile : la participation change au 1er janvier 2027 (actualité officielle Service-Public du 09/12/2026, 10/12/2026)
