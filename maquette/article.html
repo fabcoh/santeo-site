@@ -85,6 +85,30 @@ tr:last-child td{border-bottom:0}
 .liste a strong{display:block;color:var(--brand-1);font-family:var(--f-display);font-size:1.05rem;margin-bottom:.15rem}
 .liste a span{font-size:.92rem;color:var(--muted)}
 .liste a:hover strong{text-decoration:underline}
+/* Sommaire du guide en catalogue (12/12/2026) : recherche, thèmes, derniers articles, cartes sur 2 ou 3 colonnes sur PC */
+[hidden]{display:none!important}
+.wrap:has(.catalogue){max-width:66rem}
+.catalogue .chapo{max-width:46rem}
+.g-recherche{margin:1.2rem 0 .4rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft)}
+.g-lab{display:block;font-family:var(--f-display);font-weight:800;color:var(--brand-1);margin-bottom:.45rem}
+.g-recherche input{width:100%;font:inherit;font-size:1rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
+.g-recherche input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.g-n{margin:.45rem 0 0;font-size:.9rem;color:var(--muted)}
+.g-n:empty{display:none}
+.g-vide{margin:.3rem 0 0}
+.g-themes h2,.g-derniers h2,.g-tous{margin:1.8rem 0 .7rem}
+.g-themes ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.6rem}
+.g-themes a{display:flex;flex-direction:column;height:100%;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;border-left:4px solid var(--brand-2)}
+.g-themes a strong{color:var(--brand-1);font-family:var(--f-display);font-size:1rem}
+.g-themes a span{color:var(--muted);font-size:.88rem}
+.g-themes a:hover{border-color:var(--accent)}
+.g-grille{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+.g-grille li{display:flex}
+.g-grille a{display:flex;flex-direction:column;width:100%}
+.g-grille a span{flex:1}
+.etiq{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.1rem .55rem;margin-bottom:.4rem}
+.maj{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:.45rem}
+@media (max-width:640px){.g-themes ul{grid-template-columns:1fr 1fr}.g-grille{grid-template-columns:1fr}.g-themes a{padding:.65rem .75rem}}
 .pied{font-size:.8rem;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:.8rem;margin-top:2.4rem}
 .pied a{color:var(--accent);font-weight:700}
 /* Schéma des dents (article des prothèses dentaires) */
