@@ -764,6 +764,14 @@ body{background:linear-gradient(to bottom,transparent 0,transparent 45%,var(--bg
 @keyframes tchat-pseudo-arrive{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes tchat-pseudo-saut{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-5deg)}60%{transform:translateY(0) rotate(3deg)}}
 @keyframes tchat-pseudo-non{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Tchat rapproché du contenu sur grand écran (Fabrice, 07/12/2026 : « tu peux rapproché le chat », flèche vers la droite du formulaire) :
+   juste à droite de la colonne, à hauteur du formulaire ; la fenêtre s'ouvre en dessous. Téléphone et petits écrans : inchangé. */
+@media (min-width:1340px){
+  .tchat{top:9rem;bottom:auto;right:auto;left:calc((100vw + 62rem) / 2 + 14px);align-items:flex-start}
+  .tchat-pied{flex-direction:column-reverse;align-items:flex-start}
+  .tchat-fenetre{position:fixed;top:calc(9rem + 6.5rem);right:16px}
+  .tchat-invite{border-radius:4px 14px 14px 14px}
+}
 @media print{.tchat{display:none}}
 /* fin-css-tchat */
 html.controle .o-real{display:block!important;color:#7a5200;background:#fdf1d8;border-radius:6px;padding:.1rem .4rem;font-weight:700}
@@ -1024,7 +1032,7 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
   <!-- Le comparateur bien en vue pour Google (Fabrice, 05/12/2026 : « Le comparateur de mutuelle doit figurer en bonne place
        pour que Google le comprenne ») : section toujours visible. Textes : Mon idée. -->
   <section class="acc-comparateur" aria-labelledby="t-acc-comp">
-    <h2 id="t-acc-comp">Comparateur de mutuelle santé gratuit</h2>
+    <h2 id="t-acc-comp">Comparateur de mutuelle et d'assurance santé</h2>
     <p>Notre comparateur de mutuelle santé calcule en une minute le prix des offres de nos assureurs partenaires pour votre profil : votre âge, votre code postal, votre régime et votre famille. Vous voyez tout de suite ce que chaque offre rembourse, puis vous recevez votre devis gratuit par e-mail, sans engagement.</p>
     <ol class="acc-etapes">
       <li><b>Votre profil</b><span>date de naissance, code postal, conjoint et enfants</span></li>

@@ -7,7 +7,7 @@
 # Site de test : caché aux moteurs de recherche, avec un bandeau « version de test ». En ligne : visible, sans bandeau.
 # L'adresse du CRM qui reçoit les demandes et le repli éventuel sont dans maquette/reglages-site.json
 # (--envoi <adresse> et --repli <mode> les remplacent, pour les essais).
-import base64, glob, json, os, re, shutil, sys, datetime, urllib.parse
+import base64, glob, json, os, re, shutil, sys, datetime, urllib.parse, unicodedata, html
 S, R = sys.argv[1], sys.argv[2]
 def option(nom, defaut=None): return sys.argv[sys.argv.index(nom) + 1] if nom in sys.argv else defaut
 SITE = option("--site")
@@ -343,17 +343,44 @@ else:
         os.makedirs(os.path.join(SITE, "guide", a["slug"]), exist_ok=True)
         ecrire("guide/%s/index.html" % a["slug"], page_guide("../../", url, a["titre_page"], a["description"], fil, contenu, ld, "article"))
     if articles:
-        liste = "".join('<section class="chapitre" id="%s"><h2>%s</h2><p class="intro-chap">%s</p><ul class="liste">%s</ul></section>\n' % (
-            c["id"], c["titre"], c["intro"], "".join('<li><a href="%s/"><strong>%s</strong><span>%s</span></a></li>' % (a["slug"], a["h1"], a["description"])
-                                                   for a in articles if a["chapitre"] == c["id"]))
-                        for c in CHAPITRES if any(a["chapitre"] == c["id"] for a in articles))
+        # Sommaire du guide en catalogue (Fabrice, 12/12/2026 : « Barre de recherche, thèmes, derniers articles… un vrai catalogue
+        # d'information avec tous les articles… en conservant le référencement ») : tous les liens restent écrits dans la page
+        # (Google les lit comme avant) ; la recherche filtre seulement l'affichage, dans le navigateur.
+        def norm(x): return re.sub(r"\s+", " ", unicodedata.normalize("NFD", html.unescape(re.sub(r"<[^>]+>", " ", x))).encode("ascii", "ignore").decode().lower()).strip()
+        chaps = [c for c in CHAPITRES if any(a["chapitre"] == c["id"] for a in articles)]
+        titre_chap = {c["id"]: c["titre"] for c in CHAPITRES}
+        def carte(a, chap_visible=False):
+            cles = norm(" ".join([a["h1"], a["description"], a.get("lien", ""), titre_chap[a["chapitre"]]] + re.findall(r"<h2>(.*?)</h2>", a["contenu"])))
+            return ('<li data-cles="%s"><a href="%s/">%s<strong>%s</strong><span>%s</span><em class="maj">Mis à jour le %s</em></a></li>' % (
+                att(cles), a["slug"], ('<b class="etiq">%s</b>' % titre_chap[a["chapitre"]]) if chap_visible else "", a["h1"], a["description"],
+                date_fr(a.get("maj") or a.get("publie") or AUJ)))
+        recherche = ('<div class="g-recherche" role="search"><label for="g-q" class="g-lab">Rechercher dans le guide</label>'
+                     '<input type="search" id="g-q" placeholder="Ex. : pédiatre, lunettes, résilier, retraite…" autocomplete="off" enterkeyhint="search">'
+                     '<p id="g-n" class="g-n" aria-live="polite"></p>'
+                     '<p id="g-vide" class="g-vide" hidden>Aucun article ne correspond. Posez votre question à Antony '
+                     '<a href="%s" target="_blank" rel="noopener">sur WhatsApp</a> ou dans le tchat, ou <a href="../">comparez les mutuelles</a>.</p></div>\n'
+                     % att(wa("Guide de la mutuelle")))
+        themes = ('<nav class="g-themes" aria-label="Thèmes du guide"><h2>Les thèmes</h2><ul>%s</ul></nav>\n' % "".join(
+            '<li><a href="#%s"><strong>%s</strong><span>%d article%s</span></a></li>' % (
+                c["id"], c["titre"], n, "s" if n > 1 else "") for c in chaps for n in [sum(a["chapitre"] == c["id"] for a in articles)]))
+        recents = sorted(articles, key=lambda a: (a.get("publie", ""), a["slug"]), reverse=True)[:6]
+        derniers = ('<section class="g-derniers"><h2>Derniers articles</h2><ul class="liste g-grille">%s</ul></section>\n'
+                    % "".join(carte(a, True) for a in recents))
+        liste = "".join('<section class="chapitre" id="%s"><h2>%s</h2><p class="intro-chap">%s</p><ul class="liste g-grille">%s</ul></section>\n' % (
+            c["id"], c["titre"], c["intro"], "".join(carte(a) for a in articles if a["chapitre"] == c["id"])) for c in chaps)
+        g_js = ('<script>(function(){var q=document.getElementById("g-q");if(!q)return;var n=document.getElementById("g-n"),v=document.getElementById("g-vide"),'
+                'ex=document.querySelectorAll(".g-themes,.g-derniers"),ch=document.querySelectorAll("section.chapitre"),'
+                'no=function(s){return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim()};'
+                'function f(){var m=no(q.value).split(/\\s+/).filter(Boolean),t=0;ex.forEach(function(e){e.hidden=m.length>0});'
+                'ch.forEach(function(c){var k=0;c.querySelectorAll("li[data-cles]").forEach(function(l){var d=l.getAttribute("data-cles"),'
+                'ok=m.every(function(w){return d.indexOf(w)>=0});l.hidden=!ok;if(ok)k++});c.hidden=k===0;t+=k});'
+                'n.textContent=m.length?(t?t+" article"+(t>1?"s":"")+" trouvé"+(t>1?"s":""):""):"";v.hidden=!(m.length&&!t)}'
+                'q.addEventListener("input",f);q.addEventListener("search",f)})();</script>')
         g_titre = "Guide de la mutuelle santé : comprendre et choisir | Santéo"
         g_desc = "Contrat responsable, Complémentaire santé solidaire, surcomplémentaire, remboursements : les explications simples de Santéo, courtier depuis 1992."
-        contenu = ('<h1>Guide de la mutuelle santé</h1>\n<p class="chapo">Des explications simples pour comprendre votre complémentaire santé et '
-                   'choisir sans vous tromper, rédigées par Santéo, courtier en assurance santé depuis 1992.</p>\n%s%s' % (
-                       '<nav class="chapitres" aria-label="Chapitres du guide"><ul>%s</ul></nav>\n' % "".join(
-                           '<li><a href="#%s">%s</a></li>' % (c["id"], c["titre"]) for c in CHAPITRES if any(a["chapitre"] == c["id"] for a in articles)),
-                       liste)) + cta("Guide de la mutuelle")
+        contenu = ('<div class="catalogue"><h1>Guide de la mutuelle santé</h1>\n<p class="chapo">Des explications simples pour comprendre votre complémentaire santé et '
+                   'choisir sans vous tromper, rédigées par Santéo, courtier en assurance santé depuis 1992. %d articles, mis à jour régulièrement.</p>\n'
+                   % len(articles)) + recherche + themes + derniers + '<h2 class="g-tous">Tous les articles par thème</h2>\n' + liste + '</div>' + cta("Guide de la mutuelle") + g_js
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guide de la mutuelle santé", "url": ADRESSE + "guide/",
               "inLanguage": "fr-FR", "publisher": editeur,
               "hasPart": [{"@type": "Article", "headline": a["h1"], "url": ADRESSE + "guide/" + a["slug"] + "/"} for a in articles]}

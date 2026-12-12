@@ -1,0 +1,33 @@
+{
+ "slug": "cure-thermale-remboursement",
+ "chapitre": "comprendre",
+ "lien": "Cure thermale",
+ "ordre": 53,
+ "publie": "2026-12-07",
+ "maj": "2026-12-07",
+ "titre_page": "Cure thermale : remboursement et rôle de la mutuelle",
+ "description": "Cure thermale : conditions, démarches, soins remboursés à 65 % ou 70 %, transport et hébergement sous plafond de ressources, rôle de la mutuelle.",
+ "h1": "Cure thermale : remboursement et rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "Une cure thermale est-elle remboursée ?",
+   "r": "Oui, si elle est prescrite par votre médecin pour l'une des 12 affections reconnues, dans un établissement agréé et conventionné, et si elle dure 18 jours de soins. Les soins sont remboursés à 65 % ou 70 % du tarif conventionnel."
+  },
+  {
+   "q": "Combien de cures par an sont prises en charge ?",
+   "r": "En règle générale, une seule cure par année civile. Une deuxième cure peut être prescrite dans certains cas, par exemple pour les grands brûlés ou pour une autre affection qui ne peut pas être soignée dans la même station, après avis du service médical."
+  },
+  {
+   "q": "Le transport et l'hôtel sont-ils remboursés ?",
+   "r": "Seulement si vos ressources de l'année précédente ne dépassent pas un plafond (14 664,38 € pour une personne seule). Le transport est alors remboursé à 55 % sur la base d'un billet de train en 2e classe, et l'hébergement à 65 % d'un forfait de 150,01 €."
+  },
+  {
+   "q": "Que rembourse ma mutuelle pour une cure ?",
+   "r": "Votre complémentaire santé peut prendre en charge le ticket modérateur, la part des soins non remboursée par l'Assurance maladie. Selon le contrat, elle peut aussi prévoir un forfait pour l'hébergement ou le transport : vérifiez votre tableau de garanties."
+  },
+  {
+   "q": "Suis-je payé pendant ma cure si je suis en arrêt de travail ?",
+   "r": "En principe non : un arrêt prescrit pendant une cure ne donne pas droit aux indemnités journalières. Il y donne droit si vos ressources ne dépassent pas 48 060 € pour une cure prescrite en 2026, plafond majoré de 24 030 € pour un conjoint, un partenaire de Pacs ou un enfant à charge."
+  }
+ ]
+}

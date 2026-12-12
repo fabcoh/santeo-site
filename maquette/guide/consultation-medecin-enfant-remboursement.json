@@ -1,0 +1,33 @@
+{
+ "slug": "consultation-medecin-enfant-remboursement",
+ "chapitre": "comprendre",
+ "lien": "Consultation d'un enfant",
+ "ordre": 58,
+ "publie": "2026-12-12",
+ "maj": "2026-12-12",
+ "titre_page": "Consultation médecin pour un enfant : remboursement",
+ "description": "Enfant de moins de 16 ans : tarifs et remboursements chez le généraliste, le pédiatre et le psychiatre, consultations à 100 % et rôle de la mutuelle.",
+ "h1": "Consultation chez le médecin pour un enfant : le remboursement",
+ "faq": [
+  {
+   "q": "Combien coûte une consultation chez le pédiatre pour un bébé ?",
+   "r": "Chez un pédiatre de secteur 1, 40 € de 0 à 2 ans, remboursés 28 € par l'Assurance maladie. En secteur 2 non Optam, les honoraires sont libres et la base de remboursement n'est que de 34,50 € (24,15 € remboursés)."
+  },
+  {
+   "q": "Un enfant sans médecin traitant est-il moins bien remboursé ?",
+   "r": "Non. Pour un enfant de moins de 16 ans, le taux de 70 % du tarif conventionnel est le même avec ou sans médecin traitant déclaré."
+  },
+  {
+   "q": "Quelles consultations de l'enfant sont remboursées à 100 % ?",
+   "r": "Les consultations obligatoires du 8e jour, du 9e mois et du 24e mois, chez le généraliste comme chez le pédiatre, sur la base du tarif conventionnel."
+  },
+  {
+   "q": "La participation forfaitaire de 2 € s'applique-t-elle aux enfants ?",
+   "r": "Non, elle ne s'applique pas aux mineurs, pas plus que les franchises médicales sur les médicaments, les actes paramédicaux et les transports."
+  },
+  {
+   "q": "Combien est remboursée une consultation chez le généraliste pour un enfant de 8 ans ?",
+   "r": "En secteur 1, la consultation coûte 30 € et l'Assurance maladie rembourse 21 €. Il reste 9 € de ticket modérateur, que la mutuelle peut prendre en charge."
+  }
+ ]
+}

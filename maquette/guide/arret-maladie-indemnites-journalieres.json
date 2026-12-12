@@ -1,0 +1,33 @@
+{
+ "slug": "arret-maladie-indemnites-journalieres",
+ "chapitre": "situation",
+ "lien": "Arrêt maladie",
+ "ordre": 57,
+ "publie": "2026-12-11",
+ "maj": "2026-12-11",
+ "titre_page": "Arrêt maladie : indemnités journalières et carence",
+ "description": "Arrêt maladie du salarié : conditions, calcul des indemnités journalières (50 %, 42,97 € au plus), 3 jours de carence, complément de l'employeur.",
+ "h1": "Arrêt maladie : les indemnités journalières du salarié",
+ "faq": [
+  {
+   "q": "Combien de jours de carence pour un arrêt maladie ?",
+   "r": "3 jours pour les indemnités de la Sécurité sociale, à chaque arrêt, sauf reprise de 48 heures au plus entre deux arrêts ou arrêts successifs dus à une ALD. Le complément de l'employeur commence, lui, au 8e jour, sauf accord plus favorable."
+  },
+  {
+   "q": "Comment sont calculées les indemnités journalières ?",
+   "r": "Elles sont égales à 50 % du salaire journalier de base, soit le total des 3 derniers salaires bruts divisé par 91,25. Avec 2 000 € bruts par mois, cela donne 32,87 € par jour."
+  },
+  {
+   "q": "Quel est le montant maximum d'une indemnité journalière ?",
+   "r": "42,97 € bruts par jour, car le salaire pris en compte est plafonné à 1,4 fois le Smic (2 656,29 € par mois en 2026)."
+  },
+  {
+   "q": "Combien de temps les indemnités sont-elles versées ?",
+   "r": "Au maximum 12 mois sur une période de 3 ans dans le cas général, et jusqu'à 3 ans en cas d'affection de longue durée."
+  },
+  {
+   "q": "Ma mutuelle paie-t-elle pendant mon arrêt maladie ?",
+   "r": "Non, une mutuelle santé rembourse les soins, pas la perte de salaire. Le complément de revenu peut venir de l'employeur et, selon les cas, d'un contrat de prévoyance."
+  }
+ ]
+}
