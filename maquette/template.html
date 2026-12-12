@@ -810,57 +810,9 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
   </div>
   <div id="vue-comparateur" class="vue">
 
-  <section class="panel" aria-labelledby="t-vous">
-    <div class="step"><b>1</b><div class="step-textes"><h2 id="t-vous"><span class="accroche">Comparez sans vous dévoiler</span><span class="accroche-suite"> : indiquez juste votre âge, Code Postal, Régime sécu</span></h2>
-    <p class="sous-etape">Si une offre vous intéresse, vous pourrez indiquer vos informations afin de recevoir votre devis sur votre boîte mail.</p></div></div>
-    <p class="small wa-repris" id="wa-repris" hidden>Nous avons repris votre date de naissance, votre code postal et votre régime : modifiez-les si besoin.</p>
-    <div class="vous-grid">
-      <label class="f" for="age" id="f-age"><span class="fl-t"><span class="lab-full">Votre date de naissance</span><span class="lab-short">Date de naissance</span></span>
-        <span class="masque"><input id="age" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" aria-describedby="date-aide"><span class="masque-fond" aria-hidden="true"></span></span></label>
-      <label class="f" for="cp" id="f-cp"><span class="fl-t"><span class="lab-full">Code postal</span><span class="lab-short">CP</span></span>
-        <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="cp-aide"></label>
-      <label class="f" for="reg" id="f-reg"><span class="fl-t">Régime</span>
-        <select id="reg">
-          <option value="SAL" title="Salarié, retraité ou sans activité" selected>Sécurité sociale</option>
-          <option value="TNS">Indépendant (TNS)</option>
-          <option value="RL">Alsace-Moselle</option>
-          <option value="TNSRL">Indép. Alsace-Moselle</option>
-        </select></label>
-      <!-- Conjoint et enfants mineurs toujours visibles (Fabrice, 26/11/2026 : « il faut une case Conjoint date de naissance et nombre d'enfant mineurs ( 1, 2,3 ...) ») -->
-      <label class="f retirable" for="cnj" id="f-cnj"><span class="fl-t"><span class="lab-full">Naissance du conjoint</span><span class="lab-short">Conjoint</span></span>
-        <span class="masque"><input id="cnj" type="text" inputmode="numeric" maxlength="10" autocomplete="off" aria-label="Date de naissance du conjoint" aria-describedby="date-aide"><span class="masque-fond" aria-hidden="true"></span></span><button type="button" class="retirer" id="rt-cnj" aria-label="Retirer le conjoint" hidden>×</button></label>
-      <label class="f retirable" for="kids" id="f-kids"><span class="fl-t"><span class="lab-full">Enfants mineurs</span><span class="lab-short">Enfants</span></span>
-        <select id="kids"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button type="button" class="retirer" id="rt-enf" aria-label="Retirer les enfants" hidden>×</button></label>
-      <div class="ajouts" id="ajouts" hidden><button type="button" class="ajout" id="aj-cnj" aria-controls="f-cnj">Conjoint (+)</button><button type="button" class="ajout" id="aj-enf" aria-controls="f-kids">Enfant (+)</button></div>
-    </div>
-    <p class="sr-only" id="date-aide">Date au format jour, mois, année : les barres s'ajoutent toutes seules.</p>
-    <p class="sr-only" id="cp-aide">2 chiffres pour le département ou 5 chiffres pour le code postal.</p>
-    <p class="small" id="vous-err" role="alert" style="color:var(--warn)"></p>
-    <!-- MAQUETTE (Fabrice, 01/12/2026 : « proposes moi une page en maquette avec formulaire a remplir des son arrivée ») :
-         visible seulement avec ?arrivee=1 ; les coordonnées d'abord, puis les offres -->
-    <div class="arr-bloc" id="arr-bloc" hidden>
-      <div class="arr-grid">
-        <label class="f" for="arr-civ">Civilité<select id="arr-civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
-        <label class="f" for="arr-prenom">Prénom<input id="arr-prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
-        <label class="f" for="arr-nom">Nom<input id="arr-nom" type="text" autocomplete="family-name" placeholder="Votre nom"></label>
-        <label class="f" for="arr-tel">Téléphone<input id="arr-tel" type="tel" autocomplete="tel" placeholder="Votre mobile"></label>
-        <label class="f" for="arr-mail">E-mail<input id="arr-mail" type="email" autocomplete="email" placeholder="Votre adresse e-mail"></label>
-      </div>
-      <label class="arr-accord" for="arr-ok"><input type="checkbox" id="arr-ok"> <span>J'accepte d'être contacté(e) par téléphone ou WhatsApp par un conseiller de Santéo (CAPI FINANCE) au sujet de ma demande, pendant 3 mois, du lundi au vendredi, entre 10 h et 13 h ou entre 14 h et 20 h. Case facultative : sans elle, vous recevez seulement votre devis par e-mail. Vos coordonnées restent chez Santéo, aucune revente.</span></label>
-      <!-- Mentions à cliquer (Fabrice, 01/12/2026 : « Il manque des mentions a clique ») : les mêmes que la fenêtre de devis -->
-      <details class="votre-accord arr-mentions">
-          <summary>Votre accord</summary>
-          <p class="small">Votre devis vous est envoyé par e-mail dans tous les cas. Vous pouvez retirer votre accord à tout moment : répondez « STOP » sur WhatsApp, cliquez sur le lien de désinscription d'un e-mail, ou écrivez à gestion@santeo.net. La date, l'heure et le texte de chaque accord sont enregistrés avec votre demande.</p>
-          <p class="small rgpd">CAPI FINANCE (Santéo), 72 rue du Rendez-vous, 75012 Paris, traite les informations de ce formulaire pour établir votre devis, vous recontacter selon les accords cochés ci-dessus et suivre votre dossier. Elles sont réservées aux conseillers de Santéo et, si vous adhérez, à l'assureur que vous choisissez : elles ne sont ni vendues ni cédées à d'autres sociétés. Elles sont conservées 3 ans après notre dernier contact. Vous pouvez y accéder, les faire corriger ou effacer, et vous opposer à leur utilisation en écrivant à gestion@santeo.net ; vous pouvez aussi adresser une réclamation à la CNIL. Pour en savoir plus : notre politique de confidentialité (page à rédiger).</p>
-        </details>
-      <a class="arr-lien" href="#mentions-legales" target="_blank" rel="noopener">Mentions légales</a>
-      <p class="small" id="arr-err" role="alert" style="color:var(--warn)"></p>
-      <button type="button" class="btn arr-go" id="arr-go">Voir mes offres</button>
-    </div>
-  </section>
-
   <!-- Page d'arrivée habillée (Fabrice, 03/12/2026 : « Il faut habiller la page… il faut lui faire occuper la page entière ;
-       Logo espace recadrage ») : partenaires, engagements et guide sous le formulaire, seulement avant « Voir mes offres » -->
+       Logo espace recadrage ») : partenaires, engagements et guide, seulement avant « Voir mes offres » -->
+  <!-- Au-dessus du formulaire (Fabrice, 05/12/2026 : « tu devrais laisser fixe les logos et puis les explications en haut et le formulaire plus bas… quand tu remplis au fur et à mesure il pousse rien vers le bas ») -->
   <section class="arr-plus" id="arr-plus" hidden aria-label="Santéo en bref">
     <h2 class="arr-plus-t">Nos assureurs partenaires</h2>
     <div class="arr-logos" id="arr-logos"></div>
@@ -915,6 +867,56 @@ html.controle body::before{content:"Vue de contrôle : compagnie et formule affi
     </div>
     <a class="arr-guide-lien" href="guide/">Le Guide de la mutuelle : remboursements, garanties, vos droits, expliqués simplement</a>
   </section>
+
+  <section class="panel" aria-labelledby="t-vous">
+    <div class="step"><b>1</b><div class="step-textes"><h2 id="t-vous"><span class="accroche">Comparez sans vous dévoiler</span><span class="accroche-suite"> : indiquez juste votre âge, Code Postal, Régime sécu</span></h2>
+    <p class="sous-etape">Si une offre vous intéresse, vous pourrez indiquer vos informations afin de recevoir votre devis sur votre boîte mail.</p></div></div>
+    <p class="small wa-repris" id="wa-repris" hidden>Nous avons repris votre date de naissance, votre code postal et votre régime : modifiez-les si besoin.</p>
+    <div class="vous-grid">
+      <label class="f" for="age" id="f-age"><span class="fl-t"><span class="lab-full">Votre date de naissance</span><span class="lab-short">Date de naissance</span></span>
+        <span class="masque"><input id="age" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" aria-describedby="date-aide"><span class="masque-fond" aria-hidden="true"></span></span></label>
+      <label class="f" for="cp" id="f-cp"><span class="fl-t"><span class="lab-full">Code postal</span><span class="lab-short">CP</span></span>
+        <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="cp-aide"></label>
+      <label class="f" for="reg" id="f-reg"><span class="fl-t">Régime</span>
+        <select id="reg">
+          <option value="SAL" title="Salarié, retraité ou sans activité" selected>Sécurité sociale</option>
+          <option value="TNS">Indépendant (TNS)</option>
+          <option value="RL">Alsace-Moselle</option>
+          <option value="TNSRL">Indép. Alsace-Moselle</option>
+        </select></label>
+      <!-- Conjoint et enfants mineurs toujours visibles (Fabrice, 26/11/2026 : « il faut une case Conjoint date de naissance et nombre d'enfant mineurs ( 1, 2,3 ...) ») -->
+      <label class="f retirable" for="cnj" id="f-cnj"><span class="fl-t"><span class="lab-full">Naissance du conjoint</span><span class="lab-short">Conjoint</span></span>
+        <span class="masque"><input id="cnj" type="text" inputmode="numeric" maxlength="10" autocomplete="off" aria-label="Date de naissance du conjoint" aria-describedby="date-aide"><span class="masque-fond" aria-hidden="true"></span></span><button type="button" class="retirer" id="rt-cnj" aria-label="Retirer le conjoint" hidden>×</button></label>
+      <label class="f retirable" for="kids" id="f-kids"><span class="fl-t"><span class="lab-full">Enfants mineurs</span><span class="lab-short">Enfants</span></span>
+        <select id="kids"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button type="button" class="retirer" id="rt-enf" aria-label="Retirer les enfants" hidden>×</button></label>
+      <div class="ajouts" id="ajouts" hidden><button type="button" class="ajout" id="aj-cnj" aria-controls="f-cnj">Conjoint (+)</button><button type="button" class="ajout" id="aj-enf" aria-controls="f-kids">Enfant (+)</button></div>
+    </div>
+    <p class="sr-only" id="date-aide">Date au format jour, mois, année : les barres s'ajoutent toutes seules.</p>
+    <p class="sr-only" id="cp-aide">2 chiffres pour le département ou 5 chiffres pour le code postal.</p>
+    <p class="small" id="vous-err" role="alert" style="color:var(--warn)"></p>
+    <!-- MAQUETTE (Fabrice, 01/12/2026 : « proposes moi une page en maquette avec formulaire a remplir des son arrivée ») :
+         visible seulement avec ?arrivee=1 ; les coordonnées d'abord, puis les offres -->
+    <div class="arr-bloc" id="arr-bloc" hidden>
+      <div class="arr-grid">
+        <label class="f" for="arr-civ">Civilité<select id="arr-civ"><option value="">—</option><option value="Madame">Mme</option><option value="Monsieur">M.</option></select></label>
+        <label class="f" for="arr-prenom">Prénom<input id="arr-prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label>
+        <label class="f" for="arr-nom">Nom<input id="arr-nom" type="text" autocomplete="family-name" placeholder="Votre nom"></label>
+        <label class="f" for="arr-tel">Téléphone<input id="arr-tel" type="tel" autocomplete="tel" placeholder="Votre mobile"></label>
+        <label class="f" for="arr-mail">E-mail<input id="arr-mail" type="email" autocomplete="email" placeholder="Votre adresse e-mail"></label>
+      </div>
+      <label class="arr-accord" for="arr-ok"><input type="checkbox" id="arr-ok"> <span>J'accepte d'être contacté(e) par téléphone ou WhatsApp par un conseiller de Santéo (CAPI FINANCE) au sujet de ma demande, pendant 3 mois, du lundi au vendredi, entre 10 h et 13 h ou entre 14 h et 20 h. Case facultative : sans elle, vous recevez seulement votre devis par e-mail. Vos coordonnées restent chez Santéo, aucune revente.</span></label>
+      <!-- Mentions à cliquer (Fabrice, 01/12/2026 : « Il manque des mentions a clique ») : les mêmes que la fenêtre de devis -->
+      <details class="votre-accord arr-mentions">
+          <summary>Votre accord</summary>
+          <p class="small">Votre devis vous est envoyé par e-mail dans tous les cas. Vous pouvez retirer votre accord à tout moment : répondez « STOP » sur WhatsApp, cliquez sur le lien de désinscription d'un e-mail, ou écrivez à gestion@santeo.net. La date, l'heure et le texte de chaque accord sont enregistrés avec votre demande.</p>
+          <p class="small rgpd">CAPI FINANCE (Santéo), 72 rue du Rendez-vous, 75012 Paris, traite les informations de ce formulaire pour établir votre devis, vous recontacter selon les accords cochés ci-dessus et suivre votre dossier. Elles sont réservées aux conseillers de Santéo et, si vous adhérez, à l'assureur que vous choisissez : elles ne sont ni vendues ni cédées à d'autres sociétés. Elles sont conservées 3 ans après notre dernier contact. Vous pouvez y accéder, les faire corriger ou effacer, et vous opposer à leur utilisation en écrivant à gestion@santeo.net ; vous pouvez aussi adresser une réclamation à la CNIL. Pour en savoir plus : notre politique de confidentialité (page à rédiger).</p>
+        </details>
+      <a class="arr-lien" href="#mentions-legales" target="_blank" rel="noopener">Mentions légales</a>
+      <p class="small" id="arr-err" role="alert" style="color:var(--warn)"></p>
+      <button type="button" class="btn arr-go" id="arr-go">Voir mes offres</button>
+    </div>
+  </section>
+
 
   <section class="panel slim besoins-zone" aria-labelledby="t-besoins">
     <div class="slim-head"><div class="step"><b>2</b><h2 id="t-besoins">Vos besoins</h2></div><span class="small" id="besoins-aide">poussez un curseur vers la droite : seules les offres qui remboursent au moins ce niveau restent</span></div>
