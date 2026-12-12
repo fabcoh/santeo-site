@@ -88,3 +88,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Aides auditives : remboursement et 100 % santé (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 09/12/2026)
 - [x] APA à domicile : la participation change au 1er janvier 2027 (actualité officielle Service-Public du 09/12/2026, 10/12/2026)
 - [x] Arrêt maladie : indemnités journalières du salarié (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 11/12/2026)
+- [x] Consultation chez le médecin pour un enfant de moins de 16 ans : le remboursement (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 12/12/2026)
