@@ -1,0 +1,33 @@
+{
+ "slug": "ordonnance-duree-validite-renouvellement",
+ "chapitre": "comprendre",
+ "lien": "Durée d'une ordonnance",
+ "ordre": 59,
+ "publie": "2026-12-13",
+ "maj": "2026-12-13",
+ "titre_page": "Ordonnance : durée de validité et renouvellement",
+ "description": "Médicaments (3 mois pour la 1re délivrance), maladie chronique, pilule, lunettes et lentilles selon l'âge, orthophonie : la validité d'une ordonnance.",
+ "h1": "Ordonnance : durée de validité et renouvellement",
+ "faq": [
+  {
+   "q": "Combien de temps une ordonnance de médicaments est-elle valable ?",
+   "r": "Dans la plupart des cas, vous avez 3 mois après la date de prescription pour obtenir la première délivrance en pharmacie. Le traitement prescrit dure, lui, un an au maximum, délivré mois par mois."
+  },
+  {
+   "q": "Le pharmacien peut-il délivrer un médicament avec une ordonnance expirée ?",
+   "r": "Oui pour un traitement chronique d'au moins 3 mois : il peut délivrer jusqu'à 3 mois de traitement, par périodes d'un mois, si la première délivrance a lieu dans le mois qui suit l'expiration. Ces médicaments sont remboursés."
+  },
+  {
+   "q": "Combien de temps une ordonnance de lunettes est-elle valable ?",
+   "r": "1 an avant 16 ans, 5 ans de 16 à 42 ans et 3 ans à partir de 43 ans. Pour une première délivrance, elle est valable 6 mois."
+  },
+  {
+   "q": "Une ordonnance d'orthophonie expire-t-elle ?",
+   "r": "Non, la prescription d'un bilan orthophonique (avec rééducation si nécessaire) ou d'un bilan d'investigation n'a pas de durée de validité."
+  },
+  {
+   "q": "Combien de temps faut-il garder une ordonnance ?",
+   "r": "En général un an. Pour des lunettes : 5 ans entre 16 et 42 ans, 3 ans à partir de 43 ans. Il n'y a pas de délai pour des aides auditives."
+  }
+ ]
+}
