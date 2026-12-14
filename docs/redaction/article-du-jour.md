@@ -90,3 +90,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Arrêt maladie : indemnités journalières du salarié (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 11/12/2026)
 - [x] Consultation chez le médecin pour un enfant de moins de 16 ans : le remboursement (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 12/12/2026)
 - [x] Ordonnance : durée de validité et renouvellement (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 13/12/2026)
+- [x] Contraception : ce que rembourse l'Assurance maladie (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 14/12/2026)
