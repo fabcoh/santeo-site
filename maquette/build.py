@@ -162,6 +162,8 @@ else:
     shutil.copyfile(S + "/images-site/logo-mail.png", os.path.join(SITE, "images", "Logo_santeo_pt.png"))
     shutil.copyfile(S + "/images-site/couple.webp", os.path.join(SITE, "images", "couple.webp"))
     shutil.copyfile(S + "/images-site/oiseau.webp", os.path.join(SITE, "images", "oiseau.webp"))   # avatar d'Antony (pages du guide)
+    # Logo en paysage pour l'en-tête du modèle Meta « carte de visite » (PNG, fond blanc, 1200 x 628 ; demande de la pilote, 15/12/2026)
+    shutil.copyfile(S + "/images-site/logo-whatsapp.png", os.path.join(SITE, "images", "logo-whatsapp.png"))
     assert LOGO_B64.startswith("data:image/webp;base64,"), "logo : WebP attendu"
     open(os.path.join(SITE, "images", "santeo-logo.webp"), "wb").write(base64.b64decode(LOGO_B64.split(",", 1)[1]))
     # Petites pages de renvoi : /mentions-legales (citée dans les devis du comparateur) et toute ancienne adresse (404)
