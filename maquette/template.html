@@ -547,6 +547,20 @@ html.arrivee-attente .arr-plus{display:flex}
 .arr-guide a{display:block;background:var(--accent-soft);border-radius:12px;padding:.8rem 1rem;color:var(--brand-1);font-weight:700;text-decoration:none;text-align:center}
 .arr-guide a:hover{text-decoration:underline}
 .arr-guide-lien{align-self:center;background:var(--accent-soft);border-radius:12px;padding:.8rem 1.2rem;color:var(--brand-1);font-weight:700;text-decoration:none;text-align:center}
+/* Fenêtre volante des garanties au survol d'un logo partenaire (Fabrice, 15/12/2026 : « afficher un popup volant du tableau de
+   garantie au survol du logo de la compagnie ») ; au toucher sur téléphone */
+.arr-logos .logo-box,.partenaires-bas .logo-box{cursor:pointer}
+.gar-vol{position:fixed;z-index:60;width:min(30rem,calc(100vw - 24px));max-height:min(70vh,34rem);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(10,60,90,.22);padding:.8rem .9rem .7rem;font-size:.86rem;color:var(--ink,#1b3a4b)}
+.gar-vol[hidden]{display:none}
+.gar-vol h3{margin:0 1.6rem .4rem 0;font-size:1rem;color:#0e5a7e}
+.gar-vol h4{margin:.6rem 0 .25rem;font-size:.88rem;color:#13866f}
+.gar-vol table{width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82rem;display:table}
+.gar-vol th,.gar-vol td{text-align:left;padding:.28rem .35rem;border-bottom:1px solid #e6eef2;white-space:normal;overflow-wrap:anywhere}
+.gar-vol th:first-child,.gar-vol td:first-child{width:31%}
+.gar-vol th{font-weight:700;color:#0e5a7e;background:#f2f8fb}
+.gar-vol td:first-child{white-space:normal}
+.gar-vol .gv-note{margin:.5rem 0 0;color:#5b7180;font-size:.76rem;line-height:1.35}
+.gar-vol .gv-x{position:absolute;top:.45rem;right:.5rem;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;color:#5b7180;padding:.2rem .4rem}
 @media (max-width:699px){.arr-atouts{grid-template-columns:1fr 1fr}.arr-guide{grid-template-columns:1fr}.arr-logos{gap:.6rem}.arr-logos .logo-box{width:calc((100% - 2 * .6rem) / 3)!important;height:64px!important}}
 .arr-apparait{animation:arr-in .35s ease-out}
 @keyframes arr-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -2197,6 +2211,59 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
       fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(r=>{if(r.ok)window.mesure("generate_lead",{provenance:provenance(),etape:"arrivee"})}).catch(()=>{})}
     $("t-res").scrollIntoView({behavior:"smooth",block:"start"});
   };
+})();
+/* ---- Fenêtre volante des garanties au survol d'un logo partenaire (Fabrice, 15/12/2026) ; au toucher sur téléphone ----
+   Les produits affichés sont ceux des offres (réglages de l'espace admin) ; valeurs des tableaux de garanties de la page. */
+(function(){
+  const box=document.createElement("div"); box.className="gar-vol"; box.hidden=true; box.setAttribute("role","dialog");
+  document.body.appendChild(box);
+  const esc=t=>String(t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+  const val=s=>s===undefined||s===null||s===""||s==="n.c."?"n.c.":String(s).replace(/\s*BR$/,"");
+  function lignes(code){
+    if(code.startsWith("APRIL:")){
+      const g=G.APRIL, nom=((CATALOGUE.compagnies.find(c=>c.nom==="APRIL")||{produits:[]}).produits.find(p=>p.code===code)||{}).nom||"";
+      if(!g||!nom)return [];
+      return Object.keys(g.names).filter(fi=>g.names[fi].indexOf(nom+" Niv.")===0).sort((a,b)=>a-b)
+        .map(fi=>[g.names[fi].slice(nom.length+1),g.hospO[fi],g.dent[fi],g.opt[fi]]);
+    }
+    const g=G[code]; if(!g)return [];
+    return g.names.map((n,i)=>[n,g.hospO[i],g.dent[i],g.opt[i]]);
+  }
+  function contenu(co){
+    const c=CATALOGUE.compagnies.find(x=>x.nom===co)||CATALOGUE.compagnies.find(x=>x.nom.toLowerCase()===String(co).toLowerCase());
+    const prods=c?c.produits.filter(p=>CFG.gammes[p.code]):[];
+    let h='<button type="button" class="gv-x" aria-label="Fermer">×</button><h3>'+esc(co)+' : garanties en bref</h3>';
+    const blocs=prods.map(p=>{const L=lignes(p.code); if(!L.length||L.every(l=>[l[1],l[2],l[3]].every(x=>val(x)==="n.c.")))return "";
+      return '<h4>'+esc(p.nom)+'</h4><table><thead><tr><th>Formule</th><th>Hospi.</th><th>Dentaire</th><th>Optique</th></tr></thead><tbody>'+
+        L.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(val(l[1]))+'</td><td>'+esc(val(l[2]))+'</td><td>'+esc(val(l[3]))+'</td></tr>').join("")+'</tbody></table>'}).join("");
+    if(!blocs) return h+'<p class="gv-note">Le tableau de garanties de cette compagnie n\'est pas encore dans le comparateur : un conseiller vous le présente sur demande.</p>';
+    return h+blocs+'<p class="gv-note">Hospi. (hospitalisation) : honoraires du chirurgien (médecins OPTAM), en % de la base de remboursement. Dentaire : prothèses. Optique : monture et verres simples. « — » : pas de prise en charge en plus de la Sécurité sociale ; « n.c. » : non communiqué. Détail complet et prix pour votre profil dans vos offres.</p>';
+  }
+  let ouvertSur=null, minuteur=null;
+  function placer(el){
+    const r=el.getBoundingClientRect(), m=12, w=box.offsetWidth, h=box.offsetHeight;
+    let x=Math.min(Math.max(r.left+r.width/2-w/2,m),innerWidth-w-m);
+    let y=r.bottom+8; if(y+h>innerHeight-m)y=Math.max(m,r.top-8-h);
+    box.style.left=x+"px"; box.style.top=y+"px";
+  }
+  function ouvrir(el){
+    clearTimeout(minuteur); if(ouvertSur===el&&!box.hidden)return;
+    ouvertSur=el; box.innerHTML=contenu(el.dataset.co); box.hidden=false; placer(el);
+    box.querySelector(".gv-x").onclick=fermer;
+  }
+  function fermer(){box.hidden=true; ouvertSur=null}
+  const fin=()=>{clearTimeout(minuteur); minuteur=setTimeout(fermer,250)};
+  const survol=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  document.addEventListener("mouseover",e=>{if(!survol)return; const b=e.target.closest&&e.target.closest(".logo-box"); if(b&&b.dataset.co)ouvrir(b)});
+  document.addEventListener("mouseout",e=>{if(!survol)return; const b=e.target.closest&&e.target.closest(".logo-box");
+    if(b&&!(e.relatedTarget&&(b.contains(e.relatedTarget)||box.contains(e.relatedTarget))))fin()});
+  box.addEventListener("mouseenter",()=>clearTimeout(minuteur)); box.addEventListener("mouseleave",()=>{if(survol)fin()});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".logo-box");
+    if(b&&b.dataset.co){ if(ouvertSur===b&&!box.hidden&&!survol)fermer(); else ouvrir(b); return }
+    if(!box.contains(e.target))fermer()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
+  addEventListener("scroll",()=>{if(!box.hidden&&ouvertSur)placer(ouvertSur)},{passive:true});
+  addEventListener("resize",()=>{if(!box.hidden&&ouvertSur)placer(ouvertSur)});
 })();
 profilWhatsApp();   // lien WhatsApp « Voir les offres Santéo » : un seul appel à la porte du profil par ouverture de page
 renderNeeds(); renderAdmin(); appliquerLogos(); upd(); majWhatsApp(); route();
