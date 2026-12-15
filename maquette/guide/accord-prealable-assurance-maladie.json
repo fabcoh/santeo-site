@@ -1,0 +1,33 @@
+{
+ "slug": "accord-prealable-assurance-maladie",
+ "chapitre": "comprendre",
+ "lien": "Accord préalable",
+ "ordre": 61,
+ "publie": "2026-12-15",
+ "maj": "2026-12-15",
+ "titre_page": "Accord préalable de l'Assurance maladie : comment ça marche",
+ "description": "Orthodontie, transports de plus de 150 km, kiné, appareillage : qui demande l'accord préalable, délai de 15 jours (silence = accord), refus et mutuelle.",
+ "h1": "Accord préalable de l'Assurance maladie : comment ça marche",
+ "faq": [
+  {
+   "q": "Qui envoie la demande d'accord préalable ?",
+   "r": "En général, c'est vous : le professionnel de santé remplit le formulaire, vous le complétez et l'envoyez au service médical de votre CPAM ou de votre MSA. Pour certains médicaments contre le cholestérol, le médecin s'en charge ; pour la prolongation de séances de kinésithérapie, c'est le kinésithérapeute."
+  },
+  {
+   "q": "Combien de temps l'Assurance maladie a-t-elle pour répondre ?",
+   "r": "15 jours à partir de la réception de la demande, délai qui peut être porté à 21 jours au plus quand la demande le justifie. Sans réponse dans ce délai, l'accord est donné."
+  },
+  {
+   "q": "Faut-il un accord préalable pour l'orthodontie ?",
+   "r": "Oui, les traitements d'orthopédie dento-faciale font partie des actes soumis à accord préalable. Joignez la prescription du chirurgien-dentiste à votre demande."
+  },
+  {
+   "q": "Un transport en ambulance de plus de 150 km doit-il être accepté avant ?",
+   "r": "Oui, les transports de longue distance (plus de 150 km) font partie des transports soumis à accord préalable, comme les transports en série et ceux en avion ou en bateau de ligne régulière."
+  },
+  {
+   "q": "Que faire si l'accord préalable est refusé ?",
+   "r": "Vous recevez un courrier qui indique les voies et délais de recours pour contester la décision. Si vous faites le soin malgré tout, ce sera sans la prise en charge de l'Assurance maladie : renseignez-vous auprès de votre mutuelle."
+  }
+ ]
+}
