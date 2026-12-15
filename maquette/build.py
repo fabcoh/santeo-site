@@ -82,6 +82,11 @@ def js(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":")).repla
 out = t.replace("__MOTEUR__", moteur.replace("</", "<\\/")).replace("__TARIFS__", js(tarifs)).replace("__GAMMES__", js(gammes)).replace("__EXTRAS__", js(extras))
 logos = json.load(open(S + "/logos/logos.json"))
 out = out.replace("__CATALOGUE__", js(CATALOGUE)).replace("__APRIL__", js(dict(APRIL_DATA, url=APRIL_URL if SITE else "")))
+# Tableaux de garanties officiels (pages des PDF des assureurs, en images) pour la fenêtre des logos (Fabrice, 15/12/2026)
+TG = json.load(open(S + "/garanties-officielles.json", encoding="utf-8"))
+for _code, _vues in TG.items():
+    for _v in _vues: assert os.path.exists(S + "/images-site/tg/" + _v["img"]), "image absente : " + _v["img"]
+out = out.replace("__TG__", js({"base": "images/tg/" if SITE else "https://www.santeo.net/images/tg/", "produits": TG}))
 out = out.replace("__LOGOS__", "".join('<span class="logo-box" data-co="%s"><img src="%s" alt="%s"></span>' % (l["nom"], l["src"], l["nom"]) for l in logos))
 # Logo Santéo (sans fond blanc depuis le 13/11/2026) : fichier à part sur le site (mis en cache, page plus légère), intégré dans la maquette
 LOGO_B64 = open(S + "/logos/santeo.b64").read().strip()
@@ -162,6 +167,7 @@ else:
     shutil.copyfile(S + "/images-site/logo-mail.png", os.path.join(SITE, "images", "Logo_santeo_pt.png"))
     shutil.copyfile(S + "/images-site/couple.webp", os.path.join(SITE, "images", "couple.webp"))
     shutil.copyfile(S + "/images-site/oiseau.webp", os.path.join(SITE, "images", "oiseau.webp"))   # avatar d'Antony (pages du guide)
+    shutil.copytree(S + "/images-site/tg", os.path.join(SITE, "images", "tg"), dirs_exist_ok=True)
     # Logo en paysage pour l'en-tête du modèle Meta « carte de visite » (PNG, fond blanc, 1200 x 628 ; demande de la pilote, 15/12/2026)
     shutil.copyfile(S + "/images-site/logo-whatsapp.png", os.path.join(SITE, "images", "logo-whatsapp.png"))
     assert LOGO_B64.startswith("data:image/webp;base64,"), "logo : WebP attendu"
