@@ -1,0 +1,414 @@
+{
+"CAPEVO": [
+{
+"img": "capevo-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/capevo_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "capevo-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/capevo_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"CAPNR": [
+{
+"img": "capnr-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/capnr_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "capnr-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/capnr_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"LPSH": [
+{
+"img": "lps-hospi-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/lps_hospi_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"TALIS": [
+{
+"img": "talis-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/talis_tg_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"MCCINOVA": [
+{
+"img": "mccinova-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/mccinova_tg_2026.pdf",
+"page": 2,
+"titre": ""
+},
+{
+"img": "mccinova-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/mccinova_tg_2026.pdf",
+"page": 3,
+"titre": ""
+}
+],
+"FLEXIA": [
+{
+"img": "flexia-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_tg_2026.pdf",
+"page": 2,
+"titre": ""
+},
+{
+"img": "flexia-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "flexia-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"SOLENCIA": [
+{
+"img": "solencia-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/solencia_tg_2026.pdf",
+"page": 2,
+"titre": ""
+},
+{
+"img": "solencia-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/solencia_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "solencia-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/solencia_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"MV": [
+{
+"img": "mv-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_2026.pdf",
+"page": 1,
+"titre": ""
+},
+{
+"img": "mv-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"REV": [
+{
+"img": "revoluo-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 1,
+"titre": ""
+},
+{
+"img": "revoluo-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"RF50": [
+{
+"img": "revoluo-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 1,
+"titre": ""
+},
+{
+"img": "revoluo-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"RF100": [
+{
+"img": "revoluo-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 1,
+"titre": ""
+},
+{
+"img": "revoluo-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/revoluo_tg_2026.pdf",
+"page": 2,
+"titre": ""
+}
+],
+"APRIL:SanteMix": [
+{
+"img": "april-santemix-tg-p5.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santemix_tg_2026.pdf",
+"page": 5,
+"titre": ""
+},
+{
+"img": "april-santemix-tg-p6.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santemix_tg_2026.pdf",
+"page": 6,
+"titre": ""
+}
+],
+"APRIL:FlexiSante": [
+{
+"img": "april-flexisante-tg-p12.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_flexisante_tg_2026.pdf",
+"page": 12,
+"titre": ""
+},
+{
+"img": "april-flexisante-tg-p13.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_flexisante_tg_2026.pdf",
+"page": 13,
+"titre": ""
+},
+{
+"img": "april-flexisante-tg-p15.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_flexisante_tg_2026.pdf",
+"page": 15,
+"titre": ""
+},
+{
+"img": "april-flexisante-tg-p16.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_flexisante_tg_2026.pdf",
+"page": 16,
+"titre": ""
+}
+],
+"APRIL:OnlySante": [
+{
+"img": "april-onlysante-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_onlysante_tg_2026.pdf",
+"page": 2,
+"titre": ""
+},
+{
+"img": "april-onlysante-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_onlysante_tg_2026.pdf",
+"page": 3,
+"titre": ""
+}
+],
+"APRIL:SanteTranquil": [
+{
+"img": "april-santetranquil-tg-p6.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santetranquil_tg_2026.pdf",
+"page": 6,
+"titre": ""
+},
+{
+"img": "april-santetranquil-tg-p7.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santetranquil_tg_2026.pdf",
+"page": 7,
+"titre": ""
+}
+],
+"APRIL:SanteZen": [
+{
+"img": "april-santezen-tg-p6.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santezen_tg_2026.pdf",
+"page": 6,
+"titre": ""
+},
+{
+"img": "april-santezen-tg-p7.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santezen_tg_2026.pdf",
+"page": 7,
+"titre": ""
+}
+],
+"APRIL:SantePeps": [
+{
+"img": "april-santepeps-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santepeps_tg_2026.pdf",
+"page": 4,
+"titre": ""
+},
+{
+"img": "april-santepeps-tg-p5.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santepeps_tg_2026.pdf",
+"page": 5,
+"titre": ""
+},
+{
+"img": "april-santepeps-tg-p6.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santepeps_tg_2026.pdf",
+"page": 6,
+"titre": ""
+}
+],
+"APRIL:SanteOptimale": [
+{
+"img": "april-santeoptimale-tg-p8.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santeoptimale_tg_2026.pdf",
+"page": 8,
+"titre": ""
+},
+{
+"img": "april-santeoptimale-tg-p9.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santeoptimale_tg_2026.pdf",
+"page": 9,
+"titre": ""
+}
+],
+"APRIL:SanteVita": [
+{
+"img": "april-santevita-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santevita_tg_2026.pdf",
+"page": 4,
+"titre": ""
+},
+{
+"img": "april-santevita-tg-p5.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santevita_tg_2026.pdf",
+"page": 5,
+"titre": ""
+}
+],
+"APRIL:SanteGan": [
+{
+"img": "april-santegan-tg-p6.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santegan_tg_2026.pdf",
+"page": 6,
+"titre": ""
+},
+{
+"img": "april-santegan-tg-p7.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santegan_tg_2026.pdf",
+"page": 7,
+"titre": ""
+}
+],
+"APRIL:SantePro": [
+{
+"img": "april-santepro-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santepro_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "april-santepro-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santepro_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"APRIL:SanteProStart": [
+{
+"img": "april-santeprostart-tg-p3.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santeprostart_tg_2026.pdf",
+"page": 3,
+"titre": ""
+},
+{
+"img": "april-santeprostart-tg-p4.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/april_santeprostart_tg_2026.pdf",
+"page": 4,
+"titre": ""
+}
+],
+"APICIL": [
+{
+"img": "apisante-eq1-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq1_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 1"
+},
+{
+"img": "apisante-eq1-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq1_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 1"
+},
+{
+"img": "apisante-eq2-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq2_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 2"
+},
+{
+"img": "apisante-eq2-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq2_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 2"
+},
+{
+"img": "apisante-eq3-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq3_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 3"
+},
+{
+"img": "apisante-eq3-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq3_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 3"
+},
+{
+"img": "apisante-eq4-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq4_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 4"
+},
+{
+"img": "apisante-eq4-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq4_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 4"
+},
+{
+"img": "apisante-eq5-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq5_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 5"
+},
+{
+"img": "apisante-eq5-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq5_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 5"
+},
+{
+"img": "apisante-eq6-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq6_tg_2026.pdf",
+"page": 1,
+"titre": "Équilibre 6"
+},
+{
+"img": "apisante-eq6-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_eq6_tg_2026.pdf",
+"page": 2,
+"titre": "Équilibre 6"
+},
+{
+"img": "apisante-serenite-tg-p1.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_serenite_tg_2026.pdf",
+"page": 1,
+"titre": "Sérénité"
+},
+{
+"img": "apisante-serenite-tg-p2.webp",
+"pdf": "https://fabcoh.github.io/santeo-tarifs/docs/apisante_serenite_tg_2026.pdf",
+"page": 2,
+"titre": "Sérénité"
+}
+]
+}
