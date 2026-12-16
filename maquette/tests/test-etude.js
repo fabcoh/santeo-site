@@ -63,4 +63,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(z.nuit!==attendu||z.form===attendu||(attendu&&(z.rr||z.vers))||z.offres!==3)err.push('nuit '+h+' : '+JSON.stringify(z));
   if(attendu&&h.startsWith('2026-12-17T01')){await p.evaluate(()=>document.querySelector('aside').scrollIntoView());await p.screenshot({path:OUT+'/etude-nuit.png'});}
   await c.close();}
+ // accueil en plusieurs messages (CRM) : affichés un par un, puis les réponses rapides
+ {const sauve=ETUDE.accueil,rr=ETUDE.reponsesRapides,m0=msgs.splice(0);ETUDE.accueil=["Camille, voici votre comparatif.","Je l'ai préparé avec les besoins que vous avez exprimés : *dentaire très fort*.","Pour voir d'autres offres, faites varier les étoiles.","Est-ce que c'est clair pour vous ?"];ETUDE.reponsesRapides=["Oui","J'ai une question"];
+  const c=await ctx({viewport:{width:1366,height:900}}),p=await c.newPage();await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});await p.goto(U);await p.waitForSelector('.offre');
+  const n=[];for(const t of [2100,2500,2500,2500]){await p.clock.runFor(t);n.push(await p.evaluate(()=>document.querySelectorAll('#pvMsgs .m').length));}
+  const z=await p.evaluate(()=>({em:document.querySelector('#pvMsgs em')&&document.querySelector('#pvMsgs em').textContent,rr:document.getElementById('pvSugg').innerText.replace(/\n/g,' / '),ecrit:!!document.querySelector('#pvMsgs .ecrit')}));
+  console.log('accueil multiple',n.join(','),JSON.stringify(z));if(n.join(',')!=='1,2,3,4'||z.em!=='dentaire très fort'||z.ecrit||z.rr!=="Oui / J'ai une question")err.push('accueil multiple '+n+' '+JSON.stringify(z));
+  await c.close();ETUDE.accueil=sauve;ETUDE.reponsesRapides=rr;msgs.push(...m0);}
  console.log('ERREURS:',err.length?err.join(' ; '):'aucune');await b.close();srv.close();})();

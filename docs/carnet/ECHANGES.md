@@ -35,6 +35,11 @@ fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice 
   une colonne qui prend toute la hauteur de l'écran ; sur téléphone, « Discuter » ouvre le chat en plein écran (bouton ×
   pour fermer). Photo d'Antony si le relais la donne, « Aujourd'hui », bulles, « écrit… » en points. La pilote demande à
   Fabrice s'il préfère une bulle en bas à droite.
+- Accueil en plusieurs messages (pilote, 16/12 vers 11 h 46, base acceptée par Fabrice) : si le relais donne `accueil`
+  sous forme de liste (6 au plus), la page les affiche un par un (« écrit… » en points, 2 s puis 2,5 s d'écart), puis les
+  réponses rapides du CRM ; *texte* entre étoiles s'affiche en italique. Un texte seul marche comme avant.
+- À venir (contrat donné par « Développement (CRM) ») : mode équipe (lien équipe signé, écrit au nom d'Antony, ni « vu »,
+  ni alerte, « Choisir » neutralisé, bandeau « vue équipe »). Rien de fait tant que le contrat n'est pas reçu.
 Vérification attendue : avec une vraie référence, la page affiche le prénom, les offres et le chat ; « Choisir » ouvre
 interet.php ; une référence expirée affiche « Votre étude n'est plus disponible ».
 
