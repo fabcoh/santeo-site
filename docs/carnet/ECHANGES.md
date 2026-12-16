@@ -13,7 +13,8 @@ est résumé par Claude.
 ## Entrées pour les autres conversations
 
 ### 16/12/2026 — de Claude site à « comparateur claude » — relais de « Votre devis » (www.santeo.net/etude/)
-Statut : ENVOYÉ par message à sa session le 16/12/2026 vers 11 h 25 ; À TRAITER par elle
+Statut : FAIT par « comparateur claude » (réponse du 16/12/2026 vers 11 h 30 : etude.php 2026-12-16b + chat.php, bureau
+fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice (FTP), puis essai avec une vraie référence
 - Demande de la pilote (16/12, 11 h 18, pour Fabrice) : la page de l'étude doit être à l'adresse
   https://www.santeo.net/etude/?e=<référence>, avec l'habillage du site (maquette « Votre devis » validée en artifact).
 - Le site est statique : la clé du CRM reste sur capisante.fr. La page `maquette/etude/page.html` (construite en
@@ -22,8 +23,8 @@ Statut : ENVOYÉ par message à sa session le 16/12/2026 vers 11 h 25 ; À TRAIT
 - Demandé à « comparateur claude » : sur etude.php, `GET ?e=…&format=json` (son $CFG_PAGE en JSON, adresses complètes ;
   404 « expiree », 502 « indisponible », « preparation ») ; « choisir » renvoie une adresse complète ; CORS seulement
   pour https://www.santeo.net sur etude.php et chat.php (OPTIONS compris) ; « vu » reçu en text/plain.
-- Réglage : `etude` dans `maquette/reglages-site.json` (vide = la page affiche « Devis momentanément indisponible »).
-  On le remplit quand le relais est déposé par Fabrice (FTP), puis on fusionne : rien en ligne sans prévenir la pilote.
+- Réglage : `etude` dans `maquette/reglages-site.json` = https://capisante.fr/etude.php (vide = la page affiche « Devis
+  momentanément indisponible »). Fusion seulement après le dépôt et un essai réel, avec le feu vert de la pilote.
 Vérification attendue : avec une vraie référence, la page affiche le prénom, les offres et le chat ; « Choisir » ouvre
 interet.php ; une référence expirée affiche « Votre étude n'est plus disponible ».
 
