@@ -549,6 +549,7 @@ mieux référencer le site »
   Fabrice) : dans chaque article, 2 à 4 liens vers d'autres articles du guide, posés sur la première expression
   pertinente du texte (contrat responsable, 100 % Santé, OPTAM, secteur 2, ticket modérateur, base de remboursement…),
   jamais dans un titre, la FAQ ou les sources. Test : chaque lien mène à un article qui existe, au moins 2 par article.
+- **Article du jour, 16/12** : « Carte Vitale : l'obtenir, la mettre à jour, la remplacer » (`carte-vitale-obtenir-mettre-a-jour`, chapitre comprendre, ordre 62). Source : Service-Public F265 (vérifiée le 29/08/2026). Chiffres vérifiés : carte dès 12 ans (demande d'un parent), 16 ans avec son accord ; 2 semaines par ameli, 3 semaines par courrier ; mise à jour au moins 1 fois par an ; remplacement gratuit, 5 € dès la 4e demande de l'année (2 € dès la 11e pour l'appli) ; appli depuis novembre 2025.
 - **Article du jour, 22/11 : lire son tableau de garanties** (demande de fusion « article-tableau-garanties », chapitre
   « Bien choisir » ; texte : Mon idée, rédigé par un agent, relu par Claude, chaque montant des exemples recalculé). Vérifié :
   PMSS de 4 005 € en 2026 et 4 075 € annoncés au 1er janvier 2027 (Service-Public A15386) ; F20314 (« 150 % Assurance maladie
