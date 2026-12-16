@@ -99,7 +99,8 @@ aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--lin
 .m.moi{align-self:flex-end;background:var(--moi);border-color:transparent;border-radius:16px 4px 16px 16px}
 .m.ko{cursor:pointer;border-color:var(--ko)}
 .m time{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:normal}
-.nuit{margin:0 16px 14px;padding:12px 14px;border-radius:12px;background:var(--carte);border:1px solid var(--line);font-weight:600;color:var(--fg)}
+body.nuit aside,body.nuit .vers{display:none!important}
+body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 .etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
 .rr{display:flex;gap:10px;padding:0 16px 12px;flex-wrap:wrap}.rr:empty{display:none}
 .rr button{min-height:44px;min-width:90px;border-radius:999px;border:2px solid var(--acc);background:var(--carte);color:var(--acc);font:700 16px Figtree,sans-serif;cursor:pointer;padding:0 14px}
@@ -155,7 +156,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="ct"><div class="av" id="pvAv" aria-hidden="true"><span id="pvIni">A</span></div><div><b id="pvQui">Antony</b><small id="pvRole">Conseiller Santéo · vous répond 7/7</small></div><button type="button" class="fermer" id="pvFermer" aria-label="Fermer la discussion">×</button></div>
 <div class="fil" id="pvMsgs" tabindex="0" aria-live="polite" aria-label="Messages"></div>
 <div class="etat" id="pvEtat"></div>
-<p class="nuit" id="pvNuit" hidden></p>
 <div class="rr" id="pvSugg" aria-label="Réponses proposées"></div>
 <form class="saisie" id="pvForm"><input id="pvMsg" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre message…" aria-label="Votre message"><button id="pvEnv" aria-label="Envoyer">➤</button></form>
 <a class="wa" id="pvWa" href="#" target="_blank" rel="noopener" hidden>Continuer sur WhatsApp</a>
@@ -170,8 +170,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <script>
 (function(){
 "use strict";
-var API="__ETUDE_API__",WA_SITE="__WA__",NUIT_TEXTE="__NUIT__";
-// Chat fermé de 23 h à 8 h 30, heure de Paris (Fabrice, 16/12/2026, par la pilote : « le chat ne fonctionnerait pas à partir de 23 heures »)
+var API="__ETUDE_API__",WA_SITE="__WA__";
+// Pas de chat de 23 h à 8 h 30, heure de Paris (Fabrice, 16/12/2026, par la pilote : « le chat ne devrait pas apparaître la nuit, tout simplement »)
 function nuit(){try{var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),h=0,m=0;
  p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});var t=h*60+m;return t>=23*60||t<8*60+30;}catch(x){return false;}}
 var $=function(i){return document.getElementById(i);};
@@ -398,16 +398,21 @@ function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
  enAttente.unshift(m);envoyer(m);}
 $("pvForm").addEventListener("submit",function(ev){ev.preventDefault();envoyerSaisie();});
 afficher([]);
-(function suite(){setTimeout(function(){nAcc++;if(nAcc>=accueils().length)accueilVu=true;afficher(dernierListe);if(!accueilVu)suite();},nAcc?2500:2000);})();
+var minuteur=null;
+function lancerAccueil(){clearTimeout(minuteur);nAcc=0;accueilVu=false;rrFait=false;afficher(dernierListe);
+ (function suite(){minuteur=setTimeout(function(){nAcc++;if(nAcc>=accueils().length)accueilVu=true;afficher(dernierListe);if(!accueilVu)suite();},nAcc?2500:2000);})();}
+lancerAccueil();
 if(!C.ct)saisie.placeholder="Votre message (envoi par WhatsApp)…";
 else{lire();setInterval(lire,4000);document.addEventListener("visibilitychange",function(){if(!document.hidden)lire();});}
-/* Nuit : chat fermé (ni saisie, ni réponses rapides, ni bouton « Discuter »), une ligne fixe à la place ; revu chaque minute */
-var ch=document.querySelector("aside");
-function majNuit(){var n=nuit();$("pvNuit").textContent=NUIT_TEXTE;$("pvNuit").hidden=!n;$("pvForm").hidden=n;$("pvSugg").hidden=n;
- saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");}
+/* Nuit : aucun chat (ni colonne, ni bouton « Discuter »), la page prend toute la largeur ; revu chaque minute ;
+   au retour du jour (8 h 30), le chat réapparaît et son accueil repart */
+var ch=document.querySelector("aside"),etaitNuit=null;
+function majNuit(){var n=nuit();if(n&&ch.classList.contains("ouvert"))fermerChat();document.body.classList.toggle("nuit",n);
+ saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");
+ if(etaitNuit===true&&!n)lancerAccueil();etaitNuit=n;}
 /* Téléphone : « Discuter » ouvre la discussion en plein écran (Fabrice, 16/12/2026 : « comme les chats qui sont actuellement dans les sites ») */
 function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;box.scrollTop=box.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
-function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");majNuit();$("bVers").focus({preventScroll:true});}
+function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuit();if(!nuit())$("bVers").focus({preventScroll:true});}
 $("bVers").addEventListener("click",ouvrirChat);$("pvFermer").addEventListener("click",fermerChat);
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ch.classList.contains("ouvert"))fermerChat();});
 majNuit();setInterval(majNuit,60000);
