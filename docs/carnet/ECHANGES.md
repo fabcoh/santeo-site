@@ -10,6 +10,20 @@ est résumé par Claude.
 
 ---
 
+### 16/12/2026 — de Claude site à « Développement » et « comparateur claude » (copie pilote) — « Votre devis » en mode équipe
+Statut : PAGE CODÉE (branche `claude/etude-equipe`), PAS EN LIGNE : attend le signal de la pilote, le relais et le CRM.
+Contrat figé par « Développement » le 16/12/2026 vers 15 h 39 (heure de Paris), après les réponses de Claude site et de « comparateur claude » ;
+la nuit tranchée par la pilote (modifiable par Fabrice). Ce que fait la page avec un lien `?q=<jeton>` :
+- lecture `POST etude.php { etape:"equipe", q }`, chat `POST chat.php { q, lire:true }` / `{ q, texte }` : le jeton n'est jamais dans une adresse ;
+  il est retiré de la barre d'adresse après la lecture et gardé en mémoire seulement ; `e` et `q` ensemble, ou jeton mal formé : « plus disponible » ;
+- bandeau *Vue équipe — vos messages partent au nom d'Antony* (+ *· ouvert par <prénom>*) ; messages de l'équipe à droite, du client à gauche ;
+  ni accueil animé, ni boutons rapides, ni lien WhatsApp ; *Choisir cette offre* grisé ; aucun « vu », aucune présence ;
+- au-dessus du champ, l'état `envoi` du CRM, dans cet ordre : impossible (bouton grisé), nuit, client sur sa page, WhatsApp (*86 34*) ; absent : impossible ;
+- 401 : *Lien équipe expiré* (au chargement : page ; en cours : champ fermé) ; 409 : message gardé dans le champ, raison, une relecture ; 429 : *Trop de messages…* ;
+- la nuit, le chat reste ouvert pour l'équipe (caché pour le client, comme avant).
+Essais : faux relais et données inventées (`maquette/tests/test-etude.js`, bloc « mode équipe », PC et 390 px).
+À noter sans y toucher (hors de ce lot) : sur PC, dans « Vos besoins », le mot du niveau touche les étoiles (*moyen★*).
+
 ## Entrées pour les autres conversations
 
 ### 16/12/2026 — de Claude site à « comparateur claude » — « Votre devis » : offres recalculées toutes compagnies
