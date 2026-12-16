@@ -1,0 +1,33 @@
+{
+ "slug": "carte-vitale-obtenir-mettre-a-jour",
+ "chapitre": "comprendre",
+ "lien": "Carte Vitale",
+ "ordre": 62,
+ "publie": "2026-12-16",
+ "maj": "2026-12-16",
+ "titre_page": "Carte Vitale : l'obtenir, la mettre à jour, la remplacer",
+ "description": "Carte Vitale : dès 12 ans, reçue en 2 à 3 semaines, mise à jour au moins une fois par an, remplacement gratuit en cas de perte, et les arnaques à éviter.",
+ "h1": "Carte Vitale : l'obtenir, la mettre à jour, la remplacer",
+ "faq": [
+  {
+   "q": "Combien de temps faut-il pour recevoir sa carte Vitale ?",
+   "r": "Environ 2 semaines si vous la demandez depuis votre compte ameli, environ 3 semaines par courrier. En attendant, l'attestation de droits, téléchargeable sur ameli, prouve vos droits."
+  },
+  {
+   "q": "À partir de quel âge peut-on avoir sa propre carte Vitale ?",
+   "r": "Dès 12 ans, si un parent en fait la demande. Dès 16 ans, l'adolescent peut l'avoir avec l'accord d'un parent, qui en est informé par l'Assurance maladie."
+  },
+  {
+   "q": "Faut-il mettre à jour sa carte Vitale ?",
+   "r": "Oui, au moins une fois par an et après chaque changement de situation déclaré à votre caisse (déménagement, naissance, ALD, nouveau médecin traitant…). Les bornes se trouvent dans les caisses, la plupart des pharmacies et certains établissements de santé."
+  },
+  {
+   "q": "Le remplacement d'une carte Vitale perdue est-il payant ?",
+   "r": "Non, la démarche est gratuite. Seules les demandes abusives sont facturées : 5 € à partir de la 4e demande de l'année civile pour une carte matérielle, 2 € à partir de la 11e pour l'application."
+  },
+  {
+   "q": "L'Assurance maladie peut-elle me demander mes coordonnées bancaires par téléphone ?",
+   "r": "Non, jamais. Le seul numéro pour joindre votre caisse est le 3646. Ne rappelez pas un numéro inconnu laissé sur votre répondeur et ne répondez pas aux courriels suspects."
+  }
+ ]
+}
