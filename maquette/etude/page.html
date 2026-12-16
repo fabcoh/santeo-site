@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Votre devis | Santéo</title>
+<link rel="icon" type="image/png" href="../icone-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<!-- Page « Votre devis » (Fabrice, 16/12/2026, par la pilote) : www.santeo.net/etude/?e=<référence>.
+     Le site est statique : l'étude est lue par le relais de capisante.fr (etude.php, qui garde la clé du CRM).
+     Tarifs : moteur du comparateur (src/moteur.js) chargé en ligne, jamais une copie. Logique reprise de etude.php. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c161b);--fg:light-dark(#0f2430,#e3eef2);--muted:light-dark(#526b77,#9db3bd);--line:light-dark(#d3e2e8,#27404c);--ciel:light-dark(#d6ecfa,#15384a);--ciel-c:light-dark(#eef7fd,#102833);--acc:light-dark(#0a7aa5,#4cc3ee);--acc-fg:light-dark(#ffffff,#06202b);--acc-f:light-dark(#e3f1f6,#123341);--vert:light-dark(#13866f,#5fd3b0);--ko:light-dark(#b3261e,#ff8a80);--carte:light-dark(#ffffff,#122129);--or:#d99a00;--chat:light-dark(#eef4f8,#0f1e25);--bulle:light-dark(#ffffff,#1b2e37);--moi:light-dark(#d9fdd3,#1d4a3a);--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
+header img{height:38px;width:auto;display:block}
+header .tel{color:var(--acc);font-weight:700;text-decoration:none;font-size:15px}
+.hero{background:linear-gradient(180deg,var(--ciel) 0%,var(--ciel-c) 100%);padding-block:clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(30px,4.6vw,48px)}
+.hero h1 b{color:var(--acc)}
+.hero p{margin:.5rem 0 0;color:var(--muted);font-size:17px;max-width:70ch}
+.profil{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.profil span{background:var(--carte);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.besoins{margin-top:18px;background:var(--carte);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 28px}
+.besoins h2{grid-column:1/-1;font-size:18px}
+.besoins .q{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
+.bes{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bes .n{display:flex;flex-direction:column;line-height:1.25}.bes .n b{color:var(--acc);font-size:14px}
+.stars{display:flex}
+.stars button{border:0;background:none;font-size:26px;line-height:1;width:36px;height:44px;cursor:pointer;color:var(--line);padding:0}
+.stars button.on{color:var(--or)}.stars button:focus-visible{outline:2px solid var(--acc);border-radius:6px}.stars button:disabled{cursor:default}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding-block:28px 40px;align-items:start}
+@media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+h2.t{font-size:24px;margin-bottom:4px}
+.sous{color:var(--muted);margin:0 0 18px}
+.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:stretch;padding-top:8px}
+@media(max-width:760px){.offres{grid-template-columns:minmax(0,1fr)}.offre.reco{order:-1}}
+.offre{position:relative;background:var(--carte);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.offre.reco{border:2px solid var(--vert);box-shadow:0 10px 30px light-dark(rgba(19,134,111,.18),rgba(0,0,0,.4))}
+.badge{position:absolute;top:-12px;left:16px;background:var(--vert);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.ent{display:flex;gap:10px;align-items:center}
+.ent img{width:46px;height:46px;flex:0 0 46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--line);padding:4px}
+.cie{color:var(--muted);font-size:14px}
+.offre h3{font-size:19px}
+.prix{font:800 32px/1 Nunito,sans-serif}
+.prix small{display:block;margin-top:4px;font:600 14px Figtree,sans-serif;color:var(--muted)}
+.p27{font-size:14px;color:var(--muted)}
+.chg{font-size:13px;color:var(--vert);min-height:1.2em}.chg.av{color:#9a5b00}
+.offre table{width:100%;border-collapse:collapse;font-size:15px}
+.offre td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}.offre td:first-child{color:var(--muted)}
+.offre td:last-child{text-align:right;font-weight:700;padding-left:8px}
+td.ko{color:var(--ko)}td.nc{color:var(--muted);font-weight:400!important}
+label.c,.ext label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.act{display:grid;gap:8px;margin-top:auto}
+.btn{font:700 16px Figtree,sans-serif;border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--acc-fg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.reco .btn.choisir{background:var(--vert);border-color:var(--vert);color:#fff}
+.btn.sec{background:var(--carte);color:var(--acc)}.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,.rr button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.barre{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.plus{color:var(--acc);font:700 16px Figtree,sans-serif;background:none;border:0;cursor:pointer;min-height:44px;padding:0}
+.ext{background:var(--carte);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:6px}
+.ext label{border-top:1px solid var(--line)}.ext label:first-child{border-top:0}.ext .n{flex:1}.ext b{color:var(--acc);white-space:nowrap}
+.msg{font-size:14px;color:var(--ko);min-height:1.3em;margin:6px 0 0}
+.cmp{overflow-x:auto;background:var(--carte);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-top:10px}
+.cmp table{min-width:560px;width:100%;border-collapse:collapse;font-size:14px}
+.cmp th{text-align:left;padding:10px 8px 8px 0;vertical-align:bottom}.cmp td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.cmp td.best{color:var(--vert);font-weight:700}.cmp th.reco,.cmp td.reco{background:var(--acf,var(--acc-f))}.cmp td:first-child{color:var(--muted)}
+.choix{background:var(--acc-f);border:1px solid var(--acc);border-radius:12px;padding:12px 16px;margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:520px;box-shadow:0 12px 40px light-dark(rgba(15,36,48,.12),rgba(0,0,0,.45))}
+@media(max-width:980px){aside{display:none}aside.ouvert{display:flex;position:fixed;inset:0;top:0;height:100%;min-height:0;border:0;border-radius:0;z-index:60;padding-bottom:env(safe-area-inset-bottom,0px)}body.chat-ouvert{overflow:hidden}}
+.ct{display:flex;align-items:center;gap:12px;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top,0px));background:var(--acc);color:var(--acc-fg)}
+.ct>div:nth-child(2){flex:1}
+.fermer{display:none;border:0;background:none;color:inherit;font-size:28px;line-height:1;width:44px;height:44px;cursor:pointer;border-radius:50%}
+@media(max-width:980px){.fermer{display:block}}
+.fermer:focus-visible{outline:3px solid var(--or)}
+.av{overflow:visible;width:48px;height:48px;border-radius:50%;background:var(--acc-fg);color:var(--acc);display:grid;place-items:center;font:800 18px Nunito,sans-serif;position:relative;flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av.on::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#3ad37a;border:2px solid var(--acc)}
+.ct b{display:block;font-size:17px}.ct small{opacity:.92}
+.fil{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;background-image:radial-gradient(light-dark(rgba(10,122,165,.06),rgba(76,195,238,.06)) 1px,transparent 1px);background-size:18px 18px}
+.jour{align-self:center;font-size:12px;color:var(--muted);background:var(--carte);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:4px 0}
+.ecrit{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--bulle);border:1px solid var(--line);border-radius:4px 16px 16px 16px}
+.ecrit i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+@media(prefers-reduced-motion:no-preference){.ecrit i{animation:pt 1.2s infinite}.ecrit i:nth-child(2){animation-delay:.2s}.ecrit i:nth-child(3){animation-delay:.4s}@keyframes pt{30%{opacity:1;transform:translateY(-3px)}}}
+.m{max-width:84%;padding:9px 13px;border-radius:4px 16px 16px 16px;align-self:flex-start;box-shadow:0 1px 1px rgba(15,36,48,.06);background:var(--bulle);border:1px solid var(--line);font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.moi{align-self:flex-end;background:var(--moi);border-color:transparent;border-radius:16px 4px 16px 16px}
+.m.ko{cursor:pointer;border-color:var(--ko)}
+.m time{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:normal}
+.nuit{margin:0 16px 14px;padding:12px 14px;border-radius:12px;background:var(--carte);border:1px solid var(--line);font-weight:600;color:var(--fg)}
+.etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
+.rr{display:flex;gap:10px;padding:0 16px 12px;flex-wrap:wrap}.rr:empty{display:none}
+.rr button{min-height:44px;min-width:90px;border-radius:999px;border:2px solid var(--acc);background:var(--carte);color:var(--acc);font:700 16px Figtree,sans-serif;cursor:pointer;padding:0 14px}
+.saisie{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--carte)}
+.saisie input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 14px;font:16px Figtree,sans-serif;background:var(--bg);color:var(--fg)}
+.saisie button{min-height:44px;min-width:44px;border:0;border-radius:50%;background:var(--acc);color:var(--acc-fg);font-size:18px;cursor:pointer}
+.saisie input:disabled,.saisie button:disabled{opacity:.5;cursor:default}
+.wa{display:flex;align-items:center;gap:6px;color:var(--wa);font-weight:700;text-decoration:none;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;background:var(--carte)}
+.vers{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border-radius:999px;box-shadow:0 6px 18px rgba(10,122,165,.35)}
+@media(min-width:981px){.vers{display:none}}
+.fen{position:fixed;inset:0;background:rgba(10,30,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.fen .box{background:var(--carte);border-radius:14px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.fen h2{margin:0 0 10px;font-size:19px}.fen ul{list-style:none;padding:0;margin:0 0 14px}.fen li{border-top:1px solid var(--line)}
+.fen li a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.carte-seule{max-width:560px;margin:clamp(24px,6vw,64px) auto;background:var(--carte);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+.carte-seule h1{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
+.carte-seule .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn.wab{background:var(--wa);border-color:var(--wa);color:#fff}
+.chargement{color:var(--muted);text-align:center;padding:60px 16px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:18px}
+@media(prefers-reduced-motion:no-preference){.m{animation:ap .25s ease-out}@keyframes ap{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:520px){.prix{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
+
+<div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
+
+<div id="fin" class="pad" hidden><div class="carte-seule"><h1 id="finT"></h1><p id="finP"></p>
+<div class="b"><a class="btn wab" id="finWa" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn sec" href="../">Aller sur santeo.net</a></div>
+<p style="font-size:14px;color:var(--muted);margin-top:16px">Ou appelez le 01 53 19 86 36.</p></div></div>
+
+<div id="page" hidden>
+<section class="hero pad"><div class="wrap">
+<h1 id="titre">Voici votre devis</h1>
+<p>Préparé d'après les besoins que vous nous avez donnés. Touchez les étoiles pour changer un niveau : formules et prix suivent.</p>
+<div class="profil" id="profil"></div>
+<section class="besoins" aria-label="Vos besoins"><h2>Vos besoins</h2><div id="bes" style="display:contents"></div><p class="q" id="besNote"></p></section>
+</div></section>
+<main class="pad"><div class="wrap">
+<section>
+<h2 class="t" id="titreOff">Votre comparatif</h2>
+<p class="sous" id="sousOff"></p>
+<div class="offres" id="off"></div>
+<div class="barre"><button class="plus" id="bPlus" type="button" aria-expanded="false">Plus d'offres</button><button class="btn sec" id="bCmp" type="button" aria-pressed="false">Comparer côte à côte</button></div>
+<div id="ext" hidden></div>
+<p class="msg" id="msgCmp" aria-live="polite"></p><div id="cmp" hidden></div>
+<div id="choix" aria-live="polite"></div>
+<p class="note">Tarifs mensuels pour toutes les personnes assurées, calculés pour votre foyer à la date d'effet indiquée. Remboursements Sécurité sociale comprise, en % de la base de remboursement (BR) ou en euros. « n.c. » : garantie non précisée dans nos données ; le tableau de garanties de la compagnie fait foi.</p>
+</section>
+<aside aria-label="Discuter avec votre conseiller">
+<div class="ct"><div class="av" id="pvAv" aria-hidden="true"><span id="pvIni">A</span></div><div><b id="pvQui">Antony</b><small id="pvRole">Conseiller Santéo · vous répond 7/7</small></div><button type="button" class="fermer" id="pvFermer" aria-label="Fermer la discussion">×</button></div>
+<div class="fil" id="pvMsgs" tabindex="0" aria-live="polite" aria-label="Messages"></div>
+<div class="etat" id="pvEtat"></div>
+<p class="nuit" id="pvNuit" hidden></p>
+<div class="rr" id="pvSugg" aria-label="Réponses proposées"></div>
+<form class="saisie" id="pvForm"><input id="pvMsg" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre message…" aria-label="Votre message"><button id="pvEnv" aria-label="Envoyer">➤</button></form>
+<a class="wa" id="pvWa" href="#" target="_blank" rel="noopener" hidden>Continuer sur WhatsApp</a>
+</aside>
+</div></main>
+<button class="btn vers" id="bVers" type="button" hidden>💬 Discuter avec <span class="nomc">Antony</span></button>
+</div>
+
+<div class="fen" id="fenDoc" role="dialog" aria-modal="true" aria-labelledby="fenDocT" hidden><div class="box"><h2 id="fenDocT"></h2><ul id="fenDocL"></ul><button class="btn" type="button" id="fenDocF">Fermer</button></div></div>
+<footer class="pad"><div class="wrap">Santéo · CAPI FINANCE, courtier en assurance santé, ORIAS 07001983 · <a href="../mentions-legales/">Mentions légales</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var API="__ETUDE_API__",WA_SITE="__WA__",NUIT_TEXTE="__NUIT__";
+// Chat fermé de 23 h à 8 h 30, heure de Paris (Fabrice, 16/12/2026, par la pilote : « le chat ne fonctionnerait pas à partir de 23 heures »)
+function nuit(){try{var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),h=0,m=0;
+ p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});var t=h*60+m;return t>=23*60||t<8*60+30;}catch(x){return false;}}
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function eur(n){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
+function waLien(base,t){return base+"?text="+encodeURIComponent(t);}
+var e=(new URLSearchParams(location.search).get("e")||"").trim();
+
+function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
+ $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
+ $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
+if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+if(!API){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
+
+fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentials:"omit"})
+ .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});})
+ .then(function(x){
+  if(x.s===404||(x.j&&x.j.erreur==="expiree")){finir("Votre étude n'est plus disponible","Ce lien a expiré. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+  if(x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Votre conseiller n'a pas encore ajouté d'offre à votre devis. Écrivez-lui, il vous répond.");return;}
+  var C=x.j;
+  if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||C.e!==e){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
+  demarrer(C);})
+ .catch(function(){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
+
+function demarrer(C){
+C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};C.reponsesRapides=C.reponsesRapides||[];
+C.conseiller=C.conseiller||"Antony";C.base=/^https:\/\/fabcoh\.github\.io\//.test(C.base||"")?C.base:"https://fabcoh.github.io/santeo-tarifs/";
+var relaisOk=/^https:\/\/capisante\.fr\/[a-z-]+\.php$/.test(C.relais||"");
+if(!relaisOk)C.ct="";
+var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https://wa.me/"+WA_SITE;
+if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
+document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
+$("charge").hidden=true;$("page").hidden=false;
+document.title=(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
+$("titre").innerHTML=C.prenom?'<b>'+esc(C.prenom)+'</b>, voici votre devis':"Voici votre devis";
+
+/* ---------- Foyer ---------- */
+var anEff=/^\d{4}/.test(C.dateEffet||"")?+C.dateEffet.slice(0,4):new Date().getFullYear();
+var REGL={SAL:"Salarié",TNS:"Travailleur non salarié",RL:"Salarié Alsace-Moselle",TNSRL:"TNS Alsace-Moselle"};
+(function(){var p=[],f=C.foyer;
+ if(f.principal)p.push("Vous, né(e) en "+f.principal);
+ if(f.conjoint)p.push("Conjoint, né(e) en "+f.conjoint);
+ if(f.enfants.length)p.push(f.enfants.length+" enfant"+(f.enfants.length>1?"s":"")+", né"+(f.enfants.length>1?"s":"")+" en "+f.enfants.join(", "));
+ if(C.cp)p.push(C.cp);p.push(REGL[C.regime]||"Salarié");
+ if(C.dateEffet)p.push("Début au "+C.dateEffet.slice(8,10)+"/"+C.dateEffet.slice(5,7)+"/"+C.dateEffet.slice(0,4));
+ $("profil").innerHTML=p.map(function(x){return "<span>"+esc(x)+"</span>";}).join("");})();
+
+/* ---------- Comparatif (repris de etude.php, comparateur claude) ---------- */
+var CIE={MV:"Mutuelle Verte",CAPEVO:"Avenir Mutuelle",CAPNR:"Avenir Mutuelle",LPSH:"Avenir Mutuelle",TALIS:"Avenir Mutuelle",FLEXIA:"MCCI",MCCINOVA:"MCCI",SOLENCIA:"MCCI",REV:"Révoluo (REMA)",RF50:"Révoluo (REMA)",RF100:"Révoluo (REMA)",APICIL:"APICIL",APRIL:"APRIL"};
+var PREF={CAPEVO:"Cap Évolution ",CAPNR:"Cap NR ",FLEXIA:"Flexia ",MCCINOVA:"MCCINOVA ",SOLENCIA:"Solencia ",MV:"Mutuelle Verte ",REV:"Révoluo ",LPSH:"LPS Hospi ",TALIS:"TALIS "};
+var LOGOS={mcci:"logo_mcci.png",avenir:"logo_avenir.png",mverte:"logo_mverte.png",apicil:"logo_apicil.png",revoluo:"logo_revoluo.png",april:"logo_april.png"};
+var BES=[["dent","Dentaire"],["opt","Optique"],["hospO","Hospitalisation"],["honoO","Soins courants"]];
+var MOTS=["base","moyen","fort","très fort"];
+var SEUIL=[1,131,200,300];
+var LIG=[["hospO","Hospitalisation"],["ch","Chambre particulière"],["honoO","Spécialistes"],["dent","Dentaire (prothèses)"],["opt","Optique (lunettes)"],["aud","Aides auditives"],["md","Médecines douces"]];
+var FIXES={APICIL:1,APRIL:1};
+var ORD=[],OFF={},G=null,R={},niv={},avant={},plus=false,choisis=null,cmp=false,calcule=false;
+C.offres.forEach(function(o){if(o&&o.key&&!OFF[o.key]){ORD.push(o.key);OFF[o.key]=o;}});
+var RECO=(C.offres.filter(function(o){return o&&o.reco;})[0]||{}).key||null;
+BES.forEach(function(b){var v=+C.niveaux[b[0]];niv[b[0]]=v>=1&&v<=4?v:1;});
+var nivDepart=JSON.stringify(niv);
+var nb=ORD.length;
+$("sousOff").textContent=(nb>1?(nb===2?"Deux":"Trois")+" offres choisies pour vos besoins":"L'offre choisie pour vos besoins")+(RECO&&nb>1?" ; celle que nous vous recommandons est en vert.":".");
+
+// nom complet de la formule (garanties.json) d'abord : le CRM peut n'envoyer que « Accès » ou « GCI 300 »
+function nomF(k,fi){var o=OFF[k],g=G&&G.gammes[k];if(g&&g.names&&g.names[fi]!=null)return (PREF[k]||"")+g.names[fi];return o&&o.fi===fi&&o.formule?o.formule:(o?o.formule:"");}
+// compagnie : nom lisible ; le CRM peut envoyer un code (« avenir », « mverte »)
+var CODES={avenir:"Avenir Mutuelle",mverte:"Mutuelle Verte",mcci:"MCCI",revoluo:"Révoluo (REMA)",apicil:"APICIL",april:"APRIL"};
+function nomCie(k){var c=OFF[k]&&OFF[k].compagnie||"";if(CODES[c.toLowerCase()]&&/^[a-z]+$/.test(c))c=CODES[c.toLowerCase()];return c||CIE[k]||k;}
+function logo(k){var g=G&&G.gammes[k],ins=g?g.ins:"";if(/^(REV|RF50|RF100)$/.test(k))ins="revoluo";if(k==="APICIL")ins="apicil";if(k==="APRIL")ins="april";
+ if(!ins&&OFF[k]){var c=(OFF[k].compagnie||"").toLowerCase();ins=/mcci/.test(c)?"mcci":/verte/.test(c)?"mverte":/avenir/.test(c)?"avenir":"";}
+ return LOGOS[ins]?C.base+"docs/"+LOGOS[ins]:"";}
+function aff(v){return v==null||v===""?"n.c.":v==="—"?"non couvert":String(v);}
+function val(s){if(!s||/BR/.test(s))return 0;var m=String(s).replace(/\s/g,"").match(/(\d+)/);return m?+m[1]:0;}
+function ligne(k,fi){return (R[k]||[]).filter(function(r){return r.fi===fi;})[0]||null;}
+function gar(k,fi,p){var r=ligne(k,fi);if(r&&r[p]!=null&&r[p]!=="")return r[p];
+ var g=G&&G.gammes[k];if(g&&g[p]&&g[p][fi]!=null&&g[p][fi]!=="")return g[p][fi];
+ var x=G&&G.extras&&G.extras[k];if(x&&x[p]&&x[p][fi]!=null&&x[p][fi]!=="")return x[p][fi]; return null;}
+function prix(k,fi){var r=ligne(k,fi);if(r&&r.total!=null)return r.total;var o=OFF[k];return o&&o.fi===fi&&o.prix!=null?o.prix:null;}
+function mention27(k,fi){var r=ligne(k,fi);if(!r)return "";if(r.prix2027!=null)return "Tarif 2027 : "+eur(r.prix2027)+" / mois";if(r.relais26)return "Tarif 2026 : la compagnie n'a pas encore publié son tarif 2027.";return "";}
+function formules(k){if(FIXES[k]||!calcule||!R[k])return [OFF[k].fi];return R[k].filter(function(r){return r.total!=null&&!r.incomplete;}).map(function(r){return r.fi;});}
+function formule(k){
+ if(JSON.stringify(niv)===nivDepart||FIXES[k]||!calcule)return {fi:OFF[k].fi,manque:false};
+ var L=formules(k),best=null;
+ L.forEach(function(fi){var ok=BES.every(function(b){return val(gar(k,fi,b[0]))>=SEUIL[niv[b[0]]-1];});if(ok&&(best==null||prix(k,fi)<prix(k,best)))best=fi;});
+ if(best!=null)return {fi:best,manque:false};
+ var fort=L[0];L.forEach(function(fi){if(prix(k,fi)>prix(k,fort))fort=fi;});return {fi:fort,manque:true};}
+function selActuelle(){return choisis?choisis.slice():ORD.map(function(k){return k+"|"+formule(k).fi;});}
+function docs(k,fi){if(!G||!G.documents)return [];var out=[],D=(anEff>=2027&&G.documents2027&&G.documents2027[k])||{},B=G.documents[(/^TNS/.test(C.regime)&&G.documents[k+"_TNS"])?k+"_TNS":k]||{};
+ ["Tableau de garantie","IPID"].forEach(function(lib){var v=D[lib]!=null?D[lib]:B[lib];var u=Array.isArray(v)?v[fi]:v;
+  if(u&&/^https:\/\/(fabcoh\.github\.io|www\.santeo\.net|capisante\.fr)\//.test(u))out.push([lib==="IPID"?"Document d'information (IPID)":"Tableau de garanties",u]);});return out;}
+
+function rendre(){
+ $("bes").innerHTML=BES.map(function(b){var p=b[0];return '<div class="bes"><span class="n">'+b[1]+'<b>'+MOTS[niv[p]-1]+'</b></span><div class="stars" role="radiogroup" aria-label="'+b[1]+'">'+[1,2,3,4].map(function(n){
+  return '<button type="button" role="radio" aria-checked="'+(niv[p]===n)+'" aria-label="'+b[1]+' : '+MOTS[n-1]+'" data-p="'+p+'" data-n="'+n+'" class="'+(n<=niv[p]?"on":"")+'"'+(calcule?"":" disabled")+'>★</button>';}).join("")+'</div></div>';}).join("");
+ $("besNote").textContent=calcule?"1 étoile : remboursement de base ; 4 étoiles : remboursements les plus élevés.":(G?"":"Calcul des tarifs…");
+ var F=ORD.map(function(k){var f=formule(k);return {k:k,fi:f.fi,manque:f.manque};}),S=selActuelle(),change=JSON.stringify(niv)!==nivDepart;
+ $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,ch=avant[k]!=null&&avant[k]!==fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi),fam=C.foyer.conjoint||C.foyer.enfants.length;
+  return '<article class="offre'+(k===RECO?" reco":"")+'">'+(k===RECO?'<span class="badge">Recommandée pour vous</span>':'')+
+  '<div class="ent">'+(lg?'<img src="'+esc(lg)+'" alt="" onerror="this.remove()">':'')+'<div><div class="cie">'+esc(nomCie(k))+'</div><h3>'+esc(nomF(k,fi))+'</h3></div></div>'+
+  '<div class="prix">'+(p!=null?eur(p):"Sur demande")+' <small>/ mois'+(fam?", toute la famille":"")+'</small></div>'+(m27?'<div class="p27">'+esc(m27)+'</div>':'')+
+  '<div class="chg'+(f.manque?" av":"")+'">'+(f.manque?"Formule la plus forte : n'atteint pas tous vos niveaux":ch?"Formule mise à jour selon vos besoins":FIXES[k]&&change?"Formule fixée par votre conseiller":"")+'</div>'+
+  '<table>'+LIG.map(function(l){var v=gar(k,fi,l[0]),b=BES.some(function(x){return x[0]===l[0];}),ko=b&&v!=null&&change&&val(v)<SEUIL[niv[l[0]]-1];
+   return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>'+
+  '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> À comparer</label>'+
+  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'">Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
+ avant={};F.forEach(function(f){avant[f.k]=f.fi;});
+ var vus=F.map(function(f){return f.k+"|"+f.fi;}),autres=[];
+ ORD.forEach(function(k){formules(k).forEach(function(fi){if(vus.indexOf(k+"|"+fi)<0&&prix(k,fi)!=null)autres.push([k,fi]);});});
+ autres.sort(function(a,b){return prix(a[0],a[1])-prix(b[0],b[1]);});
+ $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Moins d'offres":"Plus d'offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
+ var x=$("ext");x.hidden=!plus||!autres.length;
+ x.innerHTML='<div class="ext">'+autres.map(function(a){return '<label><input type="checkbox" data-cmp="'+a[0]+'|'+a[1]+'"'+(cmp&&S.indexOf(a[0]+"|"+a[1])>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+'</span><b>'+eur(prix(a[0],a[1]))+'</b></label>';}).join("")+'</div>';
+ var L=S.map(function(t){var s=t.split("|");return {k:s[0],fi:+s[1]};}),c=$("cmp");
+ c.hidden=!cmp||!L.length;
+ if(cmp&&L.length){var lignes=[["prix","Prix mensuel"]].concat(LIG);
+  c.innerHTML='<div class="cmp"><table><tr><th>Garantie</th>'+L.map(function(f){return '<th'+(f.k===RECO?' class="reco"':'')+'>'+esc(nomF(f.k,f.fi))+'<br><span style="font-weight:400;color:var(--muted)">'+esc(nomCie(f.k))+'</span></th>';}).join("")+'</tr>'+
+  lignes.map(function(l){var p=l[0],vs=L.map(function(f){return p==="prix"?prix(f.k,f.fi):val(gar(f.k,f.fi,p));});
+   var ok=vs.filter(function(v){return v!=null&&v>0;}),m=ok.length>1?(p==="prix"?Math.min.apply(null,ok):Math.max.apply(null,ok)):null;
+   return '<tr><td>'+l[1]+'</td>'+L.map(function(f,j){var t=p==="prix"?(vs[j]!=null?eur(vs[j]):"sur demande"):aff(gar(f.k,f.fi,p)),z=p==="prix"?mention27(f.k,f.fi):"";
+    return '<td class="'+(m!=null&&vs[j]===m?"best":"")+(f.k===RECO?" reco":"")+'">'+esc(t)+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</td>';}).join("")+'</tr>';}).join("")+'</table></div>';}
+ else c.innerHTML="";
+ $("bCmp").textContent=cmp?"Masquer la comparaison":"Comparer côte à côte";$("bCmp").setAttribute("aria-pressed",String(cmp));
+}
+document.addEventListener("change",function(ev){var t=ev.target.getAttribute&&ev.target.getAttribute("data-cmp");if(!t)return;var L=cmp?selActuelle():[],m=$("msgCmp");m.textContent="";
+ if(ev.target.checked){if(L.length>=3){ev.target.checked=false;m.textContent="Trois offres au plus : décochez-en une pour en comparer une autre.";return;}if(L.indexOf(t)<0)L.push(t);}
+ else L=L.filter(function(x){return x!==t;});
+ choisis=L;cmp=L.length>0;rendre();if(cmp)$("cmp").scrollIntoView({behavior:"smooth",block:"nearest"});});
+document.addEventListener("click",function(ev){var t=ev.target;
+ if(t.id==="bPlus"){plus=!plus;rendre();return;}
+ if(t.id==="bCmp"){cmp=!cmp;choisis=null;rendre();if(cmp)$("cmp").scrollIntoView({behavior:"smooth",block:"nearest"});return;}
+ var s=t.closest&&t.closest(".stars button");if(s&&!s.disabled){niv[s.getAttribute("data-p")]=+s.getAttribute("data-n");choisis=null;rendre();return;}
+ var d=t.closest&&t.closest("[data-docs]");if(d){var q=d.getAttribute("data-docs").split("|");ouvrirDocs(q[0],+q[1]);return;}
+ var c=t.closest&&t.closest("[data-choix]");if(c){var z=c.getAttribute("data-choix").split("|");choisir(z[0],+z[1],c);return;}});
+var focusAvant=null;
+function ouvrirDocs(k,fi){focusAvant=document.activeElement;$("fenDocT").textContent=nomF(k,fi);
+ $("fenDocL").innerHTML=docs(k,fi).map(function(d){return '<li><a href="'+esc(d[1])+'" target="_blank" rel="noopener">'+esc(d[0])+' ↗</a></li>';}).join("");
+ $("fenDoc").hidden=false;$("fenDocF").focus();}
+function fermerDocs(){$("fenDoc").hidden=true;if(focusAvant&&focusAvant.focus)focusAvant.focus();}
+$("fenDocF").addEventListener("click",fermerDocs);$("fenDoc").addEventListener("click",function(ev){if(ev.target===this)fermerDocs();});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("fenDoc").hidden)fermerDocs();});
+
+/* ---------- « Choisir » : le relais lit l'identité côté serveur et ouvre la page d'adhésion existante (interet.php) ---------- */
+function choisir(k,fi,btn){
+ var p=prix(k,fi);if(p==null){$("choix").innerHTML='<div class="choix">Votre conseiller vous confirme le tarif de cette offre : écrivez-lui dans la discussion.</div>';return;}
+ var autres=ORD.filter(function(x){return x!==k;}).map(function(x){var f=formule(x).fi,q=prix(x,f);return q!=null?{key:x,fi:f,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
+ var lg=ligne(k,fi);
+ btn.disabled=true;var lib=btn.textContent;btn.textContent="Ouverture…";
+ fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"choisir",e:e,offre:{key:k,fi:fi,an:(lg&&lg.an===2027&&!lg.relais26)?2027:0,prix:eur(p),prix27:(lg&&lg.prix2027!=null)?eur(lg.prix2027):""},alt:autres})})
+  .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+  .then(function(x){if(x.j&&x.j.ok&&typeof x.j.url==="string"&&/^https:\/\/capisante\.fr\/interet\.php\?t=[A-Za-z0-9._~-]+$/.test(x.j.url)){location.href=x.j.url;return;}throw x;})
+  .catch(function(x){btn.disabled=false;btn.textContent=lib;
+   $("choix").innerHTML='<div class="choix">'+(x&&x.s===404?"Votre étude a expiré. ":"L'ouverture de l'adhésion n'a pas abouti. ")+'Écrivez à '+esc(C.conseiller)+' dans la discussion ou sur <a href="'+esc(waLien(waBase,"Bonjour, je souhaite adhérer à l'offre "+nomF(k,fi)+"."))+'" target="_blank" rel="noopener">WhatsApp</a>, il s\'en occupe.</div>';});
+}
+
+/* ---------- Tarifs : moteur du comparateur chargé en ligne (jamais une copie) ---------- */
+function calculer(){
+ var sc=document.createElement("script");sc.src=C.base+"src/moteur.js";sc.onerror=function(){rendre();};
+ sc.onload=function(){
+  Promise.all([fetch(C.base+"src/tarifs_all.json").then(function(r){return r.json();}),fetch(C.base+"src/garanties.json").then(function(r){return r.json();})]).then(function(x){
+   var D=x[0];G=x[1];var keys=ORD.filter(function(k){return !FIXES[k]&&G.gammes[k];}),sel={};keys.forEach(function(k){sel[k]=true;});
+   if(keys.length&&window.Moteur)try{var dept=Moteur.departement(C.cp),f=C.foyer,age=f.principal?anEff-f.principal:null;
+    var res=Moteur.calculer({D:D,F:G.gammes,sel:sel,age:age,cnjAge:f.conjoint?anEff-f.conjoint:null,hasCnj:!!f.conjoint,kids:f.enfants.map(function(a){return anEff-a;}),
+      reg:C.regime,dept:dept,zone:dept?Moteur.zones(D)[dept]:null,annees:[anEff>=2027?2027:2026],prix2027:anEff<2027,apicil:{etat:"erreur"},april:{etat:"erreur"}});
+    keys.forEach(function(k){R[k]=res.rows.filter(function(r){return r.key===k;});});}catch(err){R={};}
+   calcule=!!C.foyer.principal&&!!window.Moteur;rendre();
+  }).catch(function(){rendre();});};
+ document.head.appendChild(sc);
+}
+rendre();calculer();
+
+/* ---------- Discussion (reprise de etude.php : chat.php, accueil du CRM, présence) ---------- */
+var box=$("pvMsgs"),etat=$("pvEtat"),saisie=$("pvMsg"),env=$("pvEnv"),enAttente=[],arret=false,dernierListe=[],rrFait=false,accueilVu=false;
+$("pvQui").textContent=C.conseiller;$("pvIni").textContent=C.conseiller.charAt(0).toUpperCase();
+if(/^https:\/\/(capisante\.fr|fabcoh\.github\.io)\/[^"'<>\s]+\.(jpe?g|png|webp)$/i.test(C.photo||"")&&!/logo_/i.test(C.photo)){var ph=new Image();ph.alt="";ph.onload=function(){$("pvIni").replaceWith(ph);};ph.src=C.photo;}
+$("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=false;
+// accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
+function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
+ return a.length?a:[defautAccueil()];}
+var nAcc=0;
+function defautAccueil(){return ((C.prenom?C.prenom+", je":"Je")+" suis à votre disposition si vous avez besoin d'informations complémentaires. Souhaitez-vous que je vous donne des précisions sur l'une de ces garanties ?");}
+function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h):null;if(!d||isNaN(d))return String(h);
+ var o={timeZone:"Europe/Paris"},j=function(x){return x.toLocaleDateString("fr-FR",Object.assign({day:"2-digit",month:"2-digit"},o));},hm=d.toLocaleTimeString("fr-FR",Object.assign({hour:"2-digit",minute:"2-digit"},o));
+ return j(d)===j(new Date())?hm:j(d)+" "+hm;}
+function bulle(m){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vous");
+ return '<div class="m'+(nous?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'<time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div>';}
+// fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
+function afficher(liste){
+ var tout=enAttente.concat(liste||[]),h=tout.slice().reverse().map(bulle);h.unshift('<div class="jour">Aujourd\'hui</div>');
+ if(!nuit())h.splice.apply(h,[1,0].concat(accueils().slice(0,nAcc).map(function(t){return bulle({sens:"nous",auteur:C.conseiller,texte:t});})));
+ if(!accueilVu&&!nuit())h.push('<div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div>');
+ var bas=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+ box.innerHTML=h.join("");if(bas||!box.dataset.vu){box.scrollTop=box.scrollHeight;box.dataset.vu="1";}
+ box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
+ proposer(tout);}
+function proposer(tout){
+ var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
+ if(accueilVu&&!client.length&&!rrFait)l=(C.reponsesRapides.length?C.reponsesRapides:["Oui","Non"]).slice(0,3);
+ else if(client.length)l=["Je souhaite adhérer"].filter(function(q){return !client.some(function(m){return (m.texte||"").trim()===q;});});
+ var h=l.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
+ if(z.innerHTML!==h){z.innerHTML=h;z.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(arret)return;rrFait=true;saisie.value=b.getAttribute("data-q");envoyerSaisie();});});}}
+var dernierJ=null;
+function accueilMaj(j){if(j)dernierJ=j;var n=nuit(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
+ $("pvRole").textContent=n?"Conseiller Santéo · discussion ouverte de 8 h 30 à 23 h":enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
+function lire(){
+ if(!C.ct||arret||document.hidden)return;
+ fetch(C.relais+"?ct="+encodeURIComponent(C.ct),{cache:"no-store",credentials:"omit"}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(x){
+  if(x.s===404){arret=true;etat.textContent="La conversation n'est plus ouverte ici. Écrivez-nous sur WhatsApp ou appelez le "+$("tel").textContent+".";saisie.disabled=env.disabled=true;return;}
+  if(x.s===429)return;
+  if(!x.j||!x.j.ok||!Array.isArray(x.j.messages)){etat.textContent="Connexion difficile, nouvel essai dans un instant…";return;}
+  if(etat.textContent.indexOf("écrit…")<0)etat.textContent="";
+  var liste=x.j.messages;
+  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return l.sens==="client"&&l.texte===m.texte;});});
+  dernierListe=liste;afficher(liste);accueilMaj(x.j);
+ }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
+function envoyer(m){afficher(dernierListe);
+ fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
+  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
+  .catch(function(){m.ko=true;afficher(dernierListe);});}
+function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
+ if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
+  etat.textContent="Votre message s'ouvre dans WhatsApp : envoyez-le, "+C.conseiller+" vous répond.";return;}
+ saisie.value="";var d=new Date(),m={sens:"client",auteur:"Vous",texte:t.slice(0,1000),heure:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
+ enAttente.unshift(m);envoyer(m);}
+$("pvForm").addEventListener("submit",function(ev){ev.preventDefault();envoyerSaisie();});
+afficher([]);
+(function suite(){setTimeout(function(){nAcc++;if(nAcc>=accueils().length)accueilVu=true;afficher(dernierListe);if(!accueilVu)suite();},nAcc?2500:2000);})();
+if(!C.ct)saisie.placeholder="Votre message (envoi par WhatsApp)…";
+else{lire();setInterval(lire,4000);document.addEventListener("visibilitychange",function(){if(!document.hidden)lire();});}
+/* Nuit : chat fermé (ni saisie, ni réponses rapides, ni bouton « Discuter »), une ligne fixe à la place ; revu chaque minute */
+var ch=document.querySelector("aside");
+function majNuit(){var n=nuit();$("pvNuit").textContent=NUIT_TEXTE;$("pvNuit").hidden=!n;$("pvForm").hidden=n;$("pvSugg").hidden=n;
+ saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");}
+/* Téléphone : « Discuter » ouvre la discussion en plein écran (Fabrice, 16/12/2026 : « comme les chats qui sont actuellement dans les sites ») */
+function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;box.scrollTop=box.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
+function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");majNuit();$("bVers").focus({preventScroll:true});}
+$("bVers").addEventListener("click",ouvrirChat);$("pvFermer").addEventListener("click",fermerChat);
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ch.classList.contains("ouvert"))fermerChat();});
+majNuit();setInterval(majNuit,60000);
+/* Présence du prospect : par chat.php, jamais sans ct */
+if(C.ct){
+ var presence=function(s){try{fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,etat:s}),keepalive:true}).catch(function(){});}catch(x){}};
+ var battement=function(){if(!document.hidden)presence("present");};
+ battement();setInterval(battement,20000);
+ document.addEventListener("visibilitychange",function(){presence(document.hidden?"cache":"present");});
+ var parti=false;window.addEventListener("pagehide",function(){if(parti)return;parti=true;
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
+}
+/* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
+ fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({etape:"vu",e:e}),keepalive:true});}catch(x){}
+}
+})();
+</script>
+</body>
+</html>
