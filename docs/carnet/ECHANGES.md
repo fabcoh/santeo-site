@@ -30,6 +30,11 @@ Statut : FAIT par « comparateur claude » (etude.php 2026-12-16c, bureau commit
   offre recalculée d'une autre compagnie affiche le repli WhatsApp de la page.
 - Contrôles : test-comparateur, test-site, test-etude (faux relais, PC et téléphone) ERREURS: aucune ; essai réel en
   lecture seule (tous les POST bloqués) ERREURS: aucune.
+- 16/12 vers 13 h 10, Fabrice (capture de la page en ligne) : « Réduit la taille… Selon vos informations… votre date de naissance,
+  votre code postal… Voici les offres sélectionnées pour vous. Enfin, humanise et réduit la taille, c'est trop gros ». Nouvelle
+  PR : foyer en une phrase « Selon vos informations : vous (1980), votre conjoint (1982) et votre enfant (2012), code postal…,
+  salarié, début souhaité le… Voici les offres sélectionnées pour vous. » ; toutes les tailles encore réduites (texte 14 px,
+  titre 17 à 21 px, prix 20 à 21 px, étoiles, boutons, barre « Discuter » 44 px).
 - Suite (pilote, 12 h 08 à 12 h 19, mots de Fabrice), même PR :
   - mention orange écrasée sur une colonne et passant sur les garanties : elle portait la classe « av », déjà prise par
     la photo ronde du chat (48 px de large et de haut) ; renommée « manque ». Les essais ne l'avaient pas vue : aucun cas

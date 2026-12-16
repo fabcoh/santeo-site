@@ -17,32 +17,32 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c161b);--fg:light-dark(#0f2430,#e3eef2);--muted:light-dark(#526b77,#9db3bd);--line:light-dark(#d3e2e8,#27404c);--ciel:light-dark(#d6ecfa,#15384a);--ciel-c:light-dark(#eef7fd,#102833);--acc:light-dark(#0a7aa5,#4cc3ee);--acc-fg:light-dark(#ffffff,#06202b);--acc-f:light-dark(#e3f1f6,#123341);--vert:light-dark(#13866f,#5fd3b0);--ko:light-dark(#b3261e,#ff8a80);--carte:light-dark(#ffffff,#122129);--or:#d99a00;--chat:light-dark(#eef4f8,#0f1e25);--bulle:light-dark(#ffffff,#1b2e37);--moi:light-dark(#d9fdd3,#1d4a3a);--wa:#1fa855;--bleu:light-dark(#075f82,#8fd6f2);--orange:light-dark(#9a5b00,#ffb74d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Nunito,Figtree,sans-serif;line-height:1.1;margin:0}
 a{color:var(--acc)}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 header{border-bottom:1px solid var(--line);background:var(--bg)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
-header img{height:38px;width:auto;display:block}
-header .tel{color:var(--acc);font-weight:700;text-decoration:none;font-size:15px}
-.hero{background:linear-gradient(180deg,var(--ciel) 0%,var(--ciel-c) 100%);padding-block:14px 16px;color:var(--bleu)}
-.hero h1{font-size:clamp(19px,2.4vw,24px)}
-.profil{margin:6px 0 0;font-size:14px;line-height:1.45;max-width:90ch}
+header img{height:32px;width:auto;display:block}
+header .tel{color:var(--acc);font-weight:700;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(180deg,var(--ciel) 0%,var(--ciel-c) 100%);padding-block:10px 12px;color:var(--bleu)}
+.hero h1{font-size:clamp(17px,2vw,21px)}
+.profil{margin:4px 0 0;font-size:13px;line-height:1.45;max-width:95ch}
 .besoins{margin-top:10px;background:var(--carte);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 24px;color:var(--fg)}
-.besoins h2{grid-column:1/-1;font-size:15px}
+.besoins h2{grid-column:1/-1;font-size:14px}
 .besoins .q{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}.besoins .q:empty{display:none}
 .bes{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bes .n{font-size:14px;line-height:1.25;white-space:nowrap}.bes .n b{color:var(--acc);font-size:12px;font-weight:700;margin-left:4px}
+.bes .n{font-size:13px;line-height:1.25;white-space:nowrap}.bes .n b{color:var(--acc);font-size:12px;font-weight:700;margin-left:4px}
 .stars{display:flex}
-.stars button{border:0;background:none;font-size:17px;line-height:1;width:27px;height:34px;cursor:pointer;color:var(--line);padding:0}
+.stars button{border:0;background:none;font-size:15px;line-height:1;width:26px;height:30px;cursor:pointer;color:var(--line);padding:0}
 .stars button.on{color:var(--or)}.stars button:focus-visible{outline:2px solid var(--acc);border-radius:6px}.stars button:disabled{cursor:default}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding-block:16px 32px;align-items:start}
 @media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}}
 .tete{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-h2.t{font-size:19px}
-.btn.cmpt{min-height:38px;font-size:14px;padding:0 14px;border-radius:999px}
-.sous{color:var(--muted);margin:4px 0 8px;font-size:14px}
+h2.t{font-size:16px}
+.btn.cmpt{min-height:34px;font-size:13px;padding:0 12px;border-radius:999px}
+.sous{color:var(--muted);margin:2px 0 6px;font-size:13px}
 .offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:stretch;padding-top:10px}
 @media(max-width:760px){.offres{grid-template-columns:minmax(0,1fr)}.offre.reco{order:-1}}
 .offre{position:relative;background:var(--carte);border:1px solid var(--line);border-radius:14px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:6px}
@@ -51,20 +51,20 @@ h2.t{font-size:19px}
 .ent{display:flex;gap:10px;align-items:center}
 .ent img{width:34px;height:34px;flex:0 0 34px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--line);padding:3px}
 .cie{color:var(--muted);font-size:13px;line-height:1.2}
-.offre h3{font-size:16px}
-.prix{font:800 24px/1 Nunito,sans-serif}
+.offre h3{font-size:15px}
+.prix{font:800 21px/1 Nunito,sans-serif}
 .prix small{display:block;margin-top:3px;font:600 13px Figtree,sans-serif;color:var(--muted)}
 .p27{font-size:13px;color:var(--muted)}
 /* « manque » et non « av » : .av est la photo ronde du chat (48 px de large), d'où la mention écrasée du 16/12/2026 */
 .manque{font-size:13px;line-height:1.35;color:var(--orange);width:100%}
-.offre table{width:100%;border-collapse:collapse;font-size:14px}
+.offre table{width:100%;border-collapse:collapse;font-size:13px}
 .offre td{padding:4px 0;line-height:1.3;border-top:1px solid var(--line);vertical-align:top}.offre td:first-child{color:var(--muted)}
 .offre td:last-child{text-align:right;font-weight:700;padding-left:8px;white-space:nowrap}
 td.ko{color:var(--ko)}td.nc{color:var(--muted);font-weight:400!important}
 label.c,.ext label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;font-size:14px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 .act{display:grid;gap:6px;margin-top:auto}
-.btn{font:700 15px Figtree,sans-serif;border-radius:10px;padding:0 14px;min-height:42px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--acc-fg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{font:700 14px Figtree,sans-serif;border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--acc-fg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .reco .btn.choisir{background:var(--vert);border-color:var(--vert);color:#fff}
 .btn.sec{background:var(--carte);color:var(--acc)}.btn:disabled{opacity:.6;cursor:wait}
 .btn:focus-visible,.rr button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -114,9 +114,9 @@ body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 .saisie input:disabled,.saisie button:disabled{opacity:.5;cursor:default}
 .wa{display:flex;align-items:center;gap:6px;color:var(--wa);font-weight:700;text-decoration:none;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;background:var(--carte)}
 /* téléphone : barre « Discuter » en bas, toute la largeur ; la page garde une marge de sa hauteur pour qu'elle ne cache jamais un bouton */
-.vers{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;min-height:50px;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(10,122,165,.25)}
+.vers{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;min-height:44px;font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(10,122,165,.25)}
 @media(min-width:981px){.vers{display:none}}
-@media(max-width:980px){body{padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))}html{scroll-padding-bottom:64px}body.nuit{padding-bottom:0}}
+@media(max-width:980px){body{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}html{scroll-padding-bottom:64px}body.nuit{padding-bottom:0}}
 .fen{position:fixed;inset:0;background:rgba(10,30,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
 .fen .box{background:var(--carte);border-radius:14px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
 .fen h2{margin:0 0 10px;font-size:19px}.fen ul{list-style:none;padding:0;margin:0 0 14px}.fen li{border-top:1px solid var(--line)}
@@ -128,7 +128,7 @@ body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 .chargement{color:var(--muted);text-align:center;padding:60px 16px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:18px}
 @media(prefers-reduced-motion:no-preference){.m{animation:ap .25s ease-out}@keyframes ap{from{opacity:0;transform:translateY(6px)}}}
-@media(max-width:520px){.prix{font-size:22px}}
+@media(max-width:520px){.prix{font-size:20px}}
 </style>
 </head>
 <body>
@@ -221,14 +221,16 @@ var anEff=/^\d{4}/.test(C.dateEffet||"")?+C.dateEffet.slice(0,4):new Date().getF
 var REGL={SAL:"salarié",TNS:"travailleur indépendant",RL:"salarié en Alsace-Moselle",TNSRL:"travailleur indépendant en Alsace-Moselle"};
 var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 function liste(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];}
-(function(){var f=C.foyer,t=[];
- if(f.principal)t.push("Année de naissance : "+f.principal+".");
- if(f.conjoint)t.push("Votre conjoint : "+f.conjoint+".");
- if(f.enfants.length)t.push((f.enfants.length>1?"Vos enfants : ":"Votre enfant : ")+liste(f.enfants.map(String))+".");
- if(C.cp)t.push("Votre code postal : "+C.cp+".");
- t.push("Vous êtes "+(REGL[C.regime]||"salarié")+".");
- if(/^\d{4}-\d{2}-\d{2}$/.test(C.dateEffet||"")){var j=+C.dateEffet.slice(8,10);t.push("Début d'adhésion souhaité : le "+(j===1?"1er":j)+" "+MOIS[+C.dateEffet.slice(5,7)-1]+" "+C.dateEffet.slice(0,4)+".");}
- $("profil").textContent=t.join(" ");})();
+// une phrase (Fabrice, 16/12/2026 vers 13 h 10 : « Selon vos informations… votre date de naissance, votre code postal…
+// Voici les offres sélectionnées pour vous… humanise et réduit la taille »)
+(function(){var f=C.foyer,t=[],a=[];
+ if(f.conjoint||f.enfants.length){if(f.principal)a.push("vous ("+f.principal+")");if(f.conjoint)a.push("votre conjoint ("+f.conjoint+")");
+  if(f.enfants.length)a.push((f.enfants.length>1?"vos enfants (":"votre enfant (")+liste(f.enfants.map(String))+")");if(a.length)t.push(liste(a));}
+ else if(f.principal)t.push("année de naissance "+f.principal);
+ if(C.cp)t.push("code postal "+C.cp);
+ t.push(REGL[C.regime]||"salarié");
+ if(/^\d{4}-\d{2}-\d{2}$/.test(C.dateEffet||"")){var j=+C.dateEffet.slice(8,10);t.push("début souhaité le "+(j===1?"1er":j)+" "+MOIS[+C.dateEffet.slice(5,7)-1]+" "+C.dateEffet.slice(0,4));}
+ $("profil").textContent="Selon vos informations : "+t.join(", ")+". Voici les offres sélectionnées pour vous.";})();
 
 /* ---------- Comparatif (repris de etude.php, comparateur claude) ---------- */
 var CIE={MV:"Mutuelle Verte",CAPEVO:"Avenir Mutuelle",CAPNR:"Avenir Mutuelle",LPSH:"Avenir Mutuelle",TALIS:"Avenir Mutuelle",FLEXIA:"MCCI",MCCINOVA:"MCCI",SOLENCIA:"MCCI",REV:"Révoluo (REMA)",RF50:"Révoluo (REMA)",RF100:"Révoluo (REMA)",APICIL:"APICIL",APRIL:"APRIL"};
@@ -305,7 +307,7 @@ function rendre(){
   return '<button type="button" role="radio" aria-checked="'+(niv[p]===n)+'" aria-label="'+b[1]+' : '+MOTS[n-1]+'" data-p="'+p+'" data-n="'+n+'" class="'+(n<=niv[p]?"on":"")+'"'+(calcule?"":" disabled")+'>★</button>';}).join("")+'</div></div>';}).join("");
  $("besNote").textContent=calcule||G?"":"Calcul des prix…";
  var F=offresAffichees(),S=selActuelle(),ch=change(),reco=recoDe(F),n=F.length,fam=C.foyer.conjoint||C.foyer.enfants.length;
- $("sousOff").textContent=ch?(n>1?"Les "+n+" offres les moins chères pour les niveaux que vous avez choisis.":"L'offre la moins chère pour les niveaux que vous avez choisis.")+(F.some(function(f){return f.manque;})?" Aucune autre n'atteint tous vos niveaux.":""):
+ $("sousOff").textContent=ch?(n>1?"Les "+n+" offres les moins chères pour vos niveaux.":"L'offre la moins chère pour vos niveaux."):
   (n>1?(n===2?"Deux":"Trois")+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):"L'offre choisie pour vos besoins.");
  $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi);
   return '<article class="offre'+(k===reco?" reco":"")+'">'+(k===reco?'<span class="badge">Recommandée pour vous</span>':'')+
