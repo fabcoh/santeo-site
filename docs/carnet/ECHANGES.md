@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 16/12/2026 — Tableaux de garanties au survol des logos : vignette, puis grand format
+Statut : CODÉ (branche `claude/garanties-vignette`), à fusionner par Fabrice.
+Demande de Fabrice (16/12/2026, fin d'après-midi) : « a l'affichage au passage de la souris tu dois mettre un petit popup type vignette avec la
+possibilte de cliquer dessus pour l'afficher en grand sur toute la hauteur pour mieux le visualiser ».
+- Au survol d'un logo (au toucher sur téléphone) : une petite vignette (20rem de large) avec le tableau, les flèches et *🔍 Afficher en grand*.
+- Clic sur la vignette ou sur le bouton : le tableau occupe tout l'écran, sur toute la hauteur ; flèches, points, flèches du clavier,
+  glissement du doigt ; *Ouvrir le document complet (PDF)* ; × ou Échap pour fermer. En grand format, sortir la souris ne ferme plus.
+- Essai : `maquette/tests/test-garanties.js` (PC 1366 px et iPhone 13).
+
 ## Entrées pour les autres conversations
 
 ### 16/12/2026 — de Claude site à « comparateur claude » — « Votre devis » : offres recalculées toutes compagnies
