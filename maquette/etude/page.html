@@ -183,7 +183,7 @@ var e=(new URLSearchParams(location.search).get("e")||"").trim();
 function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
  $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
  $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
-if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Lien incomplet","Ce lien ne correspond à aucun devis. Votre conseiller peut vous le renvoyer.");return;}
+if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
 if(!API){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
 
 fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentials:"omit"})
@@ -236,8 +236,11 @@ var nivDepart=JSON.stringify(niv);
 var nb=ORD.length;
 $("sousOff").textContent=(nb>1?(nb===2?"Deux":"Trois")+" offres choisies pour vos besoins":"L'offre choisie pour vos besoins")+(RECO&&nb>1?" ; celle que nous vous recommandons est en vert.":".");
 
-function nomF(k,fi){var o=OFF[k];if(o&&o.fi===fi&&o.formule)return o.formule;var g=G&&G.gammes[k];return g&&g.names[fi]!=null?(PREF[k]||"")+g.names[fi]:(o?o.formule:"");}
-function nomCie(k){return (OFF[k]&&OFF[k].compagnie)||CIE[k]||k;}
+// nom complet de la formule (garanties.json) d'abord : le CRM peut n'envoyer que « Accès » ou « GCI 300 »
+function nomF(k,fi){var o=OFF[k],g=G&&G.gammes[k];if(g&&g.names&&g.names[fi]!=null)return (PREF[k]||"")+g.names[fi];return o&&o.fi===fi&&o.formule?o.formule:(o?o.formule:"");}
+// compagnie : nom lisible ; le CRM peut envoyer un code (« avenir », « mverte »)
+var CODES={avenir:"Avenir Mutuelle",mverte:"Mutuelle Verte",mcci:"MCCI",revoluo:"Révoluo (REMA)",apicil:"APICIL",april:"APRIL"};
+function nomCie(k){var c=OFF[k]&&OFF[k].compagnie||"";if(CODES[c.toLowerCase()]&&/^[a-z]+$/.test(c))c=CODES[c.toLowerCase()];return c||CIE[k]||k;}
 function logo(k){var g=G&&G.gammes[k],ins=g?g.ins:"";if(/^(REV|RF50|RF100)$/.test(k))ins="revoluo";if(k==="APICIL")ins="apicil";if(k==="APRIL")ins="april";
  if(!ins&&OFF[k]){var c=(OFF[k].compagnie||"").toLowerCase();ins=/mcci/.test(c)?"mcci":/verte/.test(c)?"mverte":/avenir/.test(c)?"avenir":"";}
  return LOGOS[ins]?C.base+"docs/"+LOGOS[ins]:"";}

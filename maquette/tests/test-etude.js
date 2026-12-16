@@ -54,7 +54,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await c.close();}
  const c=await ctx({viewport:{width:390,height:800}},'404'),p=await c.newPage();await p.goto(U);await p.waitForSelector('#fin:not([hidden])');
  console.log('404',await p.evaluate(()=>document.getElementById('finT').textContent+' | wa '+document.getElementById('finWa').href.slice(0,30)));await p.screenshot({path:OUT+'/etude-404.png'});
- await p.goto('http://localhost:8765/etude/?e=court');console.log('court',await p.evaluate(()=>document.getElementById('finT').textContent));
+ await p.goto('http://localhost:8765/etude/?e=court');{const t=await p.evaluate(()=>document.getElementById('finT').textContent);console.log('court',t);if(!/plus disponible/.test(t))err.push('lien court : '+t);}
  // nuit (2 h 10 à Paris) : page entière, chat fermé ; 8 h 31 : chat rouvert
  for(const [h,attendu] of [['2026-12-17T01:10:00Z',true],['2026-12-17T07:31:00Z',false],['2026-12-16T22:00:00Z',true]]){const c=await ctx({...devices['iPhone 13']}),p=await c.newPage();
   await p.clock.install({time:new Date(h)});await p.goto(U);await p.waitForSelector('.offre');await p.clock.runFor(3000);
