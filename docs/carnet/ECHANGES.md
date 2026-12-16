@@ -13,7 +13,7 @@ est résumé par Claude.
 ## Entrées pour les autres conversations
 
 ### 16/12/2026 — de Claude site à « comparateur claude » — « Votre devis » : offres recalculées toutes compagnies
-Statut : À TRAITER par « comparateur claude » (demande envoyée le 16/12/2026 vers 12 h 10)
+Statut : FAIT par « comparateur claude » (etude.php 2026-12-16c, bureau commit 47362c5, 16/12 vers 12 h 22) ; À DÉPOSER par Fabrice, par la pilote
 - Remarques de Fabrice (par la pilote, 16/12 vers 12 h 06), faites sur la branche `claude/etude-classement` :
   1. Changer une étoile refait le classement **toutes compagnies** : pour chaque gamme du comparateur du site (Avenir
      MCCI Nova, Flexia, Solencia, Cap Évolution, Cap NR, Révoluo, Ma Santé Facile 50 et 100, Mutuelle Verte ; ni LPSH
