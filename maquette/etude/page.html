@@ -202,7 +202,9 @@ fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentia
  .catch(function(){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
 
 function demarrer(C){
-C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};C.reponsesRapides=C.reponsesRapides||[];
+C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};
+// réponses rapides (relais 2026-12-16d) : absentes ou null = « Oui / Non » ; [] = aucun bouton (la nuit, ou le CRM n'en veut pas)
+var RR=Array.isArray(C.reponsesRapides)?C.reponsesRapides.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,3):null;
 C.conseiller=C.conseiller||"Antony";C.base=/^https:\/\/fabcoh\.github\.io\//.test(C.base||"")?C.base:"https://fabcoh.github.io/santeo-tarifs/";
 var relaisOk=/^https:\/\/capisante\.fr\/[a-z-]+\.php$/.test(C.relais||"");
 if(!relaisOk)C.ct="";
@@ -407,7 +409,7 @@ function afficher(liste){
  proposer(tout);}
 function proposer(tout){
  var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
- if(accueilVu&&!client.length&&!rrFait)l=(C.reponsesRapides.length?C.reponsesRapides:["Oui","Non"]).slice(0,3);
+ if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
  else if(client.length)l=["Je souhaite adhérer"].filter(function(q){return !client.some(function(m){return (m.texte||"").trim()===q;});});
  var h=l.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
  if(z.innerHTML!==h){z.innerHTML=h;z.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(arret)return;rrFait=true;saisie.value=b.getAttribute("data-q");envoyerSaisie();});});}}

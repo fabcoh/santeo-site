@@ -116,4 +116,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const z=await p.evaluate(()=>({em:document.querySelector('#pvMsgs em')&&document.querySelector('#pvMsgs em').textContent,rr:document.getElementById('pvSugg').innerText.replace(/\n/g,' / '),ecrit:!!document.querySelector('#pvMsgs .ecrit')}));
   console.log('accueil multiple',n.join(','),JSON.stringify(z));if(n.join(',')!=='1,2,3,4'||z.em!=='dentaire très fort'||z.ecrit||z.rr!=="Oui / J'ai une question")err.push('accueil multiple '+n+' '+JSON.stringify(z));
   await c.close();ETUDE.accueil=sauve;ETUDE.reponsesRapides=rr;msgs.push(...m0);}
+ // réponses rapides : null = « Oui / Non », [] = aucun bouton
+ for(const [v,att] of [[null,'Oui / Non'],[[],'']]){const sauve=ETUDE.reponsesRapides,m0=msgs.splice(0);ETUDE.reponsesRapides=v;
+  const c=await ctx({viewport:{width:1366,height:900}}),p=await c.newPage();await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});await p.goto(U);await p.waitForSelector('.offre');await p.clock.runFor(2500);
+  const rr=await p.evaluate(()=>document.getElementById('pvSugg').innerText.replace(/\n/g,' / '));console.log('reponsesRapides',JSON.stringify(v),'->',JSON.stringify(rr));if(rr!==att)err.push('reponsesRapides '+JSON.stringify(v)+' : '+rr);
+  await c.close();ETUDE.reponsesRapides=sauve;msgs.push(...m0);}
  console.log('ERREURS:',err.length?err.join(' ; '):'aucune');await b.close();srv.close();})();
