@@ -60,6 +60,37 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await Promise.all([p.waitForURL(/interet\.php/,{timeout:8000}).catch(()=>err.push(nom+': pas de renvoi interet')),p.click('.offre.reco .choisir')]);
   console.log(nom,'choix',JSON.stringify(choix&&choix.offre),'vu',vu);
   await c.close();}
+ // téléphones 360 et 390 px (16/12/2026 : mention écrasée et bouton « Discuter » sur « Choisir », vus par Fabrice, pas par ces essais) :
+ // après des étoiles montées, aucun élément d'une carte n'en recouvre un autre, la barre « Discuter » ne cache aucun bouton,
+ // une carte tient entière dans l'écran, le comparatif tient en 3 colonnes sans défilement de côté
+ for(const [w,h] of [[360,740],[390,844]]){const c=await ctx({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true}),p=await c.newPage();
+  p.on('pageerror',x=>err.push(w+': '+x.message));await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});
+  await p.goto(U);await p.waitForSelector('.offre');await p.waitForFunction(()=>!document.querySelector('.stars button:disabled'),null,{timeout:15000});
+  for(const [b,n] of [['dent',4],['opt',4],['hospO',4],['honoO',4]])await p.click(`.stars button[data-p="${b}"][data-n="${n}"]`);
+  await p.waitForTimeout(200);
+  const z=await p.evaluate(()=>{const bar=document.getElementById('bVers').getBoundingClientRect().height,out={manque:document.querySelectorAll('.offre .manque').length,rouge:document.querySelectorAll('.offre td.ko').length,chev:[],etroit:[],cache:[],haut:[],deb:document.documentElement.scrollWidth-innerWidth};
+   document.querySelectorAll('.offre').forEach((o,i)=>{const k=[...o.children].filter(x=>getComputedStyle(x).position!=='absolute').map(x=>x.getBoundingClientRect());
+    for(let j=1;j<k.length;j++)if(k[j].top<k[j-1].bottom-1)out.chev.push(i+':'+j);
+    o.querySelectorAll('.manque').forEach(m=>{if(m.getBoundingClientRect().width<o.clientWidth*0.8)out.etroit.push(i);});
+    // texte qui déborde de sa boîte (cas du 16/12 : mention coincée dans 48 px de haut, qui passait sur les garanties)
+    o.querySelectorAll('*').forEach(x=>{if(x.clientHeight>0&&x.scrollHeight>x.clientHeight+2&&getComputedStyle(x).overflowY==='visible')out.chev.push(i+':'+x.tagName+'.'+x.className);});
+    [...o.children].forEach(x=>{if(!x.classList.contains('badge')&&getComputedStyle(x).position!=='absolute'&&x.getBoundingClientRect().width<o.clientWidth*0.8)out.etroit.push(i+':'+x.className);});
+    if(o.getBoundingClientRect().height>innerHeight-bar)out.haut.push(i+':'+Math.round(o.getBoundingClientRect().height));});
+   return out;});
+  for(const [i,btn] of (await p.$$('.offre .act .btn')).entries()){await btn.evaluate(b=>b.scrollIntoView({block:'end'}));await p.waitForTimeout(50);
+   const ok=await btn.evaluate(b=>{const r=b.getBoundingClientRect(),x=document.elementFromPoint(r.left+r.width/2,r.bottom-3);return !!x&&b.contains(x);});if(!ok)z.cache.push(i);}
+  await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await p.waitForTimeout(50);
+  for(const [i,btn] of (await p.$$('.offre:last-child .act .btn')).entries()){const ok=await btn.evaluate(b=>{const r=b.getBoundingClientRect();if(r.bottom>innerHeight)return true;const x=document.elementFromPoint(r.left+r.width/2,r.bottom-3);return !!x&&b.contains(x);});if(!ok)z.cache.push('fin'+i);}
+  console.log('tel',w,JSON.stringify(z));
+  if(!z.manque)err.push(w+' : cas « formule la plus complète » pas obtenu');if(!z.rouge)err.push(w+' : aucune valeur rouge à vérifier');
+  if(z.chev.length||z.etroit.length||z.cache.length||z.haut.length||z.deb>0)err.push(w+' : affichage '+JSON.stringify(z));
+  const cartes=await p.$$('.offre');for(const [i,o] of cartes.entries())await o.screenshot({path:OUT+`/etude-${w}-carte${i+1}.png`});
+  await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:OUT+`/etude-${w}-haut.png`});
+  await p.click('#bCmp');await p.waitForTimeout(300);
+  const t=await p.evaluate(()=>{const x=document.querySelector('#cmp .cmp');return {cols:document.querySelectorAll('#cmp th img').length,lignes:document.querySelectorAll('#cmp tr').length,deb:x.scrollWidth-x.clientWidth,page:document.documentElement.scrollWidth-innerWidth,prem:document.querySelector('#cmp th.reco')?document.querySelector('#cmp th.reco').cellIndex:-1};});
+  console.log('tel',w,'comparatif',JSON.stringify(t));if(t.cols!==3||t.deb>0||t.page>0)err.push(w+' : comparatif '+JSON.stringify(t));
+  await (await p.$('#cmp')).screenshot({path:OUT+`/etude-${w}-comparatif.png`});
+  await c.close();}
  const c=await ctx({viewport:{width:390,height:800}},'404'),p=await c.newPage();await p.goto(U);await p.waitForSelector('#fin:not([hidden])');
  console.log('404',await p.evaluate(()=>document.getElementById('finT').textContent+' | wa '+document.getElementById('finWa').href.slice(0,30)));await p.screenshot({path:OUT+'/etude-404.png'});
  await p.goto('http://localhost:8765/etude/?e=court');{const t=await p.evaluate(()=>document.getElementById('finT').textContent);console.log('court',t);if(!/plus disponible/.test(t))err.push('lien court : '+t);}
