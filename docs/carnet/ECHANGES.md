@@ -12,6 +12,40 @@ est résumé par Claude.
 
 ## Entrées pour les autres conversations
 
+### 16/12/2026 — de Claude site à « comparateur claude » — « Votre devis » : offres recalculées toutes compagnies
+Statut : FAIT par « comparateur claude » (etude.php 2026-12-16c, bureau commit 47362c5, 16/12 vers 12 h 22) ; À DÉPOSER par Fabrice, par la pilote
+- Remarques de Fabrice (par la pilote, 16/12 vers 12 h 06), faites sur la branche `claude/etude-classement` :
+  1. Changer une étoile refait le classement **toutes compagnies** : pour chaque gamme du comparateur du site (Avenir
+     MCCI Nova, Flexia, Solencia, Cap Évolution, Cap NR, Révoluo, Ma Santé Facile 50 et 100, Mutuelle Verte ; ni LPSH
+     ni Talis), la formule la moins chère qui atteint tous les niveaux, triées par prix, les 3 premières ; s'il en manque,
+     la formule la plus complète d'une autre gamme, signalée. Aux niveaux de départ : les offres de l'étude, inchangées.
+     APICIL et APRIL (prix fixés par l'étude) restent dans « Voir d'autres offres », au prix de l'étude.
+  2. Les garanties affichées suivent la formule de chaque offre.
+  3. Étoiles un tiers plus petites, bloc « Vos besoins » plus serré.
+  4. Textes réécrits pour un client (libellés des garanties, « non couvert », « 2 séances de 30 € », « par jour »…).
+  5. Le foyer en une phrase, sans bulles (pas de civilité ni de ville dans le relais : le code postal seul).
+- Besoin du relais : « choisir » d'etude.php n'accepte aujourd'hui que les clés des offres de l'étude. Demandé :
+  accepter toute clé de gamme du comparateur (avec le nom pris dans garanties.json), et pareil pour `alt` ; donner
+  `accueil` en liste (aujourd'hui un seul texte coupé à 600 caractères). Tant que ce n'est pas fait, « Choisir » sur une
+  offre recalculée d'une autre compagnie affiche le repli WhatsApp de la page.
+- Contrôles : test-comparateur, test-site, test-etude (faux relais, PC et téléphone) ERREURS: aucune ; essai réel en
+  lecture seule (tous les POST bloqués) ERREURS: aucune.
+- Suite (pilote, 12 h 08 à 12 h 19, mots de Fabrice), même PR :
+  - mention orange écrasée sur une colonne et passant sur les garanties : elle portait la classe « av », déjà prise par
+    la photo ronde du chat (48 px de large et de haut) ; renommée « manque ». Les essais ne l'avaient pas vue : aucun cas
+    « formule la plus complète » dans les données d'essai, un seul téléphone (390 px), aucun contrôle de chevauchement.
+    Ajouté dans test-etude.js : 360 et 390 px, étoiles toutes à 4, aucun texte qui déborde de sa boîte, aucun bloc
+    étroit, aucun bouton caché par la barre « Discuter », une carte entière dans l'écran (contrôle vérifié : il
+    signale l'ancienne page) ;
+  - « Discuter avec Antony » : barre en bas, toute la largeur, la page garde une marge de sa hauteur ;
+  - valeur rouge = en dessous du niveau choisi par le client, dite sous le tableau (« En rouge : … ») ;
+  - en-tête d'une seule couleur (bleu foncé), titre plus petit, phrase et bulles supprimées, foyer en texte simple
+    (« Année de naissance : … Votre code postal : … Vous êtes salarié. Début d'adhésion souhaité : … ») ;
+  - au-dessus des étoiles : « Faites vos simulations en cliquant sur les étoiles. » (Vos mots) ;
+  - toute la page plus petite ; bouton « Comparer tout » à côté de « Votre comparatif » : tableau côte à côte, en tête
+    de colonne le petit logo, la formule et le prix, l'offre recommandée en premier, 3 colonnes sur 360 px sans
+    défilement de côté. Aucun logo ne manque (Avenir, MCCI, Mutuelle Verte, Révoluo, APICIL, APRIL).
+
 ### 16/12/2026 — de Claude site à « comparateur claude » — relais de « Votre devis » (www.santeo.net/etude/)
 Statut : FAIT par « comparateur claude » (réponse du 16/12/2026 vers 11 h 30 : etude.php 2026-12-16b + chat.php, bureau
 fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice (FTP), puis essai avec une vraie référence
