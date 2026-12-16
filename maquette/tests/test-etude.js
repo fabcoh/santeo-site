@@ -10,17 +10,34 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
+// mode équipe (contrat figé du 16/12/2026) : jeton inventé, état d'envoi et fil réglables
+const Q='q1.1a.2b.3c.'+'Z'.repeat(43);
+const EQ={etat:{present:true,canal:'page',ligne:null,possible:true,raison:null,nuit:false},msgs:[],posts:[],code:200,lecture:200,interdits:[],aDire:null};
 (async()=>{const b=await chromium.launch();const err=[];let vu=0,choix=null,msgs=[];
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
    fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404});});
+  c.on('request',q=>{if(!q.url().startsWith('http://localhost:8765/')&&q.url().includes(Q))EQ.interdits.push('jeton dans une adresse : '+q.url().slice(0,60));});
   await c.route('https://capisante.fr/etude.php**',async r=>{const q=r.request();
-   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.etape==='vu'){vu++;return r.fulfill({status:204});}
+   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');
+    if(j.q){if(j.etape!=='equipe'){EQ.interdits.push('etude.php '+j.etape+' avec q');return r.fulfill({status:403});}
+     if(EQ.lecture!==200)return r.fulfill({status:EQ.lecture,contentType:'application/json',body:'{"ok":false,"erreur":"lien équipe expiré"}'});
+     const x={...ETUDE,equipe:true,membre:'Fabrice',accueil:[],reponsesRapides:[],ct:null,expireLe:'2026-12-16T12:00:00Z',envoi:EQ.etat};delete x.e;
+     return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(x)});}
+    if(j.etape==='vu'){vu++;return r.fulfill({status:204});}
     if(j.etape==='choisir'){choix=j;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,url:'https://capisante.fr/interet.php?t=essai'})});}}
    if(mode==='404')return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(ETUDE)});});
-  await c.route('https://capisante.fr/chat.php**',r=>{const q=r.request();if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
+  await c.route('https://capisante.fr/chat.php**',r=>{const q=r.request();if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');
+   if(j.q){if(j.q!==Q)EQ.interdits.push('chat.php jeton faux');
+    if(j.lire){if(EQ.lecture!==200)return r.fulfill({status:EQ.lecture,contentType:'application/json',body:'{"ok":false,"erreur":"lien équipe expiré"}'});
+     const o={ok:true,messages:EQ.msgs};if(EQ.etat)o.envoi=EQ.etat;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});}
+    if(typeof j.texte==='string'){EQ.posts.push(j);if(EQ.code!==200){if(EQ.code===409)EQ.etat={...EQ.etat,possible:false,raison:EQ.aDire};
+      return r.fulfill({status:EQ.code,contentType:'application/json',body:JSON.stringify({ok:false,erreur:EQ.aDire})});}
+     EQ.msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:1,canal:EQ.etat.present?'page':'whatsapp'})});}
+    EQ.interdits.push('chat.php autre envoi avec q : '+Object.keys(j));return r.fulfill({status:403});}
+   if(j.etat&&EQ.actif)EQ.interdits.push('présence envoyée en mode équipe');if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
   await c.route('https://capisante.fr/interet.php**',r=>r.fulfill({status:200,contentType:'text/html',body:'<p>adhesion</p>'}));
   return c;}
@@ -121,4 +138,75 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const c=await ctx({viewport:{width:1366,height:900}}),p=await c.newPage();await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});await p.goto(U);await p.waitForSelector('.offre');await p.clock.runFor(2500);
   const rr=await p.evaluate(()=>document.getElementById('pvSugg').innerText.replace(/\n/g,' / '));console.log('reponsesRapides',JSON.stringify(v),'->',JSON.stringify(rr));if(rr!==att)err.push('reponsesRapides '+JSON.stringify(v)+' : '+rr);
   await c.close();ETUDE.reponsesRapides=sauve;msgs.push(...m0);}
+ // ---------- mode équipe ----------
+ {const UQ='http://localhost:8765/etude/?q='+Q,att=async(p,ms)=>{await p.clock.runFor(ms);await p.waitForTimeout(150);};
+  const envoiTxt=p=>p.evaluate(()=>{const z=document.getElementById('pvEnvoi');return z.hidden?'(caché)':z.textContent;});
+  for(const [nom,o] of [['pc',{viewport:{width:1366,height:900},deviceScaleFactor:1}],['390',{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}]]){
+   EQ.actif=true;EQ.etat={present:true,canal:'page',ligne:null,possible:true,raison:null,nuit:false};EQ.code=200;EQ.lecture=200;EQ.posts=[];const vu0=vu;
+   EQ.msgs=[{sens:'nous',auteur:'Antony',texte:'Je vous écoute.',heure:'2026-12-16T09:58:00Z'},{sens:'client',auteur:'Camille',texte:'Bonjour, une question sur le dentaire.',heure:'2026-12-16T09:57:00Z'}];
+   const c=await ctx(o),p=await c.newPage();p.on('pageerror',x=>err.push('équipe '+nom+': '+x.message));
+   await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});await p.goto(UQ);await p.waitForSelector('.offre');await att(p,4500);
+   const z=await p.evaluate(()=>({adr:location.search,bandeau:document.getElementById('bandeauEq').hidden?'':document.getElementById('bandeauEq').textContent,
+    choisir:[...document.querySelectorAll('.choisir')].map(x=>x.disabled).join(','),rr:document.getElementById('pvSugg').innerText,ecrit:!!document.querySelector('#pvMsgs .ecrit'),
+    bulles:[...document.querySelectorAll('#pvMsgs .m')].map(m=>(m.classList.contains('moi')?'D:':'G:')+m.firstChild.textContent.slice(0,12)).join(' | '),wa:document.getElementById('pvWa').hidden,deb:document.documentElement.scrollWidth-innerWidth}));
+   z.envoi=await envoiTxt(p);console.log('équipe',nom,JSON.stringify(z));
+   if(z.adr!=='')err.push('équipe '+nom+' : q resté dans l\'adresse '+z.adr);
+   if(z.bandeau!=="Vue équipe — vos messages partent au nom d'Antony · ouvert par Fabrice")err.push('équipe '+nom+' : bandeau '+z.bandeau);
+   if(z.choisir!=='true,true,true')err.push('équipe '+nom+' : Choisir pas grisé '+z.choisir);
+   if(z.rr||z.ecrit||!z.wa)err.push('équipe '+nom+' : boutons rapides, « écrit » ou lien WhatsApp');
+   if(z.bulles!=='G:Bonjour, une | D:Je vous écou')err.push('équipe '+nom+' : côtés des bulles '+z.bulles);
+   if(z.envoi!=='Le client est sur sa page : il verra votre message ici.')err.push('équipe '+nom+' : envoi '+z.envoi);
+   if(z.deb>0)err.push('équipe '+nom+' : défilement de côté');
+   await p.screenshot({path:OUT+`/equipe-${nom}-haut.png`});
+   if(nom==='390'){const t=await p.evaluate(()=>document.getElementById('bVers').textContent);if(t!=='💬 Fil de la conversation')err.push('équipe 390 : bouton '+t);await p.click('#bVers');await p.waitForTimeout(300);}
+   // le client quitte sa page : WhatsApp 86 34
+   EQ.etat={present:false,canal:'whatsapp',ligne:'8634',possible:true,raison:null,nuit:false};await att(p,4200);
+   let t=await envoiTxt(p);if(t!=='Le client n\'est plus sur sa page : ce message partira par WhatsApp (86 34).')err.push('équipe '+nom+' : whatsapp '+t);
+   // ligne inconnue
+   EQ.etat={...EQ.etat,ligne:null};await att(p,4200);t=await envoiTxt(p);if(t!=='Le client n\'est plus sur sa page : ce message partira par WhatsApp.')err.push('équipe '+nom+' : sans ligne '+t);
+   // envoi d'un message
+   await p.fill('#pvMsg','Bonjour Camille, je regarde votre dossier.');await p.click('#pvEnv');await att(p,1500);
+   const m=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .m.moi')].map(x=>x.firstChild.textContent).pop());
+   if(EQ.posts.length!==1||EQ.posts[0].q!==Q||m!=='Bonjour Camille, je regarde votre dossier.')err.push('équipe '+nom+' : envoi '+JSON.stringify(EQ.posts.map(x=>x.texte))+' '+m);
+   if(nom==='390')await p.screenshot({path:OUT+'/equipe-390-chat.png'});
+   // envoi impossible : bouton grisé
+   EQ.etat={present:false,canal:'whatsapp',ligne:'8634',possible:false,raison:'fenêtre de 24 h fermée',nuit:false};await att(p,4200);
+   t=await envoiTxt(p);let g=await p.evaluate(()=>document.getElementById('pvEnv').disabled);
+   if(t!=='Envoi impossible : fenêtre de 24 h fermée'||!g)err.push('équipe '+nom+' : impossible '+t+' '+g);
+   if(nom==='390')await p.screenshot({path:OUT+'/equipe-390-impossible.png'});
+   // état absent
+   EQ.etat=null;await att(p,4200);t=await envoiTxt(p);if(!/^Envoi impossible : état inconnu/.test(t))err.push('équipe '+nom+' : sans état '+t);
+   // 409 au moment de l'envoi : rien ne part, texte gardé, raison affichée
+   EQ.etat={present:true,canal:'page',ligne:null,possible:true,raison:null,nuit:false};await att(p,4200);
+   EQ.code=409;EQ.aDire='ligne coupée';await p.fill('#pvMsg','Deuxième message');await p.click('#pvEnv');await att(p,1200);
+   await p.waitForFunction(()=>/^Envoi impossible/.test(document.getElementById('pvEnvoi').textContent),null,{timeout:3000}).catch(()=>{});
+   const y=await p.evaluate(()=>({champ:document.getElementById('pvMsg').value,etat:document.getElementById('pvEtat').textContent,envoi:document.getElementById('pvEnvoi').textContent,n:document.querySelectorAll('#pvMsgs .m.moi').length}));
+   if(y.champ!=='Deuxième message'||y.etat!=='Message non envoyé : ligne coupée'||y.envoi!=='Envoi impossible : ligne coupée'||y.n!==2)err.push('équipe '+nom+' : 409 '+JSON.stringify(y));
+   // 429
+   EQ.etat={present:true,canal:'page',ligne:null,possible:true,raison:null,nuit:false};EQ.code=429;EQ.aDire='trop de messages : réessayez dans quelques minutes';await att(p,4200);
+   await p.click('#pvEnv');await att(p,800);t=await p.evaluate(()=>document.getElementById('pvEtat').textContent);if(t!=='Trop de messages : réessayez dans quelques minutes')err.push('équipe '+nom+' : 429 '+t);
+   // lien expiré en cours de route
+   EQ.code=200;EQ.lecture=401;await att(p,4200);
+   const x=await p.evaluate(()=>({etat:document.getElementById('pvEtat').textContent,f:document.getElementById('pvMsg').disabled,b:document.getElementById('pvEnv').disabled}));
+   if(x.etat!=='Lien équipe expiré : rouvrez-le depuis le CRM'||!x.f||!x.b)err.push('équipe '+nom+' : 401 en cours '+JSON.stringify(x));
+   if(vu!==vu0)err.push('équipe '+nom+' : « vu » envoyé');
+   await c.close();}
+  // la nuit : chat ouvert pour l'équipe, phrase de nuit
+  {EQ.lecture=200;EQ.etat={present:false,canal:'whatsapp',ligne:'8634',possible:true,raison:null,nuit:true};
+   const c=await ctx({viewport:{width:1366,height:900}}),p=await c.newPage();await p.clock.install({time:new Date('2026-12-17T01:10:00Z')});await p.goto(UQ);await p.waitForSelector('.offre');await att(p,4500);
+   const z=await p.evaluate(()=>({chat:document.querySelector('aside').getBoundingClientRect().width,f:document.getElementById('pvMsg').disabled,b:document.getElementById('pvEnv').disabled,role:document.getElementById('pvRole').textContent}));
+   z.envoi=await envoiTxt(p);console.log('équipe nuit',JSON.stringify(z));
+   if(z.chat<100||z.f||z.b||z.envoi!=='Il est plus de 23 h : le client ne voit pas le chat, ce message partira par WhatsApp.')err.push('équipe nuit '+JSON.stringify(z));
+   await p.screenshot({path:OUT+'/equipe-nuit.png'});await c.close();}
+  // lien expiré à l'ouverture, e et q ensemble, jeton mal formé
+  {EQ.lecture=401;const c=await ctx({viewport:{width:390,height:800}}),p=await c.newPage();await p.goto(UQ);await p.waitForSelector('#fin:not([hidden])');
+   let t=await p.evaluate(()=>document.getElementById('finT').textContent+' | '+document.getElementById('finP').textContent+' | wa '+document.getElementById('finWa').hidden+' | '+location.search);
+   console.log('équipe 401',t);if(t!=='Lien équipe expiré | Rouvrez-le depuis le CRM. | wa true | ')err.push('équipe 401 : '+t);
+   await p.screenshot({path:OUT+'/equipe-expire.png'});EQ.lecture=200;
+   for(const u of ['?e='+E+'&q='+Q,'?q=q1.court','?q='+Q+'x'.repeat(80)]){await p.goto('http://localhost:8765/etude/'+u);await p.waitForSelector('#fin:not([hidden])');
+    t=await p.evaluate(()=>document.getElementById('finT').textContent+' | '+location.search);console.log('équipe lien',u.slice(0,20),t);if(!/^Votre étude n'est plus disponible \| (\?e=)?[A-Za-z0-9_-]*$/.test(t))err.push('équipe lien '+u.slice(0,20)+' : '+t);}
+   await c.close();}
+  EQ.actif=false;
+  if(EQ.interdits.length)err.push('équipe : '+[...new Set(EQ.interdits)].join(' ; '));
+  console.log('équipe requêtes interdites',EQ.interdits.length);}
  console.log('ERREURS:',err.length?err.join(' ; '):'aucune');await b.close();srv.close();})();

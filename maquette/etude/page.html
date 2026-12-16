@@ -125,6 +125,9 @@ body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 .carte-seule h1{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
 .carte-seule .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn.wab{background:var(--wa);border-color:var(--wa);color:#fff}
+.eqb{background:light-dark(#fff3e0,#33240c);color:var(--orange);font-weight:700;font-size:13px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+.envoi{padding:6px 16px;font-size:13px;font-weight:700;color:var(--bleu);border-top:1px solid var(--line);background:var(--carte)}.envoi.ko{color:var(--ko)}
+.btn.choisir:disabled{opacity:.5;cursor:not-allowed}
 .chargement{color:var(--muted);text-align:center;padding:60px 16px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:18px}
 @media(prefers-reduced-motion:no-preference){.m{animation:ap .25s ease-out}@keyframes ap{from{opacity:0;transform:translateY(6px)}}}
@@ -133,6 +136,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 </head>
 <body>
 <header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
+<div class="eqb" id="bandeauEq" role="status" hidden></div>
 
 <div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
 
@@ -162,6 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="fil" id="pvMsgs" tabindex="0" aria-live="polite" aria-label="Messages"></div>
 <div class="etat" id="pvEtat"></div>
 <div class="rr" id="pvSugg" aria-label="Réponses proposées"></div>
+<div class="envoi" id="pvEnvoi" aria-live="polite" hidden></div>
 <form class="saisie" id="pvForm"><input id="pvMsg" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre message…" aria-label="Votre message"><button id="pvEnv" aria-label="Envoyer">➤</button></form>
 <a class="wa" id="pvWa" href="#" target="_blank" rel="noopener" hidden>Continuer sur WhatsApp</a>
 </aside>
@@ -183,21 +188,26 @@ var $=function(i){return document.getElementById(i);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function eur(n){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
 function waLien(base,t){return base+"?text="+encodeURIComponent(t);}
-var e=(new URLSearchParams(location.search).get("e")||"").trim();
+var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),QJ=(PRM.get("q")||"").trim(),EQ=!!QJ;
+// Mode équipe (contrat figé du 16/12/2026, Développement, comparateur claude et pilote) : lien ?q=<jeton> ouvert depuis l'Inbox du CRM.
+// Le jeton ne part jamais dans une adresse : POST seulement ; il est retiré de la barre d'adresse après la lecture, gardé en mémoire.
+function sansQ(){try{if(EQ&&history.replaceState){var u=new URL(location.href);u.searchParams.delete("q");history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(x){}}
 
 function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
  $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
- $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
-if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+ $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");$("finWa").hidden=EQ;}
+if((PRM.has("e")&&PRM.has("q"))||(EQ?!(QJ.length<=120&&/^q1\.[0-9a-z.]{3,40}\.[A-Za-z0-9_-]{43}$/.test(QJ)):!/^[A-Za-z0-9_-]{43}$/.test(e))){sansQ();finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
 if(!API){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
 
-fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentials:"omit"})
- .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});})
+(EQ?fetch(API,{method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"equipe",q:QJ})})
+  :fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentials:"omit"}))
+ .then(function(r){sansQ();return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});})
  .then(function(x){
+  if(EQ&&x.s===401){finir("Lien équipe expiré","Rouvrez-le depuis le CRM.");return;}
   if(x.s===404||(x.j&&x.j.erreur==="expiree")){finir("Votre étude n'est plus disponible","Ce lien a expiré. Votre conseiller vous prépare volontiers un devis à jour.");return;}
   if(x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Votre conseiller n'a pas encore ajouté d'offre à votre devis. Écrivez-lui, il vous répond.");return;}
   var C=x.j;
-  if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||C.e!==e){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
+  if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||(EQ?C.equipe!==true:C.e!==e)){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
   demarrer(C);})
  .catch(function(){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
 
@@ -205,14 +215,20 @@ function demarrer(C){
 C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};
 // réponses rapides (relais 2026-12-16d) : absentes ou null = « Oui / Non » ; [] = aucun bouton (la nuit, ou le CRM n'en veut pas)
 var RR=Array.isArray(C.reponsesRapides)?C.reponsesRapides.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,3):null;
+// mode équipe : ni accueil animé, ni réponses rapides, ni ct ; bandeau ; « membre » = un prénom seul, affiché, jamais renvoyé
+if(EQ){C.accueil=[];RR=[];C.ct="";var MEMBRE=typeof C.membre==="string"&&/^[A-Za-zÀ-ÖØ-öø-ÿ' -]{1,30}$/.test(C.membre.trim())?C.membre.trim():"";
+ $("bandeauEq").textContent="Vue équipe — vos messages partent au nom d'Antony"+(MEMBRE?" · ouvert par "+MEMBRE:"");$("bandeauEq").hidden=false;}
 C.conseiller=C.conseiller||"Antony";C.base=/^https:\/\/fabcoh\.github\.io\//.test(C.base||"")?C.base:"https://fabcoh.github.io/santeo-tarifs/";
 var relaisOk=/^https:\/\/capisante\.fr\/[a-z-]+\.php$/.test(C.relais||"");
 if(!relaisOk)C.ct="";
+// adresse du chat : celle du relais ; en mode équipe, à défaut, chat.php à côté d'etude.php
+var CHAT=relaisOk?C.relais:(EQ&&/^https:\/\/capisante\.fr\/etude\.php$/.test(API)?API.replace(/etude\.php$/,"chat.php"):"");
+var CHATON=EQ?!!CHAT:!!C.ct;
 var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https://wa.me/"+WA_SITE;
 if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
-document.title=(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
+document.title=(EQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
 $("titre").textContent=C.prenom?C.prenom+", voici votre devis":"Voici votre devis";
 
 /* ---------- Foyer : texte simple, sans bulles (Fabrice, 16/12/2026 : « Vous êtes né le 70…, votre code postal… vous êtes salarié.
@@ -318,7 +334,7 @@ function rendre(){
    return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>';
    return t+(nko?'<div class="manque" style="color:var(--ko)">En rouge : en dessous du niveau que vous avez choisi.</div>':'');})()+
   '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> Comparer</label>'+
-  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'">Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
+  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(EQ?' disabled title="Réservé au client"':'')+'>Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
  var autres=autresOffres(F);
  $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Masquer les autres offres":"Voir d'autres offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
  var x=$("ext");x.hidden=!plus||!autres.length;
@@ -357,7 +373,7 @@ $("fenDocF").addEventListener("click",fermerDocs);$("fenDoc").addEventListener("
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("fenDoc").hidden)fermerDocs();});
 
 /* ---------- « Choisir » : le relais lit l'identité côté serveur et ouvre la page d'adhésion existante (interet.php) ---------- */
-function choisir(k,fi,btn){
+function choisir(k,fi,btn){if(EQ)return;
  var p=prix(k,fi);if(p==null){$("choix").innerHTML='<div class="choix">Votre conseiller vous confirme le tarif de cette offre : écrivez-lui dans la discussion.</div>';return;}
  var autres=offresAffichees().filter(function(f){return f.k!==k;}).map(function(f){var q=prix(f.k,f.fi);return q!=null?{key:f.k,fi:f.fi,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
  var lg=ligne(k,fi);
@@ -389,7 +405,10 @@ rendre();calculer();
 var box=$("pvMsgs"),etat=$("pvEtat"),saisie=$("pvMsg"),env=$("pvEnv"),enAttente=[],arret=false,dernierListe=[],rrFait=false,accueilVu=false;
 $("pvQui").textContent=C.conseiller;$("pvIni").textContent=C.conseiller.charAt(0).toUpperCase();
 if(/^https:\/\/(capisante\.fr|fabcoh\.github\.io)\/[^"'<>\s]+\.(jpe?g|png|webp)$/i.test(C.photo||"")&&!/logo_/i.test(C.photo)){var ph=new Image();ph.alt="";ph.onload=function(){$("pvIni").replaceWith(ph);};ph.src=C.photo;}
-$("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=false;
+$("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=EQ;
+// la nuit, le chat est caché au client ; jamais à l'équipe (décision de la pilote, 16/12/2026)
+function nuitChat(){return !EQ&&nuit();}
+if(EQ){$("bVers").textContent="💬 Fil de la conversation";saisie.placeholder="Votre message, au nom d'Antony…";}
 // accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
 function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
  return a.length?a:[defautAccueil()];}
@@ -398,42 +417,71 @@ function defautAccueil(){return ((C.prenom?C.prenom+", je":"Je")+" suis à votre
 function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h):null;if(!d||isNaN(d))return String(h);
  var o={timeZone:"Europe/Paris"},j=function(x){return x.toLocaleDateString("fr-FR",Object.assign({day:"2-digit",month:"2-digit"},o));},hm=d.toLocaleTimeString("fr-FR",Object.assign({hour:"2-digit",minute:"2-digit"},o));
  return j(d)===j(new Date())?hm:j(d)+" "+hm;}
-function bulle(m){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vous");
- return '<div class="m'+(nous?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'<time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div>';}
+// mode équipe : les messages de l'équipe à droite, ceux du client à gauche
+function bulle(m){var nous=m.sens!=="client",moi=EQ?nous:!nous,a=m.auteur||(nous?C.conseiller:(EQ?(C.prenom||"Client"):"Vous"));
+ return '<div class="m'+(moi?" moi":"")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'<time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),h=tout.slice().reverse().map(bulle);h.unshift('<div class="jour">Aujourd\'hui</div>');
- if(!nuit())h.splice.apply(h,[1,0].concat(accueils().slice(0,nAcc).map(function(t){return bulle({sens:"nous",auteur:C.conseiller,texte:t});})));
- if(!accueilVu&&!nuit())h.push('<div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div>');
+ if(!EQ&&!nuitChat())h.splice.apply(h,[1,0].concat(accueils().slice(0,nAcc).map(function(t){return bulle({sens:"nous",auteur:C.conseiller,texte:t});})));
+ if(!EQ&&!accueilVu&&!nuitChat())h.push('<div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div>');
  var bas=box.scrollHeight-box.scrollTop-box.clientHeight<40;
  box.innerHTML=h.join("");if(bas||!box.dataset.vu){box.scrollTop=box.scrollHeight;box.dataset.vu="1";}
  box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
  proposer(tout);}
 function proposer(tout){
  var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
- if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
+ if(EQ)l=[];
+ else if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
  else if(client.length)l=["Je souhaite adhérer"].filter(function(q){return !client.some(function(m){return (m.texte||"").trim()===q;});});
  var h=l.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
  if(z.innerHTML!==h){z.innerHTML=h;z.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(arret)return;rrFait=true;saisie.value=b.getAttribute("data-q");envoyerSaisie();});});}}
 var dernierJ=null;
-function accueilMaj(j){if(j)dernierJ=j;var n=nuit(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
+function accueilMaj(j){if(j)dernierJ=j;if(EQ){$("pvRole").textContent="Fil de la conversation"+(C.prenom?" avec "+C.prenom:"");return;}var n=nuit(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
  $("pvRole").textContent=n?"Conseiller Santéo · discussion ouverte de 8 h 30 à 23 h":enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
+/* Mode équipe : état d'envoi rendu par le CRM à chaque lecture (champ « envoi »), affiché au-dessus du champ ;
+   ordre : impossible, nuit, client sur sa page, WhatsApp ; absent ou illisible = impossible */
+var envoiOk=!EQ,retenu=0;
+function majEnvoi(v){if(!EQ)return;var z=$("pvEnvoi"),t,ko=false;
+ if(!v||typeof v!=="object"||typeof v.possible!=="boolean"){t="Envoi impossible : état inconnu, rouvrez le lien depuis le CRM";ko=true;}
+ else if(!v.possible){t="Envoi impossible : "+(typeof v.raison==="string"&&v.raison.trim()?v.raison.trim().slice(0,200):"raison non précisée");ko=true;}
+ else if(v.nuit===true)t="Il est plus de 23 h : le client ne voit pas le chat, ce message partira par WhatsApp.";
+ else if(v.present===true)t="Le client est sur sa page : il verra votre message ici.";
+ else{var l=/^\d{4}$/.test(v.ligne||"")?v.ligne.slice(0,2)+" "+v.ligne.slice(2):"";t="Le client n'est plus sur sa page : ce message partira par WhatsApp"+(l?" ("+l+")":"")+".";}
+ envoiOk=!ko;z.textContent=t;z.classList.toggle("ko",ko);z.hidden=arret;env.disabled=arret||!envoiOk;}
+function expire(){arret=true;envoiOk=false;etat.textContent="Lien équipe expiré : rouvrez-le depuis le CRM";saisie.disabled=env.disabled=true;$("pvEnvoi").hidden=true;}
+function avis(t){etat.textContent=t;retenu=Date.now()+15000;}
+// numéro de lecture : une réponse plus ancienne que la dernière lecture lancée est ignorée (l'état d'envoi ne revient pas en arrière)
+var nLec=0;
 function lire(){
- if(!C.ct||arret||document.hidden)return;
- fetch(C.relais+"?ct="+encodeURIComponent(C.ct),{cache:"no-store",credentials:"omit"}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(x){
-  if(x.s===404){arret=true;etat.textContent="La conversation n'est plus ouverte ici. Écrivez-nous sur WhatsApp ou appelez le "+$("tel").textContent+".";saisie.disabled=env.disabled=true;return;}
+ if(!CHATON||arret||document.hidden)return;var n0=++nLec;
+ (EQ?fetch(CHAT,{method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:QJ,lire:true})})
+  :fetch(CHAT+"?ct="+encodeURIComponent(C.ct),{cache:"no-store",credentials:"omit"})).then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});}).then(function(x){
+  if(arret||n0!==nLec)return;
+  if(EQ&&x.s===401){expire();return;}
+  if(x.s===404){arret=true;etat.textContent=EQ?"Conversation introuvable : rouvrez le lien depuis le CRM.":"La conversation n'est plus ouverte ici. Écrivez-nous sur WhatsApp ou appelez le "+$("tel").textContent+".";saisie.disabled=env.disabled=true;$("pvEnvoi").hidden=true;return;}
   if(x.s===429)return;
   if(!x.j||!x.j.ok||!Array.isArray(x.j.messages)){etat.textContent="Connexion difficile, nouvel essai dans un instant…";return;}
-  if(etat.textContent.indexOf("écrit…")<0)etat.textContent="";
+  if(etat.textContent.indexOf("écrit…")<0&&Date.now()>retenu)etat.textContent="";
   var liste=x.j.messages;
-  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return l.sens==="client"&&l.texte===m.texte;});});
-  dernierListe=liste;afficher(liste);accueilMaj(x.j);
+  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (EQ?l.sens!=="client":l.sens==="client")&&l.texte===m.texte;});});
+  dernierListe=liste;afficher(liste);accueilMaj(x.j);majEnvoi(x.j.envoi);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
 function envoyer(m){afficher(dernierListe);
- fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
-  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
+ fetch(CHAT,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(EQ?{q:QJ,texte:m.texte}:{ct:C.ct,texte:m.texte})})
+  .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});}).then(function(x){var j=x.j;
+   if(EQ&&(x.s===401||x.s===409||x.s===429)){enAttente=enAttente.filter(function(y){return y!==m;});if(!saisie.value)saisie.value=m.texte;afficher(dernierListe);
+    if(x.s===401){expire();return;}
+    var r=j&&typeof j.erreur==="string"&&j.erreur.trim()?j.erreur.trim().slice(0,200):"";
+    // 409 : rien n'est parti ; la raison, puis une seule relecture de l'état. 429 : trop de messages.
+    if(x.s===409){avis("Message non envoyé : "+(r||"envoi impossible"));setTimeout(lire,300);}
+    else avis(r?r.charAt(0).toUpperCase()+r.slice(1):"Trop de messages : réessayez dans quelques minutes");
+    return;}
+   if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
-function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
+function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuitChat())return;
+ if(EQ){if(!envoiOk)return;saisie.value="";var d0=new Date(),m0={sens:"equipe",auteur:"Antony",texte:t.slice(0,1000),heure:("0"+d0.getHours()).slice(-2)+":"+("0"+d0.getMinutes()).slice(-2)};
+  enAttente.unshift(m0);envoyer(m0);return;}
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
   etat.textContent="Votre message s'ouvre dans WhatsApp : envoyez-le, "+C.conseiller+" vous répond.";return;}
  saisie.value="";var d=new Date(),m={sens:"client",auteur:"Vous",texte:t.slice(0,1000),heure:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
@@ -441,25 +489,26 @@ function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
 $("pvForm").addEventListener("submit",function(ev){ev.preventDefault();envoyerSaisie();});
 afficher([]);
 var minuteur=null;
-function lancerAccueil(){clearTimeout(minuteur);nAcc=0;accueilVu=false;rrFait=false;afficher(dernierListe);
+function lancerAccueil(){if(EQ){accueilVu=true;afficher(dernierListe);return;}clearTimeout(minuteur);nAcc=0;accueilVu=false;rrFait=false;afficher(dernierListe);
  (function suite(){minuteur=setTimeout(function(){nAcc++;if(nAcc>=accueils().length)accueilVu=true;afficher(dernierListe);if(!accueilVu)suite();},nAcc?2500:2000);})();}
 lancerAccueil();
-if(!C.ct)saisie.placeholder="Votre message (envoi par WhatsApp)…";
+if(EQ)majEnvoi(C.envoi);
+if(!CHATON){if(!EQ)saisie.placeholder="Votre message (envoi par WhatsApp)…";else{etat.textContent="Discussion indisponible : rouvrez le lien depuis le CRM.";saisie.disabled=env.disabled=true;$("pvEnvoi").hidden=true;}}
 else{lire();setInterval(lire,4000);document.addEventListener("visibilitychange",function(){if(!document.hidden)lire();});}
 /* Nuit : aucun chat (ni colonne, ni bouton « Discuter »), la page prend toute la largeur ; revu chaque minute ;
    au retour du jour (8 h 30), le chat réapparaît et son accueil repart */
 var ch=document.querySelector("aside"),etaitNuit=null;
-function majNuit(){var n=nuit();if(n&&ch.classList.contains("ouvert"))fermerChat();document.body.classList.toggle("nuit",n);
- saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");
+function majNuit(){var n=nuitChat();if(n&&ch.classList.contains("ouvert"))fermerChat();document.body.classList.toggle("nuit",n);
+ saisie.disabled=n||arret||(EQ&&!CHATON);env.disabled=n||arret||!envoiOk||(EQ&&!CHATON);accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");
  if(etaitNuit===true&&!n)lancerAccueil();etaitNuit=n;}
 /* Téléphone : « Discuter » ouvre la discussion en plein écran (Fabrice, 16/12/2026 : « comme les chats qui sont actuellement dans les sites ») */
-function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;box.scrollTop=box.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
-function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuit();if(!nuit())$("bVers").focus({preventScroll:true});}
+function ouvrirChat(){if(nuitChat())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;box.scrollTop=box.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
+function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuitChat();if(!nuitChat())$("bVers").focus({preventScroll:true});}
 $("bVers").addEventListener("click",ouvrirChat);$("pvFermer").addEventListener("click",fermerChat);
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ch.classList.contains("ouvert"))fermerChat();});
 majNuit();setInterval(majNuit,60000);
-/* Présence du prospect : par chat.php, jamais sans ct */
-if(C.ct){
+/* Présence du prospect : par chat.php, jamais sans ct ; jamais en mode équipe */
+if(!EQ&&C.ct){
  var presence=function(s){try{fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,etat:s}),keepalive:true}).catch(function(){});}catch(x){}};
  var battement=function(){if(!document.hidden)presence("present");};
  battement();setInterval(battement,20000);
@@ -468,7 +517,7 @@ if(C.ct){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
-try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
+if(!EQ)try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({etape:"vu",e:e}),keepalive:true});}catch(x){}
 }
 })();
