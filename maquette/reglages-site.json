@@ -8,5 +8,6 @@
   "reglages_crm": "https://crm.capisante.fr/api/site/reglages",
   "admin_crm": "https://crm.capisante.fr/reglages-site",
   "april": "https://capisante.fr/april.php",
-  "etude": "https://capisante.fr/etude.php"
+  "etude": "https://capisante.fr/etude.php",
+  "etude_nuit_texte": "Antony vous répond dès demain matin."
 }

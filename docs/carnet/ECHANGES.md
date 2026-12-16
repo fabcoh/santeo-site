@@ -25,6 +25,11 @@ fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice 
   pour https://www.santeo.net sur etude.php et chat.php (OPTIONS compris) ; « vu » reçu en text/plain.
 - Réglage : `etude` dans `maquette/reglages-site.json` = https://capisante.fr/etude.php (vide = la page affiche « Devis
   momentanément indisponible »). Fusion seulement après le dépôt et un essai réel, avec le feu vert de la pilote.
+- Nuit (Fabrice, par la pilote, 16/12 vers 11 h 31 : « le chat ne fonctionnerait pas à partir de 23 heures », reprise
+  « vers 8 h 30, 9 h », retenu 8 h 30) : de 23 h à 8 h 30 heure de Paris, page entière mais chat fermé (ni saisie, ni
+  réponses rapides, ni bouton « Discuter »), une ligne fixe à la place : réglage `etude_nuit_texte`, aujourd'hui
+  *Antony vous répond dès demain matin.* (Mon idée de la pilote, pas encore validée par Fabrice). Même fermeture
+  demandée à « comparateur claude » dans chat.php (POST de texte refusé la nuit pour l'origine www.santeo.net).
 Vérification attendue : avec une vraie référence, la page affiche le prénom, les offres et le chat ; « Choisir » ouvre
 interet.php ; une référence expirée affiche « Votre étude n'est plus disponible ».
 

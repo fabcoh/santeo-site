@@ -22,6 +22,7 @@ GOOGLE = option("--google", reglages.get("google_mesure", ""))
 APICIL = option("--apicil", reglages.get("apicil", ""))
 # Espace admin : réglages lus dans le CRM (« reglages_crm ») et adresse de la page de réglages du CRM (« admin_crm »)
 ETUDE_API = option("--etude", reglages.get("etude", ""))   # relais de « Votre devis » (/etude/), sur capisante.fr ; vide = page « indisponible »
+assert reglages.get("etude_nuit_texte", "").strip(), "réglage etude_nuit_texte : la ligne affichée quand le chat est fermé (23 h - 8 h 30)"
 assert ETUDE_API == "" or re.fullmatch(r"https://capisante\.fr/[a-z-]+\.php", ETUDE_API), "relais de l'étude : https://capisante.fr/<nom>.php"
 REGLAGES = option("--reglages", reglages.get("reglages_crm", "")); ADMIN = option("--admin", reglages.get("admin_crm", ""))
 CATALOGUE = json.load(open(S + "/catalogue.json", encoding="utf-8"))
@@ -444,7 +445,8 @@ else:
     # de capisante.fr (la clé du CRM y reste). Jamais indexée, jamais dans le plan du site.
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
-           .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO))
+           .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
+           .replace("__NUIT__", reglages.get("etude_nuit_texte", "").replace("\\", "").replace('"', "").replace("<", "")))
     # Catalogue des produits, lu par l'espace admin du CRM ; /admin renvoie vers la page de réglages du CRM (connexion du CRM)
     ecrire("catalogue.json", json.dumps(dict(CATALOGUE, version=AUJ), ensure_ascii=False, indent=1))
     os.makedirs(os.path.join(SITE, "admin"), exist_ok=True)

@@ -91,6 +91,7 @@ aside{position:sticky;top:16px;background:var(--chat);border:1px solid var(--lin
 .m.moi{align-self:flex-end;background:var(--moi);border-color:transparent}
 .m.ko{cursor:pointer;border-color:var(--ko)}
 .m time{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:normal}
+.nuit{margin:0 16px 14px;padding:12px 14px;border-radius:12px;background:var(--carte);border:1px solid var(--line);font-weight:600;color:var(--fg)}
 .etat{padding:0 16px 8px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
 .rr{display:flex;gap:10px;padding:0 16px 12px;flex-wrap:wrap}.rr:empty{display:none}
 .rr button{min-height:44px;min-width:90px;border-radius:999px;border:2px solid var(--acc);background:var(--carte);color:var(--acc);font:700 16px Figtree,sans-serif;cursor:pointer;padding:0 14px}
@@ -146,6 +147,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="ct"><div class="av" id="pvAv" aria-hidden="true">A</div><div><b id="pvQui">Antony</b><small id="pvRole">Conseiller Santéo · vous répond 7/7</small></div></div>
 <div class="fil" id="pvMsgs" tabindex="0" aria-live="polite" aria-label="Messages"></div>
 <div class="etat" id="pvEtat"></div>
+<p class="nuit" id="pvNuit" hidden></p>
 <div class="rr" id="pvSugg" aria-label="Réponses proposées"></div>
 <form class="saisie" id="pvForm"><input id="pvMsg" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre message…" aria-label="Votre message"><button id="pvEnv" aria-label="Envoyer">➤</button></form>
 <a class="wa" id="pvWa" href="#" target="_blank" rel="noopener" hidden>Continuer sur WhatsApp</a>
@@ -160,7 +162,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <script>
 (function(){
 "use strict";
-var API="__ETUDE_API__",WA_SITE="__WA__";
+var API="__ETUDE_API__",WA_SITE="__WA__",NUIT_TEXTE="__NUIT__";
+// Chat fermé de 23 h à 8 h 30, heure de Paris (Fabrice, 16/12/2026, par la pilote : « le chat ne fonctionnerait pas à partir de 23 heures »)
+function nuit(){try{var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),h=0,m=0;
+ p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});var t=h*60+m;return t>=23*60||t<8*60+30;}catch(x){return false;}}
 var $=function(i){return document.getElementById(i);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function eur(n){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
@@ -340,7 +345,7 @@ function bulle(m){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vou
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),h=tout.slice().reverse().map(bulle);
- if(accueilVu)h.unshift(bulle({sens:"nous",auteur:C.conseiller,texte:accueil()}));
+ if(accueilVu&&!nuit())h.unshift(bulle({sens:"nous",auteur:C.conseiller,texte:accueil()}));
  var bas=box.scrollHeight-box.scrollTop-box.clientHeight<40;
  box.innerHTML=h.join("");if(bas||!box.dataset.vu){box.scrollTop=box.scrollHeight;box.dataset.vu="1";}
  box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
@@ -351,8 +356,9 @@ function proposer(tout){
  else if(client.length)l=["Je souhaite adhérer"].filter(function(q){return !client.some(function(m){return (m.texte||"").trim()===q;});});
  var h=l.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
  if(z.innerHTML!==h){z.innerHTML=h;z.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(arret)return;rrFait=true;saisie.value=b.getAttribute("data-q");envoyerSaisie();});});}}
-function accueilMaj(j){var enLigne=j&&j.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
- $("pvRole").textContent=enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
+var dernierJ=null;
+function accueilMaj(j){if(j)dernierJ=j;var n=nuit(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
+ $("pvRole").textContent=n?"Conseiller Santéo · discussion ouverte de 8 h 30 à 23 h":enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
 function lire(){
  if(!C.ct||arret||document.hidden)return;
  fetch(C.relais+"?ct="+encodeURIComponent(C.ct),{cache:"no-store",credentials:"omit"}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(x){
@@ -368,20 +374,25 @@ function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
   .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
-function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret)return;
+function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
   etat.textContent="Votre message s'ouvre dans WhatsApp : envoyez-le, "+C.conseiller+" vous répond.";return;}
  saisie.value="";var d=new Date(),m={sens:"client",auteur:"Vous",texte:t.slice(0,1000),heure:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
  enAttente.unshift(m);envoyer(m);}
 $("pvForm").addEventListener("submit",function(ev){ev.preventDefault();envoyerSaisie();});
-etat.textContent=C.conseiller+" écrit…";afficher([]);
+if(!nuit())etat.textContent=C.conseiller+" écrit…";afficher([]);
 setTimeout(function(){accueilVu=true;if(etat.textContent.indexOf("écrit…")>=0)etat.textContent="";afficher(dernierListe);},2000);
 if(!C.ct)saisie.placeholder="Votre message (envoi par WhatsApp)…";
 else{lire();setInterval(lire,4000);document.addEventListener("visibilitychange",function(){if(!document.hidden)lire();});}
+/* Nuit : chat fermé (ni saisie, ni réponses rapides, ni bouton « Discuter »), une ligne fixe à la place ; revu chaque minute */
+var chatVisible=false;
+function majNuit(){var n=nuit();$("pvNuit").textContent=NUIT_TEXTE;$("pvNuit").hidden=!n;$("pvForm").hidden=n;$("pvSugg").hidden=n;
+ saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||chatVisible||!window.IntersectionObserver;}
 /* Téléphone : bouton flottant vers la discussion, caché quand elle est à l'écran */
 (function(){var bv=$("bVers"),ch=document.querySelector("aside");if(!bv||!ch||!window.IntersectionObserver)return;
- bv.addEventListener("click",function(){ch.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){saisie.focus({preventScroll:true});},500);});
- new IntersectionObserver(function(x){bv.hidden=x[0].isIntersecting;}).observe(ch);})();
+ bv.addEventListener("click",function(){if(nuit())return;ch.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){saisie.focus({preventScroll:true});},500);});
+ new IntersectionObserver(function(x){chatVisible=x[0].isIntersecting;majNuit();}).observe(ch);})();
+majNuit();setInterval(majNuit,60000);
 /* Présence du prospect : par chat.php, jamais sans ct */
 if(C.ct){
  var presence=function(s){try{fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,etat:s}),keepalive:true}).catch(function(){});}catch(x){}};
