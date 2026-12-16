@@ -55,13 +55,20 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  const c=await ctx({viewport:{width:390,height:800}},'404'),p=await c.newPage();await p.goto(U);await p.waitForSelector('#fin:not([hidden])');
  console.log('404',await p.evaluate(()=>document.getElementById('finT').textContent+' | wa '+document.getElementById('finWa').href.slice(0,30)));await p.screenshot({path:OUT+'/etude-404.png'});
  await p.goto('http://localhost:8765/etude/?e=court');{const t=await p.evaluate(()=>document.getElementById('finT').textContent);console.log('court',t);if(!/plus disponible/.test(t))err.push('lien court : '+t);}
- // nuit (2 h 10 à Paris) : page entière, chat fermé ; 8 h 31 : chat rouvert
- for(const [h,attendu] of [['2026-12-17T01:10:00Z',true],['2026-12-17T07:31:00Z',false],['2026-12-16T22:00:00Z',true]]){const c=await ctx({...devices['iPhone 13']}),p=await c.newPage();
+ // nuit (Paris) : aucun chat, page pleine largeur ; 8 h 31 : chat présent ; passage 8 h 29 -> 8 h 31 sur une page ouverte : le chat réapparaît
+ for(const [h,attendu,o] of [['2026-12-17T01:10:00Z',true,{viewport:{width:1366,height:900}}],['2026-12-17T01:10:00Z',true,{...devices['iPhone 13']}],['2026-12-17T07:31:00Z',false,{...devices['iPhone 13']}],['2026-12-16T22:00:00Z',true,{viewport:{width:1366,height:900}}],['2026-12-17T07:29:00Z','bascule',{viewport:{width:1366,height:900}}]]){const c=await ctx(o),p=await c.newPage();
   await p.clock.install({time:new Date(h)});await p.goto(U);await p.waitForSelector('.offre');await p.clock.runFor(3000);
-  const z=await p.evaluate(()=>({nuit:!document.getElementById('pvNuit').hidden,txt:document.getElementById('pvNuit').textContent,form:!document.getElementById('pvForm').hidden,rr:document.getElementById('pvSugg').hidden?'':document.getElementById('pvSugg').innerText,vers:!document.getElementById('bVers').hidden,offres:document.querySelectorAll('.offre .choisir').length}));
-  console.log('heure',h,JSON.stringify(z));
-  if(z.nuit!==attendu||z.form===attendu||(attendu&&(z.rr||z.vers))||z.offres!==3)err.push('nuit '+h+' : '+JSON.stringify(z));
-  if(attendu&&h.startsWith('2026-12-17T01')){await p.evaluate(()=>document.querySelector('aside').scrollIntoView());await p.screenshot({path:OUT+'/etude-nuit.png'});}
+  if(attendu==='bascule')await p.clock.runFor(125000);
+  const z=await p.evaluate(()=>({chat:getComputedStyle(document.querySelector('aside')).display!=='none'||document.querySelector('aside').getBoundingClientRect().width>0,vers:!document.getElementById('bVers').hidden&&getComputedStyle(document.getElementById('bVers')).display!=='none',
+   larg:Math.round(document.querySelector('main section').getBoundingClientRect().width),fil:document.querySelectorAll('#pvMsgs .m').length,offres:document.querySelectorAll('.offre .choisir').length,deb:document.documentElement.scrollWidth-innerWidth}));
+  console.log('heure',h,o.viewport.width,JSON.stringify(z));
+  const n=attendu===true;
+  if(o.viewport.width>900&&z.chat===n)err.push('nuit chat '+h+' '+JSON.stringify(z));
+  if(n&&(z.vers||z.chat))err.push('nuit visible '+h+' '+JSON.stringify(z));
+  if(!n&&o.viewport.width<900&&!z.vers)err.push('jour sans Discuter '+h);
+  if(attendu==='bascule'&&z.fil<1)err.push('bascule sans accueil');
+  if(z.offres!==3||z.deb>0)err.push('page '+h+' '+JSON.stringify(z));
+  if(n&&o.viewport.width>900&&h.startsWith('2026-12-17T01'))await p.screenshot({path:OUT+'/etude-nuit.png',fullPage:true});
   await c.close();}
  // accueil en plusieurs messages (CRM) : affichés un par un, puis les réponses rapides
  {const sauve=ETUDE.accueil,rr=ETUDE.reponsesRapides,m0=msgs.splice(0);ETUDE.accueil=["Camille, voici votre comparatif.","Je l'ai préparé avec les besoins que vous avez exprimés : *dentaire très fort*.","Pour voir d'autres offres, faites varier les étoiles.","Est-ce que c'est clair pour vous ?"];ETUDE.reponsesRapides=["Oui","J'ai une question"];

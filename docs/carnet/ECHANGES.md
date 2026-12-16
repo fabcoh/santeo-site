@@ -25,11 +25,12 @@ fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice 
   pour https://www.santeo.net sur etude.php et chat.php (OPTIONS compris) ; « vu » reçu en text/plain.
 - Réglage : `etude` dans `maquette/reglages-site.json` = https://capisante.fr/etude.php (vide = la page affiche « Devis
   momentanément indisponible »). Fusion seulement après le dépôt et un essai réel, avec le feu vert de la pilote.
-- Nuit (Fabrice, par la pilote, 16/12 vers 11 h 31 : « le chat ne fonctionnerait pas à partir de 23 heures », reprise
-  « vers 8 h 30, 9 h », retenu 8 h 30) : de 23 h à 8 h 30 heure de Paris, page entière mais chat fermé (ni saisie, ni
-  réponses rapides, ni bouton « Discuter »), une ligne fixe à la place : réglage `etude_nuit_texte`, aujourd'hui
-  *Antony vous répond dès demain matin.* (Mon idée de la pilote, pas encore validée par Fabrice). Même fermeture
-  demandée à « comparateur claude » dans chat.php (POST de texte refusé la nuit pour l'origine www.santeo.net).
+- Nuit (Fabrice, par la pilote, 16/12 vers 11 h 31, puis 11 h 52 : « je pense que le chat ne devrait pas apparaître la
+  nuit, tout simplement ») : de 23 h à 8 h 30 heure de Paris, aucun chat (ni colonne, ni bouton « Discuter »), la page
+  prend toute la largeur ; revu chaque minute, même sur une page restée ouverte ; à 8 h 30 le chat réapparaît et son
+  accueil repart. chat.php refuse aussi un message la nuit pour l'origine www.santeo.net (« comparateur claude »).
+- Relais déposé par Fabrice (vérifié par la pilote à 11 h 48) ; essai réel en lecture seule à 11 h 55 (tous les POST
+  bloqués) : ERREURS: aucune, PC et téléphone.
 - Chat plus grand (Fabrice, par la pilote, 16/12 vers 11 h 40 : « il devrait être beaucoup plus long, pour donner
   l'impression qu'on est sur un chat, un fil de chat… comme les chats qui sont actuellement dans les sites ») : sur PC,
   une colonne qui prend toute la hauteur de l'écran ; sur téléphone, « Discuter » ouvre le chat en plein écran (bouton ×
