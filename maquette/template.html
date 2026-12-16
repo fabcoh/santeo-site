@@ -571,6 +571,20 @@ html.arrivee-attente .arr-plus{display:flex}
 .gar-vol .gv-pt[aria-current="true"]{background:#13866f;transform:scale(1.25)}
 .gar-vol .gv-note{margin:.35rem 0 0;color:#5b7180;font-size:.74rem;line-height:1.35}
 .gar-vol .gv-note a{color:#0e5a7e;font-weight:600}
+/* Vignette au survol, puis grand format sur toute la hauteur au clic (Fabrice, 16/12/2026 : « un petit popup type vignette avec la
+   possibilite de cliquer dessus pour l'afficher en grand sur toute la hauteur pour mieux le visualiser ») */
+.gar-vol .gv-img{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gar-vol.petit{width:min(20rem,calc(100vw - 24px));height:auto!important}
+.gar-vol.petit .gv-vue{flex:none;height:min(17rem,45vh);overflow:hidden}
+.gar-vol.petit .gv-nav{margin-bottom:.3rem}.gar-vol.petit .gv-fl{width:2rem;height:2rem;font-size:1.15rem}
+.gar-vol.petit .gv-lib b{font-size:.82rem}
+.gar-vol .gv-zoom{display:block;width:100%;margin-top:.45rem;border:0;border-radius:999px;background:#0e5a7e;color:#fff;font:inherit;font-weight:700;font-size:.84rem;padding:.5rem;cursor:pointer}
+.gar-vol.grand{left:0!important;top:0!important;width:100vw;height:100vh!important;height:100dvh!important;border:0;border-radius:0;z-index:80;padding:.6rem .8rem .5rem}
+.gar-vol.grand .gv-vue{display:flex;justify-content:center;background:#3d4a52;border:0}
+.gar-vol.grand .gv-img{width:auto;height:100%;max-width:100%;cursor:default}
+.gar-vol.grand .gv-vue img{width:auto;height:100%;max-width:100%;object-fit:contain;margin:0 auto;background:transparent}
+.gar-vol.grand .gv-x{font-size:1.9rem}
+html.gv-grand,html.gv-grand body{overflow:hidden}
 @media (max-width:699px){.arr-atouts{grid-template-columns:1fr 1fr}.arr-guide{grid-template-columns:1fr}.arr-logos{gap:.6rem}.arr-logos .logo-box{width:calc((100% - 2 * .6rem) / 3)!important;height:64px!important}}
 .arr-apparait{animation:arr-in .35s ease-out}
 @keyframes arr-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -2232,7 +2246,7 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   const box=document.createElement("div"); box.className="gar-vol"; box.hidden=true; box.setAttribute("role","dialog"); box.setAttribute("aria-label","Tableaux de garanties");
   document.body.appendChild(box);
   const esc=t=>String(t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
-  let ouvertSur=null, minuteur=null, vues=[], n=0;
+  let ouvertSur=null, minuteur=null, vues=[], n=0, grand=false;
   function vuesDe(co){
     const c=CATALOGUE.compagnies.find(x=>x.nom===co)||CATALOGUE.compagnies.find(x=>x.nom.toLowerCase()===String(co).toLowerCase());
     const L=[]; (c?c.produits.filter(p=>CFG.gammes[p.code]):[]).forEach(p=>{
@@ -2244,8 +2258,8 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
   function montrer(i){
     if(!vues.length)return; n=Math.max(0,Math.min(vues.length-1,i)); const v=vues[n];
     box.querySelector(".gv-lib").innerHTML='<b>'+esc(v.prod+(v.titre?" — "+v.titre:""))+'</b><span>Page '+v.k+' sur '+v.sur+' · tableau '+(n+1)+' / '+vues.length+'</span>';
-    const a=box.querySelector(".gv-vue a"), im=a.querySelector("img");
-    a.href=v.pdf+"#page="+v.page; im.src=TG.base+v.img; im.alt="Tableau de garanties "+v.prod+(v.titre?" "+v.titre:"")+", page "+v.k;
+    const im=box.querySelector(".gv-vue img"), a=box.querySelector(".gv-pdf");
+    if(a)a.href=v.pdf+"#page="+v.page; im.src=TG.base+v.img; im.alt="Tableau de garanties "+v.prod+(v.titre?" "+v.titre:"")+", page "+v.k;
     box.querySelector(".gv-vue").scrollTop=0;
     box.querySelector(".gv-av").disabled=n===0; box.querySelector(".gv-ap").disabled=n===vues.length-1;
     box.querySelectorAll(".gv-pt").forEach((b,k)=>b.setAttribute("aria-current",k===n?"true":"false"));
@@ -2260,11 +2274,13 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
     const prods=[]; vues.forEach((v,k)=>{if(!prods.some(p=>p.code===v.code))prods.push({code:v.code,nom:v.prod,k})});
     if(prods.length>1) h+='<div class="gv-prods">'+prods.map(p=>'<button type="button" class="gv-prod" data-code="'+esc(p.code)+'" data-k="'+p.k+'">'+esc(p.nom)+'</button>').join("")+'</div>';
     return h+'<div class="gv-nav"><button type="button" class="gv-fl gv-av" aria-label="Tableau précédent">‹</button><div class="gv-lib"></div><button type="button" class="gv-fl gv-ap" aria-label="Tableau suivant">›</button></div>'+
-      '<div class="gv-vue"><a target="_blank" rel="noopener"><img decoding="async"></a></div>'+
+      '<div class="gv-vue"><button type="button" class="gv-img" aria-label="Afficher en grand"><img decoding="async"></button></div>'+
       (vues.length>1?'<div class="gv-pts">'+vues.map((v,k)=>'<button type="button" class="gv-pt" data-k="'+k+'" aria-label="Tableau '+(k+1)+'"></button>').join("")+'</div>':'')+
-      '<p class="gv-note">Documents officiels de l\'assureur (2026), sans les prix. Touchez ou cliquez la page pour ouvrir le document complet (PDF). Vos prix sont dans vos offres.</p>';
+      (grand?'<p class="gv-note">Documents officiels de l\'assureur (2026), sans les prix. Vos prix sont dans vos offres. <a class="gv-pdf" target="_blank" rel="noopener">Ouvrir le document complet (PDF)</a></p>'
+        :'<button type="button" class="gv-zoom">🔍 Afficher en grand</button>');
   }
   function placer(el){
+    if(grand)return;
     // La fenêtre ne cache pas les logos : elle prend la place libre en dessous ou au-dessus (la plus grande), 300 px au moins
     const r=el.getBoundingClientRect(), m=12, w=box.offsetWidth, bas=innerHeight-r.bottom-8-m, haut=r.top-8-m;
     const h=Math.round(Math.max(300,Math.min(Math.max(bas,haut),innerHeight*.88,896))); box.style.height=vues.length?h+"px":"auto";
@@ -2272,21 +2288,31 @@ const TCHAT_MODE="__TCHAT_MODE__", TCHAT_CRM="__TCHAT_CRM__";
     let y=bas>=haut?r.bottom+8:r.top-8-hh; y=Math.max(m,Math.min(y,innerHeight-hh-m));
     box.style.left=x+"px"; box.style.top=y+"px";
   }
-  function ouvrir(el){
-    clearTimeout(minuteur); if(ouvertSur===el&&!box.hidden)return;
-    ouvertSur=el; box.innerHTML=contenu(el.dataset.co); box.hidden=false; montrer(0); placer(el);
+  // mode : vignette (petit) ou grand format sur toute la hauteur
+  function remplir(el,k){
+    box.innerHTML=contenu(el.dataset.co); box.classList.toggle("petit",!grand); box.classList.toggle("grand",grand);
+    document.documentElement.classList.toggle("gv-grand",grand); box.setAttribute("aria-modal",grand?"true":"false");
+    box.hidden=false; montrer(k); placer(el);
     box.querySelector(".gv-x").onclick=fermer;
     const av=box.querySelector(".gv-av"); if(av){av.onclick=()=>montrer(n-1); box.querySelector(".gv-ap").onclick=()=>montrer(n+1)}
     box.querySelectorAll(".gv-pt,.gv-prod").forEach(b=>b.onclick=()=>montrer(+b.dataset.k));
+    if(!grand)box.querySelectorAll(".gv-img,.gv-zoom").forEach(b=>b.onclick=agrandir);
   }
-  function fermer(){box.hidden=true; ouvertSur=null}
+  function ouvrir(el){
+    clearTimeout(minuteur); if(grand||(ouvertSur===el&&!box.hidden))return;
+    ouvertSur=el; remplir(el,0);
+  }
+  function agrandir(){if(!ouvertSur||!vues.length)return; clearTimeout(minuteur); grand=true; remplir(ouvertSur,n); box.querySelector(".gv-x").focus()}
+  function fermer(){const g=grand; box.hidden=true; grand=false; box.classList.remove("grand"); document.documentElement.classList.remove("gv-grand");
+    if(g&&ouvertSur&&ouvertSur.focus)ouvertSur.focus({preventScroll:true}); ouvertSur=null}
   const fin=()=>{clearTimeout(minuteur); minuteur=setTimeout(fermer,350)};
   const survol=matchMedia("(hover:hover) and (pointer:fine)").matches;
-  document.addEventListener("mouseover",e=>{if(!survol)return; const b=e.target.closest&&e.target.closest(".logo-box"); if(b&&b.dataset.co)ouvrir(b)});
-  document.addEventListener("mouseout",e=>{if(!survol)return; const b=e.target.closest&&e.target.closest(".logo-box");
+  document.addEventListener("mouseover",e=>{if(!survol||grand)return; const b=e.target.closest&&e.target.closest(".logo-box"); if(b&&b.dataset.co)ouvrir(b)});
+  document.addEventListener("mouseout",e=>{if(!survol||grand)return; const b=e.target.closest&&e.target.closest(".logo-box");
     if(b&&!(e.relatedTarget&&(b.contains(e.relatedTarget)||box.contains(e.relatedTarget))))fin()});
-  box.addEventListener("mouseenter",()=>clearTimeout(minuteur)); box.addEventListener("mouseleave",e=>{if(survol&&!(e.relatedTarget&&ouvertSur&&ouvertSur.contains(e.relatedTarget)))fin()});
+  box.addEventListener("mouseenter",()=>clearTimeout(minuteur)); box.addEventListener("mouseleave",e=>{if(survol&&!grand&&!(e.relatedTarget&&ouvertSur&&ouvertSur.contains(e.relatedTarget)))fin()});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".logo-box");
+    if(grand)return;
     if(b&&b.dataset.co){ if(ouvertSur===b&&!box.hidden&&!survol)fermer(); else ouvrir(b); return }
     if(!box.contains(e.target))fermer()});
   document.addEventListener("keydown",e=>{if(box.hidden)return; if(e.key==="Escape")fermer(); else if(e.key==="ArrowLeft")montrer(n-1); else if(e.key==="ArrowRight")montrer(n+1)});
