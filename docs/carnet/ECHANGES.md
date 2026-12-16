@@ -12,6 +12,25 @@ est résumé par Claude.
 
 ## Entrées pour les autres conversations
 
+### 16/12/2026 — de Claude site à « comparateur claude » — « Votre devis » : offres recalculées toutes compagnies
+Statut : À TRAITER par « comparateur claude » (demande envoyée le 16/12/2026 vers 13 h)
+- Remarques de Fabrice (par la pilote, 16/12 vers 12 h 06), faites sur la branche `claude/etude-classement` :
+  1. Changer une étoile refait le classement **toutes compagnies** : pour chaque gamme du comparateur du site (Avenir
+     MCCI Nova, Flexia, Solencia, Cap Évolution, Cap NR, Révoluo, Ma Santé Facile 50 et 100, Mutuelle Verte ; ni LPSH
+     ni Talis), la formule la moins chère qui atteint tous les niveaux, triées par prix, les 3 premières ; s'il en manque,
+     la formule la plus complète d'une autre gamme, signalée. Aux niveaux de départ : les offres de l'étude, inchangées.
+     APICIL et APRIL (prix fixés par l'étude) restent dans « Voir d'autres offres », au prix de l'étude.
+  2. Les garanties affichées suivent la formule de chaque offre.
+  3. Étoiles un tiers plus petites, bloc « Vos besoins » plus serré.
+  4. Textes réécrits pour un client (libellés des garanties, « non couvert », « 2 séances de 30 € », « par jour »…).
+  5. Le foyer en une phrase, sans bulles (pas de civilité ni de ville dans le relais : le code postal seul).
+- Besoin du relais : « choisir » d'etude.php n'accepte aujourd'hui que les clés des offres de l'étude. Demandé :
+  accepter toute clé de gamme du comparateur (avec le nom pris dans garanties.json), et pareil pour `alt` ; donner
+  `accueil` en liste (aujourd'hui un seul texte coupé à 600 caractères). Tant que ce n'est pas fait, « Choisir » sur une
+  offre recalculée d'une autre compagnie affiche le repli WhatsApp de la page.
+- Contrôles : test-comparateur, test-site, test-etude (faux relais, PC et téléphone) ERREURS: aucune ; essai réel en
+  lecture seule (tous les POST bloqués) ERREURS: aucune.
+
 ### 16/12/2026 — de Claude site à « comparateur claude » — relais de « Votre devis » (www.santeo.net/etude/)
 Statut : FAIT par « comparateur claude » (réponse du 16/12/2026 vers 11 h 30 : etude.php 2026-12-16b + chat.php, bureau
 fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice (FTP), puis essai avec une vraie référence

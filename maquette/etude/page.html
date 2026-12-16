@@ -30,15 +30,14 @@ header .tel{color:var(--acc);font-weight:700;text-decoration:none;font-size:15px
 .hero h1{font-size:clamp(30px,4.6vw,48px)}
 .hero h1 b{color:var(--acc)}
 .hero p{margin:.5rem 0 0;color:var(--muted);font-size:17px;max-width:70ch}
-.profil{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.profil span{background:var(--carte);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
-.besoins{margin-top:18px;background:var(--carte);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 28px}
-.besoins h2{grid-column:1/-1;font-size:18px}
+.profil{margin:12px 0 0;font-size:15px;color:var(--fg);max-width:75ch}
+.besoins{margin-top:14px;background:var(--carte);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 24px}
+.besoins h2{grid-column:1/-1;font-size:16px;margin-bottom:2px}
 .besoins .q{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
 .bes{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bes .n{display:flex;flex-direction:column;line-height:1.25}.bes .n b{color:var(--acc);font-size:14px}
+.bes .n{font-size:15px;line-height:1.25}.bes .n b{color:var(--acc);font-size:13px;font-weight:700;margin-left:4px}
 .stars{display:flex}
-.stars button{border:0;background:none;font-size:26px;line-height:1;width:36px;height:44px;cursor:pointer;color:var(--line);padding:0}
+.stars button{border:0;background:none;font-size:18px;line-height:1;width:28px;height:36px;cursor:pointer;color:var(--line);padding:0}
 .stars button.on{color:var(--or)}.stars button:focus-visible{outline:2px solid var(--acc);border-radius:6px}.stars button:disabled{cursor:default}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding-block:28px 40px;align-items:start}
 @media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -59,7 +58,7 @@ h2.t{font-size:24px;margin-bottom:4px}
 .chg{font-size:13px;color:var(--vert);min-height:1.2em}.chg.av{color:#9a5b00}
 .offre table{width:100%;border-collapse:collapse;font-size:15px}
 .offre td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}.offre td:first-child{color:var(--muted)}
-.offre td:last-child{text-align:right;font-weight:700;padding-left:8px}
+.offre td:last-child{text-align:right;font-weight:700;padding-left:8px;white-space:nowrap}
 td.ko{color:var(--ko)}td.nc{color:var(--muted);font-weight:400!important}
 label.c,.ext label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
@@ -137,8 +136,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div id="page" hidden>
 <section class="hero pad"><div class="wrap">
 <h1 id="titre">Voici votre devis</h1>
-<p>Préparé d'après les besoins que vous nous avez donnés. Touchez les étoiles pour changer un niveau : formules et prix suivent.</p>
-<div class="profil" id="profil"></div>
+<p>Voici les offres qui correspondent à vos besoins. Changez une étoile : les offres, les garanties et les prix se mettent à jour.</p>
+<p class="profil" id="profil"></p>
 <section class="besoins" aria-label="Vos besoins"><h2>Vos besoins</h2><div id="bes" style="display:contents"></div><p class="q" id="besNote"></p></section>
 </div></section>
 <main class="pad"><div class="wrap">
@@ -150,7 +149,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div id="ext" hidden></div>
 <p class="msg" id="msgCmp" aria-live="polite"></p><div id="cmp" hidden></div>
 <div id="choix" aria-live="polite"></div>
-<p class="note">Tarifs mensuels pour toutes les personnes assurées, calculés pour votre foyer à la date d'effet indiquée. Remboursements Sécurité sociale comprise, en % de la base de remboursement (BR) ou en euros. « n.c. » : garantie non précisée dans nos données ; le tableau de garanties de la compagnie fait foi.</p>
+<p class="note">Prix par mois pour toutes les personnes du devis. Les pourcentages comprennent le remboursement de la Sécurité sociale. Seul le tableau de garanties de la compagnie fait foi.</p>
 </section>
 <aside aria-label="Discuter avec votre conseiller">
 <div class="ct"><div class="av" id="pvAv" aria-hidden="true"><span id="pvIni">A</span></div><div><b id="pvQui">Antony</b><small id="pvRole">Conseiller Santéo · vous répond 7/7</small></div><button type="button" class="fermer" id="pvFermer" aria-label="Fermer la discussion">×</button></div>
@@ -208,16 +207,21 @@ $("charge").hidden=true;$("page").hidden=false;
 document.title=(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
 $("titre").innerHTML=C.prenom?'<b>'+esc(C.prenom)+'</b>, voici votre devis':"Voici votre devis";
 
-/* ---------- Foyer ---------- */
+/* ---------- Foyer : une phrase simple (Fabrice, 16/12/2026 : les bulles « c'est complètement nul ») ---------- */
 var anEff=/^\d{4}/.test(C.dateEffet||"")?+C.dateEffet.slice(0,4):new Date().getFullYear();
-var REGL={SAL:"Salarié",TNS:"Travailleur non salarié",RL:"Salarié Alsace-Moselle",TNSRL:"TNS Alsace-Moselle"};
-(function(){var p=[],f=C.foyer;
- if(f.principal)p.push("Vous, né(e) en "+f.principal);
- if(f.conjoint)p.push("Conjoint, né(e) en "+f.conjoint);
- if(f.enfants.length)p.push(f.enfants.length+" enfant"+(f.enfants.length>1?"s":"")+", né"+(f.enfants.length>1?"s":"")+" en "+f.enfants.join(", "));
- if(C.cp)p.push(C.cp);p.push(REGL[C.regime]||"Salarié");
- if(C.dateEffet)p.push("Début au "+C.dateEffet.slice(8,10)+"/"+C.dateEffet.slice(5,7)+"/"+C.dateEffet.slice(0,4));
- $("profil").innerHTML=p.map(function(x){return "<span>"+esc(x)+"</span>";}).join("");})();
+var REGL={SAL:"salarié",TNS:"travailleur indépendant",RL:"salarié en Alsace-Moselle",TNSRL:"travailleur indépendant en Alsace-Moselle"};
+var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function liste(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];}
+(function(){var f=C.foyer,qui=["vous"],ans=[];
+ if(f.principal)ans.push(f.principal);
+ if(f.conjoint){qui.push("votre conjoint");ans.push(f.conjoint);}
+ if(f.enfants.length){qui.push(f.enfants.length>1?"vos "+f.enfants.length+" enfants":"votre enfant");ans=ans.concat(f.enfants);}
+ var t="Devis établi pour "+liste(qui);
+ if(ans.length)t+=", "+(ans.length>1?"années de naissance ":"année de naissance ")+liste(ans.map(String));
+ t+=", "+(REGL[C.regime]||"salarié");
+ if(C.cp)t+=", code postal "+C.cp;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(C.dateEffet||"")){var j=+C.dateEffet.slice(8,10);t+=", pour un début au "+(j===1?"1er":j)+" "+MOIS[+C.dateEffet.slice(5,7)-1]+" "+C.dateEffet.slice(0,4);}
+ $("profil").textContent=t+".";})();
 
 /* ---------- Comparatif (repris de etude.php, comparateur claude) ---------- */
 var CIE={MV:"Mutuelle Verte",CAPEVO:"Avenir Mutuelle",CAPNR:"Avenir Mutuelle",LPSH:"Avenir Mutuelle",TALIS:"Avenir Mutuelle",FLEXIA:"MCCI",MCCINOVA:"MCCI",SOLENCIA:"MCCI",REV:"Révoluo (REMA)",RF50:"Révoluo (REMA)",RF100:"Révoluo (REMA)",APICIL:"APICIL",APRIL:"APRIL"};
@@ -226,15 +230,17 @@ var LOGOS={mcci:"logo_mcci.png",avenir:"logo_avenir.png",mverte:"logo_mverte.png
 var BES=[["dent","Dentaire"],["opt","Optique"],["hospO","Hospitalisation"],["honoO","Soins courants"]];
 var MOTS=["base","moyen","fort","très fort"];
 var SEUIL=[1,131,200,300];
-var LIG=[["hospO","Hospitalisation"],["ch","Chambre particulière"],["honoO","Spécialistes"],["dent","Dentaire (prothèses)"],["opt","Optique (lunettes)"],["aud","Aides auditives"],["md","Médecines douces"]];
+var LIG=[["hospO","Hospitalisation"],["ch","Chambre particulière"],["honoO","Médecins spécialistes"],["dent","Couronnes et prothèses dentaires"],["opt","Lunettes (verres et monture)"],["aud","Appareils auditifs"],["md","Médecines douces"]];
 var FIXES={APICIL:1,APRIL:1};
-var ORD=[],OFF={},G=null,R={},niv={},avant={},plus=false,choisis=null,cmp=false,calcule=false;
+// Gammes recalculées quand le client change une étoile : celles du comparateur du site (LPS Hospi et Talis laissées de côté,
+// APICIL et APRIL tarifées par leur API, donc gardées au prix de l'étude)
+var POOL=["MCCINOVA","FLEXIA","SOLENCIA","CAPEVO","CAPNR","REV","RF50","RF100","MV"];
+var ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=false,calcule=false;
 C.offres.forEach(function(o){if(o&&o.key&&!OFF[o.key]){ORD.push(o.key);OFF[o.key]=o;}});
 var RECO=(C.offres.filter(function(o){return o&&o.reco;})[0]||{}).key||null;
 BES.forEach(function(b){var v=+C.niveaux[b[0]];niv[b[0]]=v>=1&&v<=4?v:1;});
 var nivDepart=JSON.stringify(niv);
 var nb=ORD.length;
-$("sousOff").textContent=(nb>1?(nb===2?"Deux":"Trois")+" offres choisies pour vos besoins":"L'offre choisie pour vos besoins")+(RECO&&nb>1?" ; celle que nous vous recommandons est en vert.":".");
 
 // nom complet de la formule (garanties.json) d'abord : le CRM peut n'envoyer que « Accès » ou « GCI 300 »
 function nomF(k,fi){var o=OFF[k],g=G&&G.gammes[k];if(g&&g.names&&g.names[fi]!=null)return (PREF[k]||"")+g.names[fi];return o&&o.fi===fi&&o.formule?o.formule:(o?o.formule:"");}
@@ -244,7 +250,9 @@ function nomCie(k){var c=OFF[k]&&OFF[k].compagnie||"";if(CODES[c.toLowerCase()]&
 function logo(k){var g=G&&G.gammes[k],ins=g?g.ins:"";if(/^(REV|RF50|RF100)$/.test(k))ins="revoluo";if(k==="APICIL")ins="apicil";if(k==="APRIL")ins="april";
  if(!ins&&OFF[k]){var c=(OFF[k].compagnie||"").toLowerCase();ins=/mcci/.test(c)?"mcci":/verte/.test(c)?"mverte":/avenir/.test(c)?"avenir":"";}
  return LOGOS[ins]?C.base+"docs/"+LOGOS[ins]:"";}
-function aff(v){return v==null||v===""?"n.c.":v==="—"?"non couvert":String(v);}
+// valeurs lisibles par tous : pas d'abréviation (Fabrice, 16/12/2026 : « il y a des trucs qui sont mal écrits »)
+function aff(v){if(v==null||v==="")return "non précisé";if(v==="—")return "non couvert";
+ return String(v).replace(/(\d+)\s*[×x]\s*(\d+)\s*€/g,"$1 séances de $2 €").replace(/\s*%\s*BR\b/g," %").replace(/€\/j\b/g,"€ par jour").replace(/€\/s\b/g,"€ par séance").replace(/€\/an\b/g,"€ par an");}
 function val(s){if(!s||/BR/.test(s))return 0;var m=String(s).replace(/\s/g,"").match(/(\d+)/);return m?+m[1]:0;}
 function ligne(k,fi){return (R[k]||[]).filter(function(r){return r.fi===fi;})[0]||null;}
 function gar(k,fi,p){var r=ligne(k,fi);if(r&&r[p]!=null&&r[p]!=="")return r[p];
@@ -252,47 +260,62 @@ function gar(k,fi,p){var r=ligne(k,fi);if(r&&r[p]!=null&&r[p]!=="")return r[p];
  var x=G&&G.extras&&G.extras[k];if(x&&x[p]&&x[p][fi]!=null&&x[p][fi]!=="")return x[p][fi]; return null;}
 function prix(k,fi){var r=ligne(k,fi);if(r&&r.total!=null)return r.total;var o=OFF[k];return o&&o.fi===fi&&o.prix!=null?o.prix:null;}
 function mention27(k,fi){var r=ligne(k,fi);if(!r)return "";if(r.prix2027!=null)return "Tarif 2027 : "+eur(r.prix2027)+" / mois";if(r.relais26)return "Tarif 2026 : la compagnie n'a pas encore publié son tarif 2027.";return "";}
-function formules(k){if(FIXES[k]||!calcule||!R[k])return [OFF[k].fi];return R[k].filter(function(r){return r.total!=null&&!r.incomplete;}).map(function(r){return r.fi;});}
-function formule(k){
- if(JSON.stringify(niv)===nivDepart||FIXES[k]||!calcule)return {fi:OFF[k].fi,manque:false};
- var L=formules(k),best=null;
- L.forEach(function(fi){var ok=BES.every(function(b){return val(gar(k,fi,b[0]))>=SEUIL[niv[b[0]]-1];});if(ok&&(best==null||prix(k,fi)<prix(k,best)))best=fi;});
- if(best!=null)return {fi:best,manque:false};
- var fort=L[0];L.forEach(function(fi){if(prix(k,fi)>prix(k,fort))fort=fi;});return {fi:fort,manque:true};}
-function selActuelle(){return choisis?choisis.slice():ORD.map(function(k){return k+"|"+formule(k).fi;});}
+function lignesOk(k){return (R[k]||[]).filter(function(r){return r.total!=null&&!r.incomplete;});}
+function atteint(k,fi){return BES.filter(function(b){return val(gar(k,fi,b[0]))>=SEUIL[niv[b[0]]-1];}).length;}
+function change(){return calcule&&JSON.stringify(niv)!==nivDepart;}
+// Offres affichées. Niveaux de départ : celles de l'étude. Une étoile changée : le classement est recalculé toutes compagnies
+// confondues (Fabrice, 16/12/2026 : « Moi, je crois qu'il faut recalculer ») : dans chaque gamme, la formule la moins chère qui
+// atteint tous les niveaux, puis les 3 moins chères ; à défaut, la formule la plus complète des gammes qui s'en approchent le plus.
+function offresAffichees(){
+ if(!change())return ORD.map(function(k){return {k:k,fi:OFF[k].fi,manque:false};});
+ var ok=[],proches=[];
+ Object.keys(R).forEach(function(k){if(FIXES[k])return;var L=lignesOk(k);if(!L.length)return;var best=null;
+  L.forEach(function(r){if(atteint(k,r.fi)===BES.length&&(best==null||r.total<prix(k,best)))best=r.fi;});
+  if(best!=null)ok.push({k:k,fi:best,manque:false});
+  else{var fort=L[0].fi;L.forEach(function(r){if(r.total>prix(k,fort))fort=r.fi;});proches.push({k:k,fi:fort,manque:true});}});
+ ok.sort(function(a,b){return prix(a.k,a.fi)-prix(b.k,b.fi);});
+ proches.sort(function(a,b){return (atteint(b.k,b.fi)-atteint(a.k,a.fi))||(prix(a.k,a.fi)-prix(b.k,b.fi));});
+ return ok.concat(proches).slice(0,3);}
+function recoDe(F){return change()?(F[0]&&!F[0].manque?F[0].k:null):RECO;}
+// autres offres (« Voir d'autres offres ») : les autres formules qui conviennent, par prix ; les offres à prix fixe de l'étude
+function autresOffres(F){var vus=F.map(function(f){return f.k+"|"+f.fi;}),out=[];
+ if(!change()){ORD.forEach(function(k){(FIXES[k]||!calcule?[]:lignesOk(k)).forEach(function(r){if(vus.indexOf(k+"|"+r.fi)<0)out.push([k,r.fi]);});});}
+ else{Object.keys(R).forEach(function(k){lignesOk(k).forEach(function(r){if(vus.indexOf(k+"|"+r.fi)<0&&atteint(k,r.fi)===BES.length)out.push([k,r.fi]);});});
+  ORD.forEach(function(k){if(FIXES[k]&&vus.indexOf(k+"|"+OFF[k].fi)<0&&prix(k,OFF[k].fi)!=null)out.push([k,OFF[k].fi]);});}
+ out.sort(function(a,b){return prix(a[0],a[1])-prix(b[0],b[1]);});return out.slice(0,15);}
+function selActuelle(){return choisis?choisis.slice():offresAffichees().map(function(f){return f.k+"|"+f.fi;});}
 function docs(k,fi){if(!G||!G.documents)return [];var out=[],D=(anEff>=2027&&G.documents2027&&G.documents2027[k])||{},B=G.documents[(/^TNS/.test(C.regime)&&G.documents[k+"_TNS"])?k+"_TNS":k]||{};
  ["Tableau de garantie","IPID"].forEach(function(lib){var v=D[lib]!=null?D[lib]:B[lib];var u=Array.isArray(v)?v[fi]:v;
   if(u&&/^https:\/\/(fabcoh\.github\.io|www\.santeo\.net|capisante\.fr)\//.test(u))out.push([lib==="IPID"?"Document d'information (IPID)":"Tableau de garanties",u]);});return out;}
 
 function rendre(){
- $("bes").innerHTML=BES.map(function(b){var p=b[0];return '<div class="bes"><span class="n">'+b[1]+'<b>'+MOTS[niv[p]-1]+'</b></span><div class="stars" role="radiogroup" aria-label="'+b[1]+'">'+[1,2,3,4].map(function(n){
+ $("bes").innerHTML=BES.map(function(b){var p=b[0];return '<div class="bes"><span class="n">'+b[1]+' <b>'+MOTS[niv[p]-1]+'</b></span><div class="stars" role="radiogroup" aria-label="'+b[1]+'">'+[1,2,3,4].map(function(n){
   return '<button type="button" role="radio" aria-checked="'+(niv[p]===n)+'" aria-label="'+b[1]+' : '+MOTS[n-1]+'" data-p="'+p+'" data-n="'+n+'" class="'+(n<=niv[p]?"on":"")+'"'+(calcule?"":" disabled")+'>★</button>';}).join("")+'</div></div>';}).join("");
- $("besNote").textContent=calcule?"1 étoile : remboursement de base ; 4 étoiles : remboursements les plus élevés.":(G?"":"Calcul des tarifs…");
- var F=ORD.map(function(k){var f=formule(k);return {k:k,fi:f.fi,manque:f.manque};}),S=selActuelle(),change=JSON.stringify(niv)!==nivDepart;
- $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,ch=avant[k]!=null&&avant[k]!==fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi),fam=C.foyer.conjoint||C.foyer.enfants.length;
-  return '<article class="offre'+(k===RECO?" reco":"")+'">'+(k===RECO?'<span class="badge">Recommandée pour vous</span>':'')+
+ $("besNote").textContent=calcule?"1 étoile : remboursement de base ; 4 étoiles : les meilleurs remboursements.":(G?"":"Calcul des prix…");
+ var F=offresAffichees(),S=selActuelle(),ch=change(),reco=recoDe(F),n=F.length,fam=C.foyer.conjoint||C.foyer.enfants.length;
+ $("sousOff").textContent=ch?(n>1?"Les "+n+" offres les moins chères pour les niveaux que vous avez choisis.":"L'offre la moins chère pour les niveaux que vous avez choisis.")+(F.some(function(f){return f.manque;})?" Aucune autre n'atteint tous vos niveaux.":""):
+  (n>1?(n===2?"Deux":"Trois")+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):"L'offre choisie pour vos besoins.");
+ $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi);
+  return '<article class="offre'+(k===reco?" reco":"")+'">'+(k===reco?'<span class="badge">Recommandée pour vous</span>':'')+
   '<div class="ent">'+(lg?'<img src="'+esc(lg)+'" alt="" onerror="this.remove()">':'')+'<div><div class="cie">'+esc(nomCie(k))+'</div><h3>'+esc(nomF(k,fi))+'</h3></div></div>'+
-  '<div class="prix">'+(p!=null?eur(p):"Sur demande")+' <small>/ mois'+(fam?", toute la famille":"")+'</small></div>'+(m27?'<div class="p27">'+esc(m27)+'</div>':'')+
-  '<div class="chg'+(f.manque?" av":"")+'">'+(f.manque?"Formule la plus forte : n'atteint pas tous vos niveaux":ch?"Formule mise à jour selon vos besoins":FIXES[k]&&change?"Formule fixée par votre conseiller":"")+'</div>'+
-  '<table>'+LIG.map(function(l){var v=gar(k,fi,l[0]),b=BES.some(function(x){return x[0]===l[0];}),ko=b&&v!=null&&change&&val(v)<SEUIL[niv[l[0]]-1];
+  '<div class="prix">'+(p!=null?eur(p):"Prix sur demande")+' <small>par mois'+(fam?", pour toute la famille":"")+'</small></div>'+(m27?'<div class="p27">'+esc(m27)+'</div>':'')+
+  (f.manque?'<div class="chg av">Aucune formule de cette compagnie n\'atteint ce niveau : voici sa formule la plus complète.</div>':'')+
+  '<table>'+LIG.map(function(l){var v=gar(k,fi,l[0]),b=BES.some(function(x){return x[0]===l[0];}),ko=b&&v!=null&&ch&&val(v)<SEUIL[niv[l[0]]-1];
    return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>'+
-  '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> À comparer</label>'+
+  '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> Comparer</label>'+
   '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'">Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
- avant={};F.forEach(function(f){avant[f.k]=f.fi;});
- var vus=F.map(function(f){return f.k+"|"+f.fi;}),autres=[];
- ORD.forEach(function(k){formules(k).forEach(function(fi){if(vus.indexOf(k+"|"+fi)<0&&prix(k,fi)!=null)autres.push([k,fi]);});});
- autres.sort(function(a,b){return prix(a[0],a[1])-prix(b[0],b[1]);});
- $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Moins d'offres":"Plus d'offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
+ var autres=autresOffres(F);
+ $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Masquer les autres offres":"Voir d'autres offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
  var x=$("ext");x.hidden=!plus||!autres.length;
- x.innerHTML='<div class="ext">'+autres.map(function(a){return '<label><input type="checkbox" data-cmp="'+a[0]+'|'+a[1]+'"'+(cmp&&S.indexOf(a[0]+"|"+a[1])>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+'</span><b>'+eur(prix(a[0],a[1]))+'</b></label>';}).join("")+'</div>';
+ x.innerHTML='<div class="ext">'+autres.map(function(a){return '<label><input type="checkbox" data-cmp="'+a[0]+'|'+a[1]+'"'+(cmp&&S.indexOf(a[0]+"|"+a[1])>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+(FIXES[a[0]]&&ch?" (offre de votre conseiller, prix inchangé)":"")+'</span><b>'+eur(prix(a[0],a[1]))+'</b></label>';}).join("")+'</div>';
  var L=S.map(function(t){var s=t.split("|");return {k:s[0],fi:+s[1]};}),c=$("cmp");
  c.hidden=!cmp||!L.length;
- if(cmp&&L.length){var lignes=[["prix","Prix mensuel"]].concat(LIG);
-  c.innerHTML='<div class="cmp"><table><tr><th>Garantie</th>'+L.map(function(f){return '<th'+(f.k===RECO?' class="reco"':'')+'>'+esc(nomF(f.k,f.fi))+'<br><span style="font-weight:400;color:var(--muted)">'+esc(nomCie(f.k))+'</span></th>';}).join("")+'</tr>'+
+ if(cmp&&L.length){var lignes=[["prix","Prix par mois"]].concat(LIG);
+  c.innerHTML='<div class="cmp"><table><tr><th>Garantie</th>'+L.map(function(f){return '<th'+(f.k===reco?' class="reco"':'')+'>'+esc(nomF(f.k,f.fi))+'<br><span style="font-weight:400;color:var(--muted)">'+esc(nomCie(f.k))+'</span></th>';}).join("")+'</tr>'+
   lignes.map(function(l){var p=l[0],vs=L.map(function(f){return p==="prix"?prix(f.k,f.fi):val(gar(f.k,f.fi,p));});
    var ok=vs.filter(function(v){return v!=null&&v>0;}),m=ok.length>1?(p==="prix"?Math.min.apply(null,ok):Math.max.apply(null,ok)):null;
    return '<tr><td>'+l[1]+'</td>'+L.map(function(f,j){var t=p==="prix"?(vs[j]!=null?eur(vs[j]):"sur demande"):aff(gar(f.k,f.fi,p)),z=p==="prix"?mention27(f.k,f.fi):"";
-    return '<td class="'+(m!=null&&vs[j]===m?"best":"")+(f.k===RECO?" reco":"")+'">'+esc(t)+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</td>';}).join("")+'</tr>';}).join("")+'</table></div>';}
+    return '<td class="'+(m!=null&&vs[j]===m?"best":"")+(f.k===reco?" reco":"")+'">'+esc(t)+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</td>';}).join("")+'</tr>';}).join("")+'</table></div>';}
  else c.innerHTML="";
  $("bCmp").textContent=cmp?"Masquer la comparaison":"Comparer côte à côte";$("bCmp").setAttribute("aria-pressed",String(cmp));
 }
@@ -317,7 +340,7 @@ document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("fenDo
 /* ---------- « Choisir » : le relais lit l'identité côté serveur et ouvre la page d'adhésion existante (interet.php) ---------- */
 function choisir(k,fi,btn){
  var p=prix(k,fi);if(p==null){$("choix").innerHTML='<div class="choix">Votre conseiller vous confirme le tarif de cette offre : écrivez-lui dans la discussion.</div>';return;}
- var autres=ORD.filter(function(x){return x!==k;}).map(function(x){var f=formule(x).fi,q=prix(x,f);return q!=null?{key:x,fi:f,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
+ var autres=offresAffichees().filter(function(f){return f.k!==k;}).map(function(f){var q=prix(f.k,f.fi);return q!=null?{key:f.k,fi:f.fi,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
  var lg=ligne(k,fi);
  btn.disabled=true;var lib=btn.textContent;btn.textContent="Ouverture…";
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"choisir",e:e,offre:{key:k,fi:fi,an:(lg&&lg.an===2027&&!lg.relais26)?2027:0,prix:eur(p),prix27:(lg&&lg.prix2027!=null)?eur(lg.prix2027):""},alt:autres})})
@@ -332,7 +355,7 @@ function calculer(){
  var sc=document.createElement("script");sc.src=C.base+"src/moteur.js";sc.onerror=function(){rendre();};
  sc.onload=function(){
   Promise.all([fetch(C.base+"src/tarifs_all.json").then(function(r){return r.json();}),fetch(C.base+"src/garanties.json").then(function(r){return r.json();})]).then(function(x){
-   var D=x[0];G=x[1];var keys=ORD.filter(function(k){return !FIXES[k]&&G.gammes[k];}),sel={};keys.forEach(function(k){sel[k]=true;});
+   var D=x[0];G=x[1];var keys=POOL.concat(ORD).filter(function(k,i,a){return a.indexOf(k)===i&&!FIXES[k]&&G.gammes[k];}),sel={};keys.forEach(function(k){sel[k]=true;});
    if(keys.length&&window.Moteur)try{var dept=Moteur.departement(C.cp),f=C.foyer,age=f.principal?anEff-f.principal:null;
     var res=Moteur.calculer({D:D,F:G.gammes,sel:sel,age:age,cnjAge:f.conjoint?anEff-f.conjoint:null,hasCnj:!!f.conjoint,kids:f.enfants.map(function(a){return anEff-a;}),
       reg:C.regime,dept:dept,zone:dept?Moteur.zones(D)[dept]:null,annees:[anEff>=2027?2027:2026],prix2027:anEff<2027,apicil:{etat:"erreur"},april:{etat:"erreur"}});

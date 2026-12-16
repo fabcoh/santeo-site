@@ -35,7 +35,15 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.screenshot({path:OUT+'/etude-'+nom+'.png',fullPage:nom==='pc'});
   if(nom==='tel'){await p.screenshot({path:OUT+'/etude-tel-haut.png'});}
   // étoiles : dentaire 1 -> formule change ?
+  const avantT=await p.evaluate(()=>[...document.querySelectorAll('.offre')].map(o=>o.querySelector('h3').textContent+':'+o.querySelector('table').innerText));
   await p.click('.stars button[data-p="dent"][data-n="2"]');await p.waitForTimeout(200);
+  // classement recalculé toutes compagnies, garanties qui suivent la formule, valeurs sans abréviation
+  const apres=await p.evaluate(()=>({t:[...document.querySelectorAll('.offre')].map(o=>o.querySelector('h3').textContent+':'+o.querySelector('table').innerText),
+   prix:[...document.querySelectorAll('.offre .prix')].map(x=>parseFloat(x.textContent.replace(/\s/g,'').replace(',','.'))),txt:document.getElementById('page').innerText}));
+  await p.evaluate(()=>document.querySelector('.besoins').scrollIntoView());await p.screenshot({path:OUT+'/etude-'+nom+'-etoile.png'});
+  if(JSON.stringify(apres.t)===JSON.stringify(avantT))err.push(nom+' : rien ne change avec les étoiles');
+  if(apres.prix.some((x,i)=>i&&x<apres.prix[i-1]))err.push(nom+' : offres pas classées par prix '+apres.prix);
+  if(/n\.c\.|€\/[js]\b|€\/an|né\(e\)|% BR/.test(apres.txt))err.push(nom+' : abréviation restée');
   console.log(nom,'apres etoile',await p.evaluate(()=>[...document.querySelectorAll('.offre h3')].map(h=>h.textContent).join(' / ')));
   // comparer
   await p.click('#bCmp');await p.waitForTimeout(200);console.log(nom,'cmp lignes',await p.evaluate(()=>document.querySelectorAll('#cmp tr').length));
