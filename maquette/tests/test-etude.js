@@ -39,8 +39,15 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   console.log(nom,'apres etoile',await p.evaluate(()=>[...document.querySelectorAll('.offre h3')].map(h=>h.textContent).join(' / ')));
   // comparer
   await p.click('#bCmp');await p.waitForTimeout(200);console.log(nom,'cmp lignes',await p.evaluate(()=>document.querySelectorAll('#cmp tr').length));
+  // chat : sur téléphone, « Discuter » ouvre le plein écran
+  if(nom==='tel'){await p.click('#bVers');await p.waitForTimeout(300);
+   const r=await p.evaluate(()=>{const b=document.querySelector('aside').getBoundingClientRect();return [Math.round(b.width),Math.round(b.height),innerWidth,innerHeight];});
+   console.log('tel plein ecran',r);if(Math.abs(r[0]-r[2])>1||Math.abs(r[1]-r[3])>1)err.push('tel : chat pas en plein écran '+r);}
+  else{const h=await p.evaluate(()=>document.querySelector('aside').getBoundingClientRect().height);console.log('pc hauteur chat',h);if(h<800)err.push('pc : chat trop bas '+h);}
   // chat : réponse rapide
   await p.click('#pvSugg button');await p.waitForTimeout(5000);console.log(nom,'chat',await p.evaluate(()=>document.getElementById('pvMsgs').innerText.replace(/\n/g,' | ').slice(-120)));
+  await p.screenshot({path:OUT+'/etude-'+nom+'-chat.png'});
+  if(nom==='tel'){await p.click('#pvFermer');await p.waitForTimeout(200);}
   // choisir
   await Promise.all([p.waitForURL(/interet\.php/,{timeout:8000}).catch(()=>err.push(nom+': pas de renvoi interet')),p.click('.offre.reco .choisir')]);
   console.log(nom,'choix',JSON.stringify(choix&&choix.offre),'vu',vu);

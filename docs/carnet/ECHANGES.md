@@ -30,6 +30,11 @@ fichiers/a-deposer/etude-2026-12-16/, commit 255906b) ; À DÉPOSER par Fabrice 
   réponses rapides, ni bouton « Discuter »), une ligne fixe à la place : réglage `etude_nuit_texte`, aujourd'hui
   *Antony vous répond dès demain matin.* (Mon idée de la pilote, pas encore validée par Fabrice). Même fermeture
   demandée à « comparateur claude » dans chat.php (POST de texte refusé la nuit pour l'origine www.santeo.net).
+- Chat plus grand (Fabrice, par la pilote, 16/12 vers 11 h 40 : « il devrait être beaucoup plus long, pour donner
+  l'impression qu'on est sur un chat, un fil de chat… comme les chats qui sont actuellement dans les sites ») : sur PC,
+  une colonne qui prend toute la hauteur de l'écran ; sur téléphone, « Discuter » ouvre le chat en plein écran (bouton ×
+  pour fermer). Photo d'Antony si le relais la donne, « Aujourd'hui », bulles, « écrit… » en points. La pilote demande à
+  Fabrice s'il préfère une bulle en bas à droite.
 Vérification attendue : avec une vraie référence, la page affiche le prénom, les offres et le chat ; « Choisir » ouvre
 interet.php ; une référence expirée affiche « Votre étude n'est plus disponible ».
 
