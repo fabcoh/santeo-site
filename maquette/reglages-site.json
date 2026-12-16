@@ -7,5 +7,6 @@
   "apicil": "https://capisante.fr/apicil.php",
   "reglages_crm": "https://crm.capisante.fr/api/site/reglages",
   "admin_crm": "https://crm.capisante.fr/reglages-site",
-  "april": "https://capisante.fr/april.php"
+  "april": "https://capisante.fr/april.php",
+  "etude": ""
 }

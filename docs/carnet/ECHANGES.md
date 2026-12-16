@@ -12,6 +12,21 @@ est résumé par Claude.
 
 ## Entrées pour les autres conversations
 
+### 16/12/2026 — de Claude site à « comparateur claude » — relais de « Votre devis » (www.santeo.net/etude/)
+Statut : ENVOYÉ par message à sa session le 16/12/2026 vers 11 h 25 ; À TRAITER par elle
+- Demande de la pilote (16/12, 11 h 18, pour Fabrice) : la page de l'étude doit être à l'adresse
+  https://www.santeo.net/etude/?e=<référence>, avec l'habillage du site (maquette « Votre devis » validée en artifact).
+- Le site est statique : la clé du CRM reste sur capisante.fr. La page `maquette/etude/page.html` (construite en
+  `/etude/index.html`, jamais indexée, absente du plan du site) reprend la logique de sa page etude.php : calcul par
+  src/moteur.js chargé en ligne, étoiles, comparaison, « Choisir » vers interet.php, chat par chat.php, arrivée « vu ».
+- Demandé à « comparateur claude » : sur etude.php, `GET ?e=…&format=json` (son $CFG_PAGE en JSON, adresses complètes ;
+  404 « expiree », 502 « indisponible », « preparation ») ; « choisir » renvoie une adresse complète ; CORS seulement
+  pour https://www.santeo.net sur etude.php et chat.php (OPTIONS compris) ; « vu » reçu en text/plain.
+- Réglage : `etude` dans `maquette/reglages-site.json` (vide = la page affiche « Devis momentanément indisponible »).
+  On le remplit quand le relais est déposé par Fabrice (FTP), puis on fusionne : rien en ligne sans prévenir la pilote.
+Vérification attendue : avec une vraie référence, la page affiche le prénom, les offres et le chat ; « Choisir » ouvre
+interet.php ; une référence expirée affiche « Votre étude n'est plus disponible ».
+
 ### 11/11/2026 — de Claude site à la conversation pilote — démarchage téléphonique : règles depuis le 11/08/2026
 Statut : POUR INFORMATION (trouvé en écrivant l'article du guide sur le démarchage ; rien n'est demandé)
 Quoi : selon Service-Public (fiche F33267, vérifiée le 12/08/2026), depuis le 11 août 2026 un professionnel ne peut plus

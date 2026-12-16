@@ -21,6 +21,8 @@ GOOGLE = option("--google", reglages.get("google_mesure", ""))
 # Relais de tarification API Santé (VERALTI) de Santéo : appelé par le site seulement (il n'accepte que santeo.net)
 APICIL = option("--apicil", reglages.get("apicil", ""))
 # Espace admin : réglages lus dans le CRM (« reglages_crm ») et adresse de la page de réglages du CRM (« admin_crm »)
+ETUDE_API = option("--etude", reglages.get("etude", ""))   # relais de « Votre devis » (/etude/), sur capisante.fr ; vide = page « indisponible »
+assert ETUDE_API == "" or re.fullmatch(r"https://capisante\.fr/[a-z-]+\.php", ETUDE_API), "relais de l'étude : https://capisante.fr/<nom>.php"
 REGLAGES = option("--reglages", reglages.get("reglages_crm", "")); ADMIN = option("--admin", reglages.get("admin_crm", ""))
 CATALOGUE = json.load(open(S + "/catalogue.json", encoding="utf-8"))
 if GOOGLE and not re.fullmatch(r"G-[A-Z0-9]{4,20}", GOOGLE): sys.exit("identifiant de mesure Google invalide : " + GOOGLE)
@@ -438,6 +440,11 @@ else:
     os.makedirs(os.path.join(SITE, "simulateur-remboursement"), exist_ok=True)
     ecrire("simulateur-remboursement/index.html", page_guide("../", sim_url, sim_titre, sim_desc,
                                                             '<a href="../">Accueil</a> › <span>Simulateur de remboursement</span>', contenu, ld, "website"))
+    # « Votre devis » (Fabrice, 16/12/2026, par la pilote) : /etude/?e=<référence>, page statique qui lit l'étude par le relais
+    # de capisante.fr (la clé du CRM y reste). Jamais indexée, jamais dans le plan du site.
+    os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
+    ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
+           .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO))
     # Catalogue des produits, lu par l'espace admin du CRM ; /admin renvoie vers la page de réglages du CRM (connexion du CRM)
     ecrire("catalogue.json", json.dumps(dict(CATALOGUE, version=AUJ), ensure_ascii=False, indent=1))
     os.makedirs(os.path.join(SITE, "admin"), exist_ok=True)
