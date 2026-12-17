@@ -1,0 +1,33 @@
+{
+ "slug": "dossier-medical-partage-nouveautes",
+ "chapitre": "comprendre",
+ "lien": "Dossier médical partagé (DMP)",
+ "ordre": 63,
+ "publie": "2026-12-17",
+ "maj": "2026-12-17",
+ "titre_page": "Dossier médical partagé : ce qui change en décembre 2026",
+ "description": "DMP et Mon espace santé : depuis le 11 décembre 2026, accès du médecin du travail avec votre accord, contraception des mineurs, lettre de liaison.",
+ "h1": "Dossier médical partagé : ce qui change depuis le 11 décembre 2026",
+ "faq": [
+  {
+   "q": "Le médecin du travail peut-il lire mon dossier médical partagé ?",
+   "r": "Seulement avec votre accord explicite, donné dans Mon espace santé, après avoir été informé de l'objectif et de la durée de l'accès. Vous pouvez refuser sans conséquence sur votre suivi médical professionnel."
+  },
+  {
+   "q": "Qu'est-ce qui a changé pour les mineurs le 11 décembre 2026 ?",
+   "r": "Un patient mineur peut demander que ses prescriptions de contraception ne figurent pas dans son DMP. C'était déjà possible pour d'autres informations, comme celles liées à une IVG."
+  },
+  {
+   "q": "Vais-je encore recevoir un papier à la sortie de l'hôpital ?",
+   "r": "La lettre de liaison numérique est envoyée dans votre messagerie sécurisée et versée dans votre DMP. Vous recevez un exemplaire papier si elle n'existe pas en format numérique, si vous n'avez pas Mon espace santé ou si vous le demandez."
+  },
+  {
+   "q": "Puis-je cacher un document de mon dossier ?",
+   "r": "Oui. Dans Mon espace santé, vous pouvez masquer les documents de votre choix et bloquer l'accès d'un professionnel. Ces autorisations se modifient à tout moment."
+  },
+  {
+   "q": "Ma mutuelle a-t-elle accès à mon dossier médical partagé ?",
+   "r": "Service-Public ne la cite pas parmi ceux qui peuvent y accéder : vous-même, les professionnels de santé que vous autorisez, le médecin du travail avec votre accord, les services référencés que vous autorisez et, en urgence, les soignants et le Samu, sauf opposition de votre part."
+  }
+ ]
+}
