@@ -21,6 +21,15 @@ fenêtre de détails, la fenêtre de devis (votre choix, votre sélection), les 
 sélectionnées » et deux champs de la demande envoyée au CRM : `offre.cotisation_mensuelle_2027` et
 `offres_selectionnees[].cotisation_mensuelle_2027` (nombre, ou `null` sans grille 2027).
 
+Précision de la pilote, vers 19 h (Fabrice : « Si le tarif c'est 2027, tu fais 2027 directement » ; « Je ne peux pas
+montrer les offres 2026. 2027, c'est 2027 »). Page du devis (`maquette/etude/page.html`) : début en 2027 → une gamme sans
+grille 2027 (lignes `relais26` du moteur : MCCI, Révoluo) n'est plus montrée, ni dans les offres de l'étude, ni après un
+changement d'étoile, ni dans « Voir d'autres offres » ; les offres attendent la fin du calcul (« Calcul de vos tarifs 2027… ») ;
+plus aucune offre : « Votre conseiller vous propose vos offres 2027… ». APICIL et APRIL gardent le prix de l'étude (tarifé par
+le CRM, à confirmer qu'il est bien 2027). Calcul impossible (moteur injoignable) : l'étude telle que le CRM l'a faite.
+Essai (`test-etude.js`) : étude 2027 avec une Flexia → 2 offres sans la Flexia ; la même au 20/12/2026 → 3 offres.
+Comparateur du site : pas de date d'effet, question posée à la pilote.
+
 ### 17/12/2026 — « Votre devis » : la vue équipe devient interactive (chat de l'équipe) (PR #146)
 
 Pilote, 18 h 05, décision de Fabrice : « On s'en fout de cette vue équipe. Il faut une vue où je peux interagir, que ce soit

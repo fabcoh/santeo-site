@@ -277,11 +277,16 @@ var FIXES={APICIL:1,APRIL:1};
 // Gammes recalculées quand le client change une étoile : celles du comparateur du site (LPS Hospi et Talis laissées de côté,
 // APICIL et APRIL tarifées par leur API, donc gardées au prix de l'étude)
 var POOL=["MCCINOVA","FLEXIA","SOLENCIA","CAPEVO","CAPNR","REV","RF50","RF100","MV"];
-var ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=false,calcule=false;
+var ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=false,calcule=false,calculFini=false;
+// Début en 2027 : seulement des tarifs 2027 (Fabrice, 17/12/2026 : « Si le tarif c'est 2027, tu fais 2027 directement » ;
+// « Je ne peux pas montrer les offres 2026. 2027, c'est 2027 ») : une gamme sans grille 2027 (lignes relais26 du moteur,
+// ex. MCCI, Révoluo) n'est pas montrée. APICIL et APRIL gardent le prix de l'étude, tarifé par le CRM à la date d'effet.
+var EN27=false;
 C.offres.forEach(function(o){if(o&&o.key&&!OFF[o.key]){ORD.push(o.key);OFF[o.key]=o;}});
 var RECO=(C.offres.filter(function(o){return o&&o.reco;})[0]||{}).key||null;
 BES.forEach(function(b){var v=+C.niveaux[b[0]];niv[b[0]]=v>=1&&v<=4?v:1;});
 var nivDepart=JSON.stringify(niv);
+EN27=anEff>=2027;
 var nb=ORD.length;
 
 // nom complet de la formule (garanties.json) d'abord : le CRM peut n'envoyer que « Accès » ou « GCI 300 »
@@ -303,14 +308,18 @@ function gar(k,fi,p){var r=ligne(k,fi);if(r&&r[p]!=null&&r[p]!=="")return r[p];
 function prix(k,fi){var r=ligne(k,fi);if(r&&r.total!=null)return r.total;var o=OFF[k];return o&&o.fi===fi&&o.prix!=null?o.prix:null;}
 function mention27(k,fi){var r=ligne(k,fi);if(!r)return "";if(r.prix2027!=null)return "Tarif 2027 : "+eur(r.prix2027)+" / mois";if(r.relais26)return "Tarif 2026 : la compagnie n'a pas encore publié son tarif 2027.";return "";}
 function m27court(k,fi){var r=ligne(k,fi);if(!r)return "";if(r.prix2027!=null)return "en 2027 : "+eur(r.prix2027);if(r.relais26)return "tarif 2026";return "";}
-function lignesOk(k){return (R[k]||[]).filter(function(r){return r.total!=null&&!r.incomplete;});}
+function lignesOk(k){return (R[k]||[]).filter(function(r){return r.total!=null&&!r.incomplete&&!(EN27&&r.relais26);});}
+// offre de l'étude montrable : en 2027, attendre le calcul ; une gamme calculée sans ligne 2027 est retirée
+// (calcul impossible : l'étude telle que le CRM l'a faite)
+function montrable(k){if(!EN27||FIXES[k])return true;if(!calculFini)return false;if(!calcule)return true;return lignesOk(k).length>0;}
+function ordVisible(){return ORD.filter(montrable);}
 function atteint(k,fi){return BES.filter(function(b){return val(gar(k,fi,b[0]))>=SEUIL[niv[b[0]]-1];}).length;}
 function change(){return calcule&&JSON.stringify(niv)!==nivDepart;}
 // Offres affichées. Niveaux de départ : celles de l'étude. Une étoile changée : le classement est recalculé toutes compagnies
 // confondues (Fabrice, 16/12/2026 : « Moi, je crois qu'il faut recalculer ») : dans chaque gamme, la formule la moins chère qui
 // atteint tous les niveaux, puis les 3 moins chères ; à défaut, la formule la plus complète des gammes qui s'en approchent le plus.
 function offresAffichees(){
- if(!change())return ORD.map(function(k){return {k:k,fi:OFF[k].fi,manque:false};});
+ if(!change())return ordVisible().map(function(k){var fi=OFF[k].fi;if(EN27&&!FIXES[k]&&calcule&&!lignesOk(k).some(function(r){return r.fi===fi;}))fi=null;return {k:k,fi:fi,manque:false};}).filter(function(f){return f.fi!=null;});
  var ok=[],proches=[];
  Object.keys(R).forEach(function(k){if(FIXES[k])return;var L=lignesOk(k);if(!L.length)return;var best=null;
   L.forEach(function(r){if(atteint(k,r.fi)===BES.length&&(best==null||r.total<prix(k,best)))best=r.fi;});
@@ -339,7 +348,8 @@ function rendre(){
  $("besNote").textContent=calcule||G?"":"Calcul des prix…";
  var F=offresAffichees(),S=selActuelle(),ch=change(),reco=recoDe(F),n=F.length,fam=C.foyer.conjoint||C.foyer.enfants.length;
  $("sousOff").textContent=ch?(n>1?"Les "+n+" offres les moins chères pour vos niveaux.":"L'offre la moins chère pour vos niveaux."):
-  (n>1?(n===2?"Deux":"Trois")+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):"L'offre choisie pour vos besoins.");
+  (n>1?(n===2?"Deux":"Trois")+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):n?"L'offre choisie pour vos besoins.":
+   EN27&&!calculFini?"Calcul de vos tarifs 2027…":"Votre conseiller vous propose vos offres 2027 : écrivez-lui ci-dessous ou changez une étoile.");
  $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi);
   return '<article class="offre'+(k===reco?" reco":"")+'">'+(k===reco?'<span class="badge">Recommandée pour vous</span>':'')+
   '<div class="ent">'+(lg?'<img src="'+esc(lg)+'" alt="" onerror="this.remove()">':'')+'<div><div class="cie">'+esc(nomCie(k))+'</div><h3>'+esc(nomF(k,fi))+'</h3></div></div>'+
@@ -403,7 +413,7 @@ function choisir(k,fi,btn){
 
 /* ---------- Tarifs : moteur du comparateur chargé en ligne (jamais une copie) ---------- */
 function calculer(){
- var sc=document.createElement("script");sc.src=C.base+"src/moteur.js";sc.onerror=function(){rendre();};
+ var sc=document.createElement("script");sc.src=C.base+"src/moteur.js";sc.onerror=function(){calculFini=true;rendre();};
  sc.onload=function(){
   Promise.all([fetch(C.base+"src/tarifs_all.json").then(function(r){return r.json();}),fetch(C.base+"src/garanties.json").then(function(r){return r.json();})]).then(function(x){
    var D=x[0];G=x[1];var keys=POOL.concat(ORD).filter(function(k,i,a){return a.indexOf(k)===i&&!FIXES[k]&&G.gammes[k];}),sel={};keys.forEach(function(k){sel[k]=true;});
@@ -411,8 +421,8 @@ function calculer(){
     var res=Moteur.calculer({D:D,F:G.gammes,sel:sel,age:age,cnjAge:f.conjoint?anEff-f.conjoint:null,hasCnj:!!f.conjoint,kids:f.enfants.map(function(a){return anEff-a;}),
       reg:C.regime,dept:dept,zone:dept?Moteur.zones(D)[dept]:null,annees:[anEff>=2027?2027:2026],prix2027:anEff<2027,apicil:{etat:"erreur"},april:{etat:"erreur"}});
     keys.forEach(function(k){R[k]=res.rows.filter(function(r){return r.key===k;});});}catch(err){R={};}
-   calcule=!!C.foyer.principal&&!!window.Moteur;rendre();
-  }).catch(function(){rendre();});};
+   calcule=!!C.foyer.principal&&!!window.Moteur;calculFini=true;rendre();
+  }).catch(function(){calculFini=true;rendre();});};
  document.head.appendChild(sc);
 }
 rendre();calculer();
