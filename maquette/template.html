@@ -1748,7 +1748,7 @@ function majVolet(visible){
   document.documentElement.style.setProperty("--cmp-h",montre&&matchMedia("(max-width:599px)").matches?(v.offsetHeight+8)+"px":"0px");
   if(!montre)return;
   $("cmp-n").textContent=o.length+" sur "+CMP_MAX;
-  $("cmp-liste").innerHTML=o.map(e=>'<li><span class="cmp-l"><span><b>'+htmlTxt(AVEC_LOGOS?(compagnieDe(e.x)||{co:e.x.gamme}).co:"Option "+(e.i+1))+'</b> · '+eur(e.x.total)+'</span><button type="button" class="cmp-devis" data-devis="'+e.i+'" aria-label="Recevoir mon devis par mail : option '+(e.i+1)+'">✉ <span class="cmp-dl">Recevoir mon devis par mail</span><span class="cmp-dc">Devis par mail</span></button></span><button type="button" class="cmp-retirer" data-retirer="'+e.i+'" aria-label="Retirer l\'option '+(e.i+1)+' de la comparaison">×</button></li>').join("");
+  $("cmp-liste").innerHTML=o.map(e=>'<li><span class="cmp-l"><span><b>'+htmlTxt(AVEC_LOGOS?(compagnieDe(e.x)||{co:e.x.gamme}).co:"Option "+(e.i+1))+'</b> · '+eur(e.x.total)+htmlTxt(a27(e.x))+'</span><button type="button" class="cmp-devis" data-devis="'+e.i+'" aria-label="Recevoir mon devis par mail : option '+(e.i+1)+'">✉ <span class="cmp-dl">Recevoir mon devis par mail</span><span class="cmp-dc">Devis par mail</span></button></span><button type="button" class="cmp-retirer" data-retirer="'+e.i+'" aria-label="Retirer l\'option '+(e.i+1)+' de la comparaison">×</button></li>').join("");
   $("cmp-liste").querySelectorAll("[data-retirer]").forEach(b=>b.onclick=()=>basculerComparaison(+b.dataset.retirer));
   $("cmp-liste").querySelectorAll("[data-devis]").forEach(b=>b.onclick=()=>choose(+b.dataset.devis));
   const go=$("cmp-go"); go.disabled=o.length<2; go.textContent=o.length<2?"Choisissez une 2e offre":"Comparer les garanties";
@@ -1757,7 +1757,7 @@ function majVolet(visible){
 function ouvrirComparaison(){
   const o=offresComparees(), d=$("det-pop"); if(o.length<2)return;
   const L=o.map(e=>lignesDetail(e.x));
-  const tete='<thead><tr><th scope="col">Garantie</th>'+o.map(e=>'<th scope="col" class="cmp-col">'+(AVEC_LOGOS&&logoDe((compagnieDe(e.x)||{co:e.x.gamme}).co)?'<span class="o-logo cmp-logo"><img src="'+logoDe((compagnieDe(e.x)||{co:e.x.gamme}).co)+'" alt="'+htmlTxt((compagnieDe(e.x)||{co:e.x.gamme}).co)+'"></span><b class="cmp-form">'+htmlTxt(libFormule(e.x))+'</b>':'<b>'+htmlTxt(nomOffre(e.i,e.x))+'</b>')+'<span>'+eur(e.x.total)+' /mois</span><button type="button" class="btn" data-cmp-choisir="'+e.i+'">Recevoir mon devis par mail</button></th>').join("")+'</tr></thead>';
+  const tete='<thead><tr><th scope="col">Garantie</th>'+o.map(e=>'<th scope="col" class="cmp-col">'+(AVEC_LOGOS&&logoDe((compagnieDe(e.x)||{co:e.x.gamme}).co)?'<span class="o-logo cmp-logo"><img src="'+logoDe((compagnieDe(e.x)||{co:e.x.gamme}).co)+'" alt="'+htmlTxt((compagnieDe(e.x)||{co:e.x.gamme}).co)+'"></span><b class="cmp-form">'+htmlTxt(libFormule(e.x))+'</b>':'<b>'+htmlTxt(nomOffre(e.i,e.x))+'</b>')+'<span>'+eur(e.x.total)+' /mois'+(isFinite(e.x.prix2027)?'<small class="o-2027" style="display:block">('+eur(e.x.prix2027)+' en 2027)</small>':'')+'</span><button type="button" class="btn" data-cmp-choisir="'+e.i+'">Recevoir mon devis par mail</button></th>').join("")+'</tr></thead>';
   const corps=L[0].map((g,gi)=>'<tbody><tr class="g-poste"><th scope="row">'+g[0]+'</th>'+L.map(l=>'<td>'+l[gi][1]+'</td>').join("")+'</tr>'+
     g[2].map((s,si)=>'<tr class="g-sous"><td>'+s[0]+'</td>'+L.map(l=>'<td>'+l[gi][2][si][1]+'</td>').join("")+'</tr>').join("")+'</tbody>').join("");
   d.classList.add("cmp-pop");
@@ -1777,7 +1777,7 @@ $("form-panel").addEventListener("click",e=>{const f=$("form-panel");if(e.target
 function ouvrirDetail(i){
   const x=LAST[i], d=$("det-pop"); if(!x)return; d.classList.remove("cmp-pop");
   const lg=AVEC_LOGOS?logoDe((compagnieDe(x)||{co:x.gamme}).co):"";
-  d.innerHTML='<div class="dp-tete"><div>'+(lg?'<span class="o-logo dp-logo"><img src="'+lg+'" alt=""></span>':'')+'<h3 id="det-titre">'+htmlTxt(nomOffre(i,x))+' <span class="dp-prix">'+eur(x.total)+' <small>/mois</small></span></h3>'+
+  d.innerHTML='<div class="dp-tete"><div>'+(lg?'<span class="o-logo dp-logo"><img src="'+lg+'" alt=""></span>':'')+'<h3 id="det-titre">'+htmlTxt(nomOffre(i,x))+' <span class="dp-prix">'+eur(x.total)+' <small>/mois'+htmlTxt(a27(x))+'</small></span></h3>'+
     '<div class="o-real" title="Visible seulement dans la maquette et dans la vue de contrôle">'+REEL+x.gamme+' · '+x.formule+'</div></div>'+
     '<button type="button" class="np-x dp-x" aria-label="Fermer">×</button></div>'+
     '<div class="dp-corps">'+detailHtml(x)+'</div>'+
@@ -1877,12 +1877,17 @@ function besoinsPrecis(){
   return L; }
 // Plusieurs offres cochées pour la comparaison : la fenêtre de devis rappelle toute la sélection (Fabrice, 30/11/2026 :
 // « si il a cocher plusieurs offres, recevoir mon devis par mail, tu rappels sa selection ») ; elle part aussi avec la demande
+/* Tarif 2027 partout où un prix est montré ou envoyé (Fabrice, 17/12/2026, par la pilote : « À tous ceux qui font des tarifs
+   aujourd'hui, il faut qu'ils mettent 2027 ») : pas de date d'effet sur le site, donc les deux, « X € (Y € en 2027) », pour les
+   gammes qui ont une grille 2027 */
+const a27=x=>x&&isFinite(x.prix2027)?" ("+eur(x.prix2027)+" en 2027)":"";
+const p27=x=>x&&isFinite(x.prix2027)?Math.round(x.prix2027*100)/100:null;
 function selectionDevis(i){const o=offresComparees();return o.length>1&&o.some(e=>e.i===i)?o:[]}
 function afficherChoix(i){
   const x=LAST[i], bp=besoinsPrecis(), sel=selectionDevis(i);
-  if(sel.length){$("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre sélection</span></div><ul class="ch-sel">'+sel.map(e=>'<li class="'+(e.i===i?'ch-cette':'')+'"><span>'+htmlTxt(nomOffre(e.i,e.x))+'</span><span>'+eur(e.x.total)+' /mois</span></li>').join("")+'</ul>'+
+  if(sel.length){$("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre sélection</span></div><ul class="ch-sel">'+sel.map(e=>'<li class="'+(e.i===i?'ch-cette':'')+'"><span>'+htmlTxt(nomOffre(e.i,e.x))+'</span><span>'+eur(e.x.total)+' /mois'+htmlTxt(a27(e.x))+'</span></li>').join("")+'</ul>'+
     (bp.length?'<div class="ch-plus">Vos besoins précis : '+bp.join(", ")+'</div>':"");return}
-  $("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre choix</span><strong>'+htmlTxt(nomOffre(i,x))+'</strong><span class="ch-prix">'+eur(x.total)+' <small>/mois</small></span></div>'+
+  $("chosen-box").innerHTML='<div class="ch-titre"><span class="ch-lib">Votre choix</span><strong>'+htmlTxt(nomOffre(i,x))+'</strong><span class="ch-prix">'+eur(x.total)+' <small>/mois'+htmlTxt(a27(x))+'</small></span></div>'+
     '<div class="ch-gar">'+postesAffiches().map(p=>'<span>'+p.nm+' <b>'+valeur(p,x)+'</b></span>').join("")+'</div>'+
     (bp.length?'<div class="ch-plus">Vos besoins précis : '+bp.join(", ")+'</div>':"");
 }
@@ -1950,15 +1955,15 @@ function laDemande(){
   return {civilite:$("civ").value,prenom:$("prenom").value.trim(),nom:$("nom").value.trim(),telephone:$("tel").value.trim(),email:$("mail").value.trim(),
     date_naissance:$("age").value.trim(),code_postal:$("cp").value.trim().toUpperCase(),regime:$("reg").options[$("reg").selectedIndex].text,
     conjoint:S.cnj!==null?{date_naissance:S.cnj.trim()}:null,enfants:S.kids,
-    offre:x?{numero:S.chosen+1,cotisation_mensuelle:Math.round(x.total*100)/100,gamme:x.gamme,formule:x.formule}:null,
-    niveaux:Object.assign({},S.need),besoins:[...besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")),...(()=>{const sel=S.chosen!=null?selectionDevis(S.chosen):[];return sel.length?["Offres sélectionnées : "+sel.map(e=>nomOffre(e.i,e.x)+" à "+eur(e.x.total)+" par mois").join(", ")]:[]})()].join(" ; "),
-    offres_selectionnees:(S.chosen!=null?selectionDevis(S.chosen):[]).map(e=>({nom:nomOffre(e.i,e.x),cotisation_mensuelle:Math.round(e.x.total*100)/100,gamme:e.x.gamme,formule:e.x.formule})),
+    offre:x?{numero:S.chosen+1,cotisation_mensuelle:Math.round(x.total*100)/100,cotisation_mensuelle_2027:p27(x),gamme:x.gamme,formule:x.formule}:null,
+    niveaux:Object.assign({},S.need),besoins:[...besoinsPrecis().map(t=>t.replace(/&lt;/g,"<")),...(()=>{const sel=S.chosen!=null?selectionDevis(S.chosen):[];return sel.length?["Offres sélectionnées : "+sel.map(e=>nomOffre(e.i,e.x)+" à "+eur(e.x.total)+" par mois"+a27(e.x)).join(", ")]:[]})()].join(" ; "),
+    offres_selectionnees:(S.chosen!=null?selectionDevis(S.chosen):[]).map(e=>({nom:nomOffre(e.i,e.x),cotisation_mensuelle:Math.round(e.x.total*100)/100,cotisation_mensuelle_2027:p27(e.x),gamme:e.x.gamme,formule:e.x.formule})),
     accord_recontact:$("c-accord").checked,texte_accord:$("c-accord").checked?texteAccord():"",date_accord:new Date().toISOString(),
     provenance:provenance(),version_page:VERSION_PAGE,c:CODE_WA,etape:"offre",page:location.href.split("#")[0],site_web:$("site_web").value,test:/[?&]test=1(&|$)/.test(location.search)};
 }
 function messageWhatsApp(d){
   const L=["Bonjour, je demande un devis depuis le site Santéo."];
-  if(d.offre)L.push("Option "+d.offre.numero+" à "+eur(d.offre.cotisation_mensuelle)+" par mois.");
+  if(d.offre)L.push("Option "+d.offre.numero+" à "+eur(d.offre.cotisation_mensuelle)+" par mois"+(d.offre.cotisation_mensuelle_2027!=null?" ("+eur(d.offre.cotisation_mensuelle_2027)+" en 2027)":"")+".");
   L.push("Né(e) le "+d.date_naissance+", code postal "+d.code_postal+", "+d.regime+".");
   if(d.conjoint)L.push("Conjoint né(e) le "+d.conjoint.date_naissance+".");
   if(d.enfants)L.push(d.enfants+" enfant"+(d.enfants>1?"s":"")+".");
@@ -2026,13 +2031,13 @@ $("adm-reset").onclick=()=>{CFG=CFG_DEPART();garder();renderAdmin();appliquerLog
 const WA_NUMERO="33153198646";   // ligne 86 46 : 01 53 19 86 46 (Fabrice, 09/11/2026 : « 0153198646 »), au format international sans « + »
 function waLien(texte){return WA_NUMERO?("https://wa.me/"+WA_NUMERO+"?text="+encodeURIComponent(texte)):null}
 // Icône de chaque offre : WhatsApp avec l'option et son prix déjà écrits
-function iaLien(i,x){return waLien("Bonjour, je viens du comparateur du site Santéo. J'ai une question sur l'option "+(i+1)+" à "+eur(x.total)+" par mois.")}
+function iaLien(i,x){return waLien("Bonjour, je viens du comparateur du site Santéo. J'ai une question sur l'option "+(i+1)+" à "+eur(x.total)+" par mois"+a27(x)+".")}
 const WA_PICTO='<svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="15" fill="#25d366" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M11.6 9.6c.3 0 .6 0 .8.5l1.2 2.8c.1.3.1.6-.1.8l-.8 1c-.2.2-.2.5 0 .8.9 1.5 2.2 2.7 3.8 3.5.3.1.6.1.8-.1l1-1.2c.2-.3.5-.3.8-.2l2.7 1.3c.4.2.5.5.4.9-.2 1.4-1.5 2.4-2.9 2.4-4.6-.4-8.5-4.2-8.9-8.8 0-1.4.9-2.6 2.2-2.9z"/></svg>';
 const OISEAU_IA=(()=>{const m=document.querySelector(".mascotte");if(!m)return "";const c=m.cloneNode(true);c.className="m-ia";c.removeAttribute("aria-hidden");return c.outerHTML})();
 function majWhatsApp(){
   const x=(S.chosen!=null&&LAST[S.chosen])?LAST[S.chosen]:null;
   const base="Bonjour, je viens du comparateur du site Santéo.";
-  const liens=[["wa-top",base],["wa-form",base+(x?" Je suis intéressé(e) par l'option "+(S.chosen+1)+" à "+eur(x.total)+" par mois.":"")]];
+  const liens=[["wa-top",base],["wa-form",base+(x?" Je suis intéressé(e) par l'option "+(S.chosen+1)+" à "+eur(x.total)+" par mois"+a27(x)+".":"")]];
   liens.forEach(([id,txt])=>{const a=$(id),u=waLien(txt);
     if(u){a.href=u;a.removeAttribute("aria-disabled");a.title="Ouvrir WhatsApp vers Santéo";a.onclick=null}
     else{a.href="#";a.setAttribute("aria-disabled","true");a.title="Numéro de la ligne 86 46 à renseigner";a.onclick=e=>e.preventDefault()}});

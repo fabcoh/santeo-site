@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 17/12/2026 — Tarif 2027 partout sur le site (PR #147, fusion au signal de la pilote)
+
+Pilote, vers 19 h 10, décision de Fabrice : « À tous ceux qui font des tarifs aujourd'hui, il faut qu'ils mettent 2027. »
+Règle transmise : 2027 par défaut quand la date d'effet est en 2027, sinon les deux (« X € (Y € en 2027) »), pour les gammes
+qui ont une grille 2027. État avant : la page du devis (`/etude/`) le faisait déjà (date d'effet 2027 → tarif 2027 seul ;
+sinon mention « Tarif 2027 : … ») ; le comparateur montrait déjà « (Y € en 2027) » sous le prix des cartes. Le site n'a pas de
+date d'effet : les deux. Ajouté (`maquette/template.html`) : « (Y € en 2027) » dans la liste et le tableau de comparaison, la
+fenêtre de détails, la fenêtre de devis (votre choix, votre sélection), les messages WhatsApp préremplis, le texte « Offres
+sélectionnées » et deux champs de la demande envoyée au CRM : `offre.cotisation_mensuelle_2027` et
+`offres_selectionnees[].cotisation_mensuelle_2027` (nombre, ou `null` sans grille 2027).
+
 ### 17/12/2026 — « Votre devis » : la vue équipe devient interactive (chat de l'équipe) (PR #146)
 
 Pilote, 18 h 05, décision de Fabrice : « On s'en fout de cette vue équipe. Il faut une vue où je peux interagir, que ce soit
