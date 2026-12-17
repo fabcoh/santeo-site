@@ -10,6 +10,21 @@ est résumé par Claude.
 
 ---
 
+### 17/12/2026 — Fenêtre des logos : vignettes seules, cadrées sur le début des tableaux ; Alptis Santé Select
+
+Demande de Fabrice transmise par « CRM Santeo » : « tu peux retirer agrandir on laisse les minis vignettes et si ils
+veulents en savoir plus ils mettent leurs noms et prénom tu mettras le tableau altis santé select en vignette pour ne pas
+laisser vide tu afficheras tous les tableaux au niveau du debut du tableau des garanties ». Fait dans `maquette/template.html`,
+PC et téléphone : plus de bouton « Afficher en grand » ni de grand format ni de lien vers le PDF ; la vignette (22 rem)
+montre le coin haut-gauche du tableau, recadré d'avance par `maquette/outils/vignettes-tg.py` (images dans
+`images-site/tg/v/`, à relancer après tout ajout de page ; Alptis cadré à la main dans le script) ; Alptis, sans produit
+au comparateur, montre les pages 3 à 5 de la plaquette Santé Select (entrée `cie:Alptis` de `garanties-officielles.json` ;
+la page 1, avec les commissions, n'est jamais publiée, et la plaquette n'est pas liée). Sous la vignette : *Début du tableau
+officiel de l'assureur (2026). Pour en savoir plus, indiquez vos nom et prénom.* et un bouton *En savoir plus* qui ferme la
+fenêtre et mène au formulaire d'arrivée (prénom, ou d'abord date de naissance et code postal s'ils manquent) — ma lecture,
+à confirmer par Fabrice. Formulaire déjà envoyé : *Un conseiller vous présente le tableau complet sur demande.* Constat non
+corrigé (hors demande) : sur téléphone, la bulle du tchat couvre le logo en bas à droite quand il est au bas de l'écran.
+
 ### 17/12/2026 — « Votre devis » : vue équipe en lecture seule (lien « Voir son devis » de l'alerte) — EN ATTENTE
 
 Demande de la pilote (vers 14 h), pour Fabrice : l'alerte « un client vient d'ouvrir son devis » portera deux liens, le

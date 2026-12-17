@@ -410,5 +410,25 @@
 "page": 2,
 "titre": "Sérénité"
 }
+],
+"cie:Alptis": [
+{
+"img": "alptis-santeselect-p3.webp",
+"pdf": "",
+"page": 3,
+"titre": "Santé Select"
+},
+{
+"img": "alptis-santeselect-p4.webp",
+"pdf": "",
+"page": 4,
+"titre": "Santé Select"
+},
+{
+"img": "alptis-santeselect-p5.webp",
+"pdf": "",
+"page": 5,
+"titre": "Santé Select"
+}
 ]
 }

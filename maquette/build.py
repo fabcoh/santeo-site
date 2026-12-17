@@ -87,7 +87,10 @@ out = out.replace("__CATALOGUE__", js(CATALOGUE)).replace("__APRIL__", js(dict(A
 # Tableaux de garanties officiels (pages des PDF des assureurs, en images) pour la fenêtre des logos (Fabrice, 15/12/2026)
 TG = json.load(open(S + "/garanties-officielles.json", encoding="utf-8"))
 for _code, _vues in TG.items():
-    for _v in _vues: assert os.path.exists(S + "/images-site/tg/" + _v["img"]), "image absente : " + _v["img"]
+    for _v in _vues:
+        assert os.path.exists(S + "/images-site/tg/" + _v["img"]), "image absente : " + _v["img"]
+        # vignette recadrée sur le début du tableau (outils/vignettes-tg.py, Fabrice, 17/12/2026)
+        assert os.path.exists(S + "/images-site/tg/v/" + _v["img"]), "vignette absente : " + _v["img"]
 out = out.replace("__TG__", js({"base": "images/tg/" if SITE else "https://www.santeo.net/images/tg/", "produits": TG}))
 out = out.replace("__LOGOS__", "".join('<span class="logo-box" data-co="%s"><img src="%s" alt="%s"></span>' % (l["nom"], l["src"], l["nom"]) for l in logos))
 # Logo Santéo (sans fond blanc depuis le 13/11/2026) : fichier à part sur le site (mis en cache, page plus légère), intégré dans la maquette
