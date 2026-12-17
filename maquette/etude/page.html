@@ -111,6 +111,11 @@ aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--lin
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
+/* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
+body.vue-eq aside,body.vue-eq .vers{display:none!important}body.vue-eq main .wrap{grid-template-columns:minmax(0,1fr)}body.vue-eq{padding-bottom:0}
+body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
+.veq{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5c4300,#ffd98a);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid light-dark(#f0d98f,#5c4a1a)}
+body.vue-eq #fin .b,body.vue-eq #fin .finTel{display:none}
 .etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
 .rr{display:flex;gap:8px;padding:2px 14px 12px 50px;flex-wrap:wrap}.rr:empty{display:none}
 .rr button{min-height:40px;min-width:72px;border-radius:999px;border:1.5px solid var(--acc);background:var(--carte);color:var(--acc);font:700 15px Figtree,sans-serif;cursor:pointer;padding:0 16px}
@@ -142,11 +147,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <body>
 <header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
 
+<div class="veq" id="bandeauVeq" role="status" hidden>Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</div>
 <div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
 
 <div id="fin" class="pad" hidden><div class="carte-seule"><h1 id="finT"></h1><p id="finP"></p>
 <div class="b"><a class="btn wab" id="finWa" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn sec" href="../">Aller sur santeo.net</a></div>
-<p style="font-size:14px;color:var(--muted);margin-top:16px">Ou appelez le 01 53 19 86 36.</p></div></div>
+<p class="finTel" style="font-size:14px;color:var(--muted);margin-top:16px">Ou appelez le 01 53 19 86 36.</p></div></div>
 
 <div id="page" hidden>
 <section class="hero pad"><div class="wrap">
@@ -191,21 +197,30 @@ var $=function(i){return document.getElementById(i);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function eur(n){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
 function waLien(base,t){return base+"?text="+encodeURIComponent(t);}
-var e=(new URLSearchParams(location.search).get("e")||"").trim();
+var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),T=PRM.get("t");
+/* Vue équipe (pilote, 17/12/2026, demande de Fabrice) : le lien « Voir son devis » de l'alerte porte ?t=eq_… ;
+   jeton à usage unique : lu une seule fois, puis retiré de l'adresse (un rechargement affiche « Lien expiré ») */
+var VEQ=T!==null;
+if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
 function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
  $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
  $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
-if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+if(VEQ){if(T==="lu"&&!e){finir("Lien déjà utilisé","Rouvrez-le depuis l'alerte du CRM.");return;}
+ if(e||!/^eq_[A-Za-z0-9_-]{43}$/.test(T)){finir("Lien expiré","Recliquez sur le lien de l'alerte.");return;}}
+else if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
 if(!API){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
 
-fetch(API+"?e="+encodeURIComponent(e)+"&format=json",{cache:"no-store",credentials:"omit"})
+fetch(API+(VEQ?"?t="+encodeURIComponent(T):"?e="+encodeURIComponent(e))+"&format=json",{cache:"no-store",credentials:"omit"})
  .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});})
  .then(function(x){
+  if(VEQ&&(x.s===404||x.s===410||(x.j&&x.j.erreur==="expiree"))){finir("Lien expiré","Recliquez sur le lien de l'alerte.");return;}
   if(x.s===404||(x.j&&x.j.erreur==="expiree")){finir("Votre étude n'est plus disponible","Ce lien a expiré. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+  if(VEQ&&x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Aucune offre n'est encore ajoutée à ce devis dans le CRM.");return;}
+  if(VEQ&&x.s!==200){finir("Devis indisponible pour l'instant","Rouvrez le lien depuis l'alerte du CRM dans une minute.");return;}
   if(x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Votre conseiller n'a pas encore ajouté d'offre à votre devis. Écrivez-lui, il vous répond.");return;}
   var C=x.j;
-  if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||C.e!==e){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
+  if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||(VEQ?C.equipe!==true:C.e!==e)){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
   demarrer(C);})
  .catch(function(){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
 
@@ -220,7 +235,8 @@ var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https
 if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
-document.title=(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
+if(VEQ){C.ct="";$("bandeauVeq").hidden=false;}
+document.title=(VEQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
 $("titre").textContent=C.prenom?C.prenom+", voici votre devis":"Voici votre devis";
 
 /* ---------- Foyer : texte simple, sans bulles (Fabrice, 16/12/2026 : « Vous êtes né le 70…, votre code postal… vous êtes salarié.
@@ -326,7 +342,7 @@ function rendre(){
    return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>';
    return t+(nko?'<div class="manque" style="color:var(--ko)">En rouge : en dessous du niveau que vous avez choisi.</div>':'');})()+
   '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> Comparer</label>'+
-  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'">Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
+  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
  var autres=autresOffres(F);
  $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Masquer les autres offres":"Voir d'autres offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
  var x=$("ext");x.hidden=!plus||!autres.length;
@@ -366,6 +382,7 @@ document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("fenDo
 
 /* ---------- « Choisir » : le relais lit l'identité côté serveur et ouvre la page d'adhésion existante (interet.php) ---------- */
 function choisir(k,fi,btn){
+ if(VEQ)return;
  var p=prix(k,fi);if(p==null){$("choix").innerHTML='<div class="choix">Votre conseiller vous confirme le tarif de cette offre : écrivez-lui dans la discussion.</div>';return;}
  var autres=offresAffichees().filter(function(f){return f.k!==k;}).map(function(f){var q=prix(f.k,f.fi);return q!=null?{key:f.k,fi:f.fi,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
  var lg=ligne(k,fi);
@@ -485,7 +502,7 @@ if(C.ct){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
-try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
+if(!VEQ)try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({etape:"vu",e:e}),keepalive:true});}catch(x){}
 }
 })();
