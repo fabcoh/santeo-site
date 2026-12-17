@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 17/12/2026 — « Votre devis » : le chat prend l'allure des chats des sites (EN ATTENTE de l'accord de Fabrice)
+
+Complément de la pilote (12 h 40), Fabrice mot pour mot : « Mais tu peux le rendre un peu plus chat parce que là, je
+sais pas c'est quoi ces formats. Ces formats, ils sont bizarres. » Fait dans `maquette/etude/page.html`, PC et
+téléphone : fond uni et clair (plus de pointillés), messages calés en bas près du champ, bulles du conseiller à
+gauche avec sa petite photo (ou son initiale) sur la dernière bulle d'une suite, bulles du visiteur à droite en
+bleu, nom et heure en petit sous chaque bulle, « Oui / Non » juste sous la dernière bulle, champ en barre de saisie,
+« Continuer sur WhatsApp » discret. Textes, accueil, nuit et fonctionnement inchangés. Captures PC et téléphone
+envoyées à Fabrice ; publication seulement après son accord (demande de la pilote).
+
 ### 17/12/2026 — « Votre devis » sur PC : la zone d'écriture du chat visible dès l'arrivée
 
 Demande de la conversation pilote (12 h 40), validée par Fabrice (« Ouais, oui, c'est pas mal ») : sur PC, la
