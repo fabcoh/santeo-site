@@ -10,7 +10,7 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
-(async()=>{const b=await chromium.launch();const err=[];let vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(30);let eqPost=[],eqGet=0;
+(async()=>{const b=await chromium.launch();const err=[];let vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
@@ -28,6 +28,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(q.method()==='GET'&&new URL(q.url()).searchParams.get('ct')===CE)eqGet++;
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
+   if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
   await c.route('https://capisante.fr/interet.php**',r=>r.fulfill({status:200,contentType:'text/html',body:'<p>adhesion</p>'}));
   return c;}
@@ -146,14 +147,14 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('.offre');await p.clock.runFor(5000);
   if(nom==='tel'){if(!await p.locator('#bVers').isVisible())err.push('équipe chat tel : pas de bouton');else{await p.click('#bVers');await p.clock.runFor(500);}}
   const z=await p.evaluate(()=>({url:location.search,bandeau:document.getElementById('bandeauVeq').textContent,chat:getComputedStyle(document.querySelector('aside')).display,
-   bulles:document.querySelectorAll('#pvMsgs .m').length,client:[...document.querySelectorAll('#pvMsgs .ln:not(.moi) .m')].map(x=>x.textContent),sugg:document.querySelectorAll('#pvSugg button').length,
+   bulles:document.querySelectorAll('#pvMsgs .m').length,client:[...document.querySelectorAll('#pvMsgs .ln:not(.moi) .m')].map(x=>x.textContent),wap:[...document.querySelectorAll('#pvMsgs .ln.moi time')].some(t=>/WhatsApp/.test(t.textContent))&&document.querySelector('#pvMsgs .ln.moi .m').textContent==='Bonjour, voici votre devis',sugg:document.querySelectorAll('#pvSugg button').length,
    ecrit:document.querySelectorAll('#pvMsgs .ecrit').length,saisie:!document.getElementById('pvMsg').disabled,wa:document.getElementById('pvWa').getClientRects().length,large:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
   await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);
   const moi=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].map(x=>x.textContent));
   if(nom!=='tel'){await p.click('.btn.choisir',{force:true});await p.clock.runFor(2000);}
   const ap={vu:vu-v0,choix,get:eqGet,post:eqPost};console.log('vue equipe chat',nom,JSON.stringify(z),JSON.stringify(moi),JSON.stringify(ap));
-  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==1||z.client[0]!=='Une question sur le dentaire'||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large)err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
+  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==2||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large)err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
   if(!moi.includes('Bonjour, je regarde votre question'))err.push('vue équipe chat '+nom+' message pas à droite '+JSON.stringify(moi));
   if(ap.vu||ap.choix||!ap.get||ap.post.length!==1||ap.post[0].texte!=='Bonjour, je regarde votre question'||ap.post.some(j=>j.etat))err.push('vue équipe chat '+nom+' envois '+JSON.stringify(ap));
   await c.close();}

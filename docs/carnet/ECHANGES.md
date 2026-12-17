@@ -10,7 +10,7 @@ est résumé par Claude.
 
 ---
 
-### 17/12/2026 — « Votre devis » : la vue équipe devient interactive (chat de l'équipe) — PR PRÊTE, EN ATTENTE DU SIGNAL DE LA PILOTE
+### 17/12/2026 — « Votre devis » : la vue équipe devient interactive (chat de l'équipe) (PR #146)
 
 Pilote, 18 h 05, décision de Fabrice : « On s'en fout de cette vue équipe. Il faut une vue où je peux interagir, que ce soit
 moi ou Antony… voir la totalité. » Format de Développement : `etude.php?t=eq_…` renverra `equipe: true` et `ct: "ce_…"`
@@ -19,7 +19,7 @@ le chat revient comme pour le client (colonne PC, bouton téléphone), tout le f
 (son initiale), écriture par chat.php avec ce jeton (le message part comme Antony) ; aucun accueil automatique, aucune
 réponse proposée, aucune présence, aucun « vu » ni « choisir », « Choisir » grisé, pas de lien WhatsApp ; ouvert même la
 nuit ; bandeau *Vue équipe : vous écrivez au client comme Antony. Choisir une offre reste réservé au client.* Sans `ce_…` :
-la lecture seule d'avant. Ne pas fusionner avant le signal de la pilote (CRM et etude.php prêts).
+la lecture seule d'avant. Format confirmé par Développement (CRM, PR 1035) : `ce_` + 43 caractères ; `sens` « client » / « nous » ; champ `fil` = tout l'historique (page et WhatsApp) avec le canal : affiché à la place des messages dans la vue équipe, « · WhatsApp » sous les messages venus de WhatsApp. Signal de la pilote reçu (18 h 27) : fusion.
 
 ### 17/12/2026 — Fenêtre des logos : vignettes seules, cadrées sur le début des tableaux ; Alptis Santé Select
 

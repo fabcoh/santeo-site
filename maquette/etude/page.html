@@ -239,7 +239,7 @@ if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
 // vue équipe : chat seulement avec un jeton d'équipe ce_… (8 h, cette conversation) ; sinon lecture seule, sans chat
-var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{16,120}$/.test(C.ct);
+var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{43}$/.test(C.ct);
 if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeq").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". Choisir une offre reste réservé au client.";}$("bandeauVeq").hidden=false;}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
 var nuitChat=function(){return !CEQ&&nuit();};
@@ -437,7 +437,7 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
 // vue équipe : l'équipe à droite (en couleur), le client à gauche avec son initiale
 function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
  var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
- return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ&&/whatsapp/i.test(m.canal||"")?" · WhatsApp":"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
@@ -466,6 +466,9 @@ function lire(){
   if(!x.j||!x.j.ok||!Array.isArray(x.j.messages)){etat.textContent="Connexion difficile, nouvel essai dans un instant…";return;}
   if(etat.textContent.indexOf("écrit…")<0)etat.textContent="";
   var liste=x.j.messages;
+  // vue équipe : « fil » = tout l'historique (page et WhatsApp) avec le canal de chaque message, du plus récent au plus ancien
+  if(CEQ&&Array.isArray(x.j.fil)&&x.j.fil.length){liste=x.j.fil.filter(function(m){return m&&typeof m.texte==="string";});
+   if(liste.every(function(m){return /^\d{4}-\d{2}-\d{2}T/.test(m.heure||"");}))liste=liste.slice().sort(function(a,b){return Date.parse(b.heure)-Date.parse(a.heure);});}
   enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
   dernierListe=liste;afficher(liste);accueilMaj(x.j);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
