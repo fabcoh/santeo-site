@@ -10,7 +10,18 @@ est résumé par Claude.
 
 ---
 
-### 17/12/2026 — « Votre devis » : le chat prend l'allure des chats des sites (EN ATTENTE de l'accord de Fabrice)
+### 17/12/2026 — « Votre devis » : vue équipe en lecture seule (lien « Voir son devis » de l'alerte) — EN ATTENTE
+
+Demande de la pilote (vers 14 h), pour Fabrice : l'alerte « un client vient d'ouvrir son devis » portera deux liens, le
+CRM et « Voir son devis ». Page `maquette/etude/page.html` : `?t=eq_…` (46 caractères) lu une seule fois par
+`etude.php?t=…&format=json`, puis l'adresse devient `?t=lu` (un rechargement affiche « Lien expiré ») ; réponse
+`"equipe": true` exigée ; aucun « vu », aucun « choisir », aucun chat (ni colonne ni bouton), « Choisir » grisé,
+bandeau discret « Vue équipe : la page du client, en lecture seule… » (idée de Développement, non validée par Fabrice) ;
+404 ou jeton invalide : « Lien expiré » / « Recliquez sur le lien de l'alerte. ». PC et téléphone, tests dans
+`test-etude.js`. Pas de fusion avant qu'etude.php (conversation « comparateur claude ») soit déposé et essayé.
+Attention : la PR #139 (mode équipe `?q=` avec chat, brouillon) touche le même fichier ; à réaccorder si elle reprend.
+
+### 17/12/2026 — « Votre devis » : le chat prend l'allure des chats des sites (EN LIGNE, PR #143, accord de Fabrice transmis par la pilote)
 
 Complément de la pilote (12 h 40), Fabrice mot pour mot : « Mais tu peux le rendre un peu plus chat parce que là, je
 sais pas c'est quoi ces formats. Ces formats, ils sont bizarres. » Fait dans `maquette/etude/page.html`, PC et
