@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 17/12/2026 — Article du jour : dossier médical partagé, ce qui change depuis le 11 décembre 2026
+Statut : intégré (`dossier-medical-partage-nouveautes`, chapitre « comprendre », ordre 63).
+Source : actualité Service-Public du 16/12/2026 (A19183) et fiche F36151 (vérifiée le 11/12/2026), lues directement le 17/12/2026.
+Chiffres et faits vérifiés : décret n° 2026-1145 du 8/12/2026 (JO du 10/12), en vigueur le 11/12/2026 ; ouverture automatique de
+Mon espace santé 6 semaines après l'information ; 34 22 du lundi au vendredi de 8 h 30 à 17 h. Retiré à la relecture : une phrase
+non sourcée sur la façon dont la mutuelle rembourse sans le DMP, et « par exemple pour votre médecin traitant ».
+
 ### 16/12/2026 — Tableaux de garanties au survol des logos : vignette, puis grand format
 Statut : CODÉ (branche `claude/garanties-vignette`), à fusionner par Fabrice.
 Demande de Fabrice (16/12/2026, fin d'après-midi) : « a l'affichage au passage de la souris tu dois mettre un petit popup type vignette avec la
