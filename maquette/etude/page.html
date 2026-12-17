@@ -112,8 +112,11 @@ aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--lin
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 /* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
-body.vue-eq aside,body.vue-eq .vers{display:none!important}body.vue-eq main .wrap{grid-template-columns:minmax(0,1fr)}body.vue-eq{padding-bottom:0}
+body.vue-eq:not(.eq-chat) aside,body.vue-eq:not(.eq-chat) .vers{display:none!important}body.vue-eq:not(.eq-chat) main .wrap{grid-template-columns:minmax(0,1fr)}body.vue-eq:not(.eq-chat){padding-bottom:0}
 body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
+/* vue équipe avec chat (pilote, 17/12/2026, Fabrice : « Il faut une vue où je peux interagir, que ce soit moi ou Antony… voir la
+   totalité ») : classe eq-chat, le chat revient comme pour le client (colonne PC, bouton téléphone), même la nuit ; l'équipe
+   à droite, le client à gauche */
 .veq{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5c4300,#ffd98a);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid light-dark(#f0d98f,#5c4a1a)}
 body.vue-eq #fin .b,body.vue-eq #fin .finTel{display:none}
 .etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
@@ -235,7 +238,11 @@ var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https
 if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
-if(VEQ){C.ct="";$("bandeauVeq").hidden=false;}
+// vue équipe : chat seulement avec un jeton d'équipe ce_… (8 h, cette conversation) ; sinon lecture seule, sans chat
+var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{16,120}$/.test(C.ct);
+if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeq").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". Choisir une offre reste réservé au client.";}$("bandeauVeq").hidden=false;}
+// pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
+var nuitChat=function(){return !CEQ&&nuit();};
 document.title=(VEQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
 $("titre").textContent=C.prenom?C.prenom+", voici votre devis":"Voici votre devis";
 
@@ -414,7 +421,9 @@ rendre();calculer();
 var box=$("pvMsgs"),defil=$("pvDefil"),AVH="",etat=$("pvEtat"),saisie=$("pvMsg"),env=$("pvEnv"),enAttente=[],arret=false,dernierListe=[],rrFait=false,accueilVu=false;
 $("pvQui").textContent=C.conseiller;$("pvIni").textContent=C.conseiller.charAt(0).toUpperCase();AVH=esc(C.conseiller.charAt(0).toUpperCase());
 if(/^https:\/\/(capisante\.fr|fabcoh\.github\.io)\/[^"'<>\s]+\.(jpe?g|png|webp)$/i.test(C.photo||"")&&!/logo_/i.test(C.photo)){var ph=new Image();ph.alt="";ph.onload=function(){$("pvIni").replaceWith(ph);AVH='<img src="'+esc(C.photo)+'" alt="">';afficher(dernierListe);};ph.src=C.photo;}
-$("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=false;
+$("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=CEQ;
+if(CEQ){$("pvMsg").placeholder="Écrire au client comme "+C.conseiller+"…";$("pvMsg").setAttribute("aria-label","Votre message au client");
+ document.querySelector("aside").setAttribute("aria-label","Discussion avec le client");document.querySelectorAll(".nomc").forEach(function(x){x.textContent="le client";});}
 // accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
 function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
  return a.length?a:[defautAccueil()];}
@@ -425,13 +434,15 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
  return j(d)===j(new Date())?hm:j(d)+" "+hm;}
 /* allure des chats des sites (pilote, 17/12/2026, Fabrice : « un peu plus chat ») : conseiller à gauche avec sa photo
    (sur la dernière bulle d'une suite), visiteur à droite en couleur, l'heure en petit sous chaque bulle */
-function bulle(m,suite,av){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vous");
- return '<div class="ln'+(nous?"":" moi")+(suite?" suite":"")+'">'+(nous?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+AVH+'</span>':"")+'<div class="col"><div class="m'+(nous?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
+// vue équipe : l'équipe à droite (en couleur), le client à gauche avec son initiale
+function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
+ var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
- var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuit(),ms=(nuit()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
+ var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
  var nous=function(m){return !!m&&m.sens!=="client";},h=['<div class="jour">Aujourd\'hui</div>'];
- ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,nous(m)&&!apres));});
+ ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,CEQ?!nous(m)&&(i===ms.length-1||nous(ms[i+1])):nous(m)&&!apres));});
  if(ecr)h.push('<div class="ln'+(nous(ms[ms.length-1])?" suite":"")+' ec"><span class="mav" aria-hidden="true">'+AVH+'</span><div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div></div>');
  var bas=defil.scrollHeight-defil.scrollTop-defil.clientHeight<40;
  box.innerHTML=h.join("");
@@ -439,37 +450,40 @@ function afficher(liste){
  proposer(tout);if(bas||!box.dataset.vu){defil.scrollTop=defil.scrollHeight;box.dataset.vu="1";}}
 function proposer(tout){
  var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
- if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
+ if(CEQ)l=[];   // pas de réponses proposées dans la vue équipe
+ else if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
  else if(client.length)l=["Je souhaite adhérer"].filter(function(q){return !client.some(function(m){return (m.texte||"").trim()===q;});});
  var h=l.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
  if(z.innerHTML!==h){z.innerHTML=h;z.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(arret)return;rrFait=true;saisie.value=b.getAttribute("data-q");envoyerSaisie();});});}}
 var dernierJ=null;
-function accueilMaj(j){if(j)dernierJ=j;var n=nuit(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
- $("pvRole").textContent=n?"Conseiller Santéo · discussion ouverte de 8 h 30 à 23 h":enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
+function accueilMaj(j){if(j)dernierJ=j;var n=nuitChat(),enLigne=!n&&dernierJ&&dernierJ.equipeEnLigne===true;$("pvAv").classList.toggle("on",enLigne);
+ $("pvRole").textContent=CEQ?"Vue équipe · le client lit vos messages sur sa page":n?"Conseiller Santéo · discussion ouverte de 8 h 30 à 23 h":enLigne?"En ligne · posez-lui votre question":"Conseiller Santéo · vous répond 7/7";}
 function lire(){
  if(!C.ct||arret||document.hidden)return;
  fetch(C.relais+"?ct="+encodeURIComponent(C.ct),{cache:"no-store",credentials:"omit"}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(x){
-  if(x.s===404){arret=true;etat.textContent="La conversation n'est plus ouverte ici. Écrivez-nous sur WhatsApp ou appelez le "+$("tel").textContent+".";saisie.disabled=env.disabled=true;return;}
+  if(x.s===404){arret=true;etat.textContent=CEQ?"Discussion fermée ici (lien de plus de 8 h) : rouvrez la page depuis l'alerte du CRM.":"La conversation n'est plus ouverte ici. Écrivez-nous sur WhatsApp ou appelez le "+$("tel").textContent+".";saisie.disabled=env.disabled=true;return;}
   if(x.s===429)return;
   if(!x.j||!x.j.ok||!Array.isArray(x.j.messages)){etat.textContent="Connexion difficile, nouvel essai dans un instant…";return;}
   if(etat.textContent.indexOf("écrit…")<0)etat.textContent="";
   var liste=x.j.messages;
-  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return l.sens==="client"&&l.texte===m.texte;});});
+  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
   dernierListe=liste;afficher(liste);accueilMaj(x.j);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
 function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
   .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
-function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuit())return;
+function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuitChat())return;
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
   etat.textContent="Votre message s'ouvre dans WhatsApp : envoyez-le, "+C.conseiller+" vous répond.";return;}
- saisie.value="";var d=new Date(),m={sens:"client",auteur:"Vous",texte:t.slice(0,1000),heure:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
+ saisie.value="";var d=new Date(),m={sens:CEQ?"nous":"client",auteur:CEQ?C.conseiller:"Vous",texte:t.slice(0,1000),heure:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
  enAttente.unshift(m);envoyer(m);}
 $("pvForm").addEventListener("submit",function(ev){ev.preventDefault();envoyerSaisie();});
 afficher([]);
 var minuteur=null;
-function lancerAccueil(){clearTimeout(minuteur);nAcc=0;accueilVu=false;rrFait=false;afficher(dernierListe);
+function lancerAccueil(){clearTimeout(minuteur);nAcc=0;accueilVu=false;rrFait=false;
+ if(CEQ){accueilVu=true;afficher(dernierListe);return;}   // aucun accueil automatique dans la vue équipe
+ afficher(dernierListe);
  (function suite(){minuteur=setTimeout(function(){nAcc++;if(nAcc>=accueils().length)accueilVu=true;afficher(dernierListe);if(!accueilVu)suite();},nAcc?2500:2000);})();}
 lancerAccueil();
 if(!C.ct)saisie.placeholder="Votre message (envoi par WhatsApp)…";
@@ -477,12 +491,12 @@ else{lire();setInterval(lire,4000);document.addEventListener("visibilitychange",
 /* Nuit : aucun chat (ni colonne, ni bouton « Discuter »), la page prend toute la largeur ; revu chaque minute ;
    au retour du jour (8 h 30), le chat réapparaît et son accueil repart */
 var ch=document.querySelector("aside"),etaitNuit=null;
-function majNuit(){var n=nuit();if(n&&ch.classList.contains("ouvert"))fermerChat();document.body.classList.toggle("nuit",n);
+function majNuit(){var n=nuitChat();if(n&&ch.classList.contains("ouvert"))fermerChat();document.body.classList.toggle("nuit",n);
  saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");
  if(etaitNuit===true&&!n)lancerAccueil();etaitNuit=n;}
 /* Téléphone : « Discuter » ouvre la discussion en plein écran (Fabrice, 16/12/2026 : « comme les chats qui sont actuellement dans les sites ») */
-function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;defil.scrollTop=defil.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
-function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuit();if(!nuit())$("bVers").focus({preventScroll:true});}
+function ouvrirChat(){if(nuitChat())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;defil.scrollTop=defil.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
+function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuitChat();if(!nuitChat())$("bVers").focus({preventScroll:true});}
 $("bVers").addEventListener("click",ouvrirChat);$("pvFermer").addEventListener("click",fermerChat);
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ch.classList.contains("ouvert"))fermerChat();});
 majNuit();setInterval(majNuit,60000);
@@ -492,8 +506,8 @@ var calerChat=function(){var d=Math.max(0,Math.round(ch.getBoundingClientRect().
 var caler=function(){if(calage)return;calage=requestAnimationFrame(function(){calage=0;calerChat();});};
 calerChat();window.addEventListener("scroll",caler,{passive:true});window.addEventListener("resize",caler);
 if(window.ResizeObserver)new ResizeObserver(caler).observe(document.body);
-/* Présence du prospect : par chat.php, jamais sans ct */
-if(C.ct){
+/* Présence du prospect : par chat.php, jamais sans ct, jamais depuis la vue équipe */
+if(C.ct&&!CEQ){
  var presence=function(s){try{fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,etat:s}),keepalive:true}).catch(function(){});}catch(x){}};
  var battement=function(){if(!document.hidden)presence("present");};
  battement();setInterval(battement,20000);
