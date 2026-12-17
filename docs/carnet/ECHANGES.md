@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 17/12/2026 — « Votre devis » sur PC : la zone d'écriture du chat visible dès l'arrivée
+
+Demande de la conversation pilote (12 h 40), validée par Fabrice (« Ouais, oui, c'est pas mal ») : sur PC, la
+colonne du chat faisait toute la hauteur de l'écran mais commençait sous l'en-tête ; le champ « Écrivez votre
+message… » et son bouton ➤ étaient sous le bord de l'écran. Correction (`maquette/etude/page.html`) : tant que la
+colonne n'est pas encore collée en haut, sa hauteur est réduite d'autant (variable `--dec`, recalculée au
+défilement et au redimensionnement) ; hauteur minimale 340 px au lieu de 520. Rien d'autre ne change ; téléphone
+inchangé (plein écran). Test ajouté dans `test-etude.js` : 1400 px de large, 800, 900, 1080 et 1200 px de haut,
+champ et bouton visibles à l'arrivée, après défilement, en bas de page et au retour en haut.
+
 ### 17/12/2026 — Article du jour : dossier médical partagé, ce qui change depuis le 11 décembre 2026
 Statut : intégré (`dossier-medical-partage-nouveautes`, chapitre « comprendre », ordre 63).
 Source : actualité Service-Public du 16/12/2026 (A19183) et fiche F36151 (vérifiée le 11/12/2026), lues directement le 17/12/2026.

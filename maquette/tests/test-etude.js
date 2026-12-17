@@ -51,7 +51,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(nom==='tel'){await p.click('#bVers');await p.waitForTimeout(300);
    const r=await p.evaluate(()=>{const b=document.querySelector('aside').getBoundingClientRect();return [Math.round(b.width),Math.round(b.height),innerWidth,innerHeight];});
    console.log('tel plein ecran',r);if(Math.abs(r[0]-r[2])>1||Math.abs(r[1]-r[3])>1)err.push('tel : chat pas en plein écran '+r);}
-  else{const h=await p.evaluate(()=>document.querySelector('aside').getBoundingClientRect().height);console.log('pc hauteur chat',h);if(h<800)err.push('pc : chat trop bas '+h);}
+  else{const z=await p.evaluate(()=>{const a=document.querySelector('aside').getBoundingClientRect();return {h:Math.round(a.height),bas:Math.round(a.bottom),ih:innerHeight};});console.log('pc hauteur chat',JSON.stringify(z));if(z.h<400||z.bas>z.ih)err.push('pc : chat trop petit ou coupé '+JSON.stringify(z));}
   // chat : réponse rapide
   await p.click('#pvSugg button');await p.waitForTimeout(5000);console.log(nom,'chat',await p.evaluate(()=>document.getElementById('pvMsgs').innerText.replace(/\n/g,' | ').slice(-120)));
   await p.screenshot({path:OUT+'/etude-'+nom+'-chat.png'});
@@ -108,6 +108,13 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(attendu==='bascule'&&z.fil<1)err.push('bascule sans accueil');
   if(z.offres!==3||z.deb>0)err.push('page '+h+' '+JSON.stringify(z));
   if(n&&o.viewport.width>900&&h.startsWith('2026-12-17T01'))await p.screenshot({path:OUT+'/etude-nuit.png',fullPage:true});
+  await c.close();}
+ // PC : la zone d'écriture du chat visible dès l'arrivée, sans défiler, et en défilant (pilote, 17/12/2026)
+ for(const h of [800,900,1080,1200]){const c=await ctx({viewport:{width:1400,height:h}}),p=await c.newPage();await p.clock.install({time:new Date('2026-12-16T10:00:00Z')});await p.goto(U);await p.waitForSelector('.offre');await p.clock.runFor(2500);
+  const vu=async()=>{await p.waitForTimeout(150);return p.evaluate(()=>{const f=document.getElementById('pvForm').getBoundingClientRect(),a=document.querySelector('aside').getBoundingClientRect(),i=document.getElementById('pvMsg').getBoundingClientRect(),e=document.getElementById('pvEnv').getBoundingClientRect();return {haut:Math.round(f.top),bas:Math.round(f.bottom),chat:Math.round(a.top),fil:Math.round(document.getElementById('pvMsgs').getBoundingClientRect().height),ok:f.top>=0&&f.bottom<=innerHeight&&i.width>100&&e.width>20&&e.bottom<=innerHeight};});};
+  const r=[];r.push(await vu());if(h===900)await p.screenshot({path:OUT+'/etude-pc-chat-900.png'});
+  await p.evaluate(()=>scrollTo(0,300));r.push(await vu());await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));r.push(await vu());await p.evaluate(()=>scrollTo(0,0));r.push(await vu());
+  console.log('chat PC',h,JSON.stringify(r));r.forEach((z,k)=>{if(!z.ok||z.fil<150)err.push('chat PC '+h+' pas visible ('+['arrivée','défilé','bas','retour'][k]+') '+JSON.stringify(z));});
   await c.close();}
  // accueil en plusieurs messages (CRM) : affichés un par un, puis les réponses rapides
  {const sauve=ETUDE.accueil,rr=ETUDE.reponsesRapides,m0=msgs.splice(0);ETUDE.accueil=["Camille, voici votre comparatif.","Je l'ai préparé avec les besoins que vous avez exprimés : *dentaire très fort*.","Pour voir d'autres offres, faites varier les étoiles.","Est-ce que c'est clair pour vous ?"];ETUDE.reponsesRapides=["Oui","J'ai une question"];
