@@ -14,7 +14,7 @@
      Le site est statique : l'étude est lue par le relais de capisante.fr (etude.php, qui garde la clé du CRM).
      Tarifs : moteur du comparateur (src/moteur.js) chargé en ligne, jamais une copie. Logique reprise de etude.php. -->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c161b);--fg:light-dark(#0f2430,#e3eef2);--muted:light-dark(#526b77,#9db3bd);--line:light-dark(#d3e2e8,#27404c);--ciel:light-dark(#d6ecfa,#15384a);--ciel-c:light-dark(#eef7fd,#102833);--acc:light-dark(#0a7aa5,#4cc3ee);--acc-fg:light-dark(#ffffff,#06202b);--acc-f:light-dark(#e3f1f6,#123341);--vert:light-dark(#13866f,#5fd3b0);--ko:light-dark(#b3261e,#ff8a80);--carte:light-dark(#ffffff,#122129);--or:#d99a00;--chat:light-dark(#eef4f8,#0f1e25);--bulle:light-dark(#ffffff,#1b2e37);--moi:light-dark(#d9fdd3,#1d4a3a);--wa:#1fa855;--bleu:light-dark(#075f82,#8fd6f2);--orange:light-dark(#9a5b00,#ffb74d)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c161b);--fg:light-dark(#0f2430,#e3eef2);--muted:light-dark(#526b77,#9db3bd);--line:light-dark(#d3e2e8,#27404c);--ciel:light-dark(#d6ecfa,#15384a);--ciel-c:light-dark(#eef7fd,#102833);--acc:light-dark(#0a7aa5,#4cc3ee);--acc-fg:light-dark(#ffffff,#06202b);--acc-f:light-dark(#e3f1f6,#123341);--vert:light-dark(#13866f,#5fd3b0);--ko:light-dark(#b3261e,#ff8a80);--carte:light-dark(#ffffff,#122129);--or:#d99a00;--chat:light-dark(#f5f7f9,#0f1e25);--bulle:light-dark(#ffffff,#1b2e37);--moi:light-dark(#d9fdd3,#1d4a3a);--wa:#1fa855;--bleu:light-dark(#075f82,#8fd6f2);--orange:light-dark(#9a5b00,#ffb74d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -94,25 +94,33 @@ aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--lin
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .av.on::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#3ad37a;border:2px solid var(--acc)}
 .ct b{display:block;font-size:17px}.ct small{opacity:.92}
-.fil{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;background-image:radial-gradient(light-dark(rgba(10,122,165,.06),rgba(76,195,238,.06)) 1px,transparent 1px);background-size:18px 18px}
-.jour{align-self:center;font-size:12px;color:var(--muted);background:var(--carte);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:4px 0}
-.ecrit{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--bulle);border:1px solid var(--line);border-radius:4px 16px 16px 16px}
+.defil{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;min-height:0;background:var(--chat)}
+.fil{margin-top:auto;padding:14px 14px 6px;display:flex;flex-direction:column}
+.ln{display:flex;align-items:flex-end;gap:8px;margin-top:8px}.ln.moi{justify-content:flex-end}.ln.suite{margin-top:3px}
+.mav{width:28px;height:28px;border-radius:50%;flex:none;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font:800 13px Nunito,sans-serif;overflow:hidden;margin-bottom:19px}
+.mav img{width:100%;height:100%;object-fit:cover;display:block}.mav.vide{visibility:hidden}
+.col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%}.ln.moi .col{align-items:flex-end}
+.col time{font-size:11.5px;color:var(--muted);margin:3px 6px 0;line-height:1.2}
+.jour{align-self:center;font-size:12px;color:var(--muted);padding:2px 10px;margin:2px 0 4px}
+.ecrit{display:flex;gap:4px;padding:12px 14px;background:var(--bulle);border-radius:18px 18px 18px 4px;box-shadow:0 1px 2px rgba(15,36,48,.1)}
+.ln.ec .mav{margin-bottom:0}
 .ecrit i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
 @media(prefers-reduced-motion:no-preference){.ecrit i{animation:pt 1.2s infinite}.ecrit i:nth-child(2){animation-delay:.2s}.ecrit i:nth-child(3){animation-delay:.4s}@keyframes pt{30%{opacity:1;transform:translateY(-3px)}}}
-.m{max-width:84%;padding:9px 13px;border-radius:4px 16px 16px 16px;align-self:flex-start;box-shadow:0 1px 1px rgba(15,36,48,.06);background:var(--bulle);border:1px solid var(--line);font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.moi{align-self:flex-end;background:var(--moi);border-color:transparent;border-radius:16px 4px 16px 16px}
-.m.ko{cursor:pointer;border-color:var(--ko)}
-.m time{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:normal}
+.m{padding:9px 13px;border-radius:18px 18px 18px 4px;box-shadow:0 1px 2px rgba(15,36,48,.1);background:var(--bulle);font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.moi{background:var(--acc);color:var(--acc-fg);border-radius:18px 18px 4px 18px}
+.m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 .etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
-.rr{display:flex;gap:10px;padding:0 16px 12px;flex-wrap:wrap}.rr:empty{display:none}
-.rr button{min-height:44px;min-width:90px;border-radius:999px;border:2px solid var(--acc);background:var(--carte);color:var(--acc);font:700 16px Figtree,sans-serif;cursor:pointer;padding:0 14px}
-.saisie{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--carte)}
-.saisie input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 14px;font:16px Figtree,sans-serif;background:var(--bg);color:var(--fg)}
+.rr{display:flex;gap:8px;padding:2px 14px 12px 50px;flex-wrap:wrap}.rr:empty{display:none}
+.rr button{min-height:40px;min-width:72px;border-radius:999px;border:1.5px solid var(--acc);background:var(--carte);color:var(--acc);font:700 15px Figtree,sans-serif;cursor:pointer;padding:0 16px}
+@media(pointer:coarse){.rr button{min-height:44px}}
+.saisie{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--carte)}
+.saisie input{flex:1;min-height:44px;border:1px solid transparent;border-radius:22px;padding:0 16px;font:16px Figtree,sans-serif;background:var(--chat);color:var(--fg)}
+.saisie input:focus{border-color:var(--acc);outline:none;background:var(--carte)}
 .saisie button{min-height:44px;min-width:44px;border:0;border-radius:50%;background:var(--acc);color:var(--acc-fg);font-size:18px;cursor:pointer}
 .saisie input:disabled,.saisie button:disabled{opacity:.5;cursor:default}
-.wa{display:flex;align-items:center;gap:6px;color:var(--wa);font-weight:700;text-decoration:none;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;background:var(--carte)}
+.wa{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-weight:600;text-decoration:none;padding:0 16px 8px;font-size:12.5px;background:var(--carte)}.wa:focus-visible{color:var(--wa);text-decoration:underline}@media(hover:hover){.wa:hover{color:var(--wa);text-decoration:underline}}
 /* téléphone : barre « Discuter » en bas, toute la largeur ; la page garde une marge de sa hauteur pour qu'elle ne cache jamais un bouton */
 .vers{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;min-height:44px;font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(10,122,165,.25)}
 @media(min-width:981px){.vers{display:none}}
@@ -159,9 +167,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 </section>
 <aside aria-label="Discuter avec votre conseiller">
 <div class="ct"><div class="av" id="pvAv" aria-hidden="true"><span id="pvIni">A</span></div><div><b id="pvQui">Antony</b><small id="pvRole">Conseiller Santéo · vous répond 7/7</small></div><button type="button" class="fermer" id="pvFermer" aria-label="Fermer la discussion">×</button></div>
-<div class="fil" id="pvMsgs" tabindex="0" aria-live="polite" aria-label="Messages"></div>
+<div class="defil" id="pvDefil" tabindex="0" aria-label="Messages"><div class="fil" id="pvMsgs" aria-live="polite"></div>
+<div class="rr" id="pvSugg" aria-label="Réponses proposées"></div></div>
 <div class="etat" id="pvEtat"></div>
-<div class="rr" id="pvSugg" aria-label="Réponses proposées"></div>
 <form class="saisie" id="pvForm"><input id="pvMsg" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre message…" aria-label="Votre message"><button id="pvEnv" aria-label="Envoyer">➤</button></form>
 <a class="wa" id="pvWa" href="#" target="_blank" rel="noopener" hidden>Continuer sur WhatsApp</a>
 </aside>
@@ -386,9 +394,9 @@ function calculer(){
 rendre();calculer();
 
 /* ---------- Discussion (reprise de etude.php : chat.php, accueil du CRM, présence) ---------- */
-var box=$("pvMsgs"),etat=$("pvEtat"),saisie=$("pvMsg"),env=$("pvEnv"),enAttente=[],arret=false,dernierListe=[],rrFait=false,accueilVu=false;
-$("pvQui").textContent=C.conseiller;$("pvIni").textContent=C.conseiller.charAt(0).toUpperCase();
-if(/^https:\/\/(capisante\.fr|fabcoh\.github\.io)\/[^"'<>\s]+\.(jpe?g|png|webp)$/i.test(C.photo||"")&&!/logo_/i.test(C.photo)){var ph=new Image();ph.alt="";ph.onload=function(){$("pvIni").replaceWith(ph);};ph.src=C.photo;}
+var box=$("pvMsgs"),defil=$("pvDefil"),AVH="",etat=$("pvEtat"),saisie=$("pvMsg"),env=$("pvEnv"),enAttente=[],arret=false,dernierListe=[],rrFait=false,accueilVu=false;
+$("pvQui").textContent=C.conseiller;$("pvIni").textContent=C.conseiller.charAt(0).toUpperCase();AVH=esc(C.conseiller.charAt(0).toUpperCase());
+if(/^https:\/\/(capisante\.fr|fabcoh\.github\.io)\/[^"'<>\s]+\.(jpe?g|png|webp)$/i.test(C.photo||"")&&!/logo_/i.test(C.photo)){var ph=new Image();ph.alt="";ph.onload=function(){$("pvIni").replaceWith(ph);AVH='<img src="'+esc(C.photo)+'" alt="">';afficher(dernierListe);};ph.src=C.photo;}
 $("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuelle santé.");$("pvWa").hidden=false;
 // accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
 function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
@@ -398,17 +406,20 @@ function defautAccueil(){return ((C.prenom?C.prenom+", je":"Je")+" suis à votre
 function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h):null;if(!d||isNaN(d))return String(h);
  var o={timeZone:"Europe/Paris"},j=function(x){return x.toLocaleDateString("fr-FR",Object.assign({day:"2-digit",month:"2-digit"},o));},hm=d.toLocaleTimeString("fr-FR",Object.assign({hour:"2-digit",minute:"2-digit"},o));
  return j(d)===j(new Date())?hm:j(d)+" "+hm;}
-function bulle(m){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vous");
- return '<div class="m'+(nous?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'<time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div>';}
+/* allure des chats des sites (pilote, 17/12/2026, Fabrice : « un peu plus chat ») : conseiller à gauche avec sa photo
+   (sur la dernière bulle d'une suite), visiteur à droite en couleur, l'heure en petit sous chaque bulle */
+function bulle(m,suite,av){var nous=m.sens!=="client",a=m.auteur||(nous?C.conseiller:"Vous");
+ return '<div class="ln'+(nous?"":" moi")+(suite?" suite":"")+'">'+(nous?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+AVH+'</span>':"")+'<div class="col"><div class="m'+(nous?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
- var tout=enAttente.concat(liste||[]),h=tout.slice().reverse().map(bulle);h.unshift('<div class="jour">Aujourd\'hui</div>');
- if(!nuit())h.splice.apply(h,[1,0].concat(accueils().slice(0,nAcc).map(function(t){return bulle({sens:"nous",auteur:C.conseiller,texte:t});})));
- if(!accueilVu&&!nuit())h.push('<div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div>');
- var bas=box.scrollHeight-box.scrollTop-box.clientHeight<40;
- box.innerHTML=h.join("");if(bas||!box.dataset.vu){box.scrollTop=box.scrollHeight;box.dataset.vu="1";}
+ var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuit(),ms=(nuit()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
+ var nous=function(m){return !!m&&m.sens!=="client";},h=['<div class="jour">Aujourd\'hui</div>'];
+ ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,nous(m)&&!apres));});
+ if(ecr)h.push('<div class="ln'+(nous(ms[ms.length-1])?" suite":"")+' ec"><span class="mav" aria-hidden="true">'+AVH+'</span><div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div></div>');
+ var bas=defil.scrollHeight-defil.scrollTop-defil.clientHeight<40;
+ box.innerHTML=h.join("");
  box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
- proposer(tout);}
+ proposer(tout);if(bas||!box.dataset.vu){defil.scrollTop=defil.scrollHeight;box.dataset.vu="1";}}
 function proposer(tout){
  var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
  if(accueilVu&&!client.length&&!rrFait)l=RR===null?["Oui","Non"]:RR;
@@ -453,7 +464,7 @@ function majNuit(){var n=nuit();if(n&&ch.classList.contains("ouvert"))fermerChat
  saisie.disabled=env.disabled=n||arret;accueilMaj(null);$("bVers").hidden=n||ch.classList.contains("ouvert");
  if(etaitNuit===true&&!n)lancerAccueil();etaitNuit=n;}
 /* Téléphone : « Discuter » ouvre la discussion en plein écran (Fabrice, 16/12/2026 : « comme les chats qui sont actuellement dans les sites ») */
-function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;box.scrollTop=box.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
+function ouvrirChat(){if(nuit())return;ch.classList.add("ouvert");document.body.classList.add("chat-ouvert");$("bVers").hidden=true;defil.scrollTop=defil.scrollHeight;setTimeout(function(){saisie.focus({preventScroll:true});},150);}
 function fermerChat(){ch.classList.remove("ouvert");document.body.classList.remove("chat-ouvert");$("bVers").hidden=nuit();if(!nuit())$("bVers").focus({preventScroll:true});}
 $("bVers").addEventListener("click",ouvrirChat);$("pvFermer").addEventListener("click",fermerChat);
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ch.classList.contains("ouvert"))fermerChat();});
