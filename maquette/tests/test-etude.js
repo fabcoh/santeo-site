@@ -10,14 +10,15 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
-(async()=>{const b=await chromium.launch();const err=[];let vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);
+(async()=>{const b=await chromium.launch();const err=[];let vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43);
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
    fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404});});
   await c.route('https://capisante.fr/etude.php**',async r=>{const q=r.request();
    {const tq=new URL(q.url()).searchParams.get('t');if(tq!==null&&q.method()==='GET'){lectT++;if(tq===TEXP)return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
-    const j={...ETUDE,equipe:true};delete j.e;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});}}
+    if(tq===TPREP)return r.fulfill({status:200,contentType:'application/json',body:'{"ok":false,"erreur":"preparation"}'});if(tq===TPANNE)return r.fulfill({status:502,contentType:'application/json',body:'{"ok":false,"erreur":"indisponible"}'});
+    const j={...ETUDE,equipe:true,e:"",ct:"",accueil:"",reponsesRapides:[]};return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});}}
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.etape==='vu'){vu++;return r.fulfill({status:204});}
     if(j.etape==='choisir'){choix=j;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,url:'https://capisante.fr/interet.php?t=essai'})});}}
    if(mode==='404')return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
@@ -132,11 +133,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(z.url!=='?t=lu'||!z.bandeau||z.chat!=='none'||z.vers!=='none'||!z.titre.startsWith('Équipe')||!z.choisir||!z.large)err.push('vue équipe '+nom+' '+JSON.stringify(z));
   if(!/\/etude\/\?t=lu$/.test(apres.url)||apres.choix||apres.vu||apres.chat||apres.lect!==1)err.push('vue équipe '+nom+' envois '+JSON.stringify(apres));
   await p.reload();await p.waitForSelector('#fin:not([hidden])');const r=await p.evaluate(()=>[document.getElementById('finT').textContent,document.getElementById('finP').textContent,document.getElementById('finWa').getClientRects().length?'visible':'none']);
-  console.log('vue equipe rechargement',nom,JSON.stringify(r),lectT-l0);if(r[0]!=='Lien expiré'||!/Recliquez sur le lien de l'alerte/.test(r[1])||r[2]!=='none'||lectT-l0!==1)err.push('vue équipe rechargement '+nom+' '+r);
+  console.log('vue equipe rechargement',nom,JSON.stringify(r),lectT-l0);if(r[0]!=='Lien déjà utilisé'||!/Rouvrez-le depuis l'alerte du CRM/.test(r[1])||r[2]!=='none'||lectT-l0!==1)err.push('vue équipe rechargement '+nom+' '+r);
   await c.close();}
- for(const [q,lit] of [['?t='+TEXP,1],['?t=eq_court',0],['?t='+TOK+'&e='+E,0],['?t=',0]]){const c=await ctx({viewport:{width:390,height:800}}),p=await c.newPage();const l0=lectT,v0=vu;
+ for(const [q,lit,att] of [['?t='+TEXP,1,/^Lien expiré/],['?t=eq_court',0,/^Lien expiré/],['?t='+TOK+'&e='+E,0,/^Lien expiré/],['?t=',0,/^Lien expiré/],['?t=lu',0,/^Lien déjà utilisé/],['?t='+TPREP,1,/^Devis en préparation/],['?t='+TPANNE,1,/^Devis indisponible/]]){const c=await ctx({viewport:{width:390,height:800}}),p=await c.newPage();const l0=lectT,v0=vu;
   await p.goto('http://localhost:8765/etude/'+q);await p.waitForSelector('#fin:not([hidden])');const t=await p.evaluate(()=>document.getElementById('finT').textContent+' / '+document.getElementById('finP').textContent);
-  console.log('vue equipe refus',q.slice(0,12),t,lectT-l0);if(!/^Lien expiré/.test(t)||lectT-l0!==lit||vu!==v0)err.push('vue équipe refus '+q.slice(0,14)+' : '+t);
+  console.log('vue equipe refus',q.slice(0,12),t,lectT-l0);if(!att.test(t)||lectT-l0!==lit||vu!==v0)err.push('vue équipe refus '+q.slice(0,14)+' : '+t);
   if(q.startsWith('?t='+TEXP))await p.screenshot({path:OUT+'/vue-equipe-expire.png'});
   await c.close();}
  // accueil en plusieurs messages (CRM) : affichés un par un, puis les réponses rapides

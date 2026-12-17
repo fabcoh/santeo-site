@@ -17,7 +17,7 @@ CRM et « Voir son devis ». Page `maquette/etude/page.html` : `?t=eq_…` (46 c
 `etude.php?t=…&format=json`, puis l'adresse devient `?t=lu` (un rechargement affiche « Lien expiré ») ; réponse
 `"equipe": true` exigée ; aucun « vu », aucun « choisir », aucun chat (ni colonne ni bouton), « Choisir » grisé,
 bandeau discret « Vue équipe : la page du client, en lecture seule… » (idée de Développement, non validée par Fabrice) ;
-404 ou jeton invalide : « Lien expiré » / « Recliquez sur le lien de l'alerte. ». PC et téléphone, tests dans
+404 ou jeton invalide : « Lien expiré » / « Recliquez sur le lien de l'alerte. ». Précisions d'etude.php (« comparateur claude », 17/12) : réponse = JSON client + `"equipe": true`, `e`, `ct`, `accueil` vides ; une seule lecture par jeton ; rechargement (`?t=lu`) : « Lien déjà utilisé » / « Rouvrez-le depuis l'alerte du CRM. » sans nouvel appel ; aucune offre : « Devis en préparation » ; autre erreur (400, 502) : « Devis indisponible pour l'instant ». PC et téléphone, tests dans
 `test-etude.js`. Pas de fusion avant qu'etude.php (conversation « comparateur claude ») soit déposé et essayé.
 Attention : la PR #139 (mode équipe `?q=` avec chat, brouillon) touche le même fichier ; à réaccorder si elle reprend.
 
