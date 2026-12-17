@@ -1659,10 +1659,16 @@ function compute(){
   if(!Object.values(SEL).some(v=>v)) return {err:"Aucune gamme n'est affichée : cochez-en au moins une dans « Gestion des compagnies », en bas de la page."};
   const apicil=SEL.APICIL?apicilPourCalcul(cpv,dept,reg,hasCnj):{};
   const april=aprilPourCalcul(cpv,dept,reg,hasCnj); SEL.APRIL=april.etat==="ok";
-  // Tarif 2027 entre parenthèses sous le tarif 2026, quand la grille 2027 existe (Avenir Mutuelle seulement au 26/11/2026)
-  const r=Moteur.calculer({D,F:G,sel:SEL,age,cnjAge,hasCnj,kids:S.kids,reg,dept,zone:ZONES[dept]||null,apicil,april,prix2027:true});
-  const rows=r.rows.filter(x=>!x.incomplete&&x.total>0).map(x=>{
-    const st={}; POSTES.forEach(p=>st[p.k]=p.st(x)); return Object.assign({},x,{st});
+  // Date d'effet = le 1er du mois suivant (comme les relais APICIL et APRIL). En 2027 : le tarif 2027 seul, et une offre
+  // sans grille 2027 n'est pas montrée (Fabrice, 17/12/2026 : « Je ne peux pas montrer les offres 2026. 2027, c'est 2027 ») ;
+  // APICIL et APRIL sont tarifés au 1er du mois suivant par leurs relais. En 2026 : « X € (Y € en 2027) ».
+  const EN27=+apicilEffet().slice(0,4)>=2027;
+  const r=Moteur.calculer({D,F:G,sel:SEL,age,cnjAge,hasCnj,kids:S.kids,reg,dept,zone:ZONES[dept]||null,apicil,april,
+    annees:[EN27?2027:2026],prix2027:!EN27,apicil2027:EN27?apicil:undefined,april2027:EN27?april:undefined});
+  const rows=r.rows.filter(x=>!x.incomplete&&x.total>0&&!x.relais26).map(x=>{
+    const st={}; POSTES.forEach(p=>st[p.k]=p.st(x));
+    // le moteur ajoute « 2027 » au nom de gamme : retiré (noms, logos et envoi au CRM inchangés)
+    return Object.assign({},x,{st},x.an===2027?{gamme:String(x.gamme).replace(/ 2027$/,"")}:{});
   });
   const fit=rows.filter(x=>POSTES.every(p=>x.st[p.k]>=S.need[p.k]&&p.more.every(f=>!S.flt[f.id]||!f.ok||f.ok(x))));
   return {rows,fit};
@@ -1850,7 +1856,7 @@ function upd(){
     const etoile=S.cmp.includes(idOffre(x));
     o.setAttribute("aria-label",nomOffre(i,x)+(etoile?", choisie pour la comparaison":""));
     o.innerHTML=boutonComparer(i,x)+
-      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois</small></div>'+fermetureDe(x)+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
+      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois</small></div>'+fermetureDe(x)+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':x.an===2027?'':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
       '<div class="o-gar">'+cols.map(p=>{const v=valeur(p,x);return '<div class="o-col"><span class="o-ico" aria-hidden="true">'+picto(p.k)+'</span><span class="o-txt"><span class="lab">'+p.nm+'</span>'+
         '<span class="pc'+(v==="—"||v==="n.c."?'':' pc-oui')+'" aria-label="'+p.nm+' : '+(v==="—"?"non couvert":v==="n.c."?"non communiqué":v)+'">'+v+'</span>'+lignesEnPlus(p,x)+'</span></div>'}).join("")+'</div>'+
       '<div class="o-real" title="Visible seulement dans la maquette et dans la vue de contrôle">'+REEL+x.gamme+' · '+x.formule+'</div>'+
@@ -1878,10 +1884,10 @@ function besoinsPrecis(){
 // Plusieurs offres cochées pour la comparaison : la fenêtre de devis rappelle toute la sélection (Fabrice, 30/11/2026 :
 // « si il a cocher plusieurs offres, recevoir mon devis par mail, tu rappels sa selection ») ; elle part aussi avec la demande
 /* Tarif 2027 partout où un prix est montré ou envoyé (Fabrice, 17/12/2026, par la pilote : « À tous ceux qui font des tarifs
-   aujourd'hui, il faut qu'ils mettent 2027 ») : pas de date d'effet sur le site, donc les deux, « X € (Y € en 2027) », pour les
-   gammes qui ont une grille 2027 */
+   aujourd'hui, il faut qu'ils mettent 2027 ») : début au 1er du mois suivant ; en 2027, le tarif 2027 seul (compute) et
+   p27 = ce tarif ; en 2026, « X € (Y € en 2027) » pour les gammes qui ont une grille 2027 */
 const a27=x=>x&&isFinite(x.prix2027)?" ("+eur(x.prix2027)+" en 2027)":"";
-const p27=x=>x&&isFinite(x.prix2027)?Math.round(x.prix2027*100)/100:null;
+const p27=x=>x&&x.an===2027?Math.round(x.total*100)/100:x&&isFinite(x.prix2027)?Math.round(x.prix2027*100)/100:null;
 function selectionDevis(i){const o=offresComparees();return o.length>1&&o.some(e=>e.i===i)?o:[]}
 function afficherChoix(i){
   const x=LAST[i], bp=besoinsPrecis(), sel=selectionDevis(i);

@@ -432,8 +432,14 @@ async function remplir(p) {
     // Tarif 2027 en petit et gris sous le tarif, seulement sur les offres qui en ont un (Fabrice, 26/11/2026)
     const t27 = await q.evaluate(() => { const e = [...document.querySelectorAll('#offers .o-2027:not(.vide)')], v = [...document.querySelectorAll('#offers .o-2027.vide')]; return { n: e.length, offres: document.querySelectorAll('#offers article.offer').length,
       format: e.every(x => /^\(\d{1,3},\d{2}\s€ en 2027\)$/.test(x.textContent)), gris: e.length ? getComputedStyle(e[0]).color : '', memeHauteur: v.length && e.length ? Math.abs(v[0].offsetHeight - e[0].offsetHeight) < 1 : false, toutes: e.length + v.length, petit: e.length ? parseFloat(getComputedStyle(e[0]).fontSize) < parseFloat(getComputedStyle(e[0].closest('article').querySelector('.o-price')).fontSize) : false }; });
-    doit(t27.n > 0 && t27.n < t27.offres && t27.toutes === t27.offres && t27.memeHauteur && t27.format && t27.gris === 'rgb(82, 107, 119)' && t27.petit, nom + ' : tarif 2027 sous le prix ' + JSON.stringify(t27));
-    doit(appelsApril.length === 1 && appelsApicil.length === 1 && m2.n > 40 && !ASSUREURS.test(m2.textes) && !/recommand|offert|gratuit|meilleur/i.test(m2.textes) && m2.nomsVisibles === 0,
+    // Début au 1er du mois suivant, donc en 2027 : le tarif 2027 seul, aucune parenthèse (Fabrice, 17/12/2026 : « 2027, c'est 2027 »)
+    doit(t27.n === 0 && t27.offres > 0, nom + ' : 2027 seul, pas de « (… en 2027) » ' + JSON.stringify(t27));
+    // offres sans grille 2027 (MCCI, Révoluo) retirées ; APICIL et APRIL gardés (tarifés au 1er du mois suivant par leurs relais)
+    const reels = await q.evaluate(() => [...document.querySelectorAll('#offers .o-real')].map(e => e.textContent).join(' | '));
+    if (nom === 'pc') console.log('gammes 2027 :', reels.slice(0, 600));
+    if (process.env.CAPTURES) { await q.evaluate(() => document.querySelector('#offers article.offer').scrollIntoView({ block: 'center' })); await q.screenshot({ path: process.env.CAPTURES + '/offres-2027-' + nom + '.png' }); }
+    doit(!/FLEXIA|MCCI|SOLENCIA|R[ÉE]VOLUO|\bREV\b|RF ?50|RF ?100/i.test(reels) && /APRIL/i.test(reels) && /API/i.test(reels), nom + ' : gammes en 2027 ' + reels.slice(0, 300));
+    doit(appelsApril.length === 1 && appelsApicil.length === 1 && m2.n > 15 && !ASSUREURS.test(m2.textes) && !/recommand|offert|gratuit|meilleur/i.test(m2.textes) && m2.nomsVisibles === 0,
       nom + ' : nom d\'assureur ou promesse dans les cartes : ' + ((m2.textes.match(ASSUREURS) || m2.textes.match(/recommand|offert|gratuit|meilleur/i) || [''])[0]) + ' (' + m2.n + ' offres, ' + m2.nomsVisibles + ' noms visibles)');
     doit(!m2.badges.length && m2.croissant && !m2.hs && !m2.deborde.length, nom + ' : toutes les offres : badge ' + JSON.stringify(m2.badges) + ', débordement ' + JSON.stringify(m2.deborde));
     // Au doigt (téléphone) ou à la souris : toucher le rail à 60 % règle le niveau 3 et filtre les offres

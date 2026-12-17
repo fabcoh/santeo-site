@@ -28,7 +28,15 @@ changement d'étoile, ni dans « Voir d'autres offres » ; les offres attendent 
 plus aucune offre : « Votre conseiller vous propose vos offres 2027… ». APICIL et APRIL gardent le prix de l'étude (tarifé par
 le CRM, à confirmer qu'il est bien 2027). Calcul impossible (moteur injoignable) : l'étude telle que le CRM l'a faite.
 Essai (`test-etude.js`) : étude 2027 avec une Flexia → 2 offres sans la Flexia ; la même au 20/12/2026 → 3 offres.
-Comparateur du site : pas de date d'effet, question posée à la pilote.
+Comparateur du site, réponse de la pilote (19 h 07 et 19 h 11) : 2027 seul, date d'effet = 1er du mois suivant (01/01/2027),
+toute offre sans prix 2027 retirée, APICIL et APRIL gardés s'ils sont tarifés au 01/01/2027 par leurs relais. Fait dans
+`compute()` (`maquette/template.html`) : année = celle d'`apicilEffet()` (le 1er du mois suivant, déjà envoyé aux relais
+apicil.php et april.php) ; en 2027 le moteur calcule `annees:[2027]` (âge atteint en 2027) avec les relais passés en
+`apicil2027` / `april2027`, les lignes `relais26` (MCCI, Révoluo) sont retirées, le « 2027 » ajouté au nom de gamme par le
+moteur est enlevé ; plus de « (… en 2027) » ni de ligne vide réservée sous le prix ; `cotisation_mensuelle` = le tarif 2027 et
+`cotisation_mensuelle_2027` = le même. En 2026 (plus le cas), l'ancien affichage « X € (Y € en 2027) » reste. Essais
+(`test-site.js`) : aucune parenthèse, aucune gamme MCCI ni Révoluo, APRIL et API SANTÉ présents ; captures PC et téléphone
+vérifiées (variable `CAPTURES`).
 
 ### 17/12/2026 — « Votre devis » : la vue équipe devient interactive (chat de l'équipe) (PR #146)
 
