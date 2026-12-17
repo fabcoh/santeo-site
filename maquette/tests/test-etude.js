@@ -40,6 +40,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const info=await p.evaluate(()=>({titre:document.getElementById('titre').textContent,offres:[...document.querySelectorAll('.offre')].map(o=>o.querySelector('h3').textContent+' '+o.querySelector('.prix').textContent+' | '+(o.querySelector('.p27')||{}).textContent),
    reco:!!document.querySelector('.offre.reco'),fil:document.getElementById('pvMsgs').innerText.slice(0,80),rr:document.getElementById('pvSugg').innerText,deb:document.documentElement.scrollWidth-innerWidth}));
   console.log(nom,JSON.stringify(info));
+  // 2027, c'est 2027 (Fabrice, 17/12/2026) : début en 2027, la Flexia (pas de grille 2027) n'est pas montrée
+  if(info.offres.length!==2||info.offres.some(o=>/Flexia/.test(o)))err.push(nom+' : 2027, offres '+JSON.stringify(info.offres));
   await p.screenshot({path:OUT+'/etude-'+nom+'.png',fullPage:nom==='pc'});
   if(nom==='tel'){await p.screenshot({path:OUT+'/etude-tel-haut.png'});}
   // étoiles : dentaire 1 -> formule change ?
@@ -68,6 +70,12 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await Promise.all([p.waitForURL(/interet\.php/,{timeout:8000}).catch(()=>err.push(nom+': pas de renvoi interet')),p.click('.offre.reco .choisir')]);
   console.log(nom,'choix',JSON.stringify(choix&&choix.offre),'vu',vu);
   await c.close();}
+ // début en 2026 : la Flexia reste, avec les deux autres
+ {const d0=ETUDE.dateEffet;ETUDE.dateEffet='2026-12-20';const c=await ctx({viewport:{width:1366,height:900},deviceScaleFactor:1}),p=await c.newPage();
+  await p.goto(U);await p.waitForSelector('.offre');await p.waitForFunction(()=>!document.querySelector('.stars button:disabled'),null,{timeout:15000}).catch(()=>{});
+  const o=await p.evaluate(()=>[...document.querySelectorAll('.offre h3')].map(h=>h.textContent));console.log('2026',JSON.stringify(o));
+  if(o.length!==3||!o.some(x=>/Flexia/.test(x)))err.push('2026 : offres '+JSON.stringify(o));
+  await c.close();ETUDE.dateEffet=d0;}
  // téléphones 360 et 390 px (16/12/2026 : mention écrasée et bouton « Discuter » sur « Choisir », vus par Fabrice, pas par ces essais) :
  // après des étoiles montées, aucun élément d'une carte n'en recouvre un autre, la barre « Discuter » ne cache aucun bouton,
  // une carte tient entière dans l'écran, le comparatif tient en 3 colonnes sans défilement de côté
@@ -114,7 +122,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(n&&(z.vers||z.chat))err.push('nuit visible '+h+' '+JSON.stringify(z));
   if(!n&&o.viewport.width<900&&!z.vers)err.push('jour sans Discuter '+h);
   if(attendu==='bascule'&&z.fil<1)err.push('bascule sans accueil');
-  if(z.offres!==3||z.deb>0)err.push('page '+h+' '+JSON.stringify(z));
+  // 2 offres : début en 2027, la Flexia (sans grille 2027) n'est pas montrée
+  if(z.offres!==2||z.deb>0)err.push('page '+h+' '+JSON.stringify(z));
   if(n&&o.viewport.width>900&&h.startsWith('2026-12-17T01'))await p.screenshot({path:OUT+'/etude-nuit.png',fullPage:true});
   await c.close();}
  // PC : la zone d'écriture du chat visible dès l'arrivée, sans défiler, et en défilant (pilote, 17/12/2026)
