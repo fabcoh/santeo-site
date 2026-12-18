@@ -141,6 +141,9 @@ body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
 /* vue équipe avec chat (pilote, 17/12/2026, Fabrice : « Il faut une vue où je peux interagir, que ce soit moi ou Antony… voir la
    totalité ») : classe eq-chat, le chat revient comme pour le client (colonne PC, bouton téléphone), même la nuit ; l'équipe
    à droite, le client à gauche */
+.veq .voyant{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-weight:600;white-space:nowrap}.veq .voyant[hidden]{display:none}
+.veq .voyant i{width:9px;height:9px;border-radius:50%;background:#8a96a0;flex:none}.veq .voyant.present i{background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.25)}
+@media(max-width:600px){.veq .voyant{display:flex;justify-content:center;margin:4px 0 0}.veq .voyant[hidden]{display:none}}
 .veq{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5c4300,#ffd98a);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid light-dark(#f0d98f,#5c4a1a)}
 body.vue-eq #fin .b,body.vue-eq #fin .finTel{display:none}
 .etat{padding:6px 16px 6px;font-size:13px;color:var(--muted)}.etat:empty{display:none}
@@ -174,7 +177,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <body>
 <header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
 
-<div class="veq" id="bandeauVeq" role="status" hidden>Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</div>
+<div class="veq" id="bandeauVeq" hidden><span id="bandeauVeqT">Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</span><span class="voyant" id="voyant" role="status" hidden><i aria-hidden="true"></i><span id="voyantT"></span></span></div>
 <div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
 
 <div id="fin" class="pad" hidden><div class="carte-seule"><h1 id="finT"></h1><p id="finP"></p>
@@ -267,8 +270,17 @@ if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
 // vue équipe : chat seulement avec un jeton d'équipe ce_… (8 h, cette conversation) ; sinon lecture seule, sans chat
+// voyant de présence du client, vue équipe seulement (Fabrice, 18/12/2026 : « on pourrait savoir si elle est connectée sur cette page
+// avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
+// champ « presence » du CRM (contrat du 18/12/2026) ; absent ou illisible : rien d'affiché ; la présence vaut pour toute page Santéo
+function hParis(iso){var d=new Date(iso);if(!iso||isNaN(d))return "";try{return d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}catch(x){return "";}}
+function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;var t="",et=pr&&typeof pr==="object"?pr.etat:null,a=pr&&hParis(pr.arrivee),d=pr&&hParis(pr.depart);
+ if(et==="present")t=a?"Client en ligne depuis "+a:"Client en ligne";
+ else if(et==="parti")t=d?"Client parti à "+d+(a?" (arrivé à "+a+")":""):"Client parti"+(a?" (arrivé à "+a+")":"");
+ else if(et==="jamais")t="Client pas encore venu sur la page";
+ if(!t){v.hidden=true;return;}$("voyantT").textContent=t;v.className="voyant"+(et==="present"?" present":"");v.title="Sur une page Santéo (devis, chat ou adhésion) ; le client ne voit pas ce voyant.";v.hidden=false;}
 var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{43}$/.test(C.ct);
-if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeq").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". Choisir une offre reste réservé au client.";}$("bandeauVeq").hidden=false;}
+if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeqT").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". Choisir une offre reste réservé au client.";}$("bandeauVeq").hidden=false;majPresence(C.presence);}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
 var nuitChat=function(){return !CEQ&&nuit();};
 document.title=(VEQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
@@ -553,7 +565,7 @@ function lire(){
   if(CEQ&&Array.isArray(x.j.fil)&&x.j.fil.length){liste=x.j.fil.filter(function(m){return m&&typeof m.texte==="string";});
    if(liste.every(function(m){return /^\d{4}-\d{2}-\d{2}T/.test(m.heure||"");}))liste=liste.slice().sort(function(a,b){return Date.parse(b.heure)-Date.parse(a.heure);});}
   enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
-  dernierListe=liste;afficher(liste);accueilMaj(x.j);
+  dernierListe=liste;afficher(liste);accueilMaj(x.j);if(CEQ)majPresence(x.j.presence);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
 function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})

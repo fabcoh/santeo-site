@@ -18,8 +18,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await c.route('https://capisante.fr/etude.php**',async r=>{const q=r.request();
    {const tq=new URL(q.url()).searchParams.get('t');if(tq!==null&&q.method()==='GET'){lectT++;if(tq===TEXP)return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
     if(tq===TPREP)return r.fulfill({status:200,contentType:'application/json',body:'{"ok":false,"erreur":"preparation"}'});if(tq===TPANNE)return r.fulfill({status:502,contentType:'application/json',body:'{"ok":false,"erreur":"indisponible"}'});
-    if(tq===TCHAT)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...ETUDE,equipe:true,e:"",ct:CE,accueil:"",reponsesRapides:[]})});
-    const j={...ETUDE,equipe:true,e:"",ct:"",accueil:"",reponsesRapides:[]};return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});}}
+    if(tq===TCHAT)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...ETUDE,equipe:true,e:"",ct:CE,accueil:"",reponsesRapides:[],presence:{etat:'parti',arrivee:'2026-12-17T08:20:00.000Z',depart:'2026-12-17T08:41:00.000Z'}})});
+    const j={...ETUDE,equipe:true,e:"",ct:"",accueil:"",reponsesRapides:[],presence:{etat:'jamais',arrivee:null,depart:null}};return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});}}
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.etape==='vu'){vu++;return r.fulfill({status:204});}
     if(j.etape==='choisir'){choix=j;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,url:'https://capisante.fr/interet.php?t=essai'})});}}
    if(mode==='404')return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
@@ -28,7 +28,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(q.method()==='GET'&&new URL(q.url()).searchParams.get('ct')===CE)eqGet++;
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
-   if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
+   if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null},fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
   await c.route('https://capisante.fr/interet.php**',r=>r.fulfill({status:200,contentType:'text/html',body:'<p>adhesion</p>'}));
   return c;}
@@ -40,6 +40,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const info=await p.evaluate(()=>({titre:document.getElementById('titre').textContent,offres:[...document.querySelectorAll('.offre')].map(o=>o.querySelector('h3').textContent+' '+o.querySelector('.prix').textContent+' | '+(o.querySelector('.p27')||{}).textContent),
    reco:!!document.querySelector('.offre.reco'),fil:document.getElementById('pvMsgs').innerText.slice(0,80),rr:document.getElementById('pvSugg').innerText,deb:document.documentElement.scrollWidth-innerWidth}));
   console.log(nom,JSON.stringify(info));
+  if(await p.evaluate(()=>{const v=document.getElementById('voyant');return !!v&&(!v.hidden||!document.getElementById('bandeauVeq').hidden);}))err.push(nom+' : voyant de présence visible du client');
   // 2027, c'est 2027 (Fabrice, 17/12/2026) : début en 2027, la Flexia (pas de grille 2027) n'est pas montrée
   if(info.offres.length!==2||info.offres.some(o=>/Flexia/.test(o)))err.push(nom+' : 2027, offres '+JSON.stringify(info.offres));
   await p.screenshot({path:OUT+'/etude-'+nom+'.png',fullPage:nom==='pc'});
@@ -170,12 +171,12 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.goto('http://localhost:8765/etude/?t='+TOK);await p.waitForSelector('.offre');await p.clock.runFor(5000);
   const z=await p.evaluate(()=>({url:location.search,bandeau:!document.getElementById('bandeauVeq').hidden&&document.getElementById('bandeauVeq').getBoundingClientRect().height>0,
    chat:getComputedStyle(document.querySelector('aside')).display,vers:getComputedStyle(document.getElementById('bVers')).display,titre:document.title,
-   choisir:[...document.querySelectorAll('.btn.choisir')].every(b=>b.getAttribute('aria-disabled')==='true'),large:document.documentElement.scrollWidth<=innerWidth}));
+   choisir:[...document.querySelectorAll('.btn.choisir')].every(b=>b.getAttribute('aria-disabled')==='true'),voyant:document.getElementById('voyant').hidden?'':document.getElementById('voyantT').textContent,large:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:OUT+'/vue-equipe-'+nom+'.png'});
   await p.click('.btn.choisir',{force:true});await p.waitForTimeout(500);await p.clock.runFor(3000);
   const apres={url:p.url(),choix,vu:vu-v0,chat:chatReq,lect:lectT-l0};
   console.log('vue equipe',nom,JSON.stringify(z),JSON.stringify(apres));
-  if(z.url!=='?t=lu'||!z.bandeau||z.chat!=='none'||z.vers!=='none'||!z.titre.startsWith('Équipe')||!z.choisir||!z.large)err.push('vue équipe '+nom+' '+JSON.stringify(z));
+  if(z.url!=='?t=lu'||!z.bandeau||z.chat!=='none'||z.vers!=='none'||!z.titre.startsWith('Équipe')||!z.choisir||!z.large||z.voyant!=='Client pas encore venu sur la page')err.push('vue équipe '+nom+' '+JSON.stringify(z));
   if(!/\/etude\/\?t=lu$/.test(apres.url)||apres.choix||apres.vu||apres.chat||apres.lect!==1)err.push('vue équipe '+nom+' envois '+JSON.stringify(apres));
   await p.reload();await p.waitForSelector('#fin:not([hidden])');const r=await p.evaluate(()=>[document.getElementById('finT').textContent,document.getElementById('finP').textContent,document.getElementById('finWa').getClientRects().length?'visible':'none']);
   console.log('vue equipe rechargement',nom,JSON.stringify(r),lectT-l0);if(r[0]!=='Lien déjà utilisé'||!/Rouvrez-le depuis l'alerte du CRM/.test(r[1])||r[2]!=='none'||lectT-l0!==1)err.push('vue équipe rechargement '+nom+' '+r);
@@ -188,13 +189,13 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(nom==='tel'){if(!await p.locator('#bVers').isVisible())err.push('équipe chat tel : pas de bouton');else{await p.click('#bVers');await p.clock.runFor(500);}}
   const z=await p.evaluate(()=>({url:location.search,bandeau:document.getElementById('bandeauVeq').textContent,chat:getComputedStyle(document.querySelector('aside')).display,
    bulles:document.querySelectorAll('#pvMsgs .m').length,client:[...document.querySelectorAll('#pvMsgs .ln:not(.moi) .m')].map(x=>x.textContent),wap:[...document.querySelectorAll('#pvMsgs .ln.moi time')].some(t=>/WhatsApp/.test(t.textContent))&&document.querySelector('#pvMsgs .ln.moi .m').textContent==='Bonjour, voici votre devis',sugg:document.querySelectorAll('#pvSugg button').length,
-   ecrit:document.querySelectorAll('#pvMsgs .ecrit').length,saisie:!document.getElementById('pvMsg').disabled,wa:document.getElementById('pvWa').getClientRects().length,large:document.documentElement.scrollWidth<=innerWidth}));
+   ecrit:document.querySelectorAll('#pvMsgs .ecrit').length,voyant:document.getElementById('voyant').hidden?'':document.getElementById('voyantT').textContent,vert:document.getElementById('voyant').classList.contains('present'),saisie:!document.getElementById('pvMsg').disabled,wa:document.getElementById('pvWa').getClientRects().length,large:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
   await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);
   const moi=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].map(x=>x.textContent));
   if(nom!=='tel'){await p.click('.btn.choisir',{force:true});await p.clock.runFor(2000);}
   const ap={vu:vu-v0,choix,get:eqGet,post:eqPost};console.log('vue equipe chat',nom,JSON.stringify(z),JSON.stringify(moi),JSON.stringify(ap));
-  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==2||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large)err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
+  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==2||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large||z.voyant!=='Client en ligne depuis 10 h 55'||!z.vert)err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
   if(!moi.includes('Bonjour, je regarde votre question'))err.push('vue équipe chat '+nom+' message pas à droite '+JSON.stringify(moi));
   if(ap.vu||ap.choix||!ap.get||ap.post.length!==1||ap.post[0].texte!=='Bonjour, je regarde votre question'||ap.post.some(j=>j.etat))err.push('vue équipe chat '+nom+' envois '+JSON.stringify(ap));
   await c.close();}

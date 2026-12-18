@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Vue équipe du devis : voyant de présence du client
+
+Fabrice (par la pilote) : « on pourrait savoir si elle est connectée sur cette page avec un voyant ? connecté ou partie, heure de
+connexion et de départ, invisible par le prospect, juste pour l'équipe ». Contrat du CRM (son carnet, 18/12) : champ
+`presence: { etat: present|parti|jamais, arrivee, depart }` (ISO UTC) dans les réponses en mode équipe seulement. Fait, dans le
+bandeau jaune de la vue équipe : point vert « Client en ligne depuis 14 h 23 », point gris « Client parti à 14 h 41 (arrivé à
+14 h 23) », « Client pas encore venu sur la page » ; heures de Paris ; lu à l'ouverture puis à chaque relecture du chat de
+l'équipe ; champ absent ou illisible : rien d'affiché (contrat du CRM). Mots : « Mon idée », à valider par Fabrice. Jamais côté
+client (test). Limite (CRM) : la présence vaut pour toute page Santéo de la conversation, pas seulement le devis.
+
 ### 18/12/2026 — Comparatif du devis : postes principaux, détail au clic
 
 Fabrice, sur le nouveau comparatif : « c'est bien mais il faut les postes prioncipaux et cliquer dessus pour afficher le détail du
