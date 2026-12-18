@@ -1,0 +1,33 @@
+{
+ "slug": "accident-du-travail-maladie-professionnelle",
+ "chapitre": "situation",
+ "lien": "Accident du travail",
+ "ordre": 64,
+ "publie": "2026-12-18",
+ "maj": "2026-12-18",
+ "titre_page": "Accident du travail et maladie professionnelle : vos droits",
+ "description": "Accident du travail ou maladie professionnelle : soins à 100 %, indemnités journalières, durée de 4 ans dès 2027 et rôle de la mutuelle.",
+ "h1": "Accident du travail et maladie professionnelle : soins, indemnités et rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "Dois-je avancer les frais de mes soins après un accident du travail ?",
+   "r": "Non pour la part de l'Assurance maladie. En présentant votre feuille d'accident, vous bénéficiez du tiers payant : les frais médicaux liés à l'accident sont remboursés à 100 % sans avance de frais. Un dépassement d'honoraires n'est pas pris en charge par l'Assurance maladie."
+  },
+  {
+   "q": "À partir de quand suis-je indemnisé pendant l'arrêt ?",
+   "r": "Le jour de l'accident est payé par l'employeur. Les indemnités journalières sont versées à partir du lendemain de l'arrêt, sans délai de carence."
+  },
+  {
+   "q": "Combien de temps les indemnités journalières sont-elles versées ?",
+   "r": "Jusqu'à la guérison ou la consolidation. Pour les accidents survenant à compter du 1er janvier 2027, la durée maximale sera de 4 ans. Au-delà, l'incapacité sera considérée comme permanente."
+  },
+  {
+   "q": "Ma mutuelle verse-t-elle des indemnités journalières ?",
+   "r": "Une complémentaire santé rembourse des soins. Le complément de revenu pendant l'arrêt vient de l'employeur, sous conditions, et éventuellement d'un régime de prévoyance, qui est un contrat différent."
+  },
+  {
+   "q": "Qui déclare une maladie professionnelle ?",
+   "r": "C'est vous, avec le formulaire de déclaration et le certificat médical initial, dans les 15 jours suivant le début de l'arrêt de travail. Votre caisse informe ensuite votre employeur."
+  }
+ ]
+}

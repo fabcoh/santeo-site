@@ -10,6 +10,18 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Article du jour : accident du travail et maladie professionnelle
+
+Actualité officielle (Service-Public, « Ce qui change en janvier 2027 », 16/12/2026, et actualité du décret n° 2026-501 du
+12 juin 2026) : pour les accidents survenant à partir du 1er janvier 2027, indemnités journalières versées 4 ans au plus.
+Chiffres vérifiés sur les fiches Service-Public F171, F175, F32148, F176, F14840 : soins remboursés à 100 % sans avance de
+frais ; IJ à 60 % du salaire journalier de référence jusqu'au 28e jour, puis 80 % ; salaire du mois divisé par 30,42 ; jour de
+l'accident payé par l'employeur ; employeur 90 % puis 2/3 (1 an d'ancienneté) ; délais 24 h, 48 h, 2 ans, 30 jours (+ 2 mois),
+15 et 120 jours ; incapacité permanente : capital sous 10 %, rente à partir de 10 %. Retirés : les plafonds en euros (la fiche
+F175 donne 108,62 € de salaire de référence et 65,17 € / 86,90 € d'indemnité pour les arrêts depuis le 1er novembre 2026, au
+lieu de 400,82 € / 240,49 € / 320,66 € avant : baisse non confirmée ailleurs, ameli.fr ne se lit pas automatiquement) ; aucune
+mention des franchises (aucune source sur la dispense). Chapitre « Selon votre situation », ordre 64.
+
 ### 17/12/2026 — Tarif 2027 partout sur le site (PR #147, fusion au signal de la pilote)
 
 Pilote, vers 19 h 10, décision de Fabrice : « À tous ceux qui font des tarifs aujourd'hui, il faut qu'ils mettent 2027. »
