@@ -94,3 +94,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Accord préalable de l'Assurance maladie (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 15/12/2026)
 - [x] Carte Vitale : l'obtenir, la mettre à jour, la remplacer (sujet choisi par Claude, aucune actualité officielle du jour sur les remboursements, 16/12/2026)
 - [x] Actualité : dossier médical partagé, ce qui change depuis le 11 décembre 2026 (actualité officielle Service-Public du 16/12/2026, 17/12/2026)
+- [x] Actualité : accident du travail et maladie professionnelle, indemnités journalières limitées à 4 ans pour les accidents à partir du 1er janvier 2027 (Service-Public, « Ce qui change en janvier 2027 » du 16/12/2026, 18/12/2026)
