@@ -447,7 +447,8 @@ else:
     # de capisante.fr (la clé du CRM y reste). Jamais indexée, jamais dans le plan du site.
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
-           .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO))
+           .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
+           .replace("__TG__", js({"base": "../images/tg/", "produits": TG})))
     # Catalogue des produits, lu par l'espace admin du CRM ; /admin renvoie vers la page de réglages du CRM (connexion du CRM)
     ecrire("catalogue.json", json.dumps(dict(CATALOGUE, version=AUJ), ensure_ascii=False, indent=1))
     os.makedirs(os.path.join(SITE, "admin"), exist_ok=True)

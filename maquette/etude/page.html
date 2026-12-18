@@ -80,7 +80,31 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 .cmp th{text-align:center;padding:8px 3px 6px;vertical-align:bottom;font-weight:400}.cmp td{padding:6px 3px;border-top:1px solid var(--line);vertical-align:top;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 .cmp th img{display:block;margin:0 auto 4px;width:30px;height:30px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--line);padding:2px}
 .cmp th .fn{font-size:12px;color:var(--muted);overflow-wrap:anywhere;hyphens:auto}.cmp th .pz{font:800 clamp(12px,3.6vw,15px) Nunito,sans-serif;margin-top:2px;white-space:nowrap}.cmp th .p27{font-size:11px;line-height:1.2}.cmp .leg{font-size:12px;color:var(--ko);margin:6px 0 2px}.cmp th .pz.best{color:var(--vert)}
-.cmp td.best{color:var(--vert);font-weight:700}.cmp .reco{background:var(--acc-f)}.cmp td:first-child{color:var(--muted);text-align:left}
+.cmp td.best{color:var(--vert);font-weight:700}.cmp .reco{background:var(--acc-f)}.cmp td:first-child{color:var(--fg);text-align:left;font-weight:600}
+/* comparatif plus lisible (Fabrice, 18/12/2026 : « tu devrais noircir un peu, c'est trop gris ») ; détail de chaque poste par « + » */
+.cmp td,.cmp th .fn{color:var(--fg)}.cmp td.best{color:var(--vert)}.cmp td.ko{color:var(--ko)}
+.cmp .poste{all:unset;cursor:pointer;display:flex;align-items:flex-start;gap:4px;width:100%;font-weight:700;color:var(--fg)}
+.cmp .poste:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.cmp .poste .pm{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acc);color:var(--acc-fg);font:800 13px/1 Figtree,sans-serif}
+.cmp td:first-child{hyphens:manual;overflow-wrap:normal}.cmp col.lib{width:32%}
+.cmp tr.det td{font-size:12px;background:var(--ciel-c);border-top-style:dashed}.cmp tr.det td:first-child{padding-left:12px;font-weight:500}
+.cmp tr.bas td{border-top:1px solid var(--line);vertical-align:middle}
+.cmp .tgv{all:unset;cursor:zoom-in;display:block;width:100%;max-width:150px;margin:0 auto;aspect-ratio:640/500;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.cmp .tgv img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.cmp .tgv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cmp .chx{min-height:36px;font-size:13px;padding:0 8px;width:100%;max-width:150px;white-space:nowrap}
+@media(max-width:520px){.cmp .chx{padding:0 2px;font-size:12px}}
+.cmp .liste{border-top:1px solid var(--line);margin-top:6px;padding:6px 2px 2px}.cmp .liste h3{font-size:14px;margin:4px 0}
+.cmp .liste label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;font-size:13px;border-top:1px solid var(--line)}
+.cmp .liste .n{flex:1}.cmp .liste b{color:var(--acc);white-space:nowrap}
+/* fenêtre du tableau de garanties : aperçu, « Agrandir » sans quitter la page */
+#fenTg .box{max-width:620px;padding:14px}#fenTg.grand .box{max-width:none;width:100%;height:100%;max-height:none}
+#fenTg .tt{display:flex;align-items:center;gap:8px;margin-bottom:8px}#fenTg h2{flex:1;margin:0;font-size:16px}
+#fenTg .x{all:unset;cursor:pointer;font-size:24px;line-height:1;padding:4px 8px}
+#fenTg .vue{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;max-height:62vh}#fenTg.grand .vue{max-height:calc(100% - 96px)}
+#fenTg .vue img{display:block;width:100%;height:auto}
+#fenTg .nav{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}#fenTg .nav span{flex:1;text-align:center;color:var(--muted)}
+#fenTg .nav button{min-height:36px;font-size:13px;padding:0 12px}
 .choix{background:var(--acc-f);border:1px solid var(--acc);border-radius:12px;padding:12px 16px;margin-top:14px}
 .note{font-size:13px;color:var(--muted);margin-top:18px}
 aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 24px - var(--dec,0px));height:calc(100dvh - 24px - var(--dec,0px));min-height:340px;box-shadow:0 12px 40px light-dark(rgba(15,36,48,.12),rgba(0,0,0,.45))}
@@ -187,6 +211,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 </div>
 
 <div class="fen" id="fenDoc" role="dialog" aria-modal="true" aria-labelledby="fenDocT" hidden><div class="box"><h2 id="fenDocT"></h2><ul id="fenDocL"></ul><button class="btn" type="button" id="fenDocF">Fermer</button></div></div>
+<div class="fen" id="fenTg" role="dialog" aria-modal="true" aria-labelledby="fenTgT" hidden><div class="box"><div class="tt"><h2 id="fenTgT"></h2><button class="btn sec" type="button" id="fenTgG">Agrandir</button><button class="x" type="button" id="fenTgF" aria-label="Fermer">×</button></div>
+<div class="vue"><img id="fenTgI" alt=""></div>
+<div class="nav"><button class="btn sec" type="button" id="fenTgP" aria-label="Page précédente">‹</button><span id="fenTgN"></span><button class="btn sec" type="button" id="fenTgS" aria-label="Page suivante">›</button></div></div></div>
+<script type="application/json" id="d-tg">__TG__</script>
 <footer class="pad"><div class="wrap">Santéo · CAPI FINANCE, courtier en assurance santé, ORIAS 07001983 · <a href="../mentions-legales/">Mentions légales</a></div></footer>
 
 <script>
@@ -274,10 +302,19 @@ var LIG=[["hospO","Hospitalisation"],["ch","Chambre particulière"],["honoO","M�
 // libellés courts du tableau comparatif (colonne étroite au téléphone), sans abréviation
 var LIGC={honoO:"Spécialistes",dent:"Prothèses dentaires",opt:"Lunettes",aud:"Appareils auditifs"};
 var FIXES={APICIL:1,APRIL:1};
+// détail de chaque poste, ouvert par « + » (Fabrice, 18/12/2026 : « quand on clique sur le poste hospitalisation, ça donne le détail ») ;
+// libellés sans abréviation ; valeurs de garanties.json (gammes et extras)
+var DET={hospO:[["hospO","Chirurgien, anesthésiste à tarifs maîtrisés (OPTAM)"],["hospN","Chirurgien, anesthésiste sans OPTAM"]],
+ honoO:[["honoG","Généraliste"],["honoO","Spécialiste à tarifs maîtrisés (OPTAM)"],["honoN","Spécialiste sans OPTAM"]],
+ dent:[["dentS","Soins dentaires"],["imp","Implants"],["orthR","Orthodontie remboursée par la Sécurité sociale"],["orthN","Orthodontie non remboursée"]],
+ opt:[["optC","Verres complexes et monture"],["lentA","Lentilles remboursées par la Sécurité sociale"],["lentR","Lentilles non remboursées"]]};
+var DETO={};
+// tableaux de garanties officiels en images (images/tg du site) ; début en 2027 : le tableau 2027 de la formule s'il existe
+var TG=null;try{TG=JSON.parse($("d-tg").textContent);}catch(x){TG=null;}
 // Gammes recalculées quand le client change une étoile : celles du comparateur du site (LPS Hospi et Talis laissées de côté,
 // APICIL et APRIL tarifées par leur API, donc gardées au prix de l'étude)
 var POOL=["MCCINOVA","FLEXIA","SOLENCIA","CAPEVO","CAPNR","REV","RF50","RF100","MV"];
-var ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=false,calcule=false,calculFini=false;
+var MAXC=4,ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=false,calcule=false,calculFini=false;
 // Début en 2027 : seulement des tarifs 2027 (Fabrice, 17/12/2026 : « Si le tarif c'est 2027, tu fais 2027 directement » ;
 // « Je ne peux pas montrer les offres 2026. 2027, c'est 2027 ») : une gamme sans grille 2027 (lignes relais26 du moteur,
 // ex. MCCI, Révoluo) n'est pas montrée. APICIL et APRIL gardent le prix de l'étude, tarifé par le CRM à la date d'effet.
@@ -342,6 +379,12 @@ function docs(k,fi){if(!G||!G.documents)return [];var out=[],D=(anEff>=2027&&G.d
  ["Tableau de garantie","IPID"].forEach(function(lib){var v=D[lib]!=null?D[lib]:B[lib];var u=Array.isArray(v)?v[fi]:v;
   if(u&&/^https:\/\/(fabcoh\.github\.io|www\.santeo\.net|capisante\.fr)\//.test(u))out.push([lib==="IPID"?"Document d'information (IPID)":"Tableau de garanties",u]);});return out;}
 
+function vuesTg(k,fi){if(!TG||!TG.produits)return [];var P=TG.produits,v;
+ if(anEff>=2027&&P["2027:"+k]){v=P["2027:"+k].filter(function(x){return x.fi===fi;});if(v.length)return v.map(function(x){return {img:x.img,titre:x.titre,an:2027};});}
+ v=P[k]||[];if(k==="APICIL"){var nf=nomF(k,fi),w=v.filter(function(x){return x.titre&&nf.indexOf(x.titre)>=0;});v=w.length?w:[];}
+ return v.map(function(x){return {img:x.img,titre:x.titre,an:2026};});}
+function vignette(k,fi){var v=vuesTg(k,fi);if(!v.length)return "";
+ return '<button type="button" class="tgv" data-tg="'+k+'|'+fi+'" aria-label="Voir le tableau de garanties '+esc(nomF(k,fi))+'"><img src="'+esc(TG.base+"v/"+v[0].img)+'" alt="" loading="lazy"></button>';}
 function rendre(){
  $("bes").innerHTML=BES.map(function(b){var p=b[0];return '<div class="bes"><span class="n">'+b[1]+' <b>'+MOTS[niv[p]-1]+'</b></span><div class="stars" role="radiogroup" aria-label="'+b[1]+'">'+[1,2,3,4].map(function(n){
   return '<button type="button" role="radio" aria-checked="'+(niv[p]===n)+'" aria-label="'+b[1]+' : '+MOTS[n-1]+'" data-p="'+p+'" data-n="'+n+'" class="'+(n<=niv[p]?"on":"")+'"'+(calcule?"":" disabled")+'>★</button>';}).join("")+'</div></div>';}).join("");
@@ -359,40 +402,67 @@ function rendre(){
    return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>';
    return t+(nko?'<div class="manque" style="color:var(--ko)">En rouge : en dessous du niveau que vous avez choisi.</div>':'');})()+
   '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> Comparer</label>'+
-  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Choisir cette offre</button>'+(docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
- var autres=autresOffres(F);
- $("bPlus").hidden=!autres.length;$("bPlus").textContent=plus?"Masquer les autres offres":"Voir d'autres offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
- var x=$("ext");x.hidden=!plus||!autres.length;
+  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Choisir cette offre</button>'+
+  (vuesTg(k,fi).length?'<button class="btn sec" type="button" data-tg="'+k+'|'+fi+'">Tableau de garanties</button>':docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
+ var autres=autresOffres(F),L0=cmp?S:[];
+ // comparatif : le tableau seul, sans les cartes (Fabrice, 18/12/2026 : « tu retires l'intermédiaire »)
+ $("off").hidden=cmp&&L0.length>0;
+ $("bPlus").hidden=!autres.length||(cmp&&L0.length>0);$("bPlus").textContent=plus?"Masquer les autres offres":"Voir d'autres offres ("+autres.length+")";$("bPlus").setAttribute("aria-expanded",String(plus));
+ var x=$("ext");x.hidden=!plus||!autres.length||(cmp&&L0.length>0);
  x.innerHTML='<div class="ext">'+autres.map(function(a){return '<label><input type="checkbox" data-cmp="'+a[0]+'|'+a[1]+'"'+(cmp&&S.indexOf(a[0]+"|"+a[1])>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+(FIXES[a[0]]&&ch?" (offre de votre conseiller, prix inchangé)":"")+'</span><b>'+eur(prix(a[0],a[1]))+'</b></label>';}).join("")+'</div>';
  var L=S.map(function(t){var s=t.split("|");return {k:s[0],fi:+s[1]};}),c=$("cmp");
  c.hidden=!cmp||!L.length;
  if(cmp&&L.length){
-  // l'offre recommandée en première colonne ; en tête de colonne : petit logo, nom de la formule, prix par mois
-  L.sort(function(a,b){return (b.k===reco)-(a.k===reco);});
+  // du moins cher (à gauche) au plus cher, à chaque case cochée (Fabrice, 18/12/2026) ; jusqu'à 4 offres
+  L.sort(function(a,b){var pa=prix(a.k,a.fi),pb=prix(b.k,b.fi);return (pa==null)-(pb==null)||(pa||0)-(pb||0);});
   var px=L.map(function(f){return prix(f.k,f.fi);}),pok=px.filter(function(v){return v!=null;}),pmin=pok.length>1?Math.min.apply(null,pok):null;
+  var cel=function(f,p,cl){var v=gar(f.k,f.fi,p);return '<td class="'+(cl||"")+(f.k===reco?" reco":"")+'">'+esc(aff(v))+'</td>';};
+  var lignes=LIG.map(function(l){var p=l[0],vs=L.map(function(f){return val(gar(f.k,f.fi,p));});
+   var ok=vs.filter(function(v){return v>0;}),m=ok.length>1?Math.max.apply(null,ok):null,d=DET[p],ouv=!!DETO[p];
+   var lib=d?'<button type="button" class="poste" data-det="'+p+'" aria-expanded="'+ouv+'">'+(LIGC[p]||l[1])+' <span class="pm" aria-hidden="true">'+(ouv?"−":"+")+'</span></button>':(LIGC[p]||l[1]);
+   var t='<tr><td>'+lib+'</td>'+L.map(function(f,j){var v=gar(f.k,f.fi,p),ko=sousNiveau(p,v);return cel(f,p,ko?"ko":m!=null&&vs[j]===m?"best":"");}).join("")+'</tr>';
+   if(d&&ouv)t+=d.map(function(q){return '<tr class="det"><td>'+esc(q[1])+'</td>'+L.map(function(f){return cel(f,q[0]);}).join("")+'</tr>';}).join("");
+   return t;}).join("");
+  var tg=L.some(function(f){return vuesTg(f.k,f.fi).length;})?'<tr class="bas"><td>Tableau de garanties</td>'+L.map(function(f){return '<td'+(f.k===reco?' class="reco"':'')+'>'+(vignette(f.k,f.fi)||(docs(f.k,f.fi).length?'<button class="btn sec chx" type="button" data-docs="'+f.k+'|'+f.fi+'">Voir</button>':'—'))+'</td>';}).join("")+'</tr>':'';
+  var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Choisir</button></td>';}).join("")+'</tr>';
+  // les cases à cocher sous le tableau : toutes les offres, celles du comparatif cochées
+  var vus={},cand=[];F.map(function(f){return [f.k,f.fi];}).concat(autres).forEach(function(a){var t=a[0]+"|"+a[1];if(!vus[t]){vus[t]=1;cand.push(a);}});
+  L.forEach(function(f){var t=f.k+"|"+f.fi;if(!vus[t]){vus[t]=1;cand.push([f.k,f.fi]);}});
+  cand.sort(function(a,b){var pa=prix(a[0],a[1]),pb=prix(b[0],b[1]);return (pa==null)-(pb==null)||(pa||0)-(pb||0);});
+  var liste='<div class="liste"><h3>Ajouter ou retirer une offre ('+MAXC+' au plus)</h3>'+cand.map(function(a){var t=a[0]+"|"+a[1],q=prix(a[0],a[1]);
+   return '<label><input type="checkbox" data-cmp="'+t+'"'+(S.indexOf(t)>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+'</span><b>'+(q!=null?eur(q):"sur demande")+'</b></label>';}).join("")+'</div>';
   c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th></th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
-  LIG.map(function(l){var p=l[0],vs=L.map(function(f){return val(gar(f.k,f.fi,p));});
-   var ok=vs.filter(function(v){return v>0;}),m=ok.length>1?Math.max.apply(null,ok):null;
-   return '<tr><td>'+(LIGC[p]||l[1])+'</td>'+L.map(function(f,j){var v=gar(f.k,f.fi,p),ko=sousNiveau(p,v);
-    return '<td class="'+(ko?"ko":m!=null&&vs[j]===m?"best":"")+(f.k===reco?" reco":"")+'">'+esc(aff(v))+'</td>';}).join("")+'</tr>';}).join("")+'</table>'+(L.some(function(f){return LIG.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+'</div>';}
+   lignes+tg+chx+'</table>'+(L.some(function(f){return LIG.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+liste+'</div>';}
  else c.innerHTML="";
  $("bCmp").textContent=cmp?"Masquer le comparatif":"Comparer tout";$("bCmp").setAttribute("aria-pressed",String(cmp));
 }
 document.addEventListener("change",function(ev){var t=ev.target.getAttribute&&ev.target.getAttribute("data-cmp");if(!t)return;var L=cmp?selActuelle():[],m=$("msgCmp");m.textContent="";
- if(ev.target.checked){if(L.length>=3){ev.target.checked=false;m.textContent="Trois offres au plus : décochez-en une pour en comparer une autre.";return;}if(L.indexOf(t)<0)L.push(t);}
+ if(ev.target.checked){if(L.length>=MAXC){ev.target.checked=false;m.textContent="Quatre offres au plus : décochez-en une pour en comparer une autre.";return;}if(L.indexOf(t)<0)L.push(t);}
  else L=L.filter(function(x){return x!==t;});
  choisis=L;cmp=L.length>0;rendre();if(cmp)$("cmp").scrollIntoView({behavior:"smooth",block:"nearest"});});
 document.addEventListener("click",function(ev){var t=ev.target;
  if(t.id==="bPlus"){plus=!plus;rendre();return;}
  if(t.id==="bCmp"){cmp=!cmp;choisis=null;rendre();if(cmp)$("cmp").scrollIntoView({behavior:"smooth",block:"nearest"});return;}
  var s=t.closest&&t.closest(".stars button");if(s&&!s.disabled){niv[s.getAttribute("data-p")]=+s.getAttribute("data-n");choisis=null;rendre();return;}
+ var pz=t.closest&&t.closest("[data-det]");if(pz){var pp=pz.getAttribute("data-det");DETO[pp]=!DETO[pp];rendre();var nb=document.querySelector('[data-det="'+pp+'"]');if(nb)nb.focus();return;}
+ var tv=t.closest&&t.closest("[data-tg]");if(tv){var qq=tv.getAttribute("data-tg").split("|");ouvrirTg(qq[0],+qq[1]);return;}
  var d=t.closest&&t.closest("[data-docs]");if(d){var q=d.getAttribute("data-docs").split("|");ouvrirDocs(q[0],+q[1]);return;}
  var c=t.closest&&t.closest("[data-choix]");if(c){var z=c.getAttribute("data-choix").split("|");choisir(z[0],+z[1],c);return;}});
 var focusAvant=null;
 function ouvrirDocs(k,fi){focusAvant=document.activeElement;$("fenDocT").textContent=nomF(k,fi);
  $("fenDocL").innerHTML=docs(k,fi).map(function(d){return '<li><a href="'+esc(d[1])+'" target="_blank" rel="noopener">'+esc(d[0])+' ↗</a></li>';}).join("");
  $("fenDoc").hidden=false;$("fenDocF").focus();}
+var TGV=[],TGI=0,TGK="";
+function montrerTg(){var v=TGV[TGI];$("fenTgI").src=TG.base+v.img;$("fenTgI").alt="Tableau de garanties "+TGK+", page "+(TGI+1);
+ $("fenTgN").textContent="Page "+(TGI+1)+" sur "+TGV.length+" · tableau officiel "+v.an;$("fenTgP").disabled=TGI===0;$("fenTgS").disabled=TGI>=TGV.length-1;$("fenTgP").parentNode.hidden=TGV.length<2;}
+function ouvrirTg(k,fi){TGV=vuesTg(k,fi);if(!TGV.length)return;focusAvant=document.activeElement;TGI=0;TGK=nomF(k,fi);
+ $("fenTgT").textContent="Tableau de garanties — "+TGK;$("fenTg").classList.remove("grand");$("fenTgG").textContent="Agrandir";montrerTg();$("fenTg").hidden=false;$("fenTgF").focus();}
+function fermerTg(){$("fenTg").hidden=true;if(focusAvant&&focusAvant.focus)focusAvant.focus();}
+$("fenTgF").addEventListener("click",fermerTg);$("fenTg").addEventListener("click",function(ev){if(ev.target===this)fermerTg();});
+$("fenTgG").addEventListener("click",function(){var g=$("fenTg").classList.toggle("grand");this.textContent=g?"Réduire":"Agrandir";});
+$("fenTgP").addEventListener("click",function(){if(TGI>0){TGI--;montrerTg();}});$("fenTgS").addEventListener("click",function(){if(TGI<TGV.length-1){TGI++;montrerTg();}});
+document.addEventListener("keydown",function(ev){if($("fenTg").hidden)return;if(ev.key==="Escape")fermerTg();else if(ev.key==="ArrowRight")$("fenTgS").click();else if(ev.key==="ArrowLeft")$("fenTgP").click();});
 function fermerDocs(){$("fenDoc").hidden=true;if(focusAvant&&focusAvant.focus)focusAvant.focus();}
 $("fenDocF").addEventListener("click",fermerDocs);$("fenDoc").addEventListener("click",function(ev){if(ev.target===this)fermerDocs();});
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("fenDoc").hidden)fermerDocs();});
