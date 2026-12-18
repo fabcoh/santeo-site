@@ -57,6 +57,37 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   console.log(nom,'apres etoile',await p.evaluate(()=>[...document.querySelectorAll('.offre h3')].map(h=>h.textContent).join(' / ')));
   // comparer
   await p.click('#bCmp');await p.waitForTimeout(200);console.log(nom,'cmp lignes',await p.evaluate(()=>document.querySelectorAll('#cmp tr').length));
+  // comparatif (Fabrice, 18/12/2026) : le tableau seul, colonnes du moins cher au plus cher, texte foncé, « + » qui déplie le détail,
+  // vignette du tableau de garanties qui s'ouvre dans une fenêtre (Agrandir, sans quitter la page), cases à cocher dessous, 4 au plus
+  {const k=await p.evaluate(()=>{const px=[...document.querySelectorAll('#cmp th .pz')].map(x=>parseFloat(x.textContent.replace(/\s/g,'').replace(',','.')));
+    const td=document.querySelector('#cmp td');return {cartes:document.getElementById('off').hidden,px,col:getComputedStyle(td).color,plus:document.querySelectorAll('#cmp .poste').length,
+     vign:document.querySelectorAll('#cmp .tgv').length,cases:document.querySelectorAll('#cmp .liste input').length,choisir:document.querySelectorAll('#cmp .chx.choisir').length,deb:document.documentElement.scrollWidth-innerWidth};});
+   console.log(nom,'comparatif',JSON.stringify(k));
+   if(!k.cartes)err.push(nom+' : cartes encore affichées sous le comparatif');
+   if(k.px.some((x,i)=>i&&x<k.px[i-1]))err.push(nom+' : colonnes pas du moins cher au plus cher '+k.px);
+   if(k.col!=='rgb(15, 36, 48)')err.push(nom+' : texte du comparatif pas foncé '+k.col);
+   if(k.plus<4||k.vign<1||k.cases<3||k.choisir!==k.px.length||k.deb>0)err.push(nom+' : comparatif '+JSON.stringify(k));
+   const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
+   const ap=await p.evaluate(()=>({n:document.querySelectorAll('#cmp tr').length,det:[...document.querySelectorAll('#cmp tr.det td:first-child')].map(x=>x.textContent),exp:document.querySelector('#cmp .poste[data-det="hospO"]').getAttribute('aria-expanded')}));
+   if(ap.n!==av+2||ap.exp!=='true'||!/OPTAM/.test(ap.det.join()))err.push(nom+' : détail hospitalisation '+JSON.stringify(ap));
+   await p.click('#cmp .poste[data-det="dent"]');await p.waitForTimeout(150);
+   await p.evaluate(()=>document.getElementById('cmp').scrollIntoView());await p.screenshot({path:OUT+'/etude-'+nom+'-comparatif.png',fullPage:nom==='pc'});
+   const u=await p.url();await p.click('#cmp .tgv');await p.waitForTimeout(500);
+   const f=await p.evaluate(()=>({vis:!document.getElementById('fenTg').hidden,img:document.getElementById('fenTgI').naturalWidth,t:document.getElementById('fenTgN').textContent}));
+   if(!f.vis||!f.img)err.push(nom+' : fenêtre du tableau de garanties '+JSON.stringify(f));
+   await p.screenshot({path:OUT+'/etude-'+nom+'-tableau.png'});
+   await p.click('#fenTgG');await p.waitForTimeout(200);const g=await p.evaluate(()=>{const b=document.querySelector('#fenTg .box').getBoundingClientRect();return [Math.round(b.width),innerWidth,document.getElementById('fenTg').classList.contains('grand')];});
+   if(!g[2]||g[0]<g[1]-40)err.push(nom+' : agrandir '+g);await p.screenshot({path:OUT+'/etude-'+nom+'-tableau-grand.png'});
+   await p.click('#fenTgF');await p.waitForTimeout(150);if(p.url()!==u||!(await p.evaluate(()=>document.getElementById('fenTg').hidden)))err.push(nom+' : la fenêtre a quitté la page ou ne se ferme pas');
+   // une offre de plus par la case dessous, puis une cinquième refusée
+   const ajout=async()=>{const c=await p.$$('#cmp .liste input:not(:checked)');if(c.length){await c[0].click();await p.waitForTimeout(150);}return p.evaluate(()=>document.querySelectorAll('#cmp th .pz').length);};
+   let n=await ajout();n=await ajout();n=await ajout();console.log(nom,'colonnes après ajouts',n,await p.evaluate(()=>document.getElementById('msgCmp').textContent));
+   if(n>4)err.push(nom+' : plus de 4 offres comparées');
+   const px2=await p.evaluate(()=>[...document.querySelectorAll('#cmp th .pz')].map(x=>parseFloat(x.textContent.replace(/\s/g,'').replace(',','.'))));
+   if(px2.some((x,i)=>i&&x<px2[i-1]))err.push(nom+' : ordre après ajout '+px2);
+   if(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)>0)err.push(nom+' : la page déborde avec 4 colonnes');
+   await p.screenshot({path:OUT+'/etude-'+nom+'-comparatif-4.png',fullPage:nom==='pc'});
+   await p.click('#bCmp');await p.waitForTimeout(200);}
   // chat : sur téléphone, « Discuter » ouvre le plein écran
   if(nom==='tel'){await p.click('#bVers');await p.waitForTimeout(300);
    const r=await p.evaluate(()=>{const b=document.querySelector('aside').getBoundingClientRect();return [Math.round(b.width),Math.round(b.height),innerWidth,innerHeight];});

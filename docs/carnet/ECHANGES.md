@@ -10,6 +10,21 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Page du devis : nouveau comparatif (7 points de Fabrice)
+
+Fabrice, sur une capture du comparatif de la page « Votre devis » : « tu retires l'intermédiaire et tu laisses juste, à chaque
+fois qu'on coche sur une case en plus, ça vient le rajouter pour comparer » ; « les tarifs doivent être ordonnés par de la gauche
+du moins cher au plus cher » ; « Tu devrais noircir un peu c'est trop gris » ; « quand on clique sur le poste hospitalisation…
+ça donne le détail » ; le tableau de garanties « en vignette en dessous… ça ouvre un petit pop-up… Il peut l'agrandir, mais ça
+sera toujours le pop-up qui s'agrandira. Il ne quittera pas la page. » Puis « oui » au lot (PC et téléphone).
+Fait : en mode comparatif, plus de cartes d'offres, seulement le tableau ; les cases à cocher sont sous le tableau et ajoutent
+ou retirent une colonne directement (4 au plus) ; colonnes toujours triées du moins cher au plus cher ; textes en noir ; un
+« + » devant Hospitalisation, Spécialistes, Prothèses dentaires et Lunettes ouvre les lignes de détail (OPTAM, implants,
+orthodontie, lentilles…) ; une ligne « Tableau de garanties » avec la vignette de chaque formule, qui ouvre une fenêtre sur la
+page (bouton « Agrandir », pages suivantes, la page ne change pas). Sur les cartes, le bouton « Tableau de garanties » ouvre la
+même fenêtre. Ajout des tableaux officiels Mutuelle Verte 2027 par formule (GCI 100 à 500, 2 pages chacun), montrés quand la date
+d'effet est en 2027. Avenir n'a que ses tableaux 2026 : la fenêtre le dit (« tableau officiel 2026 »).
+
 ### 18/12/2026 — Article du jour : accident du travail et maladie professionnelle
 
 Actualité officielle (Service-Public, « Ce qui change en janvier 2027 », 16/12/2026, et actualité du décret n° 2026-501 du
