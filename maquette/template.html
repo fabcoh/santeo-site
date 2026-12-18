@@ -1662,7 +1662,10 @@ function compute(){
   // Date d'effet = le 1er du mois suivant (comme les relais APICIL et APRIL). En 2027 : le tarif 2027 seul, et une offre
   // sans grille 2027 n'est pas montrée (Fabrice, 17/12/2026 : « Je ne peux pas montrer les offres 2026. 2027, c'est 2027 ») ;
   // APICIL et APRIL sont tarifés au 1er du mois suivant par leurs relais. En 2026 : « X € (Y € en 2027) ».
-  const EN27=+apicilEffet().slice(0,4)>=2027;
+  // Les deux prix, 2026 et 2027 (Fabrice, 18/12/2026 : « tu peux mettre les deux prix, mais tu les mets, ouais, tu mets 2026,
+  // 2027. De toute façon, on fait des contrats encore en 2026, alors c'est compliqué de l'enlever ») : retour au calcul 2026
+  // avec « (Y € en 2027) » sous le prix ; le mode « 2027 seul » ci-dessous reste prêt (EN27) mais n'est plus utilisé.
+  const EN27=false;
   const r=Moteur.calculer({D,F:G,sel:SEL,age,cnjAge,hasCnj,kids:S.kids,reg,dept,zone:ZONES[dept]||null,apicil,april,
     annees:[EN27?2027:2026],prix2027:!EN27,apicil2027:EN27?apicil:undefined,april2027:EN27?april:undefined});
   const rows=r.rows.filter(x=>!x.incomplete&&x.total>0&&!x.relais26).map(x=>{
@@ -1856,7 +1859,7 @@ function upd(){
     const etoile=S.cmp.includes(idOffre(x));
     o.setAttribute("aria-label",nomOffre(i,x)+(etoile?", choisie pour la comparaison":""));
     o.innerHTML=boutonComparer(i,x)+
-      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois</small></div>'+fermetureDe(x)+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':x.an===2027?'':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
+      '<div class="o-left">'+(AVEC_LOGOS?teteLogo(x):'<div class="o-name">Option '+(i+1)+'</div>')+'<div class="o-price">'+eur(x.total)+' <small>/mois'+(isFinite(x.prix2027)?' en 2026':'')+'</small></div>'+fermetureDe(x)+(isFinite(x.prix2027)?'<div class="o-2027">('+eur(x.prix2027)+' en 2027)</div>':x.an===2027?'':'<div class="o-2027 vide" aria-hidden="true">&nbsp;</div>')+'</div>'+
       '<div class="o-gar">'+cols.map(p=>{const v=valeur(p,x);return '<div class="o-col"><span class="o-ico" aria-hidden="true">'+picto(p.k)+'</span><span class="o-txt"><span class="lab">'+p.nm+'</span>'+
         '<span class="pc'+(v==="—"||v==="n.c."?'':' pc-oui')+'" aria-label="'+p.nm+' : '+(v==="—"?"non couvert":v==="n.c."?"non communiqué":v)+'">'+v+'</span>'+lignesEnPlus(p,x)+'</span></div>'}).join("")+'</div>'+
       '<div class="o-real" title="Visible seulement dans la maquette et dans la vue de contrôle">'+REEL+x.gamme+' · '+x.formule+'</div>'+
