@@ -10,6 +10,27 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Page du devis : 3 offres d'office, étoiles, avantages Avenir Mutuelle, « Adhérer »
+
+Fabrice : « il faut afficher d'office 3 offres et se servir des étoiles pour filtreett ttoujours afficher un autre compagnie plus
+cher tu april ou au autre / retire les case a cocher […] toujours la moin cher avenir / tu ajoutes dans les avantages […] que pour
+avenir mutuelle / Pas de frais de dossier pour toutes les avenirs / Garantie immédiate pas pour talis tu ne dis rien / Accès
+prioritaire au conseiller whatsapp / tu le place sous médecine douce en encadré […] / AGRANDIR LES LOGOS », puis « remaplcer
+choisir par adhérer », puis « Oui commence ». Fait (`maquette/etude/page.html`) :
+- le comparatif montre d'office 3 offres, du moins cher au plus cher : l'Avenir Mutuelle la moins chère qui atteint tous les
+  niveaux, l'offre suivante qui les atteint, et une autre compagnie plus chère (à défaut : la formule la plus complète qui s'en
+  approche) ; avant la fin du calcul, les offres du conseiller ;
+- une étoile changée refait le choix des 3 offres ; plus de cases à cocher ni de bouton « Comparer tout » ;
+- ligne « Avantages » sous Médecines douces, encadré vert, seulement dans les colonnes Avenir Mutuelle (Talis : sans « Garantie
+  immédiate ») ;
+- logos plus grands (64 px, 46 px sur téléphone) ; boutons « Adhérer » (même page d'adhésion qu'avant) ;
+- la colonne recommandée est la formule, plus la seule compagnie (deux formules Cap NR pouvaient être en vert ensemble) ;
+- petit téléphone (360 px) : « Hospitalisation » ne chevauche plus la première valeur.
+Limite vue à l'essai : avec un dentaire très fort, aucune autre compagnie n'est plus chère que l'Avenir la moins chère ; l'autre
+compagnie montrée est alors moins chère (elle passe à gauche, le tri par prix restant la règle).
+La page d'adhésion en deux pages (« page 1 validation des information et page 2 documents à ajouter ») est chez « comparateur
+claude » (capisante.fr) : transmise, réponse attendue.
+
 ### 18/12/2026 — Comparateur du site : les deux prix, 2026 et 2027 (annule le « 2027 seul » de la PR #147)
 
 Fabrice (par le Développement du CRM, vers 16 h) : « Bah, tu peux mettre les deux prix, mais tu les mets, ouais, tu mets 2026,
