@@ -2,6 +2,7 @@
 const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
 const [SITE,TAR,OUT]=process.argv.slice(2);
 const E='A'.repeat(20)+'b'.repeat(23);
+const CODES_API=require(path.join(process.argv[3],'src/moteur.js')).CODES_APICIL;let relaisApi=[],relaisApr=[];
 const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conjoint:1982,enfants:[2012]},cp:"75011",regime:"SAL",dateEffet:"2027-01-01",
  niveaux:{dent:4,opt:3,hospO:2,honoO:2},offres:[{cle:"o1",key:"CAPEVO",fi:2,compagnie:"Avenir Mutuelle",formule:"Cap Évolution Tranquillité",prix:150,reco:true},
  {cle:"o2",key:"MV",fi:2,compagnie:"Mutuelle Verte",formule:"Mutuelle Verte GCI 200",prix:140,reco:false},{cle:"o3",key:"FLEXIA",fi:2,compagnie:"MCCI",formule:"Flexia Performance",prix:160,reco:false}],
@@ -30,6 +31,12 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
    if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null},fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
+  // relais APICIL et APRIL (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies ») : prix inventés, très chers, pour
+  // qu'elles soient les seules autres compagnies plus chères que l'Avenir du cas « dentaire très fort »
+  await c.route('https://capisante.fr/apicil.php**',r=>{relaisApi.push(JSON.parse(r.request().postData()||'{}'));
+   r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({Formules:CODES_API.map((c,i)=>({LibelleFormule:c,TarifFormule:String(5000+i*10)}))})});});
+  await c.route('https://capisante.fr/april.php**',r=>{relaisApr.push(JSON.parse(r.request().postData()||'{}'));
+   r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({produits:[{produit:'SanteMix',etat:'ok',niveaux:{'1':4900,'2':4950,'3':5050,'4':5150,'5':5250,'6':5350}}],famille:false})});});
   await c.route('https://capisante.fr/interet.php**',r=>r.fulfill({status:200,contentType:'text/html',body:'<p>adhesion</p>'}));
   return c;}
  const U='http://localhost:8765/etude/?e='+E;
@@ -44,8 +51,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   // 3 offres d'office (Fabrice, 18/12/2026) : l'Avenir Mutuelle la moins chère d'abord, et toujours une autre compagnie plus chère ;
   // 2027, c'est 2027 (17/12/2026) : la Flexia (pas de grille 2027) n'est pas montrée
   {const px=await p.evaluate(()=>[...document.querySelectorAll('#cmp th .pz')].map(x=>parseFloat(x.textContent.replace(/\s/g,'').replace(',','.'))));
-   // dentaire très fort : aucune autre compagnie n'est plus chère que l'Avenir la moins chère (706 €) ; l'autre compagnie reste, moins chère
-   const iA=info.cies.findIndex(c=>/Avenir/.test(c)),autre=info.cies.some(c=>!/Avenir/.test(c));
+   // dentaire très fort : seules APICIL et APRIL (prix inventés, très chers) sont plus chères que l'Avenir la moins chère
+   const iA=info.cies.findIndex(c=>/Avenir/.test(c)),autre=info.cies.some((c,i)=>/APICIL|APRIL/.test(c)&&px[i]>px[iA]);
+   const ra=relaisApi[relaisApi.length-1]||{},rp=relaisApr[relaisApr.length-1]||{};
+   if(ra.dateEffetContrat!=='2027-01-01'||ra.codePostalAssure!=='75011'||JSON.stringify((ra.beneficiaires||[]).map(b=>b.role+b.dateNaissance))!=='["ASSUR1980-01-01","CONJT1982-01-01","ENFNT2012-01-01"]'
+    ||JSON.stringify(rp.produits)!=='["SanteMix"]'||rp.effet!=='2027-01-01'||rp.regime!=='SS')err.push(nom+' : demandes aux relais '+JSON.stringify([ra,rp]));
    if(info.offres.length!==3||iA<0||!autre||!info.reco||info.offres.some(o=>/Flexia/.test(o)))err.push(nom+' : 3 offres '+JSON.stringify(info.offres)+' '+JSON.stringify(info.cies)+' '+px);}
   await p.screenshot({path:OUT+'/etude-'+nom+'.png',fullPage:nom==='pc'});
   if(nom==='tel'){await p.screenshot({path:OUT+'/etude-tel-haut.png'});}
@@ -78,6 +88,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    k.cies.forEach((c,i)=>{const t=k.avt[i]||'',av=/Avenir/.test(c);
     if(av!==/Pas de frais de dossier/.test(t)||av!==/Accès prioritaire au conseiller WhatsApp/.test(t)||(!av&&t))err.push(nom+' : avantages colonne '+i+' '+c+' '+t);
     if(av&&(k.keys[i]!=='TALIS')!==/Garantie immédiate/.test(t))err.push(nom+' : garantie immédiate '+k.keys[i]+' '+t);});
+   {const d=await p.evaluate(()=>({ipid:[...document.querySelectorAll('#cmp .ipid')].map(a=>a.textContent+' '+a.getAttribute('href').split('/').pop()),
+     larg:Math.max(...[...document.querySelectorAll('#cmp .tgv')].map(v=>Math.round(v.getBoundingClientRect().width)))}));
+    console.log(nom,'ipid',JSON.stringify(d));if(d.ipid.length!==3||d.ipid.some(x=>!/^IPID .*ipid.*\.pdf$/.test(x))||d.larg>(nom==='tel'?60:94))err.push(nom+' : IPID ou vignettes '+JSON.stringify(d));}
    if(!/^(CAPEVO|CAPNR|LPSH|TALIS)$/.test(k.keys[0]))err.push(nom+' : la première offre n\'est pas une Avenir Mutuelle '+k.keys);
    if(!(await p.evaluate(()=>document.querySelectorAll('#cmp .chx.choisir').length&&[...document.querySelectorAll('#cmp .chx.choisir')].every(b=>b.textContent==='Adhérer'))))err.push(nom+' : boutons pas « Adhérer »');
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
@@ -134,7 +147,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   for(const [i,btn] of (await p.$$('#cmp .chx.choisir')).entries()){await btn.evaluate(b=>b.scrollIntoView({block:'end'}));await p.waitForTimeout(50);
    const ok=await btn.evaluate(b=>{const r=b.getBoundingClientRect(),x=document.elementFromPoint(r.left+r.width/2,r.bottom-3);return !!x&&b.contains(x);});if(!ok)z.cache.push(i);}
   console.log('tel',w,'comparatif',JSON.stringify(z));
-  if(!z.rouge)err.push(w+' : aucune valeur rouge à vérifier');
+  // avec APICIL et APRIL, les 4 étoiles fortes trouvent des formules complètes : plus forcément de valeur rouge
+  if(z.manque&&!z.rouge)err.push(w+' : aucune valeur rouge à vérifier');
   if(z.cols!==3||z.deb>0||z.page>0||z.cache.length||z.logo<40)err.push(w+' : comparatif '+JSON.stringify(z));
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:OUT+`/etude-${w}-haut.png`});
   await (await p.$('#cmp')).screenshot({path:OUT+`/etude-${w}-comparatif.png`});

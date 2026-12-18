@@ -95,7 +95,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 @media(max-width:400px){.cmp td:first-child,.cmp .poste{font-size:12px}.cmp .poste{flex-wrap:wrap}.cmp .avt{font-size:10.5px;padding:4px 2px}.cmp .avt li{padding-left:0}.cmp .avt li::before{position:static;margin-right:2px}}
 .cmp tr.det td{font-size:12px;background:var(--ciel-c);border-top-style:dashed}.cmp tr.det td:first-child{padding-left:12px;font-weight:500}
 .cmp tr.bas td{border-top:1px solid var(--line);vertical-align:middle}
-.cmp .tgv{all:unset;cursor:zoom-in;display:block;width:100%;max-width:150px;margin:0 auto;aspect-ratio:640/500;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.cmp .tgc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.cmp .ipid{display:inline-grid;place-items:center;min-height:30px;padding:0 9px;border:1.5px solid var(--acc);border-radius:999px;color:var(--acc);font:700 12px/1 Figtree,sans-serif;text-decoration:none;white-space:nowrap}
+.cmp .ipid:hover{background:var(--acc-f)}.cmp .ipid:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cmp .tgv{all:unset;cursor:zoom-in;display:block;width:100%;max-width:92px;flex:0 1 92px;margin:0 auto;aspect-ratio:640/500;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+@media(max-width:600px){.cmp .tgv{max-width:58px;flex-basis:58px}}
 .cmp .tgv img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .cmp .tgv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cmp .chx{min-height:36px;font-size:13px;padding:0 8px;width:100%;max-width:150px;white-space:nowrap}
@@ -224,6 +228,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="vue"><img id="fenTgI" alt=""></div>
 <div class="nav"><button class="btn sec" type="button" id="fenTgP" aria-label="Page précédente">‹</button><span id="fenTgN"></span><button class="btn sec" type="button" id="fenTgS" aria-label="Page suivante">›</button></div></div></div>
 <script type="application/json" id="d-tg">__TG__</script>
+<script type="application/json" id="d-relais">__RELAIS__</script>
 <footer class="pad"><div class="wrap">Santéo · CAPI FINANCE, courtier en assurance santé, ORIAS 07001983 · <a href="../mentions-legales/">Mentions légales</a></div></footer>
 
 <script>
@@ -311,7 +316,7 @@ function liste(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a
 
 /* ---------- Comparatif (repris de etude.php, comparateur claude) ---------- */
 var CIE={MV:"Mutuelle Verte",CAPEVO:"Avenir Mutuelle",CAPNR:"Avenir Mutuelle",LPSH:"Avenir Mutuelle",TALIS:"Avenir Mutuelle",FLEXIA:"MCCI",MCCINOVA:"MCCI",SOLENCIA:"MCCI",REV:"Révoluo (REMA)",RF50:"Révoluo (REMA)",RF100:"Révoluo (REMA)",APICIL:"APICIL",APRIL:"APRIL"};
-var PREF={CAPEVO:"Cap Évolution ",FLEXIA:"Flexia ",MCCINOVA:"MCCINOVA ",SOLENCIA:"Solencia ",MV:"Mutuelle Verte ",REV:"Révoluo ",LPSH:"LPS Hospi ",TALIS:"TALIS "};
+var PREF={CAPEVO:"Cap Évolution ",FLEXIA:"Flexia ",MCCINOVA:"MCCINOVA ",SOLENCIA:"Solencia ",MV:"Mutuelle Verte ",REV:"Révoluo ",LPSH:"LPS Hospi ",TALIS:"TALIS ",APICIL:"API Santé "};
 var LOGOS={mcci:"logo_mcci.png",avenir:"logo_avenir.png",mverte:"logo_mverte.png",apicil:"logo_apicil.png",revoluo:"logo_revoluo.png",april:"logo_april.png"};
 var BES=[["dent","Dentaire"],["opt","Optique"],["hospO","Hospitalisation"],["honoO","Soins courants"]];
 var MOTS=["base","moyen","fort","très fort"];
@@ -334,7 +339,11 @@ var DETO={};
 var TG=null;try{TG=JSON.parse($("d-tg").textContent);}catch(x){TG=null;}
 // Gammes recalculées quand le client change une étoile : celles du comparateur du site (LPS Hospi et Talis laissées de côté,
 // APICIL et APRIL tarifées par leur API, donc gardées au prix de l'étude)
-var POOL=["MCCINOVA","FLEXIA","SOLENCIA","CAPEVO","CAPNR","REV","RF50","RF100","MV"];
+// Compagnies du choix des 3 offres (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies / APRIL SANTE MIXTTE PROXIMITTE /
+// APICIL LES DEUX / MUTUELLE VERTE / AVENIR MUTUELLE », puis « MCCI ») : Révoluo n'y est plus ; APICIL (API Santé Équilibre et
+// Sérénité) et APRIL Santé Mix Proximité sont tarifées par les relais de Santéo à l'ouverture de la page.
+var POOL=["MCCINOVA","FLEXIA","SOLENCIA","CAPEVO","CAPNR","MV"],APRIL_PROD=["SanteMix"];
+var RL=null;try{RL=JSON.parse($("d-relais").textContent);}catch(x){RL=null;}
 var MAXC=4,ORD=[],OFF={},G=null,R={},niv={},plus=false,choisis=null,cmp=true,calcule=false,calculFini=false;
 // Début en 2027 : seulement des tarifs 2027 (Fabrice, 17/12/2026 : « Si le tarif c'est 2027, tu fais 2027 directement » ;
 // « Je ne peux pas montrer les offres 2026. 2027, c'est 2027 ») : une gamme sans grille 2027 (lignes relais26 du moteur,
@@ -381,8 +390,8 @@ function change(){return calcule&&JSON.stringify(niv)!==nivDepart;}
 // 1. l'Avenir Mutuelle la moins chère qui atteint tous les niveaux ; 2. l'offre suivante qui les atteint ; 3. une autre compagnie,
 // plus chère que la première. À défaut, la formule la plus complète qui s'en approche. Avant le calcul : l'étude du conseiller.
 function estAvenir(k){var g=G&&G.gammes[k];return g&&g.ins?g.ins==="avenir":/avenir/i.test(nomCie(k));}
-function candidats(){var out=[];Object.keys(R).forEach(function(k){if(FIXES[k])return;lignesOk(k).forEach(function(r){out.push({k:k,fi:r.fi});});});
- ORD.forEach(function(k){if(FIXES[k]&&montrable(k)&&prix(k,OFF[k].fi)!=null)out.push({k:k,fi:OFF[k].fi});});
+function candidats(){var out=[];Object.keys(R).forEach(function(k){lignesOk(k).forEach(function(r){out.push({k:k,fi:r.fi});});});
+ ORD.forEach(function(k){if(FIXES[k]&&!lignesOk(k).length&&montrable(k)&&prix(k,OFF[k].fi)!=null)out.push({k:k,fi:OFF[k].fi});});
  return out.filter(function(f){return prix(f.k,f.fi)!=null;});}
 function troisOffres(){var C=candidats();if(!C.length)return null;
  var px=function(f){return prix(f.k,f.fi);},pp=function(a,b){return px(a)-px(b);},plein=function(f){return atteint(f.k,f.fi)===BES.length;};
@@ -409,12 +418,15 @@ function autresOffres(F){var vus=F.map(function(f){return f.k+"|"+f.fi;}),out=[]
  out.sort(function(a,b){return prix(a[0],a[1])-prix(b[0],b[1]);});return out.slice(0,15);}
 function selActuelle(){return choisis?choisis.slice():offresAffichees().map(function(f){return f.k+"|"+f.fi;});}
 function docs(k,fi){if(!G||!G.documents)return [];var out=[],D=(anEff>=2027&&G.documents2027&&G.documents2027[k])||{},B=G.documents[(/^TNS/.test(C.regime)&&G.documents[k+"_TNS"])?k+"_TNS":k]||{};
+ // APRIL : documents par produit, un par niveau (garanties.json, section april)
+ if(k==="APRIL"&&RL&&G.april){var cd=RL.ordre[Math.floor(fi/100)],ga=(G.april.gammes||{})[cd],i=ga&&ga.niv?ga.niv.indexOf(fi%100):-1;B={};D={};
+  var da=(G.april.documents||{})[cd]||{};Object.keys(da).forEach(function(l){var v=da[l];B[/^Tableau/.test(l)?"Tableau de garantie":l]=Array.isArray(v)?(i>=0?v[i]:null):v;});}
  ["Tableau de garantie","IPID"].forEach(function(lib){var v=D[lib]!=null?D[lib]:B[lib];var u=Array.isArray(v)?v[fi]:v;
   if(u&&/^https:\/\/(fabcoh\.github\.io|www\.santeo\.net|capisante\.fr)\//.test(u))out.push([lib==="IPID"?"Document d'information (IPID)":"Tableau de garanties",u]);});return out;}
 
 function vuesTg(k,fi){if(!TG||!TG.produits)return [];var P=TG.produits,v;
  if(anEff>=2027&&P["2027:"+k]){v=P["2027:"+k].filter(function(x){return x.fi===fi;});if(v.length)return v.map(function(x){return {img:x.img,titre:x.titre,an:2027};});}
- v=P[k]||[];if(k==="APICIL"){var nf=nomF(k,fi),w=v.filter(function(x){return x.titre&&nf.indexOf(x.titre)>=0;});v=w.length?w:[];}
+ v=P[k]||[];if(k==="APRIL"&&RL)v=P["APRIL:"+RL.ordre[Math.floor(fi/100)]]||[];if(k==="APICIL"){var nf=nomF(k,fi),w=v.filter(function(x){return x.titre&&nf.indexOf(x.titre)>=0;});v=w.length?w:[];}
  return v.map(function(x){return {img:x.img,titre:x.titre,an:2026};});}
 function vignette(k,fi){var v=vuesTg(k,fi);if(!v.length)return "";
  return '<button type="button" class="tgv" data-tg="'+k+'|'+fi+'" aria-label="Voir le tableau de garanties '+esc(nomF(k,fi))+'"><img src="'+esc(TG.base+"v/"+v[0].img)+'" alt="" loading="lazy"></button>';}
@@ -459,7 +471,11 @@ function rendre(){
   // avantages Avenir Mutuelle sous Médecines douces (Fabrice, 18/12/2026 : « Pas de frais de dossier pour toutes les avenirs /
   // Garantie immédiate pas pour talis tu ne dis rien / Accès prioritaire au conseiller whatsapp »)
   if(L.some(function(f){return estAvenir(f.k);}))lignes+='<tr class="avant"><td>Avantages</td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(estAvenir(f.k)?'<div class="avt"><ul><li>Pas de frais de dossier</li>'+(f.k!=="TALIS"?'<li>Garantie immédiate</li>':'')+'<li>Accès prioritaire au conseiller WhatsApp</li></ul></div>':'')+'</td>';}).join("")+'</tr>';
-  var tg=L.some(function(f){return vuesTg(f.k,f.fi).length;})?'<tr class="bas"><td>Tableau de garanties</td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(vignette(f.k,f.fi)||(docs(f.k,f.fi).length?'<button class="btn sec chx" type="button" data-docs="'+f.k+'|'+f.fi+'">Voir</button>':'—'))+'</td>';}).join("")+'</tr>':'';
+  // vignette réduite et IPID à côté (Fabrice, 18/12/2026 : « REDUIT LES MIGNATURE ETT AJOUTE IPID A COTE DU TG »)
+  var ipid=function(f){var d=docs(f.k,f.fi).filter(function(x){return /IPID/.test(x[0]);})[0];return d?'<a class="ipid" href="'+esc(d[1])+'" target="_blank" rel="noopener" title="Document d\'information sur le produit (PDF)">IPID</a>':'';};
+  var tg=L.some(function(f){return vuesTg(f.k,f.fi).length||docs(f.k,f.fi).length;})?'<tr class="bas"><td>Tableau de garanties et IPID</td>'+L.map(function(f){var v=vignette(f.k,f.fi),i=ipid(f);
+   var z=(v||(docs(f.k,f.fi).some(function(x){return !/IPID/.test(x[0]);})?'<button class="btn sec chx" type="button" data-docs="'+f.k+'|'+f.fi+'">Voir</button>':''))+i;
+   return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(z?'<div class="tgc">'+z+'</div>':'—')+'</td>';}).join("")+'</tr>':'';
   var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Adhérer</button></td>';}).join("")+'</tr>';
   c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th></th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
@@ -511,6 +527,37 @@ function choisir(k,fi,btn){
    $("choix").innerHTML='<div class="choix">'+(x&&x.s===404?"Votre étude a expiré. ":"L'ouverture de l'adhésion n'a pas abouti. ")+'Écrivez à '+esc(C.conseiller)+' dans la discussion ou sur <a href="'+esc(waLien(waBase,"Bonjour, je souhaite adhérer à l'offre "+nomF(k,fi)+"."))+'" target="_blank" rel="noopener">WhatsApp</a>, il s\'en occupe.</div>';});
 }
 
+/* ---------- APICIL (API Santé) et APRIL : tarifs demandés aux relais de Santéo (capisante.fr/apicil.php, april.php) ----------
+   Mêmes demandes que le comparateur du site (tarification seulement). L'étude ne donne que les années de naissance : dates au
+   1er janvier (âge atteint à la date d'effet), enfants à leur année de naissance. Un appel de chaque à l'ouverture ; 8 secondes
+   au plus ; sans réponse, l'offre du conseiller garde le prix de l'étude. */
+function posteJ(u,b){return Promise.race([fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():null;}),
+ new Promise(function(ok){setTimeout(function(){ok(null);},8000);})]).catch(function(){return null;});}
+function relais(D){
+ if(!RL||!window.Moteur||!G||!C.foyer.principal||(!RL.apicil&&!RL.april))return Promise.resolve();
+ if(RL.gamme){G.gammes.APRIL=RL.gamme;G.extras=G.extras||{};G.extras.APRIL=RL.extras||{};}
+ var f=C.foyer,j=function(a){return a+"-01-01";},cp=/^\d{5}$/.test(C.cp||"")?C.cp:(/^\d{2}$/.test(C.cp||"")?C.cp+"000":null),eff=/^\d{4}-\d{2}-\d{2}$/.test(C.dateEffet||"")?C.dateEffet:null;
+ if(!cp||!eff)return Promise.resolve();
+ var RA={SAL:["GENERAL","SALARIE"],TNS:["SSI","ACTIF"],RL:["ALSACEMOSELLE","SALARIE"],TNSRL:["ALSACEMOSELLE","ACTIF"]}[C.regime]||["GENERAL","SALARIE"];
+ var pa={codePostalAssure:cp,dateEffetContrat:eff,situationProfessionnelle:RA[1],beneficiaires:[{role:"ASSUR",dateNaissance:j(f.principal),regimeSocial:RA[0]}]
+  .concat(f.conjoint?[{role:"CONJT",dateNaissance:j(f.conjoint),regimeSocial:RA[0]}]:[]).concat(f.enfants.slice(0,8).map(function(a){return {role:"ENFNT",dateNaissance:j(a),regimeSocial:RA[0]};}))};
+ var prod=APRIL_PROD.filter(function(c){return RL.ordre.indexOf(c)>=0;});
+ var pr={cp:cp,effet:eff,regime:{SAL:"SS",TNS:"TNS",RL:"AlsaceMoselle",TNSRL:"AlsaceMoselle"}[C.regime]||"SS",assures:[{role:"AssurePrincipal",naissance:j(f.principal)}]
+  .concat(f.conjoint?[{role:"Conjoint",naissance:j(f.conjoint)}]:[]).concat(f.enfants.slice(0,8).map(function(a){return {role:"Enfant",naissance:j(a)};})),produits:prod,remise:false};
+ return Promise.all([RL.apicil?posteJ(RL.apicil,pa):null,RL.april&&prod.length?posteJ(RL.april,pr):null]).then(function(x){
+  var api={},apr={etat:"vide"};
+  if(x[0]&&Array.isArray(x[0].Formules)){var t={};x[0].Formules.forEach(function(q){var v=parseFloat(q.TarifFormule);if(!isNaN(v))t[q.LibelleFormule]=v;});api={profil:pa,etat:"ok",tarifs:t,message:"",approche:true,cpExact:true};}
+  if(x[1]&&Array.isArray(x[1].produits)){apr={etat:"ok",famille:!!x[1].famille&&!x[1].liensFamille,produits:x[1].produits.filter(function(p){return p&&p.etat==="ok"&&RL.ordre.indexOf(p.produit)>=0;}).map(function(p){
+   var n=p.niveaux||{},k=Object.keys(n).sort(),dg=k.filter(function(z){return z.indexOf("|")>=0&&z.split("|").every(function(y){return y===z.split("|")[0];});});
+   return {code:p.produit,idx:RL.ordre.indexOf(p.produit),nom:RL.noms[p.produit]||p.produit,resp:RL.resp[p.produit]===true,
+    niveaux:(k.some(function(z){return z.indexOf("|")>=0;})?dg:k).map(function(z){return {niv:parseInt(z,10),prix:n[z]};}).filter(function(z){return z.niv>0&&typeof z.prix==="number"&&z.prix>0;})};})};}
+  if(api.etat!=="ok"&&apr.etat!=="ok")return;
+  try{var a=anEff-f.principal,e27=anEff>=2027;
+   var res=Moteur.calculer({D:D,F:G.gammes,sel:{APICIL:api.etat==="ok",APRIL:apr.etat==="ok"},age:a,cnjAge:f.conjoint?anEff-f.conjoint:null,hasCnj:!!f.conjoint,kids:f.enfants.map(function(y){return anEff-y;}),
+    reg:C.regime,dept:Moteur.departement(C.cp),zone:null,annees:[e27?2027:2026],prix2027:false,apicil:api,april:apr,apicil2027:e27?api:undefined,april2027:e27?apr:undefined});
+   ["APICIL","APRIL"].forEach(function(k){var L=res.rows.filter(function(r){return r.key===k;});if(L.length)R[k]=L;});}catch(err){}});
+}
+
 /* ---------- Tarifs : moteur du comparateur chargé en ligne (jamais une copie) ---------- */
 function calculer(){
  var sc=document.createElement("script");sc.src=C.base+"src/moteur.js";sc.onerror=function(){calculFini=true;rendre();};
@@ -521,7 +568,7 @@ function calculer(){
     var res=Moteur.calculer({D:D,F:G.gammes,sel:sel,age:age,cnjAge:f.conjoint?anEff-f.conjoint:null,hasCnj:!!f.conjoint,kids:f.enfants.map(function(a){return anEff-a;}),
       reg:C.regime,dept:dept,zone:dept?Moteur.zones(D)[dept]:null,annees:[anEff>=2027?2027:2026],prix2027:anEff<2027,apicil:{etat:"erreur"},april:{etat:"erreur"}});
     keys.forEach(function(k){R[k]=res.rows.filter(function(r){return r.key===k;});});}catch(err){R={};}
-   calcule=!!C.foyer.principal&&!!window.Moteur;calculFini=true;rendre();
+   relais(D).then(function(){calcule=!!C.foyer.principal&&!!window.Moteur;calculFini=true;rendre();});
   }).catch(function(){calculFini=true;rendre();});};
  document.head.appendChild(sc);
 }
