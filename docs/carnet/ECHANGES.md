@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Comparatif du devis : postes principaux, détail au clic
+
+Fabrice, sur le nouveau comparatif : « c'est bien mais il faut les postes prioncipaux et cliquer dessus pour afficher le détail du
+^poste ». Fait : le tableau ne montre plus que Hospitalisation, Soins courants, Dentaire, Optique, Appareils auditifs, Médecines
+douces. Un clic sur les quatre premiers ouvre le détail : chambre particulière sous Hospitalisation ; généraliste, spécialistes
+et médicaments sous Soins courants ; prothèses, soins, implants, orthodontie sous Dentaire ; lunettes, verres complexes,
+lentilles sous Optique.
+
 ### 18/12/2026 — Page du devis : nouveau comparatif (7 points de Fabrice)
 
 Fabrice, sur une capture du comparatif de la page « Votre devis » : « tu retires l'intermédiaire et tu laisses juste, à chaque

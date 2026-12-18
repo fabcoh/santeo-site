@@ -69,7 +69,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(k.plus<4||k.vign<1||k.cases<3||k.choisir!==k.px.length||k.deb>0)err.push(nom+' : comparatif '+JSON.stringify(k));
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
    const ap=await p.evaluate(()=>({n:document.querySelectorAll('#cmp tr').length,det:[...document.querySelectorAll('#cmp tr.det td:first-child')].map(x=>x.textContent),exp:document.querySelector('#cmp .poste[data-det="hospO"]').getAttribute('aria-expanded')}));
-   if(ap.n!==av+2||ap.exp!=='true'||!/OPTAM/.test(ap.det.join()))err.push(nom+' : détail hospitalisation '+JSON.stringify(ap));
+   if(ap.n!==av+3||ap.exp!=='true'||!/OPTAM/.test(ap.det.join()))err.push(nom+' : détail hospitalisation '+JSON.stringify(ap));
    await p.click('#cmp .poste[data-det="dent"]');await p.waitForTimeout(150);
    await p.evaluate(()=>document.getElementById('cmp').scrollIntoView());await p.screenshot({path:OUT+'/etude-'+nom+'-comparatif.png',fullPage:nom==='pc'});
    const u=await p.url();await p.click('#cmp .tgv');await p.waitForTimeout(500);

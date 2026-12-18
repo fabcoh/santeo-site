@@ -301,13 +301,16 @@ var SEUIL=[1,131,200,300];
 var LIG=[["hospO","Hospitalisation"],["ch","Chambre particulière"],["honoO","Médecins spécialistes"],["dent","Couronnes et prothèses dentaires"],["opt","Lunettes (verres et monture)"],["aud","Appareils auditifs"],["md","Médecines douces"]];
 // libellés courts du tableau comparatif (colonne étroite au téléphone), sans abréviation
 var LIGC={honoO:"Spécialistes",dent:"Prothèses dentaires",opt:"Lunettes",aud:"Appareils auditifs"};
+// comparatif : les postes principaux seulement, un clic sur le poste ouvre son détail
+// (Fabrice, 18/12/2026 : « il faut les postes prioncipaux et cliquer dessus pour afficher le détail du ^poste »)
+var LIGP=[["hospO","Hospitalisation"],["honoO","Soins courants"],["dent","Dentaire"],["opt","Optique"],["aud","Appareils auditifs"],["md","Médecines douces"]];
 var FIXES={APICIL:1,APRIL:1};
 // détail de chaque poste, ouvert par « + » (Fabrice, 18/12/2026 : « quand on clique sur le poste hospitalisation, ça donne le détail ») ;
 // libellés sans abréviation ; valeurs de garanties.json (gammes et extras)
-var DET={hospO:[["hospO","Chirurgien, anesthésiste à tarifs maîtrisés (OPTAM)"],["hospN","Chirurgien, anesthésiste sans OPTAM"]],
- honoO:[["honoG","Généraliste"],["honoO","Spécialiste à tarifs maîtrisés (OPTAM)"],["honoN","Spécialiste sans OPTAM"]],
- dent:[["dentS","Soins dentaires"],["imp","Implants"],["orthR","Orthodontie remboursée par la Sécurité sociale"],["orthN","Orthodontie non remboursée"]],
- opt:[["optC","Verres complexes et monture"],["lentA","Lentilles remboursées par la Sécurité sociale"],["lentR","Lentilles non remboursées"]]};
+var DET={hospO:[["hospO","Chirurgien, anesthésiste à tarifs maîtrisés (OPTAM)"],["hospN","Chirurgien, anesthésiste sans OPTAM"],["ch","Chambre particulière"]],
+ honoO:[["honoG","Généraliste"],["honoO","Spécialiste à tarifs maîtrisés (OPTAM)"],["honoN","Spécialiste sans OPTAM"],["pharR","Médicaments remboursés par la Sécurité sociale"],["pharN","Médicaments non remboursés"]],
+ dent:[["dent","Couronnes et prothèses dentaires"],["dentS","Soins dentaires"],["imp","Implants"],["orthR","Orthodontie remboursée par la Sécurité sociale"],["orthN","Orthodontie non remboursée"]],
+ opt:[["opt","Lunettes (verres et monture)"],["optC","Verres complexes et monture"],["lentA","Lentilles remboursées par la Sécurité sociale"],["lentR","Lentilles non remboursées"]]};
 var DETO={};
 // tableaux de garanties officiels en images (images/tg du site) ; début en 2027 : le tableau 2027 de la formule s'il existe
 var TG=null;try{TG=JSON.parse($("d-tg").textContent);}catch(x){TG=null;}
@@ -417,9 +420,9 @@ function rendre(){
   L.sort(function(a,b){var pa=prix(a.k,a.fi),pb=prix(b.k,b.fi);return (pa==null)-(pb==null)||(pa||0)-(pb||0);});
   var px=L.map(function(f){return prix(f.k,f.fi);}),pok=px.filter(function(v){return v!=null;}),pmin=pok.length>1?Math.min.apply(null,pok):null;
   var cel=function(f,p,cl){var v=gar(f.k,f.fi,p);return '<td class="'+(cl||"")+(f.k===reco?" reco":"")+'">'+esc(aff(v))+'</td>';};
-  var lignes=LIG.map(function(l){var p=l[0],vs=L.map(function(f){return val(gar(f.k,f.fi,p));});
+  var lignes=LIGP.map(function(l){var p=l[0],vs=L.map(function(f){return val(gar(f.k,f.fi,p));});
    var ok=vs.filter(function(v){return v>0;}),m=ok.length>1?Math.max.apply(null,ok):null,d=DET[p],ouv=!!DETO[p];
-   var lib=d?'<button type="button" class="poste" data-det="'+p+'" aria-expanded="'+ouv+'">'+(LIGC[p]||l[1])+' <span class="pm" aria-hidden="true">'+(ouv?"−":"+")+'</span></button>':(LIGC[p]||l[1]);
+   var lib=d?'<button type="button" class="poste" data-det="'+p+'" aria-expanded="'+ouv+'">'+l[1]+' <span class="pm" aria-hidden="true">'+(ouv?"−":"+")+'</span></button>':l[1];
    var t='<tr><td>'+lib+'</td>'+L.map(function(f,j){var v=gar(f.k,f.fi,p),ko=sousNiveau(p,v);return cel(f,p,ko?"ko":m!=null&&vs[j]===m?"best":"");}).join("")+'</tr>';
    if(d&&ouv)t+=d.map(function(q){return '<tr class="det"><td>'+esc(q[1])+'</td>'+L.map(function(f){return cel(f,q[0]);}).join("")+'</tr>';}).join("");
    return t;}).join("");
@@ -433,7 +436,7 @@ function rendre(){
    return '<label><input type="checkbox" data-cmp="'+t+'"'+(S.indexOf(t)>=0?" checked":"")+'><span class="n">'+esc(nomCie(a[0])+" — "+nomF(a[0],a[1]))+'</span><b>'+(q!=null?eur(q):"sur demande")+'</b></label>';}).join("")+'</div>';
   c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th></th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
-   lignes+tg+chx+'</table>'+(L.some(function(f){return LIG.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+liste+'</div>';}
+   lignes+tg+chx+'</table>'+(L.some(function(f){return LIGP.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+liste+'</div>';}
  else c.innerHTML="";
  $("bCmp").textContent=cmp?"Masquer le comparatif":"Comparer tout";$("bCmp").setAttribute("aria-pressed",String(cmp));
 }
