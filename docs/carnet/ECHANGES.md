@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Comparateur du site : les deux prix, 2026 et 2027 (annule le « 2027 seul » de la PR #147)
+
+Fabrice (par le Développement du CRM, vers 16 h) : « Bah, tu peux mettre les deux prix, mais tu les mets, ouais, tu mets 2026,
+2027. De toute façon, on fait des contrats encore en 2026, alors c'est compliqué de l'enlever, tu vois. » Fait
+(`maquette/template.html`, `compute()`) : retour au calcul 2026 avec « (Y € en 2027) » sous le prix des gammes qui ont une
+grille 2027, et « /mois en 2026 » à côté de leur prix ; les gammes sans grille 2027 (MCCI, Révoluo) reviennent avec leur seul
+prix 2026 ; la demande envoyée au CRM garde les deux champs (`cotisation_mensuelle` 2026, `cotisation_mensuelle_2027`). Le mode
+« 2027 seul » reste dans le code, éteint (`EN27=false`). La page du devis (`/etude/`) ne change pas : elle a une date d'effet.
+Fusion au signal de la pilote, avec la publication du CRM.
+
 ### 18/12/2026 — Vue équipe du devis : voyant de présence du client
 
 Fabrice (par la pilote) : « on pourrait savoir si elle est connectée sur cette page avec un voyant ? connecté ou partie, heure de
