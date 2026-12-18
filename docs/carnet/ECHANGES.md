@@ -10,6 +10,20 @@ est résumé par Claude.
 
 ---
 
+### 18/12/2026 — Page du devis : toutes les compagnies, vignettes réduites, IPID
+
+Fabrice : « ttu dois ajouter toutes les compagnies / APRIL SANTE MIXTTE PROXIMITTE / APICIL LES DEUX / MUTUELLE VERTE / AVENIR
+MUTUELLE », puis « MCCI », puis « REDUIT LES MIGNATURE ETT AJOUTE IPID A COTE DU TG ». Fait (`maquette/etude/page.html`, `build.py`) :
+- le choix des 3 offres se fait parmi Avenir Mutuelle, Mutuelle Verte, MCCI, API Santé d'APICIL (Équilibre et Sérénité) et APRIL
+  Santé Mix Proximité ; Révoluo n'y est plus (absente de la liste de Fabrice) ;
+- APICIL et APRIL sont tarifées à l'ouverture de la page par les relais de Santéo (capisante.fr/apicil.php et april.php, les
+  mêmes que le comparateur du site), à la date d'effet de l'étude ; l'étude ne donnant que les années de naissance, les dates
+  sont mises au 1er janvier ; 8 secondes au plus, sinon l'offre du conseiller garde le prix de l'étude ;
+- en 2027, MCCI reste absente tant qu'elle n'a pas de grille 2027 (règle du 17/12 : « 2027, c'est 2027 ») ;
+- vignettes du tableau de garanties réduites (92 px, 58 px sur téléphone), bouton « IPID » à côté (PDF de garanties.json).
+Vérifié avec les vrais relais et l'étude d'essai : avec 4 étoiles fortes, API Santé Équilibre 6 sort en 3e offre ; avec
+1 étoile partout, APRIL Santé Mix Proximité Niv. 2.
+
 ### 18/12/2026 — Page du devis : 3 offres d'office, étoiles, avantages Avenir Mutuelle, « Adhérer »
 
 Fabrice : « il faut afficher d'office 3 offres et se servir des étoiles pour filtreett ttoujours afficher un autre compagnie plus

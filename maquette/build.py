@@ -448,7 +448,11 @@ else:
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
            .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
-           .replace("__TG__", js({"base": "../images/tg/", "produits": TG})))
+           .replace("__TG__", js({"base": "../images/tg/", "produits": TG}))
+           # APRIL et API SANTÉ (APICIL) dans le choix des 3 offres (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies ») :
+           # adresses des relais de Santéo, garanties APRIL telles que le comparateur du site les construit
+           .replace("__RELAIS__", js({"apicil": APICIL if SITE else "", "april": APRIL_URL if SITE else "", "ordre": APRIL_ORDRE,
+                                      "resp": APRIL_DATA["resp"], "noms": _noms, "gamme": _GA, "extras": _EA})))
     # Catalogue des produits, lu par l'espace admin du CRM ; /admin renvoie vers la page de réglages du CRM (connexion du CRM)
     ecrire("catalogue.json", json.dumps(dict(CATALOGUE, version=AUJ), ensure_ascii=False, indent=1))
     os.makedirs(os.path.join(SITE, "admin"), exist_ok=True)
