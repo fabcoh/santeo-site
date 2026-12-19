@@ -1,0 +1,33 @@
+{
+ "slug": "invalidite-pension-carte-mobilite-inclusion",
+ "chapitre": "situation",
+ "lien": "Invalidité et pension",
+ "ordre": 65,
+ "publie": "2026-12-19",
+ "maj": "2026-12-19",
+ "titre_page": "Invalidité : pension, soins à 100 % et carte CMI",
+ "description": "Pension d'invalidité : conditions, calcul, soins à 100 %, ce qui reste à payer, rôle de la mutuelle et fin de la carte d'invalidité au 31/12/2026.",
+ "h1": "Invalidité : pension, remboursement des soins et fin de la carte d'invalidité",
+ "faq": [
+  {
+   "q": "Qui peut toucher une pension d'invalidité ?",
+   "r": "Une personne dont la capacité de travail ou de gain est réduite d'au moins 2/3 après un accident ou une maladie d'origine non professionnelle. Il faut aussi être affilié depuis au moins 12 mois et avoir assez travaillé ou cotisé au cours des 12 mois précédents."
+  },
+  {
+   "q": "Mes soins sont-ils remboursés à 100 % avec une pension d'invalidité ?",
+   "r": "Service-Public range les titulaires d'une pension d'invalidité parmi les personnes prises en charge à 100 %, sur la base du tarif de convention. Le forfait hospitalier, la participation forfaitaire de 2 €, les franchises et les dépassements d'honoraires peuvent rester à payer."
+  },
+  {
+   "q": "Ma carte d'invalidité est-elle encore valable ?",
+   "r": "Elle reste valable jusqu'à sa date d'expiration, et au plus tard jusqu'au 31 décembre 2026. Elle est remplacée par la carte mobilité inclusion mention « Invalidité », à demander auprès de la MDPH."
+  },
+  {
+   "q": "Ma mutuelle me verse-t-elle une pension en cas d'invalidité ?",
+   "r": "Non. Une complémentaire santé rembourse des soins. Une rente en cas d'invalidité relève d'un contrat de prévoyance, qui est un contrat différent."
+  },
+  {
+   "q": "Que se passe-t-il si la caisse ne répond pas à ma demande ?",
+   "r": "Sans réponse dans un délai de 2 mois, la demande est considérée comme refusée. Vous pouvez contester ce refus ou refaire une demande dans les 12 mois."
+  }
+ ]
+}

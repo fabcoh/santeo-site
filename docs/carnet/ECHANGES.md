@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 19/12/2026 — Article du jour : invalidité, pension et carte mobilité inclusion
+
+`invalidite-pension-carte-mobilite-inclusion` (chapitre situation, ordre 65). Actualité Service-Public « Ce qui change en janvier
+2027 » (16/12/2026) et A19074 : la carte d'invalidité n'est plus valable après le 31/12/2026, remplacée par la CMI. Chiffres
+vérifiés sur Service-Public le 19/12/2026 : capacité réduite d'au moins 2/3, 600 heures ou 2 030 fois le Smic horaire (F672),
+forfait de 32 € sur les actes lourds (F165), forfait hospitalier 23 € / 17 € en psychiatrie, toujours dû par les pensionnés
+d'invalidité (F200). Retirés faute de source officielle à jour : les montants de la pension (fiche F672 datée), l'exonération du
+ticket modérateur lue seulement sur des forums.
+
 ### 18/12/2026 — Page du devis : toutes les compagnies, vignettes réduites, IPID
 
 Fabrice : « ttu dois ajouter toutes les compagnies / APRIL SANTE MIXTTE PROXIMITTE / APICIL LES DEUX / MUTUELLE VERTE / AVENIR
