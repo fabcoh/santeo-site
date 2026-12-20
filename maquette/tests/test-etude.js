@@ -153,9 +153,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:OUT+`/etude-${w}-haut.png`});
   await (await p.$('#cmp')).screenshot({path:OUT+`/etude-${w}-comparatif.png`});
   await c.close();}
- const c=await ctx({viewport:{width:390,height:800}},'404'),p=await c.newPage();await p.goto(U);await p.waitForSelector('#fin:not([hidden])');
- console.log('404',await p.evaluate(()=>document.getElementById('finT').textContent+' | wa '+document.getElementById('finWa').href.slice(0,30)));await p.screenshot({path:OUT+'/etude-404.png'});
- await p.goto('http://localhost:8765/etude/?e=court');{const t=await p.evaluate(()=>document.getElementById('finT').textContent);console.log('court',t);if(!/plus disponible/.test(t))err.push('lien court : '+t);}
+ {const c=await ctx({viewport:{width:390,height:800}},'404');await c.route('https://www.santeo.net/',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>accueil</title>'}));const p=await c.newPage();
+  await p.goto(U);await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('404',p.url());if(p.url()!=='https://www.santeo.net/')err.push('étude périmée : pas de renvoi vers l\'accueil ('+p.url()+')');
+  await p.goto('http://localhost:8765/etude/?e=court');await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('court',p.url());if(p.url()!=='https://www.santeo.net/')err.push('lien court : '+p.url());
+  await p.goto('http://localhost:8765/etude/');await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('sans ref',p.url());if(p.url()!=='https://www.santeo.net/')err.push('sans référence : '+p.url());
+  await c.close();}
  // nuit (Paris) : aucun chat, page pleine largeur ; 8 h 31 : chat présent ; passage 8 h 29 -> 8 h 31 sur une page ouverte : le chat réapparaît
  for(const [h,attendu,o] of [['2026-12-17T01:10:00Z',true,{viewport:{width:1366,height:900}}],['2026-12-17T01:10:00Z',true,{...devices['iPhone 13']}],['2026-12-17T07:31:00Z',false,{...devices['iPhone 13']}],['2026-12-16T22:00:00Z',true,{viewport:{width:1366,height:900}}],['2026-12-17T07:29:00Z','bascule',{viewport:{width:1366,height:900}}]]){const c=await ctx(o),p=await c.newPage();
   await p.clock.install({time:new Date(h)});await p.goto(U);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(3000);

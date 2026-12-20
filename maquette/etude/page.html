@@ -248,19 +248,21 @@ var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),T=PRM.g
 var VEQ=T!==null;
 if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
+// lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
+var ACCUEIL="https://www.santeo.net/";
 function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
  $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
  $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
 if(VEQ){if(T==="lu"&&!e){finir("Lien déjà utilisé","Rouvrez-le depuis l'alerte du CRM.");return;}
  if(e||!/^eq_[A-Za-z0-9_-]{43}$/.test(T)){finir("Lien expiré","Recliquez sur le lien de l'alerte.");return;}}
-else if(!/^[A-Za-z0-9_-]{43}$/.test(e)){finir("Votre étude n'est plus disponible","Ce lien a expiré ou est incomplet. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+else if(!/^[A-Za-z0-9_-]{43}$/.test(e)){location.replace(ACCUEIL);return;}
 if(!API){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
 
 fetch(API+(VEQ?"?t="+encodeURIComponent(T):"?e="+encodeURIComponent(e))+"&format=json",{cache:"no-store",credentials:"omit"})
  .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {s:r.status,j:j};});})
  .then(function(x){
   if(VEQ&&(x.s===404||x.s===410||(x.j&&x.j.erreur==="expiree"))){finir("Lien expiré","Recliquez sur le lien de l'alerte.");return;}
-  if(x.s===404||(x.j&&x.j.erreur==="expiree")){finir("Votre étude n'est plus disponible","Ce lien a expiré. Votre conseiller vous prépare volontiers un devis à jour.");return;}
+  if(x.s===404||(x.j&&x.j.erreur==="expiree")){location.replace(ACCUEIL);return;}
   if(VEQ&&x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Aucune offre n'est encore ajoutée à ce devis dans le CRM.");return;}
   if(VEQ&&x.s!==200){finir("Devis indisponible pour l'instant","Rouvrez le lien depuis l'alerte du CRM dans une minute.");return;}
   if(x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Votre conseiller n'a pas encore ajouté d'offre à votre devis. Écrivez-lui, il vous répond.");return;}

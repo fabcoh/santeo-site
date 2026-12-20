@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 20/12/2026 — page d'étude : lien périmé renvoyé vers l'accueil
+Statut : FAIT
+Décision de Fabrice transmise par la conversation pilote (« je veux que le lien qui n'est plus valide l'amène sur le site web de santeo.net ») : sur www.santeo.net/etude/, une référence périmée (404 ou « expiree »), incomplète ou absente renvoie directement vers https://www.santeo.net/ au lieu d'afficher « Votre étude n'est plus disponible ». Le mode équipe (liens de l'alerte du CRM) ne change pas. Test de l'étude mis à jour (3 cas).
+
+---
+
 ### 20/12/2026 — article du jour : kinésithérapie
 Statut : FAIT
 Article « Kinésithérapie : remboursement » (`kinesitherapie-remboursement`, chapitre soins, ordre 66). Aucune actualité officielle nouvelle sur les remboursements ce jour-là : sujet santé non encore traité. Chiffres vérifiés sur Service-Public (F165 franchise 1 €/acte, 4 €/jour, 70 €/an ; F168 accord préalable 15 jours, jusqu'à 21 ; A17500 expérimentation 5 ans, 8 séances, page signalée ancienne ; A17677 bilan prévention par le kiné depuis le 01/10/2026). Le 60 % vient d'ameli.fr, cité par la recherche (lecture automatique refusée). Retirés car non confirmés : prix de la séance, valeur de la lettre-clé, accès direct en maison de santé.
