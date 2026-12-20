@@ -1,0 +1,33 @@
+{
+ "slug": "kinesitherapie-remboursement",
+ "chapitre": "soins",
+ "lien": "Kinésithérapie et remboursement",
+ "ordre": 66,
+ "publie": "2026-12-20",
+ "maj": "2026-12-20",
+ "titre_page": "Kinésithérapie : remboursement et rôle de la mutuelle",
+ "description": "Séances de kiné : remboursement à 60 %, franchise, accord préalable, accès sans ordonnance, bilan prévention et ce que prend en charge la mutuelle.",
+ "h1": "Kinésithérapie : remboursement des séances et rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "Combien rembourse l'Assurance maladie pour une séance de kiné ?",
+   "r": "D'après ameli.fr, consulté par la recherche, les séances sont remboursées à 60 % du tarif conventionnel. Une franchise de 1 € par acte est déduite, dans la limite de 4 € par jour et de 70 € par an."
+  },
+  {
+   "q": "Faut-il une ordonnance pour être remboursé ?",
+   "r": "En règle générale, oui : les séances sont réalisées sur prescription médicale. Une expérimentation permet de consulter certains kinés sans ordonnance dans des territoires précis. Demandez au cabinet avant le rendez-vous."
+  },
+  {
+   "q": "Qui demande l'accord préalable pour des séances prolongées ?",
+   "r": "C'est le masseur-kinésithérapeute. Sans réponse de la caisse dans un délai de 15 jours après la réception de la demande, l'accord est considéré comme donné."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle la franchise de 1 € ?",
+   "r": "Dans la quasi-totalité des cas, non : les franchises médicales ne sont pas remboursées par un contrat responsable. Votre complémentaire peut en revanche prendre en charge le ticket modérateur, selon votre contrat."
+  },
+  {
+   "q": "Un kiné peut-il faire mon bilan prévention ?",
+   "r": "Oui, depuis le 1er octobre 2026. Ce bilan est pris en charge à 100 % par l'Assurance maladie, une seule fois par tranche d'âge, pour les 18-25 ans, 45-50 ans, 60-65 ans et 70-75 ans."
+  }
+ ]
+}
