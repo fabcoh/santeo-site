@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — article du jour : soins infirmiers à domicile
+Statut : FAIT
+Article « Soins infirmiers à domicile » (`soins-infirmiers-domicile-remboursement`, chapitre soins, ordre 67). Aucune actualité officielle nouvelle sur les remboursements depuis le 17/12. Chiffres vérifiés sur Service-Public : F165 (franchise 1 €/acte, 4 €/jour, 70 €/an ; ALD 100 %), A17500 (infirmier référent, plus de 16 ans, décrets du 28/06/2024, page signalée ancienne), F246 (SAD depuis 2023, 60 ans), F732 (HAD 80 %, 90 % Alsace-Moselle, 100 % ALD). Le 60 % vient d'ameli.fr, cité par la recherche. Retirés car non confirmés : frais de déplacement, majorations, tarif des actes, accès direct sans ordonnance.
+
+---
+
 ### 20/12/2026 — page d'étude : lien périmé renvoyé vers l'accueil
 Statut : FAIT
 Décision de Fabrice transmise par la conversation pilote (« je veux que le lien qui n'est plus valide l'amène sur le site web de santeo.net ») : sur www.santeo.net/etude/, une référence périmée (404 ou « expiree »), incomplète ou absente renvoie directement vers https://www.santeo.net/ au lieu d'afficher « Votre étude n'est plus disponible ». Le mode équipe (liens de l'alerte du CRM) ne change pas. Test de l'étude mis à jour (3 cas).

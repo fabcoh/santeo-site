@@ -1,0 +1,33 @@
+{
+ "slug": "soins-infirmiers-domicile-remboursement",
+ "chapitre": "soins",
+ "lien": "Soins infirmiers à domicile",
+ "ordre": 67,
+ "publie": "2026-12-21",
+ "maj": "2026-12-21",
+ "titre_page": "Soins infirmiers à domicile : remboursement et mutuelle",
+ "description": "Infirmier à domicile : remboursement à 60 %, franchise, ALD, infirmier référent, SAD, hospitalisation à domicile et rôle de la mutuelle.",
+ "h1": "Soins infirmiers à domicile : remboursement et rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "Combien rembourse l'Assurance maladie pour un acte infirmier ?",
+   "r": "D'après ameli.fr, consulté par la recherche, les actes des auxiliaires médicaux, dont les infirmiers, sont remboursés à 60 % du tarif conventionnel. Une franchise de 1 € par acte est déduite, dans la limite de 4 € par jour et de 70 € par an."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle la franchise de 1 € ?",
+   "r": "Dans la quasi-totalité des cas, non : les franchises médicales ne sont pas remboursées par un contrat responsable. Votre complémentaire peut en revanche prendre en charge le ticket modérateur, selon votre contrat."
+  },
+  {
+   "q": "Les soins infirmiers sont-ils pris en charge à 100 % en cas d'ALD ?",
+   "r": "Pour les soins liés à l'affection de longue durée, vous êtes dispensé du ticket modérateur : ils sont pris en charge à 100 % dans la limite du tarif conventionnel. La franchise reste due, sauf exonération."
+  },
+  {
+   "q": "Le SSIAD existe-t-il toujours ?",
+   "r": "Depuis 2023, il est progressivement remplacé par le service autonomie à domicile (SAD), qui propose à la fois de l'aide au quotidien et des soins. Demandez au service le plus proche de chez vous une évaluation et un devis."
+  },
+  {
+   "q": "Comment est remboursée l'hospitalisation à domicile ?",
+   "r": "Comme une hospitalisation : à 80 % dans le cas général, 90 % en Alsace-Moselle et 100 % si elle est liée à une ALD. Votre mutuelle peut prendre en charge tout ou partie du reste."
+  }
+ ]
+}
