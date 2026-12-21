@@ -10,6 +10,18 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Étude, vue équipe : « Adhérer » ouvre un aperçu du parcours (avec le jeton d'aperçu du comparateur)
+
+Fabrice (par la pilote) : « pourquoi moi je ne peux pas cliquer ? j'aimerais parfois contrôler le parcours », puis « oui lance
+l'aperçu » (19 h 45). Partage : le comparateur (etude.php, interet.php) fournit un jeton d'aperçu `apercu: "ap_…"` dans la
+réponse de la vue équipe, la demande POST `etape:"apercu"` `{ap, offre}` → `interet.php?t=ap_…`, et un interet.php en mode
+aperçu (rien d'enregistré ni d'envoyé, bandeau). Ici : avec un jeton `ap_…` bien formé, « Adhérer » est cliquable en vue
+équipe et ouvre l'aperçu dans un nouvel onglet (jamais « choisir », jamais « vu ») ; bandeau « « Adhérer » ouvre un aperçu :
+rien n'est enregistré. » ; sans jeton ou mal formé : bouton inactif comme avant. Noms des champs à confirmer avec le
+comparateur (supposés : `apercu`, `etape:"apercu"`, `ap`, réponse `{ok, url}`).
+
+---
+
 ### 21/12/2026 — Étude : « Adhérer » / « 1 mois offert ! » sur Cap NR et Cap Évolution (version A)
 
 Fabrice (par la pilote, 21/12/2026 : « faire clignoter adhérer un mois offert », puis Talis et LPSH « non », fond identique,
