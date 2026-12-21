@@ -11,7 +11,7 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
-(async()=>{const b=await chromium.launch();const err=[];let accCliT=null,sansPres=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
+(async()=>{const b=await chromium.launch();const err=[];let accCliT=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
@@ -27,7 +27,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(ETUDE)});});
   await c.route('https://capisante.fr/chat.php**',r=>{const q=r.request();chatReq++;
    if(q.method()==='GET'&&new URL(q.url()).searchParams.get('ct')===CE)eqGet++;
-   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
+   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte+'.',heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(attT?{ok:true,equipe:true,surLaPage:true,enAttente:true}:{ok:true})});}
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
    if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,...(sansPres?{}:{presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null}}),...(accCliT?{accueilClient:accCliT}:{}),fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
@@ -162,6 +162,14 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:OUT+`/etude-${w}-haut.png`});
   await (await p.$('#cmp')).screenshot({path:OUT+`/etude-${w}-comparatif.png`});
   await c.close();}
+ // « vu » (mail « A ouvert » d'etude.php) : une seule fois par étude et par jour dans un navigateur, même après rechargements et 2e onglet
+ {const c=await ctx({viewport:{width:1366,height:900}}),v0=vu,p=await c.newPage();
+  for(let i=0;i<3;i++){await p.goto(U);await p.waitForSelector('#cmp th .pz');await p.waitForTimeout(300);}
+  const p2=await c.newPage();await p2.goto(U);await p2.waitForSelector('#cmp th .pz');await p2.waitForTimeout(300);
+  const n1=vu-v0;await c.close();
+  const c2=await ctx({viewport:{width:1366,height:900}}),q=await c2.newPage();await q.goto(U);await q.waitForSelector('#cmp th .pz');await q.waitForTimeout(300);await c2.close();
+  console.log('vu : même navigateur 4 ouvertures ->',n1,'| autre navigateur ->',vu-v0-n1);
+  if(n1!==1||vu-v0-n1!==1)err.push('« vu » envoyé '+n1+' fois pour 4 ouvertures (attendu 1), autre navigateur '+(vu-v0-n1));}
  {const c=await ctx({viewport:{width:390,height:800}},'404');await c.route('https://www.santeo.net/',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>accueil</title>'}));const p=await c.newPage();
   await p.goto(U);await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('404',p.url());if(p.url()!=='https://www.santeo.net/')err.push('étude périmée : pas de renvoi vers l\'accueil ('+p.url()+')');
   await p.goto('http://localhost:8765/etude/?e=court');await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('court',p.url());if(p.url()!=='https://www.santeo.net/')err.push('lien court : '+p.url());
@@ -210,6 +218,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  // comme Antony ; ni accueil, ni réponses proposées, ni présence, ni « vu », ni « choisir » ; ouvert même la nuit
  for(const [nom,o,h] of [['pc',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z'],['tel',{...devices['iPhone 13']},'2026-12-17T10:00:00Z'],['pc-nuit',{viewport:{width:1366,height:900}},'2026-12-17T01:00:00Z']]){
   sansPres=nom==='pc-nuit';   // lecture du chat sans présence : le bandeau garde celle de l'étude (parti)
+  attT=nom==='pc-nuit';       // CRM (21/12/2026) : déposé sur sa page, client absent → « enAttente »
   accCliT=nom==='pc'?['Bonjour, je suis Antony, votre conseiller.','Une question sur votre devis ?']:null;
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;eqPost=[];eqGet=0;msgs=[{sens:'client',auteur:'Vous',texte:'Une question sur le dentaire',heure:'2026-12-17T09:58:00Z'}];
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(5000);
@@ -229,12 +238,16 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(nom.startsWith('pc')&&v.large>322)err.push(nom+' : panneau trop large '+v.large);}
 
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
-  await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);
+  await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);await p.waitForTimeout(400);await p.clock.runFor(5000);
   const moi=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].map(x=>x.textContent));
+  {const at=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi')].filter(l=>/en attente : le client le verra à son retour sur sa page/.test(l.querySelector('time').textContent)).map(l=>l.querySelector('.m').textContent));
+   console.log('en attente',nom,JSON.stringify(at));if(nom==='pc-nuit'){await p.waitForTimeout(900);await p.screenshot({path:OUT+'/vue-equipe-en-attente.png'});}
+   if(JSON.stringify(at)!==(attT?'["Bonjour, je regarde votre question."]':'[]'))err.push(nom+' : « en attente » '+JSON.stringify(at));}
   if(nom!=='tel'){await p.click('#cmp .chx.choisir',{force:true});await p.clock.runFor(2000);}
   const ap={vu:vu-v0,choix,get:eqGet,post:eqPost};console.log('vue equipe chat',nom,JSON.stringify(z),JSON.stringify(moi),JSON.stringify(ap));
   if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==(nom==='pc'?4:2)||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large||z.voyant!==(nom==='pc-nuit'?'⚪ Client venu à 09 h 20, parti à 09 h 41':'🟢 Client sur sa page depuis 10 h 55')||z.vert!==(nom!=='pc-nuit'))err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
-  if(!moi.includes('Bonjour, je regarde votre question'))err.push('vue équipe chat '+nom+' message pas à droite '+JSON.stringify(moi));
+  // le CRM range « …question. » (corrigé) : une seule bulle, la sienne (Fabrice, 21/12/2026 : « répétition du texte »)
+  if(!moi.includes('Bonjour, je regarde votre question.')||moi.filter(x=>/je regarde votre question/.test(x)).length!==1)err.push('vue équipe chat '+nom+' message en double ou absent '+JSON.stringify(moi));
   if(ap.vu||ap.choix||!ap.get||ap.post.length!==1||ap.post[0].texte!=='Bonjour, je regarde votre question'||ap.post.some(j=>j.etat))err.push('vue équipe chat '+nom+' envois '+JSON.stringify(ap));
   await c.close();}
  msgs=[];

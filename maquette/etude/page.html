@@ -151,6 +151,7 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
+time .att{color:var(--orange)}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 /* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
@@ -308,10 +309,12 @@ $("charge").hidden=true;$("page").hidden=false;
 // avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
 // champ « presence » du CRM (contrat du 18/12/2026) ; absent ou illisible : rien d'affiché ; la présence vaut pour toute page Santéo
 function hParis(iso){var d=new Date(iso);if(!iso||isNaN(d))return "";try{return d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}catch(x){return "";}}
+/* messages de l'équipe déposés sur la page en l'absence du client (réponse du CRM « enAttente », 21/12/2026) */
+var attTx=Object.create(null),presEtat="";
 function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;
  // une lecture sans présence ne l'efface pas : on garde la dernière connue (Fabrice, 21/12/2026 : « pas les infos de connexion »)
  if(!pr||typeof pr!=="object"||!/^(present|parti|jamais)$/.test(pr.etat||""))return;
- var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);
+ var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);presEtat=et;if(et==="present")attTx=Object.create(null);
  if(et==="present")t="🟢 Client sur sa page"+(a?" depuis "+a:"");
  else if(et==="parti")t="⚪ Client "+(a?"venu à "+a+", parti":"parti")+(d?" à "+d:"");
  else t="Client pas encore venu sur sa page";
@@ -629,7 +632,7 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
 function viaWa(m){return /whatsapp/i.test(m.canal||"");}
 function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
  var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
- return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":CEQ&&nous&&!m.ko&&presEtat!=="present"&&(m.att||attTx[m.texte])?' · <span class="att">en attente : le client le verra à son retour sur sa page</span>':"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accCli.map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
@@ -664,13 +667,20 @@ function lire(){
   // vue équipe : « fil » = tout l'historique (page et WhatsApp) avec le canal de chaque message, du plus récent au plus ancien
   if(CEQ&&Array.isArray(x.j.fil)&&x.j.fil.length){liste=x.j.fil.filter(function(m){return m&&typeof m.texte==="string";});
    if(liste.every(function(m){return /^\d{4}-\d{2}-\d{2}T/.test(m.heure||"");}))liste=liste.slice().sort(function(a,b){return Date.parse(b.heure)-Date.parse(a.heure);});}
-  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
+  // un message dont l'envoi est confirmé est remplacé par la version rangée par le CRM, même si son texte diffère
+  // (le CRM corrige l'orthographe : Fabrice, 21/12/2026, « répétition du texte ») ; « en attente » passe à cette version
+  enAttente=enAttente.filter(function(m){if(m.envoye){var v=dernierDuCote(liste,m),tv=v?Date.parse(v.heure||""):NaN;
+    // remplacée quand la lecture montre un message de son côté envoyé depuis (à 5 min près), sinon à la 2e lecture
+    if(!(v&&(v.texte===m.texte||tv>=m.envoye-300000))&&++m.lus<2)return true;
+    if(m.att&&v)attTx[v.texte]=1;return false;}
+   return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
   if(CEQ)lireAccCli(x.j.accueilClient);
   dernierListe=liste;afficher(liste);accueilMaj(x.j);if(CEQ)majPresence(x.j.presence);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
+function dernierDuCote(liste,m){var c=m.sens==="client",b=null,tb=-1;liste.forEach(function(l){if((l.sens==="client")!==c)return;var t=Date.parse(l.heure||"");if(isNaN(t))t=0;if(!b||t>tb){b=l;tb=t;}});return b;}
 function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
-  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
+  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else{m.envoye=Date.now();m.lus=0;if(CEQ&&j.enAttente===true){m.att=true;attTx[m.texte]=1;afficher(dernierListe);}setTimeout(lire,600);}})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
 function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuitChat())return;
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
@@ -715,7 +725,12 @@ if(C.ct&&!CEQ){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
-if(!VEQ)try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
+/* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
+   ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
+function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}
+ var c="santeo-vu-"+e+"-"+j,d=false;try{d=localStorage.getItem(c)==="1";if(!d)localStorage.setItem(c,"1");}catch(x){}
+ try{if(!d){d=sessionStorage.getItem(c)==="1";sessionStorage.setItem(c,"1");}}catch(x){}return d;}
+if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({etape:"vu",e:e}),keepalive:true});}catch(x){}
 }
 })();
