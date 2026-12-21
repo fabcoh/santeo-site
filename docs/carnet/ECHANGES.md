@@ -10,6 +10,18 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Simulateur de l'étude v2 et aperçu équipe sans prix (PR simulateur-v2)
+Statut : FAIT (go de la pilote 20 h 50, accord de Fabrice 20 h 44 : « Non, non, vas-y, fais-le »)
+- Fabrice : « il faut qu'il fasse la totalité… pas ergonomique… Il n'y a pas des logos… plus petit… prix payé, tu mets en rouge ».
+- 31 soins en 7 rubriques (build.py `_SIMU_CHOIX`) ; niveau lu dans garanties.json avec une règle par soin (pct, ref, forfait,
+  tm, integral, s100) ; tm / integral / s100 seulement pour un contrat responsable (GCI 500 et MCCINOVA traités comme non
+  responsables) ; toute valeur hors règle (« +50 % », aides auditives en €, « incl. opt. »…) : « voir le tableau de garanties ».
+- Une carte par offre (logo, garantie, Prix payé en rouge, Sécu, mutuelle, Reste à payer en gros) ; attend le chargement des
+  garanties (défaut trouvé en essai : ouverture avant chargement).
+- Aperçu équipe : attend le prix de l'offre (20 s au plus), jamais de prix vide envoyé à etude.php (sinon 400 « offre inconnue »).
+- Questions envoyées au comparateur (aides auditives en €, « +X % », €/sem, optique « 100 % BR », postes analyses/radiologie,
+  MCCINOVA, resp par formule). Essais et captures : étude inventée uniquement.
+
 ### 21/12/2026 — Étude : simulateur de remboursement (3 soins)
 
 Fabrice (par la pilote) : « tu peux mettre une icône simulateur de remboursement au niveau des garanties. Pour le laisser plus
