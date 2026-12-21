@@ -447,15 +447,64 @@ else:
     # de capisante.fr (la clé du CRM y reste). Jamais indexée, jamais dans le plan du site.
     # Simulateur de l'étude (Fabrice, 21/12/2026) : quelques actes du simulateur du site (bases et taux sourcés), chacun relié
     # au poste de garantie de l'étude qu'il utilise ; seuls les actes dont la lecture de la garantie est sûre
-    _SIMU_CHOIX = [("Spécialiste, secteur 2 adhérent OPTAM (orienté par le médecin traitant)", "Consultation d'un spécialiste (OPTAM)", "honoO", "pct",
-                    "Consultation d'un spécialiste qui pratique des dépassements maîtrisés (OPTAM). La participation forfaitaire de 2 € reste à votre charge."),
-                   ("Couronne céramo-métallique, molaire (tarif libre)", "Couronne dentaire sur une molaire (hors 100 % Santé)", "dent", "pct",
-                    "Couronne hors 100 % Santé : le dentiste fixe son prix. Les plafonds dentaires annuels de chaque contrat ne sont pas comptés ici."),
-                   ("Chambre particulière (par nuit)", "Chambre particulière à l'hôpital (par nuit)", "ch", "eur",
-                    "Non remboursée par la Sécurité sociale : seule la mutuelle participe, par nuit, dans la limite de sa garantie.")]
+    # Simulateur de l'étude, v2 (Fabrice, 21/12/2026 : « il faut qu'il fasse la totalité ») : tous les soins que les garanties
+    # des offres (garanties.json du comparateur) permettent de calculer. (rubrique, nom dans actes.json, libellé, poste, règle,
+    # suffixes admis, note). Règles : pct = « X % » de la base ; ref = « X % » d'une base de référence ou forfait ; forfait =
+    # « X € » (soin non remboursé par la Sécu) ; tm = ticket modérateur (contrat responsable seulement) ; integral = tout le
+    # prix (contrat responsable seulement) ; s100 = 100 % Santé (contrat responsable seulement). Une valeur qui ne suit pas la
+    # règle (« +50 % », « 100 € » pour une aide auditive, « incl. opt. »…) : rien n'est calculé, renvoi au tableau de garanties.
+    _SIMU_CHOIX = [
+        ("Consultations", "Généraliste, secteur 1 (médecin traitant)", "Généraliste, secteur 1", "honoG", "pct", None, ""),
+        ("Consultations", "Généraliste, secteur 2 adhérent OPTAM", "Généraliste, secteur 2 OPTAM", "honoG", "pct", None, ""),
+        ("Consultations", "Généraliste, secteur 2 non adhérent OPTAM", "Généraliste, secteur 2 non OPTAM", "honoN", "pct", None, ""),
+        ("Consultations", "Spécialiste, secteur 1 (orienté par le médecin traitant)", "Spécialiste, secteur 1", "honoO", "pct", None, ""),
+        ("Consultations", "Spécialiste, secteur 2 adhérent OPTAM (orienté par le médecin traitant)", "Spécialiste, secteur 2 OPTAM", "honoO", "pct", None, ""),
+        ("Consultations", "Spécialiste, secteur 2 non adhérent OPTAM (orienté par le médecin traitant)", "Spécialiste, secteur 2 non OPTAM", "honoN", "pct", None, ""),
+        ("Consultations", "Pédiatre, enfant de 2 à 6 ans (secteur 1 ou OPTAM)", "Pédiatre, enfant de 2 à 6 ans", "honoO", "pct", None, ""),
+        ("Consultations", "Séance Mon soutien psy (psychologue conventionné)", "Psychologue « Mon soutien psy »", None, "tm", None, ""),
+        ("Pharmacie et examens", "Médicament remboursé à 65 %", "Médicament remboursé à 65 % (une boîte)", "pharR", "pct", None, ""),
+        ("Pharmacie et examens", None, "Analyses de laboratoire (prise de sang)", None, "tm", None, ""),
+        ("Pharmacie et examens", None, "Radiologie sans dépassement", None, "tm", None, ""),
+        ("Hospitalisation", "Forfait journalier (par jour, hôpital ou clinique)", "Forfait journalier (par jour)", None, "integral", None, ""),
+        ("Hospitalisation", "Chambre particulière (par nuit)", "Chambre particulière (par nuit)", "ch", "forfait", ["j"], ""),
+        ("Hospitalisation", "Passage aux urgences sans hospitalisation", "Passage aux urgences", None, "integral", None, ""),
+        ("Dentaire", "Consultation chez le dentiste", "Consultation chez le dentiste", "dentS", "pct", None, ""),
+        ("Dentaire", "Détartrage", "Détartrage", "dentS", "pct", None, ""),
+        ("Dentaire", "Soin d'une carie, une face (plus de 26 ans)", "Soin d'une carie", "dentS", "pct", None, ""),
+        ("Dentaire", "Dévitalisation d'une molaire (1 à 26 ans)", "Dévitalisation d'une molaire (moins de 27 ans)", "dentS", "pct", None, ""),
+        ("Dentaire", "Couronne zircone sur molaire (100 % Santé)", "Couronne 100 % Santé (molaire, zircone)", None, "s100", None, ""),
+        ("Dentaire", "Couronne céramo-métallique, 2e prémolaire (tarif maîtrisé)", "Couronne à tarif maîtrisé", "dent", "pct", None,
+         "Les plafonds dentaires annuels de chaque contrat ne sont pas comptés ici."),
+        ("Dentaire", "Couronne céramo-métallique, molaire (tarif libre)", "Couronne sur une molaire (tarif libre)", "dent", "pct", None,
+         "Le dentiste fixe son prix. Les plafonds dentaires annuels de chaque contrat ne sont pas comptés ici."),
+        ("Dentaire", "Implant : pose de l'implant", "Implant (pose)", "imp", "forfait", ["", "impl"], ""),
+        ("Dentaire", "Implant : couronne posée sur l'implant", "Couronne sur implant", "dent", "pct", None, ""),
+        ("Dentaire", "Soins des gencives (parodontie) non remboursés", "Soins des gencives (parodontie)", "paro", "forfait", ["an", "acte"], ""),
+        ("Dentaire", "Orthodontie, un semestre (traitement commencé avant 16 ans)", "Orthodontie enfant (un semestre)", "orthR", "pct", None, ""),
+        ("Dentaire", "Orthodontie adulte, un semestre (non remboursée par la Sécurité sociale)", "Orthodontie adulte (un semestre)", "orthN", "ref", ["", "sem"], ""),
+        ("Optique", "Lunettes hors 100 % Santé, verres simples (monture et 2 verres)", "Lunettes, verres simples (hors 100 % Santé)", "opt", "forfait", [""], ""),
+        ("Optique", "Lentilles non remboursées par la Sécurité sociale (par an)", "Lentilles non remboursées (par an)", "lentR", "forfait", ["", "an"], ""),
+        ("Audition", "Aide auditive 100 % Santé, 20 ans et plus (par oreille)", "Aide auditive 100 % Santé (par oreille)", None, "s100", None, ""),
+        ("Audition", "Aide auditive hors 100 % Santé, 20 ans et plus (par oreille)", "Aide auditive hors 100 % Santé (par oreille)", "aud", "pct", None, ""),
+        ("Médecines douces", "Ostéopathe (par séance)", "Ostéopathe (une séance)", "md", "forfait", ["", "s", "an"], ""),
+    ]
+    # deux soins sans fiche dans actes.json : la base est le prix payé (pas de dépassement), taux de la Sécurité sociale
+    # (biologie 60 %, radiologie 70 %), participation forfaitaire de 2 € ; le visiteur tape le montant de sa facture
+    _HORS = {"Analyses de laboratoire (prise de sang)": dict(prix=30, br_egal_prix=True, taux=0.6, retenue=2,
+                 note="Indiquez le montant de votre facture du laboratoire. La participation forfaitaire de 2 € reste à votre charge."),
+             "Radiologie sans dépassement": dict(prix=40, br_egal_prix=True, taux=0.7, retenue=2,
+                 note="Indiquez le montant de votre facture, sans dépassement d'honoraires (acte de moins de 120 €). La participation forfaitaire de 2 € reste à votre charge.")}
     _ix = {a["nom"]: a for r in SIM["rubriques"] for a in r["actes"]}
-    SIMU_ETUDE = {"actes": [dict(nom=lib, poste=po, mode=mo, note=no, prix=_ix[n]["prix"], br=_ix[n].get("br", 0),
-                                 taux=_ix[n].get("taux", 0), retenue=_ix[n].get("retenue", 0)) for n, lib, po, mo, no in _SIMU_CHOIX]}
+    def _simu(rub, n, lib, po, rg, suf, no):
+        a = _ix[n] if n else _HORS[lib]
+        d = dict(rub=rub, nom=lib, poste=po, regle=rg, prix=a["prix"], br=a.get("br", 0), taux=a.get("taux", 0),
+                 retenue=a.get("retenue", 0), note=" ".join(x if x[-1] in ".!?" else x + "." for x in (a.get("note", "").strip(), no) if x))
+        if a.get("br_egal_prix"): d["bep"] = True
+        if a.get("base_ref"): d["base"] = a["base_ref"]
+        if a.get("plafond") and rg == "s100": d["plafond"] = a["plafond"]
+        if suf is not None: d["suf"] = suf
+        return d
+    SIMU_ETUDE = {"actes": [_simu(*c) for c in _SIMU_CHOIX]}
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
            .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
