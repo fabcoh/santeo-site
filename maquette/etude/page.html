@@ -151,6 +151,19 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
+.simu-b{display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed var(--acc);background:var(--acc-f);color:var(--bleu);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;font-size:13px;line-height:1.2;cursor:pointer;max-width:150px}
+.simu-b span{font-size:26px;line-height:1}.simu-b:hover{background:var(--ciel)}
+dialog.simu{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--carte);color:var(--fg);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.simu::backdrop{background:rgba(6,32,43,.45)}
+.simu-in{padding:18px 18px 14px;display:grid;gap:12px}.simu-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.simu-h h2{margin:0;font-size:19px}.simu-x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px}
+.simu-l{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}.simu-l select,.simu-l input{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.simu-p{display:flex;align-items:center;gap:6px;color:var(--fg)}.simu-p input{width:120px}
+.simu table{width:100%;border-collapse:collapse;font-size:14px}.simu th,.simu td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+.simu th:first-child,.simu td:first-child{text-align:left}.simu thead th{font-size:12.5px;vertical-align:bottom}
+.simu tr.rac td{font-weight:800}.simu tr.rac td:not(:first-child){color:var(--fg)}.simu td.z{color:var(--vert)}
+.simu-n{margin:0;font-size:12.5px;color:var(--muted)}.simu-f{margin:0;font-size:12.5px;color:var(--muted)}.simu-f a{color:var(--acc);font-weight:600}
+@media(max-width:520px){.simu th,.simu td{padding:6px 3px;font-size:12.5px}.simu-b{font-size:11.5px;padding:6px 6px}.simu-b span{font-size:22px}}
 time .att{color:var(--orange)}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
@@ -518,7 +531,8 @@ function rendre(){
    var z=(v||(docs(f.k,f.fi).some(function(x){return !/IPID/.test(x[0]);})?'<button class="btn sec chx" type="button" data-docs="'+f.k+'|'+f.fi+'">Voir</button>':''))+i;
    return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(z?'<div class="tgc">'+z+'</div>':'—')+'</td>';}).join("")+'</tr>':'';
   var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?(AP?' title="Aperçu : rien n\'est enregistré"':' aria-disabled="true" title="Réservé au client"'):'')+(unMois(f.k)?' aria-label="Adhérer, 1 mois offert"':'')+'>'+libAdh(f.k)+'</button></td>';}).join("")+'</tr>';
-  c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th></th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
+  SIMU_L=L;
+  c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th>'+(SIMU&&SIMU.actes.length?'<button class="simu-b" type="button" id="simuB"><span aria-hidden="true">🧮</span>Simuler un remboursement</button>':'')+'</th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
    lignes+tg+chx+'</table>'+(L.some(function(f){return LIGP.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+(L.some(function(f){return f.manque;})?'<p class="leg">Aucune formule n\'atteint tous vos niveaux chez certaines compagnies : voici leur formule la plus complète.</p>':'')+'</div>';}
  else c.innerHTML="";
@@ -568,6 +582,28 @@ function choisir(k,fi,btn){
    $("choix").innerHTML='<div class="choix">'+(x&&x.s===404?"Votre étude a expiré. ":"L'ouverture de l'adhésion n'a pas abouti. ")+'Écrivez à '+esc(C.conseiller)+' dans la discussion ou sur <a href="'+esc(waLien(waBase,"Bonjour, je souhaite adhérer à l'offre "+nomF(k,fi)+"."))+'" target="_blank" rel="noopener">WhatsApp</a>, il s\'en occupe.</div>';});
 }
 
+/* ---------- Simulateur de remboursement (Fabrice, 21/12/2026 : « tu peux mettre une icône simulateur de remboursement au
+   niveau des garanties ») : bases et taux de la Sécurité sociale du simulateur du site (actes.json, sourcés), niveau de chaque
+   offre lu dans ses garanties (gar) ; un niveau absent ou illisible : rien n'est calculé, renvoi au tableau de garanties ---------- */
+var SIMU=/*__SIMU__*/null,SIMU_L=[];
+function simuNiveau(a,k,fi){var v=gar(k,fi,a.poste);if(v==null)return null;var t=String(v).replace(/\u00a0|\u202f/g," ");
+ var m=a.mode==="pct"?/^(\d+(?:[.,]\d+)?) ?%$/.exec(t):/^(\d[\d ]*(?:[.,]\d+)?) ?€(?: ?\/ ?j)?$/.exec(t);return m?parseFloat(m[1].replace(/ /g,"").replace(",",".")):null;}
+function simuCalc(a,x,prix){var c=function(v){return Math.round(v*100+1e-9)/100;},br=a.br||0,part=c(Math.min(br,prix)*(a.taux||0)),secu=Math.max(0,c(part-(part>0?(a.retenue||0):0)));
+ var cible=a.mode==="pct"?x/100*br:br+x,mut=Math.max(0,c(Math.min(prix,cible)-part));mut=Math.min(mut,c(prix-secu));return {secu:secu,mut:mut,reste:c(prix-secu-mut)};}
+function simuAfficher(){var a=SIMU.actes[+$("simuA").value]||SIMU.actes[0],prix=Math.max(0,parseFloat(String($("simuP").value).replace(",","."))||0),L=SIMU_L;
+ var col=L.map(function(f){var x=simuNiveau(a,f.k,f.fi);return {f:f,x:x,r:x==null?null:simuCalc(a,x,prix)};});
+ var td=function(o,cle){return o.r?'<td'+(cle==="reste"&&o.r.reste===0?' class="z"':'')+'>'+esc(eur(o.r[cle]))+'</td>':'<td>—</td>';};
+ $("simuR").innerHTML='<table><thead><tr><th></th>'+col.map(function(o){return '<th>'+esc(nomF(o.f.k,o.f.fi))+'<br><small>'+(o.x==null?"niveau non indiqué":esc(gar(o.f.k,o.f.fi,a.poste)))+'</small></th>';}).join("")+'</tr></thead><tbody>'+
+  '<tr><td>Prix payé</td>'+col.map(function(){return '<td>'+esc(eur(prix))+'</td>';}).join("")+'</tr>'+
+  '<tr><td>Sécurité sociale</td>'+col.map(function(o){return td(o,"secu");}).join("")+'</tr>'+
+  '<tr><td>Votre mutuelle</td>'+col.map(function(o){return td(o,"mut");}).join("")+'</tr>'+
+  '<tr class="rac"><td>Reste à payer</td>'+col.map(function(o){return td(o,"reste");}).join("")+'</tr></tbody></table>';
+ $("simuN").textContent=a.note+(col.some(function(o){return o.x==null;})?" « — » : niveau non indiqué, voir le tableau de garanties.":"");}
+function simuOuvrir(){var d=$("simuD");if(!$("simuA").options.length){$("simuA").innerHTML=SIMU.actes.map(function(a,i){return '<option value="'+i+'">'+esc(a.nom)+'</option>';}).join("");
+  $("simuA").addEventListener("change",function(){$("simuP").value=SIMU.actes[+$("simuA").value].prix;simuAfficher();});$("simuP").addEventListener("input",simuAfficher);
+  $("simuP").value=SIMU.actes[0].prix;}
+ simuAfficher();if(d.showModal)d.showModal();else d.setAttribute("open","");}
+document.addEventListener("click",function(ev){var t=ev.target;if(t.closest&&t.closest("#simuB"))simuOuvrir();});
 /* Aperçu équipe : jamais « choisir » ; l'onglet s'ouvre tout de suite (sans blocage du navigateur), puis reçoit l'adresse */
 function apercu(k,fi,btn){if(btn.disabled)return;
  var p=prix(k,fi),lg=ligne(k,fi),w=null;try{w=window.open("","_blank");if(w)w.opener=null;}catch(x){}
@@ -754,5 +790,14 @@ if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API
 }
 })();
 </script>
+<dialog id="simuD" class="simu" aria-labelledby="simuT"><form method="dialog" class="simu-in">
+<div class="simu-h"><h2 id="simuT">Simulateur de remboursement</h2><button class="simu-x" value="x" aria-label="Fermer">✕</button></div>
+<label class="simu-l">Le soin<select id="simuA"></select></label>
+<label class="simu-l">Prix payé<span class="simu-p"><input id="simuP" type="number" min="0" step="0.01" inputmode="decimal"> €</span></label>
+<div id="simuR"></div>
+<p class="simu-n" id="simuN"></p>
+<p class="simu-f">Estimation indicative, hors plafonds annuels et délais d'attente. Seul le tableau de garanties de la compagnie fait foi.
+<a href="https://www.santeo.net/simulateur-remboursement/" target="_blank" rel="noopener">Simulateur complet</a></p>
+</form></dialog>
 </body>
 </html>
