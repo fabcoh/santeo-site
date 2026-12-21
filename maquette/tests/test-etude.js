@@ -27,7 +27,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(ETUDE)});});
   await c.route('https://capisante.fr/chat.php**',r=>{const q=r.request();chatReq++;
    if(q.method()==='GET'&&new URL(q.url()).searchParams.get('ct')===CE)eqGet++;
-   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(attT?{ok:true,equipe:true,surLaPage:true,enAttente:true}:{ok:true})});}
+   if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte+'.',heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(attT?{ok:true,equipe:true,surLaPage:true,enAttente:true}:{ok:true})});}
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
    if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,...(sansPres?{}:{presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null}}),...(accCliT?{accueilClient:accCliT}:{}),fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
@@ -233,15 +233,16 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(nom.startsWith('pc')&&v.large>322)err.push(nom+' : panneau trop large '+v.large);}
 
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
-  await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);
+  await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);await p.waitForTimeout(400);await p.clock.runFor(5000);
   const moi=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].map(x=>x.textContent));
   {const at=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi')].filter(l=>/en attente : le client le verra à son retour sur sa page/.test(l.querySelector('time').textContent)).map(l=>l.querySelector('.m').textContent));
    console.log('en attente',nom,JSON.stringify(at));if(nom==='pc-nuit'){await p.waitForTimeout(900);await p.screenshot({path:OUT+'/vue-equipe-en-attente.png'});}
-   if(JSON.stringify(at)!==(attT?'["Bonjour, je regarde votre question"]':'[]'))err.push(nom+' : « en attente » '+JSON.stringify(at));}
+   if(JSON.stringify(at)!==(attT?'["Bonjour, je regarde votre question."]':'[]'))err.push(nom+' : « en attente » '+JSON.stringify(at));}
   if(nom!=='tel'){await p.click('#cmp .chx.choisir',{force:true});await p.clock.runFor(2000);}
   const ap={vu:vu-v0,choix,get:eqGet,post:eqPost};console.log('vue equipe chat',nom,JSON.stringify(z),JSON.stringify(moi),JSON.stringify(ap));
   if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==(nom==='pc'?4:2)||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large||z.voyant!==(nom==='pc-nuit'?'⚪ Client venu à 09 h 20, parti à 09 h 41':'🟢 Client sur sa page depuis 10 h 55')||z.vert!==(nom!=='pc-nuit'))err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
-  if(!moi.includes('Bonjour, je regarde votre question'))err.push('vue équipe chat '+nom+' message pas à droite '+JSON.stringify(moi));
+  // le CRM range « …question. » (corrigé) : une seule bulle, la sienne (Fabrice, 21/12/2026 : « répétition du texte »)
+  if(!moi.includes('Bonjour, je regarde votre question.')||moi.filter(x=>/je regarde votre question/.test(x)).length!==1)err.push('vue équipe chat '+nom+' message en double ou absent '+JSON.stringify(moi));
   if(ap.vu||ap.choix||!ap.get||ap.post.length!==1||ap.post[0].texte!=='Bonjour, je regarde votre question'||ap.post.some(j=>j.etat))err.push('vue équipe chat '+nom+' envois '+JSON.stringify(ap));
   await c.close();}
  msgs=[];

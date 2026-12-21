@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Étude, vue équipe : le message de l'équipe ne s'affiche plus en double
+
+Signalé par Fabrice (« répétition du texte », par la pilote, 19 h 05) : après un envoi depuis la vue équipe, deux bulles,
+« …en cas de besoin. » et « …en cas de besoin ». Cause (constatée en test) : la bulle locale n'était retirée que si le CRM
+rangeait exactement le même texte ; le CRM corrige l'orthographe avant envoi (point ajouté). Fait : dès que l'envoi est
+confirmé, la bulle locale est remplacée par le dernier message de son côté rangé par le CRM (à 5 min près), sinon à la
+2e lecture ; « en attente » suit la version du CRM. Test : le faux CRM ajoute un point ; l'ancien code donne deux bulles
+(pc et tel), le nouveau une seule.
+
+---
+
 ### 21/12/2026 — Étude, vue équipe : « en attente : le client le verra à son retour sur sa page »
 
 Demande de la pilote (21/12/2026) : le CRM (PR #1105, publiée le 22/12 à 11 h) répond `enAttente: true` quand le message de

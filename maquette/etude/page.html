@@ -650,13 +650,20 @@ function lire(){
   // vue équipe : « fil » = tout l'historique (page et WhatsApp) avec le canal de chaque message, du plus récent au plus ancien
   if(CEQ&&Array.isArray(x.j.fil)&&x.j.fil.length){liste=x.j.fil.filter(function(m){return m&&typeof m.texte==="string";});
    if(liste.every(function(m){return /^\d{4}-\d{2}-\d{2}T/.test(m.heure||"");}))liste=liste.slice().sort(function(a,b){return Date.parse(b.heure)-Date.parse(a.heure);});}
-  enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
+  // un message dont l'envoi est confirmé est remplacé par la version rangée par le CRM, même si son texte diffère
+  // (le CRM corrige l'orthographe : Fabrice, 21/12/2026, « répétition du texte ») ; « en attente » passe à cette version
+  enAttente=enAttente.filter(function(m){if(m.envoye){var v=dernierDuCote(liste,m),tv=v?Date.parse(v.heure||""):NaN;
+    // remplacée quand la lecture montre un message de son côté envoyé depuis (à 5 min près), sinon à la 2e lecture
+    if(!(v&&(v.texte===m.texte||tv>=m.envoye-300000))&&++m.lus<2)return true;
+    if(m.att&&v)attTx[v.texte]=1;return false;}
+   return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
   if(CEQ)lireAccCli(x.j.accueilClient);
   dernierListe=liste;afficher(liste);accueilMaj(x.j);if(CEQ)majPresence(x.j.presence);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
+function dernierDuCote(liste,m){var c=m.sens==="client",b=null,tb=-1;liste.forEach(function(l){if((l.sens==="client")!==c)return;var t=Date.parse(l.heure||"");if(isNaN(t))t=0;if(!b||t>tb){b=l;tb=t;}});return b;}
 function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
-  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else{if(CEQ&&j.enAttente===true){m.att=true;attTx[m.texte]=1;afficher(dernierListe);}setTimeout(lire,600);}})
+  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else{m.envoye=Date.now();m.lus=0;if(CEQ&&j.enAttente===true){m.att=true;attTx[m.texte]=1;afficher(dernierListe);}setTimeout(lire,600);}})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
 function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuitChat())return;
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
