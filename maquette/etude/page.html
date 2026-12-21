@@ -153,23 +153,26 @@ body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
 .simu-b{display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed var(--acc);background:var(--acc-f);color:var(--bleu);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;font-size:13px;line-height:1.2;cursor:pointer;max-width:150px}
 .simu-b span{font-size:26px;line-height:1}.simu-b:hover{background:var(--ciel)}
-dialog.simu{border:0;border-radius:16px;padding:0;width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--carte);color:var(--fg);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.simu{border:0;border-radius:14px;padding:0;width:min(740px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--carte);color:var(--fg);box-shadow:0 12px 40px rgba(0,0,0,.25)}
 dialog.simu::backdrop{background:rgba(6,32,43,.45)}
-.simu-in{padding:18px 18px 14px;display:grid;gap:12px}.simu-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.simu-h h2{margin:0;font-size:19px}.simu-x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px}
-.simu-l{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}.simu-l select,.simu-l input{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;max-width:100%}
-.simu-p{display:flex;align-items:center;gap:6px;color:var(--fg)}.simu-p input{width:130px}
-#simuR{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.sc{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start;background:var(--bg)}
-.sc-h{display:grid;gap:2px}.sc-h b{font-size:15.5px;line-height:1.25}.sc-h small{color:var(--muted);font-size:13px}
-.sc dl{margin:0;display:grid;gap:5px}.sc dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px}
+.simu-in{padding:10px 12px 10px;display:grid;gap:7px}.simu-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.simu-h h2{margin:0;font-size:17px}.simu-x{border:0;background:none;color:var(--muted);font-size:19px;cursor:pointer;padding:2px 6px}
+.simu-c{display:grid;gap:6px}.simu-c .simu-l:last-child{display:flex;align-items:center;gap:8px}
+.simu-l{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}.simu-l select,.simu-l input{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 8px;min-width:0;width:100%}
+.simu-p{display:flex;align-items:center;gap:4px;color:var(--fg)}.simu-p input{width:88px}
+#simuR{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sc{border:1px solid var(--line);border-radius:10px;padding:6px 10px 7px;display:grid;gap:3px;align-content:start;background:var(--bg)}
+.sc-h{display:flex;align-items:center;gap:8px;min-width:0}.sc-h img{height:20px;width:62px;object-fit:contain;object-position:left center;flex:none}
+.sc-h div{min-width:0;display:grid}.sc-h b{font-size:14px;line-height:1.2}.sc-h small{color:var(--muted);font-size:12px;line-height:1.2}
+.sc dl{margin:0;display:grid;gap:0}.sc dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;line-height:1.35}
 .sc dt{color:var(--muted);white-space:nowrap}.sc dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sc-r{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--acc-f);border-radius:10px;padding:9px 11px}
-.sc-r span{font-weight:700;white-space:nowrap}.sc-r b{font:800 21px Nunito,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc dl .pp dt,.sc dl .pp dd{color:var(--ko);font-weight:700}
+.sc-r{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acc-f);border-radius:8px;padding:3px 9px}
+.sc-r span{font-weight:700;font-size:13.5px;white-space:nowrap}.sc-r b{font:800 17px Nunito,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sc-r.z{background:light-dark(#eaf7f0,#12301f)}.sc-r.z b{color:var(--vert)}
-.sc-v{margin:0;font-size:14px;color:var(--fg);background:var(--ciel-c);border-radius:10px;padding:9px 11px}
-.simu-n{margin:0;font-size:13px;color:var(--muted)}.simu-f{margin:0;font-size:12.5px;color:var(--muted)}.simu-f a{color:var(--acc);font-weight:600}
-@media(max-width:520px){.simu-in{padding:14px 12px 12px}.simu-b{font-size:11.5px;padding:6px 6px}.simu-b span{font-size:22px}}
+.sc-v{margin:0;font-size:13px;color:var(--fg);background:var(--ciel-c);border-radius:8px;padding:6px 9px}
+.simu-n{margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}.simu-f{margin:0;font-size:11px;line-height:1.35;color:var(--muted)}.simu-f a{color:var(--acc);font-weight:600}
+@media(max-width:520px){.simu-b{font-size:11.5px;padding:6px 6px}.simu-b span{font-size:22px}}
 time .att{color:var(--orange)}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
@@ -615,9 +618,9 @@ function simuAfficher(){if(!(G&&G.gammes)){$("simuR").innerHTML='<p class="sc-v"
  var a=SIMU.actes[+$("simuA").value]||SIMU.actes[0],prix=Math.max(0,parseFloat(String($("simuP").value).replace(",","."))||0),voir=false;
  $("simuR").innerHTML=SIMU_L.map(function(f){var o=simuNiveau(a,f.k,f.fi),r=o.x==null?null:simuCalc(a,o,prix),
    gt=o.resp?"Contrat responsable":o.nr?"Contrat non responsable":o.nc?"Garantie : non couvert":o.t?"Garantie : "+aff(o.t).replace(/^incl\. opt\.$/,"comprise dans le forfait lunettes"):"",
-   h='<div class="sc-h"><b>'+esc(nomF(f.k,f.fi))+'</b>'+(gt?'<small>'+esc(gt)+'</small>':'')+'</div>';
+   lg=logo(f.k),h='<div class="sc-h">'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'')+'<div><b>'+esc(nomF(f.k,f.fi))+'</b>'+(gt?'<small>'+esc(gt)+'</small>':'')+'</div></div>';
   if(!r){voir=true;return '<div class="sc">'+h+'<p class="sc-v">Calcul non disponible : voir le tableau de garanties.</p></div>';}
-  return '<div class="sc">'+h+'<dl><div><dt>Prix payé</dt><dd>'+esc(eur(prix))+'</dd></div><div><dt>Sécurité sociale</dt><dd>'+esc(eur(r.secu))+'</dd></div>'+
+  return '<div class="sc">'+h+'<dl><div class="pp"><dt>Prix payé</dt><dd>'+esc(eur(prix))+'</dd></div><div><dt>Sécurité sociale</dt><dd>'+esc(eur(r.secu))+'</dd></div>'+
    '<div><dt>Votre mutuelle</dt><dd>'+esc(eur(r.mut))+'</dd></div></dl><p class="sc-r'+(r.reste===0?' z':'')+'"><span>Reste à payer</span><b>'+esc(eur(r.reste))+'</b></p></div>';}).join("");
  $("simuN").textContent=(a.note||"")+(voir?(a.note?" ":"")+"Quand la garantie ne permet pas un calcul sûr, rien n'est calculé : le tableau de garanties de l'offre fait foi.":"");}
 function simuOuvrir(){var d=$("simuD");if(!$("simuA").options.length){var h="",rub="";
@@ -628,11 +631,17 @@ function simuOuvrir(){var d=$("simuD");if(!$("simuA").options.length){var h="",r
  simuAfficher();if(d.showModal)d.showModal();else d.setAttribute("open","");}
 document.addEventListener("click",function(ev){var t=ev.target;if(t.closest&&t.closest("#simuB"))simuOuvrir();});
 /* Aperçu équipe : jamais « choisir » ; l'onglet s'ouvre tout de suite (sans blocage du navigateur), puis reçoit l'adresse */
+// le prix d'une offre (APICIL, APRIL…) peut arriver après l'affichage : l'aperçu l'attend (20 s au plus) au lieu d'envoyer un
+// prix vide, que etude.php refuse (« offre inconnue ») ; sans prix, rien n'est envoyé (comme « Choisir » du client)
 function apercu(k,fi,btn){if(btn.disabled)return;
- var p=prix(k,fi),lg=ligne(k,fi),w=null;try{w=window.open("","_blank");if(w)w.opener=null;}catch(x){}
+ var w=null;try{w=window.open("","_blank");if(w)w.opener=null;}catch(x){}
  var fin=function(msg){btn.disabled=false;btn.innerHTML=lib;if(msg){try{if(w)w.close();}catch(x){}$("choix").innerHTML='<div class="choix">'+esc(msg)+'</div>';}};
- btn.disabled=true;var lib=btn.innerHTML;btn.textContent="Aperçu…";
- fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"apercu",ap:AP,offre:{key:k,fi:fi,an:(lg&&lg.an===2027&&!lg.relais26)?2027:0,prix:p!=null?eur(p):"",prix27:(lg&&lg.prix2027!=null)?eur(lg.prix2027):""}})})
+ btn.disabled=true;var lib=btn.innerHTML;btn.textContent="Aperçu…";var t0=Date.now();
+ (function attendre(){if(prix(k,fi)==null){if(Date.now()-t0<20000)return setTimeout(attendre,400);
+   return fin("Le tarif de cette offre n'est pas encore calculé : l'aperçu n'est pas possible pour elle pour l'instant.");}
+  apercuEnvoyer(k,fi,w,fin);})();}
+function apercuEnvoyer(k,fi,w,fin){var p=prix(k,fi),lg=ligne(k,fi);
+ fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"apercu",ap:AP,offre:{key:k,fi:fi,an:(lg&&lg.an===2027&&!lg.relais26)?2027:0,prix:eur(p),prix27:(lg&&lg.prix2027!=null)?eur(lg.prix2027):""}})})
   .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
   .then(function(x){var u=x.j&&x.j.ok&&typeof x.j.url==="string"?x.j.url:"";
    if(!/^https:\/\/capisante\.fr\/interet\.php\?t=ap_[A-Za-z0-9._~-]+$/.test(u))throw x;
@@ -815,8 +824,8 @@ if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API
 </script>
 <dialog id="simuD" class="simu" aria-labelledby="simuT"><form method="dialog" class="simu-in">
 <div class="simu-h"><h2 id="simuT">Simulateur de remboursement</h2><button class="simu-x" value="x" aria-label="Fermer">✕</button></div>
-<label class="simu-l">Le soin<select id="simuA"></select></label>
-<label class="simu-l">Prix payé<span class="simu-p"><input id="simuP" type="number" min="0" step="0.01" inputmode="decimal"> €</span></label>
+<div class="simu-c"><label class="simu-l">Le soin<select id="simuA"></select></label>
+<label class="simu-l">Prix payé<span class="simu-p"><input id="simuP" type="number" min="0" step="0.01" inputmode="decimal"> €</span></label></div>
 <div id="simuR"></div>
 <p class="simu-n" id="simuN"></p>
 <p class="simu-f">Estimation indicative, hors plafonds annuels et délais d'attente. Seul le tableau de garanties de la compagnie fait foi.

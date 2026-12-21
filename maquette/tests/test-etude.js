@@ -263,10 +263,10 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const onglet=c.waitForEvent('page',{timeout:4000}).catch(()=>null);
   await p.locator('#cmp .chx.choisir[data-choix^="CAPNR|"]').first().click({force:true});const q=await onglet;
   if(q)await q.waitForURL(/interet\.php/,{timeout:4000}).catch(()=>{});await p.waitForTimeout(500);
-  const ap={onglet:q?q.url():'',page:p.url(),apq:apq.map(j=>({ap:j.ap,k:j.offre&&j.offre.key,e:j.e})),choix,vu:vu-v0};
+  const ap={onglet:q?q.url():'',page:p.url(),apq:apq.map(j=>({ap:j.ap,k:j.offre&&j.offre.key,e:j.e,prix:j.offre&&j.offre.prix})),choix,vu:vu-v0};
   console.log('apercu',nom,tk===TAP?'jeton':'mal forme',JSON.stringify(z),JSON.stringify(ap));
   if(tk===TAP&&(!/« Adhérer » ouvre un aperçu : rien n'est enregistré\.$/.test(z.bandeau)||z.inactifs||!z.n||!z.large||ap.onglet!=='https://capisante.fr/interet.php?t=ap_essai'||!/\/etude\/\?t=lu$/.test(ap.page)
-   ||ap.apq.length!==1||ap.apq[0].ap!=='ap_'+'A'.repeat(30)||ap.apq[0].k!=='CAPNR'||ap.apq[0].e!==undefined||ap.choix||ap.vu))err.push('aperçu '+nom+' '+JSON.stringify([z,ap]));
+   ||ap.apq.length!==1||ap.apq[0].ap!=='ap_'+'A'.repeat(30)||ap.apq[0].k!=='CAPNR'||!/\d,\d\d\s€$/.test(ap.apq[0].prix||'')||ap.apq[0].e!==undefined||ap.choix||ap.vu))err.push('aperçu '+nom+' '+JSON.stringify([z,ap]));
   if(tk===TAPK&&(/aperçu/.test(z.bandeau)||z.inactifs!==z.n||ap.onglet||ap.apq.length||ap.choix||ap.vu))err.push('aperçu mal formé '+nom+' '+JSON.stringify([z,ap]));
   await c.close();}
  // vue équipe avec chat (pilote, 17/12/2026, Fabrice : « une vue où je peux interagir ») : jeton ce_…, le fil, écrire au client
