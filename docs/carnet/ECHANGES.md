@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — vue équipe : étiquettes de provenance sans gras
+Statut : FAIT
+Alignement sur la maquette validée par Fabrice (« Oui celle de droite », santeo-bureau `fichiers/captures/apercu-vue-equipe-2026-12-21.png`) : les étiquettes « CRM WhatsApp » / « Provenance du site » ne sont plus en gras. Note : la PR #160 a été publiée vers 17 h 50 avant la lecture du « attendez » de la pilote (18 h 05) ; le « go » est arrivé à 18 h 10.
+
+---
+
 ### 21/12/2026 — vue équipe de l'étude : provenance des messages, chat compact
 Statut : FAIT
 Consigne de la pilote (Fabrice : « mettre en grisé les conversations qui viennent de WhatsApp et réduire la discussion. C'est trop gros pour nous… CRM WhatsApp… message provenance du site » ; maquette validée « Oui la capture va »). VUE ÉQUIPE SEULEMENT, la page du client ne change pas :
