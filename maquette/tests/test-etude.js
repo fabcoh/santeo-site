@@ -11,7 +11,7 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
-(async()=>{const b=await chromium.launch();const err=[];let accCliT=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
+(async()=>{const b=await chromium.launch();const err=[];let apq=[],accCliT=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TAP='eq_'+'A'.repeat(43),TAPK='eq_'+'B'.repeat(43),TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
@@ -19,9 +19,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await c.route('https://capisante.fr/etude.php**',async r=>{const q=r.request();
    {const tq=new URL(q.url()).searchParams.get('t');if(tq!==null&&q.method()==='GET'){lectT++;if(tq===TEXP)return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
     if(tq===TPREP)return r.fulfill({status:200,contentType:'application/json',body:'{"ok":false,"erreur":"preparation"}'});if(tq===TPANNE)return r.fulfill({status:502,contentType:'application/json',body:'{"ok":false,"erreur":"indisponible"}'});
+    if(tq===TAP||tq===TAPK)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...ETUDE,equipe:true,e:"",ct:"",accueil:"",reponsesRapides:[],apercu:tq===TAP?'ap_'+'A'.repeat(30):'ap_court',presence:{etat:'jamais',arrivee:null,depart:null}})});
     if(tq===TCHAT)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...ETUDE,equipe:true,e:"",ct:CE,accueil:"",reponsesRapides:[],presence:{etat:'parti',arrivee:'2026-12-17T08:20:00.000Z',depart:'2026-12-17T08:41:00.000Z'}})});
     const j={...ETUDE,equipe:true,e:"",ct:"",accueil:"",reponsesRapides:[],presence:{etat:'jamais',arrivee:null,depart:null}};return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});}}
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.etape==='vu'){vu++;return r.fulfill({status:204});}
+    if(j.etape==='apercu'){apq.push(j);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,url:'https://capisante.fr/interet.php?t=ap_essai'})});}
     if(j.etape==='choisir'){choix=j;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,url:'https://capisante.fr/interet.php?t=essai'})});}}
    if(mode==='404')return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"erreur":"expiree"}'});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(ETUDE)});});
@@ -219,6 +221,22 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(!/\/etude\/\?t=lu$/.test(apres.url)||apres.choix||apres.vu||apres.chat||apres.lect!==1)err.push('vue équipe '+nom+' envois '+JSON.stringify(apres));
   await p.reload();await p.waitForSelector('#fin:not([hidden])');const r=await p.evaluate(()=>[document.getElementById('finT').textContent,document.getElementById('finP').textContent,document.getElementById('finWa').getClientRects().length?'visible':'none']);
   console.log('vue equipe rechargement',nom,JSON.stringify(r),lectT-l0);if(r[0]!=='Lien déjà utilisé'||!/Rouvrez-le depuis l'alerte du CRM/.test(r[1])||r[2]!=='none'||lectT-l0!==1)err.push('vue équipe rechargement '+nom+' '+r);
+  await c.close();}
+ // aperçu équipe (Fabrice, 21/12/2026 : « oui lance l'aperçu ») : avec le jeton d'aperçu ap_… du relais, « Adhérer » ouvre
+ // interet.php?t=ap_… dans un nouvel onglet, jamais « choisir » ni « vu » ; jeton absent ou mal formé : bouton inactif comme avant
+ for(const [nom,o] of [['pc',{viewport:{width:1366,height:900}}],['tel',{...devices['iPhone 13']}]])for(const tk of [TAP,TAPK]){
+  const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;apq=[];
+  await p.goto('http://localhost:8765/etude/?t='+tk);await p.waitForSelector('#cmp th .pz');await p.waitForTimeout(600);
+  const z=await p.evaluate(()=>({bandeau:document.getElementById('bandeauVeqT').textContent,inactifs:[...document.querySelectorAll('.btn.choisir')].filter(b=>b.getAttribute('aria-disabled')==='true').length,n:document.querySelectorAll('.btn.choisir').length,large:document.documentElement.scrollWidth<=innerWidth}));
+  if(tk===TAP)await p.screenshot({path:OUT+'/vue-equipe-apercu-'+nom+'.png'});
+  const onglet=c.waitForEvent('page',{timeout:4000}).catch(()=>null);
+  await p.locator('#cmp .chx.choisir[data-choix^="CAPNR|"]').first().click({force:true});const q=await onglet;
+  if(q)await q.waitForURL(/interet\.php/,{timeout:4000}).catch(()=>{});await p.waitForTimeout(500);
+  const ap={onglet:q?q.url():'',page:p.url(),apq:apq.map(j=>({ap:j.ap,k:j.offre&&j.offre.key,e:j.e})),choix,vu:vu-v0};
+  console.log('apercu',nom,tk===TAP?'jeton':'mal forme',JSON.stringify(z),JSON.stringify(ap));
+  if(tk===TAP&&(!/« Adhérer » ouvre un aperçu : rien n'est enregistré\.$/.test(z.bandeau)||z.inactifs||!z.n||!z.large||ap.onglet!=='https://capisante.fr/interet.php?t=ap_essai'||!/\/etude\/\?t=lu$/.test(ap.page)
+   ||ap.apq.length!==1||ap.apq[0].ap!=='ap_'+'A'.repeat(30)||ap.apq[0].k!=='CAPNR'||ap.apq[0].e!==undefined||ap.choix||ap.vu))err.push('aperçu '+nom+' '+JSON.stringify([z,ap]));
+  if(tk===TAPK&&(/aperçu/.test(z.bandeau)||z.inactifs!==z.n||ap.onglet||ap.apq.length||ap.choix||ap.vu))err.push('aperçu mal formé '+nom+' '+JSON.stringify([z,ap]));
   await c.close();}
  // vue équipe avec chat (pilote, 17/12/2026, Fabrice : « une vue où je peux interagir ») : jeton ce_…, le fil, écrire au client
  // comme Antony ; ni accueil, ni réponses proposées, ni présence, ni « vu », ni « choisir » ; ouvert même la nuit
