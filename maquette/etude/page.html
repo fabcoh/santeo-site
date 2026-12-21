@@ -161,7 +161,7 @@ body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
    totalité ») : classe eq-chat, le chat revient comme pour le client (colonne PC, bouton téléphone), même la nuit ; l'équipe
    à droite, le client à gauche */
 .veq .voyant{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-weight:600;white-space:nowrap}.veq .voyant[hidden]{display:none}
-.veq .voyant i{width:9px;height:9px;border-radius:50%;background:#8a96a0;flex:none}.veq .voyant.present i{background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.25)}
+.veq .voyant i{display:none}
 @media(max-width:600px){.veq .voyant{display:flex;justify-content:center;margin:4px 0 0}.veq .voyant[hidden]{display:none}}
 .veq{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#5c4300,#ffd98a);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid light-dark(#f0d98f,#5c4a1a)}
 body.vue-eq #fin .b,body.vue-eq #fin .finTel{display:none}
@@ -296,11 +296,14 @@ $("charge").hidden=true;$("page").hidden=false;
 // avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
 // champ « presence » du CRM (contrat du 18/12/2026) ; absent ou illisible : rien d'affiché ; la présence vaut pour toute page Santéo
 function hParis(iso){var d=new Date(iso);if(!iso||isNaN(d))return "";try{return d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}catch(x){return "";}}
-function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;var t="",et=pr&&typeof pr==="object"?pr.etat:null,a=pr&&hParis(pr.arrivee),d=pr&&hParis(pr.depart);
- if(et==="present")t=a?"Client en ligne depuis "+a:"Client en ligne";
- else if(et==="parti")t=d?"Client parti à "+d+(a?" (arrivé à "+a+")":""):"Client parti"+(a?" (arrivé à "+a+")":"");
- else if(et==="jamais")t="Client pas encore venu sur la page";
- if(!t){v.hidden=true;return;}$("voyantT").textContent=t;v.className="voyant"+(et==="present"?" present":"");v.title="Sur une page Santéo (devis, chat ou adhésion) ; le client ne voit pas ce voyant.";v.hidden=false;}
+function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;
+ // une lecture sans présence ne l'efface pas : on garde la dernière connue (Fabrice, 21/12/2026 : « pas les infos de connexion »)
+ if(!pr||typeof pr!=="object"||!/^(present|parti|jamais)$/.test(pr.etat||""))return;
+ var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);
+ if(et==="present")t="🟢 Client sur sa page"+(a?" depuis "+a:"");
+ else if(et==="parti")t="⚪ Client "+(a?"venu à "+a+", parti":"parti")+(d?" à "+d:"");
+ else t="Client pas encore venu sur sa page";
+ $("voyantT").textContent=t;v.className="voyant"+(et==="present"?" present":"");v.title="Sur une page Santéo (devis, chat ou adhésion) ; le client ne voit pas ce voyant.";v.hidden=false;}
 var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{43}$/.test(C.ct);
 if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeqT").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". Choisir une offre reste réservé au client.";}$("bandeauVeq").hidden=false;majPresence(C.presence);}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
