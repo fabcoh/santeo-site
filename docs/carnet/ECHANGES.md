@@ -10,6 +10,34 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Étude : simulateur de remboursement (3 soins)
+
+Fabrice (par la pilote) : « tu peux mettre une icône simulateur de remboursement au niveau des garanties. Pour le laisser plus
+longtemps sur le site », puis « oui le simulateur me convient » (go 20 h 22). Icône 🧮 « Simuler un remboursement » dans la
+case vide en haut à gauche du comparatif ; fenêtre sur la page (PC et téléphone). Trois soins seulement, ceux dont la lecture
+de la garantie est sûre : spécialiste OPTAM (honoO, %), couronne sur molaire hors 100 % Santé (dent, %), chambre particulière
+(ch, €/jour). Bases, taux et retenues : `maquette/simulateur/actes.json` (sourcés), choisis dans `build.py` (`_SIMU_CHOIX`).
+Niveau de chaque offre : `gar()`. Niveau illisible : « — ». Mention permanente « Estimation indicative… Seul le tableau de
+garanties de la compagnie fait foi. » et lien « Simulateur complet ». Pas d'optique ni d'audition tant que le comparateur
+n'a pas confirmé, compagnie par compagnie, si les forfaits en euros comprennent la Sécurité sociale. Limite connue : un
+contrat non responsable (Cap NR) peut rembourser la participation forfaitaire de 2 €, non comptée ici.
+Leçon du jour : la maquette avait d'abord été faite sur l'étude d'un vrai prospect ; refaite avec des données inventées.
+Essais en ligne : seulement des données inventées.
+
+---
+
+### 21/12/2026 — Étude, vue équipe : « Adhérer » ouvre un aperçu du parcours (avec le jeton d'aperçu du comparateur)
+
+Fabrice (par la pilote) : « pourquoi moi je ne peux pas cliquer ? j'aimerais parfois contrôler le parcours », puis « oui lance
+l'aperçu » (19 h 45). Partage : le comparateur (etude.php, interet.php) fournit un jeton d'aperçu `apercu: "ap_…"` dans la
+réponse de la vue équipe, la demande POST `etape:"apercu"` `{ap, offre}` → `interet.php?t=ap_…`, et un interet.php en mode
+aperçu (rien d'enregistré ni d'envoyé, bandeau). Ici : avec un jeton `ap_…` bien formé, « Adhérer » est cliquable en vue
+équipe et ouvre l'aperçu dans un nouvel onglet (jamais « choisir », jamais « vu ») ; bandeau « « Adhérer » ouvre un aperçu :
+rien n'est enregistré. » ; sans jeton ou mal formé : bouton inactif comme avant. Noms des champs à confirmer avec le
+comparateur (supposés : `apercu`, `etape:"apercu"`, `ap`, réponse `{ok, url}`).
+
+---
+
 ### 21/12/2026 — Étude : « Adhérer » / « 1 mois offert ! » sur Cap NR et Cap Évolution (version A)
 
 Fabrice (par la pilote, 21/12/2026 : « faire clignoter adhérer un mois offert », puis Talis et LPSH « non », fond identique,
