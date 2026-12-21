@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Étude : « Adhérer » / « 1 mois offert ! » sur Cap NR et Cap Évolution (version A)
+
+Fabrice (par la pilote, 21/12/2026 : « faire clignoter adhérer un mois offert », puis Talis et LPSH « non », fond identique,
+puis maquette A/B et choix « version A », go à 19 h 22). Le bouton « Adhérer » de Cap NR et Cap Évolution alterne toutes les
+2 s : temps 1 « Adhérer » sur le même bleu que les autres boutons (la colonne mise en avant n'est plus verte), temps 2
+« 1 mois offert ! » en rouge sur fond blanc, bord bleu. Sans animation (réglage du téléphone) : petite vignette rouge fixe
+au-dessus du bouton. Lecteurs d'écran : « Adhérer, 1 mois offert ». Captures : santeo-bureau fichiers/captures/
+(v1, v2, A-B). Test : textes, compagnies, fonds aux deux temps.
+
+---
+
 ### 21/12/2026 — Étude, vue équipe : le message de l'équipe ne s'affiche plus en double
 
 Signalé par Fabrice (« répétition du texte », par la pilote, 19 h 05) : après un envoi depuis la vue équipe, deux bulles,

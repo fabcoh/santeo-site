@@ -92,7 +92,18 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
      larg:Math.max(...[...document.querySelectorAll('#cmp .tgv')].map(v=>Math.round(v.getBoundingClientRect().width)))}));
     console.log(nom,'ipid',JSON.stringify(d));if(d.ipid.length!==3||d.ipid.some(x=>!/^IPID .*ipid.*\.pdf$/.test(x))||d.larg>(nom==='tel'?60:94))err.push(nom+' : IPID ou vignettes '+JSON.stringify(d));}
    if(!/^(CAPEVO|CAPNR|LPSH|TALIS)$/.test(k.keys[0]))err.push(nom+' : la première offre n\'est pas une Avenir Mutuelle '+k.keys);
-   if(!(await p.evaluate(()=>document.querySelectorAll('#cmp .chx.choisir').length&&[...document.querySelectorAll('#cmp .chx.choisir')].every(b=>b.textContent==='Adhérer'))))err.push(nom+' : boutons pas « Adhérer »');
+   // « Adhérer » partout ; Avenir Mutuelle : alterne avec « 1 mois offert ! » (21/12/2026), les autres compagnies : « Adhérer » seul
+   {const a=await p.evaluate(()=>[...document.querySelectorAll('#cmp .chx.choisir')].map(b=>{const k=b.getAttribute('data-choix').split('|')[0];return {k,t:b.textContent.replace(/\u00a0/g,' '),av:!!b.querySelector('.adh'),lab:b.getAttribute('aria-label')||''};}));
+    console.log(nom,'boutons',JSON.stringify(a));
+    const av=k=>['CAPEVO','CAPNR'].includes(k);
+    if(!a.length||!a.every(x=>av(x.k)?(x.av&&x.t==='Adhérer1 mois offert !'&&x.lab==='Adhérer, 1 mois offert'):(!x.av&&x.t==='Adhérer'&&!x.lab)))err.push(nom+' : boutons « Adhérer » / 1 mois offert '+JSON.stringify(a));
+    // version A (Fabrice, 21/12/2026) : temps 1, même bleu pour tous ; temps 2, Cap NR / Cap Évolution sur fond blanc
+    {const f=await p.evaluate(()=>{const an=document.getAnimations().filter(x=>/^adh/.test(x.animationName||''));if(!an.length)return null;
+      const lire=ms=>{an.forEach(x=>{x.pause();x.currentTime=ms;});return [...document.querySelectorAll('#cmp .chx.choisir')].map(b=>getComputedStyle(b).backgroundColor);};
+      const r={t1:lire(500),t2:lire(2800)};an.forEach(x=>x.play());return r;});
+     console.log(nom,'fonds',JSON.stringify(f));
+     if(f&&(new Set(f.t1).size!==1||!a.every((x,i)=>(f.t2[i]==='rgb(255, 255, 255)')===av(x.k))))err.push(nom+' : fonds des boutons '+JSON.stringify(f));}
+    if(!a.some(x=>x.av)||!a.some(x=>!x.av))err.push(nom+' : il faut au moins une Avenir et une autre compagnie '+JSON.stringify(a));}
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
    const ap=await p.evaluate(()=>({n:document.querySelectorAll('#cmp tr').length,det:[...document.querySelectorAll('#cmp tr.det td:first-child')].map(x=>x.textContent),exp:document.querySelector('#cmp .poste[data-det="hospO"]').getAttribute('aria-expanded')}));
    if(ap.n!==av+3||ap.exp!=='true'||!/OPTAM/.test(ap.det.join()))err.push(nom+' : détail hospitalisation '+JSON.stringify(ap));
