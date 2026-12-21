@@ -445,9 +445,21 @@ else:
                                                             '<a href="../">Accueil</a> › <span>Simulateur de remboursement</span>', contenu, ld, "website"))
     # « Votre devis » (Fabrice, 16/12/2026, par la pilote) : /etude/?e=<référence>, page statique qui lit l'étude par le relais
     # de capisante.fr (la clé du CRM y reste). Jamais indexée, jamais dans le plan du site.
+    # Simulateur de l'étude (Fabrice, 21/12/2026) : quelques actes du simulateur du site (bases et taux sourcés), chacun relié
+    # au poste de garantie de l'étude qu'il utilise ; seuls les actes dont la lecture de la garantie est sûre
+    _SIMU_CHOIX = [("Spécialiste, secteur 2 adhérent OPTAM (orienté par le médecin traitant)", "Consultation d'un spécialiste (OPTAM)", "honoO", "pct",
+                    "Consultation d'un spécialiste qui pratique des dépassements maîtrisés (OPTAM). La participation forfaitaire de 2 € reste à votre charge."),
+                   ("Couronne céramo-métallique, molaire (tarif libre)", "Couronne dentaire sur une molaire (hors 100 % Santé)", "dent", "pct",
+                    "Couronne hors 100 % Santé : le dentiste fixe son prix. Les plafonds dentaires annuels de chaque contrat ne sont pas comptés ici."),
+                   ("Chambre particulière (par nuit)", "Chambre particulière à l'hôpital (par nuit)", "ch", "eur",
+                    "Non remboursée par la Sécurité sociale : seule la mutuelle participe, par nuit, dans la limite de sa garantie.")]
+    _ix = {a["nom"]: a for r in SIM["rubriques"] for a in r["actes"]}
+    SIMU_ETUDE = {"actes": [dict(nom=lib, poste=po, mode=mo, note=no, prix=_ix[n]["prix"], br=_ix[n].get("br", 0),
+                                 taux=_ix[n].get("taux", 0), retenue=_ix[n].get("retenue", 0)) for n, lib, po, mo, no in _SIMU_CHOIX]}
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
            .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
+           .replace("/*__SIMU__*/null", js(SIMU_ETUDE))
            .replace("__TG__", js({"base": "../images/tg/", "produits": TG}))
            # APRIL et API SANTÉ (APICIL) dans le choix des 3 offres (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies ») :
            # adresses des relais de Santéo, garanties APRIL telles que le comparateur du site les construit
