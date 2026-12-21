@@ -114,6 +114,10 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   // chat : réponse rapide
   await p.click('#pvSugg button');await p.waitForTimeout(5000);console.log(nom,'chat',await p.evaluate(()=>document.getElementById('pvMsgs').innerText.replace(/\n/g,' | ').slice(-120)));
   await p.screenshot({path:OUT+'/etude-'+nom+'-chat.png'});
+  // le fil n'est pas réécrit à chaque lecture (4 s) quand rien ne change : les bulles ne clignotent plus (21/12/2026)
+  {await p.evaluate(()=>{document.querySelectorAll('#pvMsgs .m').forEach(x=>x._garde=1);});await p.waitForTimeout(9000);
+   const g=await p.evaluate(()=>{const l=[...document.querySelectorAll('#pvMsgs .m')];return {n:l.length,gardees:l.filter(x=>x._garde===1).length};});
+   console.log(nom,'bulles gardées',JSON.stringify(g));if(!g.n||g.gardees!==g.n)err.push(nom+' : fil réécrit sans changement (clignotement) '+JSON.stringify(g));}
   if(nom==='tel'){await p.click('#pvFermer');await p.waitForTimeout(200);}
   // choisir
   await Promise.all([p.waitForURL(/interet\.php/,{timeout:8000}).catch(()=>err.push(nom+': pas de renvoi interet')),p.click('#cmp .chx.choisir')]);

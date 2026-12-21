@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — page d'étude : le chat ne clignote plus
+Statut : FAIT
+Fabrice (via la pilote) : « ça clignote. Ça s'arrête pas de clignoter ». Cause trouvée par le Dev CRM et confirmée dans le code : toutes les 4 s, `afficher()` réécrivait tout le fil (`box.innerHTML`), et chaque bulle rejouait son animation d'apparition. Correction : le fil n'est réécrit que si son contenu a changé (comparaison avec le dernier HTML écrit). Test ajouté dans test-etude.js (les bulles restent les mêmes 9 s) : échoue sur l'ancienne version, passe sur la nouvelle.
+
+---
+
 ### 21/12/2026 — article du jour : soins infirmiers à domicile
 Statut : FAIT
 Article « Soins infirmiers à domicile » (`soins-infirmiers-domicile-remboursement`, chapitre soins, ordre 67). Aucune actualité officielle nouvelle sur les remboursements depuis le 17/12. Chiffres vérifiés sur Service-Public : F165 (franchise 1 €/acte, 4 €/jour, 70 €/an ; ALD 100 %), A17500 (infirmier référent, plus de 16 ans, décrets du 28/06/2024, page signalée ancienne), F246 (SAD depuis 2023, 60 ans), F732 (HAD 80 %, 90 % Alsace-Moselle, 100 % ALD). Le 60 % vient d'ameli.fr, cité par la recherche. Retirés car non confirmés : frais de déplacement, majorations, tarif des actes, accès direct sans ordonnance.
