@@ -105,24 +105,37 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
       const r={t1:lire(500),t2:lire(2800)};an.forEach(x=>x.play());return r;});
      console.log(nom,'fonds',JSON.stringify(f));
      if(f&&(new Set(f.t1).size!==1||!a.every((x,i)=>(f.t2[i]==='rgb(255, 255, 255)')===av(x.k))))err.push(nom+' : fonds des boutons '+JSON.stringify(f));}
-    // simulateur de remboursement (Fabrice, 21/12/2026) : icône dans la case vide, fenêtre sur la page, 3 soins sûrs ; Sécurité
-    // sociale = base × taux − retenue ; mutuelle = min(prix, niveau × base) − part Sécu avant retenue ; chambre : forfait par nuit
+    // simulateur de remboursement v2 (Fabrice, 21/12/2026 : « il faut qu'il fasse la totalité ») : icône dans la case vide,
+    // fenêtre sur la page, tous les soins (par rubrique), une carte par offre ; chaque carte : calcul complet (prix = Sécu +
+    // mutuelle + reste) ou « voir le tableau de garanties », jamais un chiffre sur une garantie illisible ; libellés sur une ligne
     {const sx=await p.evaluate(async()=>{const b=document.querySelector('#cmp th #simuB');if(!b)return {icone:false};b.click();await new Promise(r=>setTimeout(r,200));
-      const d=document.getElementById('simuD'),o=[...document.querySelectorAll('#simuA option')].map(x=>x.textContent),res=[];
-      for(const i of [0,1,2]){const sel=document.getElementById('simuA');sel.value=String(i);sel.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,50));
-       res.push({prix:document.getElementById('simuP').value,niv:[...document.querySelectorAll('#simuR thead small')].map(x=>x.textContent),
-        lignes:[...document.querySelectorAll('#simuR tbody tr')].map(t=>[...t.children].slice(1).map(x=>x.textContent))});}
-      const rc=d.getBoundingClientRect(),pied=d.querySelector('.simu-f').textContent;
+      const d=document.getElementById('simuD'),sel=document.getElementById('simuA'),o=[...sel.options].map(x=>x.textContent),res=[];
+      for(let i=0;i<o.length;i++){sel.value=String(i);sel.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,30));
+       res.push({nom:o[i],prix:document.getElementById('simuP').value,cartes:[...document.querySelectorAll('#simuR .sc')].map(c=>({g:(c.querySelector('.sc-h small')||{}).textContent||'',
+        v:[...c.querySelectorAll('dd')].map(x=>x.textContent),r:(c.querySelector('.sc-r b')||{}).textContent||'',voir:/voir le tableau de garanties/.test(c.textContent),
+        l2:[...c.querySelectorAll('dt,.sc-r span')].some(x=>x.getBoundingClientRect().height>28),hors:c.getBoundingClientRect().right>d.getBoundingClientRect().right+1}))});}
+      const rc=d.getBoundingClientRect(),pied=d.querySelector('.simu-f').textContent,groupes=[...sel.querySelectorAll('optgroup')].map(x=>x.label);
       d.querySelector('.simu-x').click();await new Promise(r=>setTimeout(r,100));
-      return {icone:true,ouvert:rc.width>0,dedans:rc.left>=0&&rc.right<=innerWidth+1,o,res,pied,ferme:!d.open,large:document.documentElement.scrollWidth<=innerWidth};});
-     console.log(nom,'simulateur',JSON.stringify(sx));
-     const e2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',')+' €',nb=t=>parseFloat(String(t).replace(/\u00a0|\u202f| /g,'').replace(',','.'));
-     const att=[],P=[65,600,80];
-     sx.res&&sx.res.forEach((r,i)=>{r.niv.forEach((n,c)=>{const x=nb(n),pr=P[i];let secu,mut;
-       if(i===2){secu=0;mut=Math.min(pr,x);}else{const br=i?120:31.5,ta=i?0.6:0.7,part=Math.round(br*ta*100)/100;secu=part-(i?0:2);mut=Math.min(Math.max(0,Math.min(pr,x/100*br)-part),pr-secu);}
-       if([pr,secu,mut,pr-secu-mut].some((v,l)=>(r.lignes[l][c]||'').replace(/\u00a0|\u202f/g,' ')!==e2(v)))att.push(i+'/'+c+' '+JSON.stringify(r.lignes.map(z=>z[c]))+' attendu '+[pr,secu,mut,pr-secu-mut].map(e2));});});
-     if(!sx.icone||!sx.ouvert||!sx.dedans||!sx.ferme||!sx.large||sx.o.length!==3||!/Seul le tableau de garanties de la compagnie fait foi/.test(sx.pied)||!/Simulateur complet/.test(sx.pied)
-       ||sx.res.some((r,i)=>+r.prix!==P[i]||r.niv.length!==3||r.niv.some(n=>isNaN(nb(n))))||att.length)err.push(nom+' : simulateur '+JSON.stringify(sx)+' '+att.join(' ; '));}
+      return {icone:true,ouvert:rc.width>0,dedans:rc.left>=0&&rc.right<=innerWidth+1,o,groupes,res,pied,ferme:!d.open,large:document.documentElement.scrollWidth<=innerWidth};});
+     const e2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',')+' €',nb=t=>parseFloat(String(t).replace(/\u00a0|\u202f| /g,'').replace(',','.')),sp=t=>String(t).replace(/\u00a0|\u202f/g,' ');
+     const att=[],R=n=>(sx.res||[]).find(r=>r.nom===n);
+     (sx.res||[]).forEach(r=>{if(r.cartes.length!==3)att.push(r.nom+' : '+r.cartes.length+' cartes');
+      r.cartes.forEach((c,j)=>{if(c.l2||c.hors)att.push(r.nom+'/'+j+' libellé sur deux lignes ou carte hors fenêtre');
+       if(c.voir){if(c.v.length||c.r)att.push(r.nom+'/'+j+' chiffre avec « voir le tableau »');
+        if(/^Garantie : (\d+ %|\d+ € par jour|non couvert)$/.test(sp(c.g))||c.g==='Contrat responsable')att.push(r.nom+'/'+j+' garantie lisible mais rien de calculé : '+c.g);return;}
+       if(c.v.length!==3||!c.r)return att.push(r.nom+'/'+j+' carte incomplète '+JSON.stringify(c));
+       const [pr,se,mu]=c.v.map(nb),re=nb(c.r);if(pr!==+r.prix||Math.abs(pr-se-mu-re)>0.005||se<0||mu<0||re<0)att.push(r.nom+'/'+j+' total faux '+JSON.stringify(c));
+       if(/\+|incl|BR|forfait bien/.test(c.g))att.push(r.nom+'/'+j+' chiffre sur une garantie illisible '+c.g);});});
+     // calculs refaits à la main : spécialiste OPTAM (base 31,50 €, 70 %, 2 €), couronne libre (base 120 €, 60 %), chambre (forfait par nuit)
+     const chk=(n,f)=>{const r=R(n);if(!r)return att.push('soin absent : '+n);if(r.cartes.every(c=>c.voir))att.push(n+' : aucune carte calculée');r.cartes.forEach((c,j)=>{if(c.voir)return;const x=nb(c.g.replace(/^Garantie : /,'')),w=f(x,+r.prix);
+       if(c.v.map(sp).join('|')!==[+r.prix,w[0],w[1]].map(e2).join('|')||sp(c.r)!==e2(+r.prix-w[0]-w[1]))att.push(n+'/'+j+' '+JSON.stringify(c)+' attendu '+w.map(e2));});};
+     chk('Spécialiste, secteur 2 OPTAM',(x,pr)=>[22.05-2,Math.min(Math.max(0,Math.min(pr,x/100*31.5)-22.05),pr-20.05)]);
+     chk('Couronne sur une molaire (tarif libre)',(x,pr)=>[72,Math.min(Math.max(0,Math.min(pr,x/100*120)-72),pr-72)]);
+     chk('Chambre particulière (par nuit)',(x,pr)=>[0,Math.min(pr,x)]);
+     const fj=R('Forfait journalier (par jour)');fj&&fj.cartes.forEach((c,j)=>{if(c.g==='Contrat responsable'?(c.voir||sp(c.r)!=='0,00 €'):!c.voir)att.push('forfait journalier/'+j+' '+JSON.stringify(c));});
+     console.log(nom,'simulateur',sx.o&&sx.o.length,'soins',JSON.stringify(sx.groupes),att.length?'ÉCARTS '+att.join(' ; '):'');
+     if(!sx.icone||!sx.ouvert||!sx.dedans||!sx.ferme||!sx.large||sx.o.length<30||sx.groupes.length!==7||!/Seul le tableau de garanties de la compagnie fait foi/.test(sx.pied)
+       ||!/Simulateur complet/.test(sx.pied)||att.length)err.push(nom+' : simulateur '+JSON.stringify({o:sx.o,groupes:sx.groupes,pied:sx.pied})+' '+att.join(' ; '));}
     if(!a.some(x=>x.av)||!a.some(x=>!x.av))err.push(nom+' : il faut au moins une Avenir et une autre compagnie '+JSON.stringify(a));}
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
    const ap=await p.evaluate(()=>({n:document.querySelectorAll('#cmp tr').length,det:[...document.querySelectorAll('#cmp tr.det td:first-child')].map(x=>x.textContent),exp:document.querySelector('#cmp .poste[data-det="hospO"]').getAttribute('aria-expanded')}));
