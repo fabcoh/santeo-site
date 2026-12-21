@@ -157,6 +157,20 @@ body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 /* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
 body.vue-eq:not(.eq-chat) aside,body.vue-eq:not(.eq-chat) .vers{display:none!important}body.vue-eq:not(.eq-chat) main .wrap{grid-template-columns:minmax(0,1fr)}body.vue-eq:not(.eq-chat){padding-bottom:0}
 body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
+/* 1 mois offert (Avenir Mutuelle) : le bouton alterne « Adhérer » / « 1 mois offert ! » sur fond rouge ; sans animation : vignette rouge fixe */
+.btn .adh{display:grid;place-items:center}.btn .adh>span{grid-area:1/1}
+.btn .adh2{opacity:0;color:#fff}
+@media(max-width:520px) and (prefers-reduced-motion:no-preference){.cmp .chx .adh2{white-space:normal;hyphens:none;-webkit-hyphens:none;font-size:11px;line-height:1.1;text-align:center}}
+@media(prefers-reduced-motion:no-preference){
+ .btn.choisir:has(.adh){animation:adhFond 4s ease-in-out infinite}
+ .btn .adh1{animation:adhA 4s ease-in-out infinite}.btn .adh2{animation:adhB 4s ease-in-out infinite}
+ @keyframes adhA{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+ @keyframes adhB{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+ @keyframes adhFond{0%,42%{}50%,92%{background:#e5383b;border-color:#e5383b;color:#fff}}}
+@media(prefers-reduced-motion:reduce){
+ .btn.choisir:has(.adh){position:relative;overflow:visible}
+ .btn .adh2{opacity:1;position:absolute;top:-11px;right:-6px;hyphens:none;background:#e5383b;color:#fff;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2);white-space:nowrap}
+ .btn .adh{display:inline}}
 /* vue équipe avec chat (pilote, 17/12/2026, Fabrice : « Il faut une vue où je peux interagir, que ce soit moi ou Antony… voir la
    totalité ») : classe eq-chat, le chat revient comme pour le client (colonne PC, bouton téléphone), même la nuit ; l'équipe
    à droite, le client à gauche */
@@ -403,6 +417,9 @@ function change(){return calcule&&JSON.stringify(niv)!==nivDepart;}
 // étoiles pour filtrer et toujours afficher une autre compagnie plus cher… toujours la moins cher avenir » ; « Oui commence ») :
 // 1. l'Avenir Mutuelle la moins chère qui atteint tous les niveaux ; 2. l'offre suivante qui les atteint ; 3. une autre compagnie,
 // plus chère que la première. À défaut, la formule la plus complète qui s'en approche. Avant le calcul : l'étude du conseiller.
+// « Adhérer » alterne avec « 1 mois offert ! » en rouge, Avenir Mutuelle seulement (Fabrice, 21/12/2026 : « faire clignoter adhérer
+// un mois offert SUR avenir mutuelle, Adhérer alterne 1 mois offert ! en rouge sympa type vignette ») ; sans animation : vignette fixe
+function libAdh(k){return estAvenir(k)?'<span class="adh" aria-hidden="true"><span class="adh1">Adhérer</span><span class="adh2">1&nbsp;mois offert&nbsp;!</span></span>':"Adhérer";}
 function estAvenir(k){var g=G&&G.gammes[k];return g&&g.ins?g.ins==="avenir":/avenir/i.test(nomCie(k));}
 function candidats(){var out=[];Object.keys(R).forEach(function(k){lignesOk(k).forEach(function(r){out.push({k:k,fi:r.fi});});});
  ORD.forEach(function(k){if(FIXES[k]&&!lignesOk(k).length&&montrable(k)&&prix(k,OFF[k].fi)!=null)out.push({k:k,fi:OFF[k].fi});});
@@ -461,7 +478,7 @@ function rendre(){
    return '<tr><td>'+l[1]+'</td><td class="'+(ko?"ko":v==null?"nc":"")+'">'+esc(aff(v))+'</td></tr>';}).join("")+'</table>';
    return t+(nko?'<div class="manque" style="color:var(--ko)">En rouge : en dessous du niveau que vous avez choisi.</div>':'');})()+
   '<label class="c"><input type="checkbox" data-cmp="'+k+'|'+fi+'"'+(cmp&&S.indexOf(k+"|"+fi)>=0?" checked":"")+'> Comparer</label>'+
-  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Adhérer</button>'+
+  '<div class="act"><button class="btn choisir" type="button" data-choix="'+k+'|'+fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+(estAvenir(k)?' aria-label="Adhérer, 1 mois offert"':'')+'>'+libAdh(k)+'</button>'+
   (vuesTg(k,fi).length?'<button class="btn sec" type="button" data-tg="'+k+'|'+fi+'">Tableau de garanties</button>':docs(k,fi).length?'<button class="btn sec" type="button" data-docs="'+k+'|'+fi+'">Tableau de garanties</button>':'')+'</div></article>';}).join("");
  var autres=autresOffres(F),L0=cmp?S:[];
  // comparatif : le tableau seul, sans les cartes (Fabrice, 18/12/2026 : « tu retires l'intermédiaire »)
@@ -490,7 +507,7 @@ function rendre(){
   var tg=L.some(function(f){return vuesTg(f.k,f.fi).length||docs(f.k,f.fi).length;})?'<tr class="bas"><td>Tableau de garanties et IPID</td>'+L.map(function(f){var v=vignette(f.k,f.fi),i=ipid(f);
    var z=(v||(docs(f.k,f.fi).some(function(x){return !/IPID/.test(x[0]);})?'<button class="btn sec chx" type="button" data-docs="'+f.k+'|'+f.fi+'">Voir</button>':''))+i;
    return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(z?'<div class="tgc">'+z+'</div>':'—')+'</td>';}).join("")+'</tr>':'';
-  var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+'>Adhérer</button></td>';}).join("")+'</tr>';
+  var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?' aria-disabled="true" title="Réservé au client"':'')+(estAvenir(f.k)?' aria-label="Adhérer, 1 mois offert"':'')+'>'+libAdh(f.k)+'</button></td>';}).join("")+'</tr>';
   c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th></th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
    lignes+tg+chx+'</table>'+(L.some(function(f){return LIGP.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+(L.some(function(f){return f.manque;})?'<p class="leg">Aucune formule n\'atteint tous vos niveaux chez certaines compagnies : voici leur formule la plus complète.</p>':'')+'</div>';}
@@ -533,11 +550,11 @@ function choisir(k,fi,btn){
  var p=prix(k,fi);if(p==null){$("choix").innerHTML='<div class="choix">Votre conseiller vous confirme le tarif de cette offre : écrivez-lui dans la discussion.</div>';return;}
  var autres=offresAffichees().filter(function(f){return f.k!==k;}).map(function(f){var q=prix(f.k,f.fi);return q!=null?{key:f.k,fi:f.fi,prix:eur(q)}:null;}).filter(Boolean).slice(0,2);
  var lg=ligne(k,fi);
- btn.disabled=true;var lib=btn.textContent;btn.textContent="Ouverture…";
+ btn.disabled=true;var lib=btn.innerHTML;btn.textContent="Ouverture…";
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({etape:"choisir",e:e,offre:{key:k,fi:fi,an:(lg&&lg.an===2027&&!lg.relais26)?2027:0,prix:eur(p),prix27:(lg&&lg.prix2027!=null)?eur(lg.prix2027):""},alt:autres})})
   .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
   .then(function(x){if(x.j&&x.j.ok&&typeof x.j.url==="string"&&/^https:\/\/capisante\.fr\/interet\.php\?t=[A-Za-z0-9._~-]+$/.test(x.j.url)){location.href=x.j.url;return;}throw x;})
-  .catch(function(x){btn.disabled=false;btn.textContent=lib;
+  .catch(function(x){btn.disabled=false;btn.innerHTML=lib;
    $("choix").innerHTML='<div class="choix">'+(x&&x.s===404?"Votre étude a expiré. ":"L'ouverture de l'adhésion n'a pas abouti. ")+'Écrivez à '+esc(C.conseiller)+' dans la discussion ou sur <a href="'+esc(waLien(waBase,"Bonjour, je souhaite adhérer à l'offre "+nomF(k,fi)+"."))+'" target="_blank" rel="noopener">WhatsApp</a>, il s\'en occupe.</div>';});
 }
 
