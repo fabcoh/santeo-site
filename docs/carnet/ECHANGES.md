@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — vue équipe de l'étude : provenance des messages, chat compact
+Statut : FAIT
+Consigne de la pilote (Fabrice : « mettre en grisé les conversations qui viennent de WhatsApp et réduire la discussion. C'est trop gros pour nous… CRM WhatsApp… message provenance du site » ; maquette validée « Oui la capture va »). VUE ÉQUIPE SEULEMENT, la page du client ne change pas :
+- bulle dont `canal` contient « whatsapp » : classe `.vwa` (fond gris clair, texte gris, bord pointillé, 12 px), étiquette « CRM WhatsApp » ;
+- autres bulles : étiquette « Provenance du site », couleurs inchangées ;
+- chat compact : 13 px, marges et rembourrage réduits, panneau 320 px au lieu de 360 sur PC ;
+- champ `accueilClient` du CRM (liste de textes, lecture du chat ou de l'étude) : affiché en tête, « Provenance du site » ; absent ou vide : rien.
+Test de la vue équipe complété (PC avec accueilClient, téléphone et nuit sans).
+
+---
+
 ### 21/12/2026 — page d'étude : le chat ne clignote plus
 Statut : FAIT
 Fabrice (via la pilote) : « ça clignote. Ça s'arrête pas de clignoter ». Cause trouvée par le Dev CRM et confirmée dans le code : toutes les 4 s, `afficher()` réécrivait tout le fil (`box.innerHTML`), et chaque bulle rejouait son animation d'apparition. Correction : le fil n'est réécrit que si son contenu a changé (comparaison avec le dernier HTML écrit). Test ajouté dans test-etude.js (les bulles restent les mêmes 9 s) : échoue sur l'ancienne version, passe sur la nouvelle.

@@ -142,6 +142,16 @@ aside{position:sticky;top:12px;background:var(--chat);border:1px solid var(--lin
 @media(prefers-reduced-motion:no-preference){.ecrit i{animation:pt 1.2s infinite}.ecrit i:nth-child(2){animation-delay:.2s}.ecrit i:nth-child(3){animation-delay:.4s}@keyframes pt{30%{opacity:1;transform:translateY(-3px)}}}
 .m{padding:9px 13px;border-radius:18px 18px 18px 4px;box-shadow:0 1px 2px rgba(15,36,48,.1);background:var(--bulle);font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 .m.moi{background:var(--acc);color:var(--acc-fg);border-radius:18px 18px 4px 18px}
+/* vue équipe (Fabrice, 21/12/2026 : « mettre en grisé les conversations qui viennent de WhatsApp et réduire la discussion ») :
+   chat plus compact, messages WhatsApp grisés en pointillé (.vwa), étiquette de provenance sous chaque bulle */
+body.eq-chat .m{font-size:13px;line-height:1.35;padding:6px 10px;border-radius:14px 14px 14px 4px}
+body.eq-chat .m.moi{border-radius:14px 14px 4px 14px}
+body.eq-chat .ln{margin-top:5px;gap:6px}body.eq-chat .ln.suite{margin-top:2px}
+body.eq-chat .mav{width:22px;height:22px;font-size:11px}
+body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
+body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
+body.eq-chat .prov{font-weight:700}
+@media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
@@ -584,6 +594,9 @@ $("pvWa").href=waLien(waBase,"Bonjour, j'ai une question sur mon devis de mutuel
 if(CEQ){$("pvMsg").placeholder="Écrire au client comme "+C.conseiller+"…";$("pvMsg").setAttribute("aria-label","Votre message au client");
  document.querySelector("aside").setAttribute("aria-label","Discussion avec le client");document.querySelectorAll(".nomc").forEach(function(x){x.textContent="le client";});}
 // accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
+// vue équipe : l'accueil exact que voit le client (champ accueilClient du CRM, lecture du chat ou de l'étude) ; absent ou vide : rien
+var accCli=[];function lireAccCli(v){if(!Array.isArray(v))return;accCli=v.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});}
+lireAccCli(C.accueilClient);
 function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
  return a.length?a:[defautAccueil()];}
 var nAcc=0;
@@ -594,12 +607,13 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
 /* allure des chats des sites (pilote, 17/12/2026, Fabrice : « un peu plus chat ») : conseiller à gauche avec sa photo
    (sur la dernière bulle d'une suite), visiteur à droite en couleur, l'heure en petit sous chaque bulle */
 // vue équipe : l'équipe à droite (en couleur), le client à gauche avec son initiale
+function viaWa(m){return /whatsapp/i.test(m.canal||"");}
 function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
  var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
- return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ&&/whatsapp/i.test(m.canal||"")?" · WhatsApp":"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
- var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
+ var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accCli.map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
  var nous=function(m){return !!m&&m.sens!=="client";},h=['<div class="jour">Aujourd\'hui</div>'];
  ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,CEQ?!nous(m)&&(i===ms.length-1||nous(ms[i+1])):nous(m)&&!apres));});
  if(ecr)h.push('<div class="ln'+(nous(ms[ms.length-1])?" suite":"")+' ec"><span class="mav" aria-hidden="true">'+AVH+'</span><div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div></div>');
@@ -632,6 +646,7 @@ function lire(){
   if(CEQ&&Array.isArray(x.j.fil)&&x.j.fil.length){liste=x.j.fil.filter(function(m){return m&&typeof m.texte==="string";});
    if(liste.every(function(m){return /^\d{4}-\d{2}-\d{2}T/.test(m.heure||"");}))liste=liste.slice().sort(function(a,b){return Date.parse(b.heure)-Date.parse(a.heure);});}
   enAttente=enAttente.filter(function(m){return m.ko||!liste.some(function(l){return (l.sens==="client")===(m.sens==="client")&&l.texte===m.texte;});});
+  if(CEQ)lireAccCli(x.j.accueilClient);
   dernierListe=liste;afficher(liste);accueilMaj(x.j);if(CEQ)majPresence(x.j.presence);
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
 function envoyer(m){afficher(dernierListe);
