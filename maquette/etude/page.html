@@ -604,9 +604,12 @@ function afficher(liste){
  ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,CEQ?!nous(m)&&(i===ms.length-1||nous(ms[i+1])):nous(m)&&!apres));});
  if(ecr)h.push('<div class="ln'+(nous(ms[ms.length-1])?" suite":"")+' ec"><span class="mav" aria-hidden="true">'+AVH+'</span><div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div></div>');
  var bas=defil.scrollHeight-defil.scrollTop-defil.clientHeight<40;
- box.innerHTML=h.join("");
- box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
- proposer(tout);if(bas||!box.dataset.vu){defil.scrollTop=defil.scrollHeight;box.dataset.vu="1";}}
+ var nh=h.join("");
+ // réécrit seulement si le fil a changé : sinon toutes les bulles rejouent leur apparition toutes les 4 s (« ça clignote », Fabrice, 21/12/2026)
+ if(box._h!==nh){box._h=nh;box.innerHTML=nh;
+  box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
+  if(bas||!box.dataset.vu){defil.scrollTop=defil.scrollHeight;box.dataset.vu="1";}}
+ proposer(tout);}
 function proposer(tout){
  var z=$("pvSugg"),client=tout.filter(function(m){return m.sens==="client";}),l=[];
  if(CEQ)l=[];   // pas de réponses proposées dans la vue équipe
