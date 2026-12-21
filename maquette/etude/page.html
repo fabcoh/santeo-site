@@ -298,11 +298,11 @@ $("charge").hidden=true;$("page").hidden=false;
 // champ « presence » du CRM (contrat du 18/12/2026) ; absent ou illisible : rien d'affiché ; la présence vaut pour toute page Santéo
 function hParis(iso){var d=new Date(iso);if(!iso||isNaN(d))return "";try{return d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}catch(x){return "";}}
 /* messages de l'équipe déposés sur la page en l'absence du client (réponse du CRM « enAttente », 21/12/2026) */
-var attTx={},presEtat="";
+var attTx=Object.create(null),presEtat="";
 function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;
  // une lecture sans présence ne l'efface pas : on garde la dernière connue (Fabrice, 21/12/2026 : « pas les infos de connexion »)
  if(!pr||typeof pr!=="object"||!/^(present|parti|jamais)$/.test(pr.etat||""))return;
- var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);presEtat=et;if(et==="present")attTx={};
+ var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);presEtat=et;if(et==="present")attTx=Object.create(null);
  if(et==="present")t="🟢 Client sur sa page"+(a?" depuis "+a:"");
  else if(et==="parti")t="⚪ Client "+(a?"venu à "+a+", parti":"parti")+(d?" à "+d:"");
  else t="Client pas encore venu sur sa page";
