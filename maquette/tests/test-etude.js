@@ -95,7 +95,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    // « Adhérer » partout ; Avenir Mutuelle : alterne avec « 1 mois offert ! » (21/12/2026), les autres compagnies : « Adhérer » seul
    {const a=await p.evaluate(()=>[...document.querySelectorAll('#cmp .chx.choisir')].map(b=>{const k=b.getAttribute('data-choix').split('|')[0];return {k,t:b.textContent.replace(/\u00a0/g,' '),av:!!b.querySelector('.adh'),lab:b.getAttribute('aria-label')||''};}));
     console.log(nom,'boutons',JSON.stringify(a));
-    const av=k=>['CAPEVO','CAPNR','LPSH','TALIS'].includes(k);
+    const av=k=>['CAPEVO','CAPNR'].includes(k);
     if(!a.length||!a.every(x=>av(x.k)?(x.av&&x.t==='Adhérer1 mois offert !'&&x.lab==='Adhérer, 1 mois offert'):(!x.av&&x.t==='Adhérer'&&!x.lab)))err.push(nom+' : boutons « Adhérer » / 1 mois offert '+JSON.stringify(a));
     if(!a.some(x=>x.av)||!a.some(x=>!x.av))err.push(nom+' : il faut au moins une Avenir et une autre compagnie '+JSON.stringify(a));}
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
