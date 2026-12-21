@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — Étude, vue équipe : « en attente : le client le verra à son retour sur sa page »
+
+Demande de la pilote (21/12/2026) : le CRM (PR #1105, publiée le 22/12 à 11 h) répond `enAttente: true` quand le message de
+l'équipe est déposé sur la page d'un client absent (WhatsApp impossible). Fait : dans la vue équipe, sous la bulle envoyée,
+« en attente : le client le verra à son retour sur sa page » (orange) au lieu de rien ; le libellé disparaît dès que le
+client est revenu sur sa page (présence « présent »). Champ absent ou `false` : comme avant. Test : `test-etude.js`
+(pc-nuit : réponse `enAttente`, libellé présent ; pc et tel : absent).
+
+---
+
 ### 21/12/2026 — mail « A ouvert son étude » en rafale : « vu » une seule fois par jour et par navigateur
 Statut : FAIT (côté page) ; côté etude.php : demandé à « comparateur claude » via la pilote
 Fabrice (via la pilote) : « tu devais bloquer les alertes multiples des personnes qui cliquent » ; jusqu'à 12 mails en 2 minutes pour un même prospect le 21/12. Le mail est envoyé par etude.php (capisante.fr, conversation « comparateur claude ») à chaque « vu ». Ma page envoyait « vu » à chaque chargement (jamais en vue équipe, jamais sur un changement d'étoile). Ma meilleure explication, non vérifiée : etude.php ne déduplique que par téléphone, e-mail ou ct (`marques()`) ; si aucun n'est connu, il n'y a aucune marque et chaque « vu » envoie un mail (et les marques sont dans le dossier temporaire du serveur). Correction de la page : « vu » une seule fois par étude et par jour de Paris dans un navigateur (localStorage, sinon sessionStorage). Test : 4 ouvertures dans le même navigateur → 1 « vu » ; autre navigateur → 1. Reste à faire côté etude.php : une marque par étude (`e`) et par jour.
