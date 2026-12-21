@@ -152,6 +152,7 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
+time .att{color:var(--orange)}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 /* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
@@ -296,10 +297,12 @@ $("charge").hidden=true;$("page").hidden=false;
 // avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
 // champ « presence » du CRM (contrat du 18/12/2026) ; absent ou illisible : rien d'affiché ; la présence vaut pour toute page Santéo
 function hParis(iso){var d=new Date(iso);if(!iso||isNaN(d))return "";try{return d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}catch(x){return "";}}
+/* messages de l'équipe déposés sur la page en l'absence du client (réponse du CRM « enAttente », 21/12/2026) */
+var attTx={},presEtat="";
 function majPresence(pr){var v=$("voyant");if(!VEQ||!v)return;
  // une lecture sans présence ne l'efface pas : on garde la dernière connue (Fabrice, 21/12/2026 : « pas les infos de connexion »)
  if(!pr||typeof pr!=="object"||!/^(present|parti|jamais)$/.test(pr.etat||""))return;
- var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);
+ var t,et=pr.etat,a=hParis(pr.arrivee),d=hParis(pr.depart);presEtat=et;if(et==="present")attTx={};
  if(et==="present")t="🟢 Client sur sa page"+(a?" depuis "+a:"");
  else if(et==="parti")t="⚪ Client "+(a?"venu à "+a+", parti":"parti")+(d?" à "+d:"");
  else t="Client pas encore venu sur sa page";
@@ -612,7 +615,7 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
 function viaWa(m){return /whatsapp/i.test(m.canal||"");}
 function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
  var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
- return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":"")+'</time></div></div>';}
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":CEQ&&nous&&!m.ko&&presEtat!=="present"&&(m.att||attTx[m.texte])?' · <span class="att">en attente : le client le verra à son retour sur sa page</span>':"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accCli.map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
@@ -653,7 +656,7 @@ function lire(){
  }).catch(function(){etat.textContent="Connexion difficile, nouvel essai dans un instant…";});}
 function envoyer(m){afficher(dernierListe);
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:m.texte})})
-  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else setTimeout(lire,600);})
+  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok){m.ko=true;afficher(dernierListe);}else{if(CEQ&&j.enAttente===true){m.att=true;attTx[m.texte]=1;afficher(dernierListe);}setTimeout(lire,600);}})
   .catch(function(){m.ko=true;afficher(dernierListe);});}
 function envoyerSaisie(){var t=saisie.value.trim();if(!t||arret||nuitChat())return;
  if(!C.ct){saisie.value="";window.open(waLien(waBase,t),"_blank","noopener");
