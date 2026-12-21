@@ -157,12 +157,14 @@ body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
 /* vue équipe (lien « Voir son devis » de l'alerte, ?t=) : lecture seule, sans chat ni « Choisir » */
 body.vue-eq:not(.eq-chat) aside,body.vue-eq:not(.eq-chat) .vers{display:none!important}body.vue-eq:not(.eq-chat) main .wrap{grid-template-columns:minmax(0,1fr)}body.vue-eq:not(.eq-chat){padding-bottom:0}
 body.vue-eq .btn.choisir{opacity:.45;cursor:not-allowed}
-/* 1 mois offert (Cap NR, Cap Évolution) : le texte du bouton alterne « Adhérer » / « 1 mois offert ! » écrit en rouge, fond inchangé ; sans animation : petite vignette rouge fixe */
+/* 1 mois offert (Cap NR, Cap Évolution) : le bouton alterne « Adhérer » (bleu) / « 1 mois offert ! » en rouge sur fond blanc, bord bleu (version A choisie par Fabrice, 21/12/2026) ; sans animation : petite vignette rouge fixe */
 .btn .adh{display:grid;place-items:center}.btn .adh>span{grid-area:1/1}
 .btn .adh2{opacity:0;color:#e5383b}
 @media(max-width:520px) and (prefers-reduced-motion:no-preference){.cmp .chx .adh2{white-space:normal;hyphens:none;-webkit-hyphens:none;font-size:11px;line-height:1.1;text-align:center}}
 @media(prefers-reduced-motion:no-preference){
  .btn .adh1{animation:adhA 4s ease-in-out infinite}.btn .adh2{animation:adhB 4s ease-in-out infinite}
+ .btn.choisir:has(.adh){animation:adhFond 4s ease-in-out infinite}
+ @keyframes adhFond{0%,42%{background:var(--acc);border-color:var(--acc)}50%,92%{background:#fff;border-color:var(--acc)}100%{background:var(--acc);border-color:var(--acc)}}
  @keyframes adhA{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
  @keyframes adhB{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
 }
