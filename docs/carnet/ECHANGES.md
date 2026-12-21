@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — vue équipe : présence du client toujours affichée
+Statut : FAIT
+Fabrice (via la pilote), sur la vue équipe d'un client venu puis reparti : « pas les infos de connexion ». Bandeau jaune, vue équipe seulement : en ligne « 🟢 Client sur sa page depuis HH h MM » ; parti « ⚪ Client venu à HH h MM, parti à HH h MM » (le CRM met dans `depart` le « parti » ou le dernier battement, `server/presenceEquipe.ts`) ; jamais venu « Client pas encore venu sur sa page ». Heures de Paris. Une lecture sans `presence` (ou avec un état inconnu) n'efface plus le bandeau : la dernière présence connue reste. Ma meilleure explication de l'absence, non vérifiée : une lecture du chat sans présence effaçait le voyant. Test : cas « lecture du chat sans présence » ajouté.
+
+---
+
 ### 21/12/2026 — vue équipe : étiquettes de provenance sans gras
 Statut : FAIT
 Alignement sur la maquette validée par Fabrice (« Oui celle de droite », santeo-bureau `fichiers/captures/apercu-vue-equipe-2026-12-21.png`) : les étiquettes « CRM WhatsApp » / « Provenance du site » ne sont plus en gras. Note : la PR #160 a été publiée vers 17 h 50 avant la lecture du « attendez » de la pilote (18 h 05) ; le « go » est arrivé à 18 h 10.
