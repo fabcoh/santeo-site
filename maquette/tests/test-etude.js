@@ -157,6 +157,14 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:OUT+`/etude-${w}-haut.png`});
   await (await p.$('#cmp')).screenshot({path:OUT+`/etude-${w}-comparatif.png`});
   await c.close();}
+ // « vu » (mail « A ouvert » d'etude.php) : une seule fois par étude et par jour dans un navigateur, même après rechargements et 2e onglet
+ {const c=await ctx({viewport:{width:1366,height:900}}),v0=vu,p=await c.newPage();
+  for(let i=0;i<3;i++){await p.goto(U);await p.waitForSelector('#cmp th .pz');await p.waitForTimeout(300);}
+  const p2=await c.newPage();await p2.goto(U);await p2.waitForSelector('#cmp th .pz');await p2.waitForTimeout(300);
+  const n1=vu-v0;await c.close();
+  const c2=await ctx({viewport:{width:1366,height:900}}),q=await c2.newPage();await q.goto(U);await q.waitForSelector('#cmp th .pz');await q.waitForTimeout(300);await c2.close();
+  console.log('vu : même navigateur 4 ouvertures ->',n1,'| autre navigateur ->',vu-v0-n1);
+  if(n1!==1||vu-v0-n1!==1)err.push('« vu » envoyé '+n1+' fois pour 4 ouvertures (attendu 1), autre navigateur '+(vu-v0-n1));}
  {const c=await ctx({viewport:{width:390,height:800}},'404');await c.route('https://www.santeo.net/',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>accueil</title>'}));const p=await c.newPage();
   await p.goto(U);await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('404',p.url());if(p.url()!=='https://www.santeo.net/')err.push('étude périmée : pas de renvoi vers l\'accueil ('+p.url()+')');
   await p.goto('http://localhost:8765/etude/?e=court');await p.waitForURL('https://www.santeo.net/',{timeout:8000}).catch(()=>{});console.log('court',p.url());if(p.url()!=='https://www.santeo.net/')err.push('lien court : '+p.url());

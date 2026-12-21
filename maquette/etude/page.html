@@ -698,7 +698,12 @@ if(C.ct&&!CEQ){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
-if(!VEQ)try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
+/* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
+   ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
+function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}
+ var c="santeo-vu-"+e+"-"+j,d=false;try{d=localStorage.getItem(c)==="1";if(!d)localStorage.setItem(c,"1");}catch(x){}
+ try{if(!d){d=sessionStorage.getItem(c)==="1";sessionStorage.setItem(c,"1");}}catch(x){}return d;}
+if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify({etape:"vu",e:e})],{type:"text/plain"}))))
  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({etape:"vu",e:e}),keepalive:true});}catch(x){}
 }
 })();
