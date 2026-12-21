@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 21/12/2026 — mail « A ouvert son étude » en rafale : « vu » une seule fois par jour et par navigateur
+Statut : FAIT (côté page) ; côté etude.php : demandé à « comparateur claude » via la pilote
+Fabrice (via la pilote) : « tu devais bloquer les alertes multiples des personnes qui cliquent » ; jusqu'à 12 mails en 2 minutes pour un même prospect le 21/12. Le mail est envoyé par etude.php (capisante.fr, conversation « comparateur claude ») à chaque « vu ». Ma page envoyait « vu » à chaque chargement (jamais en vue équipe, jamais sur un changement d'étoile). Ma meilleure explication, non vérifiée : etude.php ne déduplique que par téléphone, e-mail ou ct (`marques()`) ; si aucun n'est connu, il n'y a aucune marque et chaque « vu » envoie un mail (et les marques sont dans le dossier temporaire du serveur). Correction de la page : « vu » une seule fois par étude et par jour de Paris dans un navigateur (localStorage, sinon sessionStorage). Test : 4 ouvertures dans le même navigateur → 1 « vu » ; autre navigateur → 1. Reste à faire côté etude.php : une marque par étude (`e`) et par jour.
+
+---
+
 ### 21/12/2026 — vue équipe : présence du client toujours affichée
 Statut : FAIT
 Fabrice (via la pilote), sur la vue équipe d'un client venu puis reparti : « pas les infos de connexion ». Bandeau jaune, vue équipe seulement : en ligne « 🟢 Client sur sa page depuis HH h MM » ; parti « ⚪ Client venu à HH h MM, parti à HH h MM » (le CRM met dans `depart` le « parti » ou le dernier battement, `server/presenceEquipe.ts`) ; jamais venu « Client pas encore venu sur sa page ». Heures de Paris. Une lecture sans `presence` (ou avec un état inconnu) n'efface plus le bandeau : la dernière présence connue reste. Ma meilleure explication de l'absence, non vérifiée : une lecture du chat sans présence effaçait le voyant. Test : cas « lecture du chat sans présence » ajouté.
