@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page du devis : accueil léger (carte puis barre), 1re partie (demande de la pilote, 14 h 53)
+Statut : FAIT pour Comparer et Simuler ; « Chercher » (recherche dans le guide) au lot suivant
+- Maquette validée par Fabrice (« un pop-up plus léger », bureau `maquettes/accueil-devis-leger.html`).
+- Carte en bas, sans voile : « Bienvenue {Prénom} », « Comparez, simulez, posez vos questions. », Comparer (défile vers « Vos
+  besoins »), Simuler (ouvre le simulateur). 8 s sans geste, la croix, un geste ailleurs ou un défilement : la barre « Comparer ·
+  Simuler ». Page rouverte : la barre directement (localStorage protégé). Au-dessus du bouton « Discuter » du téléphone, à gauche du
+  chat sur PC ; place réservée en bas pour ne jamais cacher les boutons « Adhérer » ; cachée quand le chat est ouvert ou le clavier
+  sorti ; sans animation si l'appareil le demande. Jamais en vue équipe.
+- Mesure : la page n'a qu'un envoi « vu » vers le CRM (étapes du parcours) ; rien n'est ajouté (pas d'événement anonyme existant).
+
 ### 22/12/2026 — Guide : l'étiquette interne « Mon idée » retirée des articles (demande de la pilote, 14 h 11)
 Statut : FAIT
 - 9 passages dans 8 articles disaient aux visiteurs « Cet exemple est Mon idée : … ». Remplacés par « Cet exemple est fictif : … »
