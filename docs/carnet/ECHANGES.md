@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Rendez-vous Antony : rouleau « Autre horaire personnalisé » (Fabrice, 18 h 20, par la pilote)
+Statut : FAIT
+- Bouton « 🕐 Autre horaire personnalisé » à côté de « Voir d'abord mon devis » : rouleau vertical des heures, 9 h – 20 h par quart
+  d'heure (aujourd'hui : jusqu'à 21 h, à plus de 15 min), scroll-snap, l'heure du milieu en bleu ; listbox, flèches, Début/Fin,
+  molette, clic. Jours : 14 boutons qui défilent de côté (sans dimanche, 25/12, 1/1). « Horaires proposés » revient à la grille.
+- Créneaux « Pris » : lot suivant (demande un stockage côté serveur).
+
 ### 22/12/2026 — Page du devis : fenêtre « Prenez rendez-vous avec Antony » (demande de Fabrice par la pilote, 18 h 17)
 Statut : PUBLIÉ sur « ok » de la pilote (phrase A validée par Fabrice) ; ajouts de 18 h 21-18 h 22 : « Aujourd'hui » (19 h à 21 h, à plus de 15 min), études dès 18 h 15, date de création = expiration du lien − 14 jours si « cree » absent ; rouleau et créneaux « Pris » : lot suivant
 - Maquette bureau `maquettes/devis-rdv-antony.html`. À la place de la carte « Bienvenue », seulement pour les études créées entre
