@@ -11,7 +11,7 @@ est résumé par Claude.
 ---
 
 ### 22/12/2026 — Page du devis : fenêtre « Prenez rendez-vous avec Antony » (demande de Fabrice par la pilote, 18 h 17)
-Statut : PRÊT SUR LA BRANCHE `rdv-antony`, NON PUBLIÉ (attend le « ok » de la pilote après validation de Fabrice)
+Statut : PUBLIÉ sur « ok » de la pilote (phrase A validée par Fabrice) ; ajouts de 18 h 21-18 h 22 : « Aujourd'hui » (19 h à 21 h, à plus de 15 min), études dès 18 h 15, date de création = expiration du lien − 14 jours si « cree » absent ; rouleau et créneaux « Pris » : lot suivant
 - Maquette bureau `maquettes/devis-rdv-antony.html`. À la place de la carte « Bienvenue », seulement pour les études créées entre
   `RDV_ANTONY.debut` et `RDV_ANTONY.fin` (22/12 18 h 30 → 23/12 0 h, heure de Paris) ; jamais en vue équipe.
 - Photo `images/antony.jpg` (copiée de la page de vente). Phrase selon les niveaux 3-4 ; phrase finale dans `RDV_PHRASE_FIN`.

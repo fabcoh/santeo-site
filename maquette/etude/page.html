@@ -930,11 +930,16 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
  $("rgAsk").addEventListener("click",function(){rgFermer();if(matchMedia("(max-width:980px)").matches)ouvrirChat();else{var m=$("pvMsg");m.scrollIntoView({block:"nearest"});m.focus();}});}
 /* ---------- Rendez-vous téléphonique avec Antony (Fabrice, 22/12/2026, 18 h 13 ; maquette devis-rdv-antony validée par Fabrice) ----------
    INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
-   la carte « Bienvenue ». Date de création lue dans l'étude (champ « cree », date ISO) : absente → pas de fenêtre. Jamais en vue équipe. */
-var RDV_ANTONY={debut:"2026-12-22T18:30:00+01:00",fin:"2026-12-23T00:00:00+01:00"};
+   la carte « Bienvenue ». Date de création : champ « cree » de l'étude s'il existe, sinon l'expiration du lien moins 14 jours (le CRM
+   fixe l'expiration à 14 jours après le tirage, EXPIRATION_JETON_MS de devisAttend.ts) ; aucune des deux → pas de fenêtre. Jamais en vue équipe. */
+var RDV_ANTONY={debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-23T00:00:00+01:00"};
 var RDV_PHRASE_FIN="Un court entretien avec Antony pour vous guider dans votre choix ?";   // phrase finale (à confirmer par Fabrice)
-var RDV_HEURES=["10 h","11 h","12 h","13 h","14 h","18 h 30","19 h","19 h 30"];
-function rdvActif(){if(VEQ)return false;var c=Date.parse(C.cree||"");return !isNaN(c)&&c>=Date.parse(RDV_ANTONY.debut)&&c<Date.parse(RDV_ANTONY.fin);}
+var RDV_HEURES=["10 h","11 h","12 h","13 h","14 h","18 h 30","19 h","19 h 30"],RDV_HEURES_AUJ=["19 h","19 h 30","20 h","20 h 30","21 h"];   // aujourd'hui : à plus de 15 min d'ici
+function rdvMin(h){var m=/^(\d+) h(?: (\d+))?$/.exec(h);return m?+m[1]*60+(+m[2]||0):0;}
+function rdvParis(){var p={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return +p.hour*60+(+p.minute);}
+function rdvHeuresAuj(){var n=rdvParis();return RDV_HEURES_AUJ.filter(function(h){return rdvMin(h)-n>15;});}
+function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.expireLe||(/T/.test(C.expire||"")?C.expire:"");c=Date.parse(x||"");return isNaN(c)?NaN:c-14*864e5;}
+function rdvActif(){if(VEQ)return false;var c=rdvCree();return !isNaN(c)&&c>=Date.parse(RDV_ANTONY.debut)&&c<Date.parse(RDV_ANTONY.fin);}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
 function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"],["hospO","hospitalisation"],["honoO","honoraires"]];
  if(!P.some(function(x){return N[x[0]]>0;}))return "";
@@ -943,27 +948,33 @@ function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"
  if(f.length===2)return p+" avez exprimé des besoins surtout en "+f[0]+" et "+f[1]+".";
  return p+" avez exprimé des besoins en dentaire, optique, hospitalisation et honoraires.";}
 // 4 jours à partir de demain (heure de Paris), sans dimanche, ni 25/12, ni 1/1
-function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"}),d=new Date(aujd+"T12:00:00Z");
- for(var i=1;J.length<4&&i<15;i++){var x=new Date(d.getTime()+i*864e5),m=x.getUTCMonth()+1,j=x.getUTCDate();
+function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"}),d=new Date(aujd+"T12:00:00Z"),HA=rdvHeuresAuj();
+ for(var i=HA.length?0:1;J.length<4&&i<15;i++){var x=new Date(d.getTime()+i*864e5),m=x.getUTCMonth()+1,j=x.getUTCDate();
   if(x.getUTCDay()===0||(m===12&&j===25)||(m===1&&j===1))continue;
   var o={timeZone:"UTC"},sem=x.toLocaleDateString("fr-FR",Object.assign({weekday:"long"},o)),mois=x.toLocaleDateString("fr-FR",Object.assign({month:"long"},o));
-  J.push({demain:i===1,sem:sem,j:j,mois:mois,court:x.toLocaleDateString("fr-FR",Object.assign({weekday:"short"},o)).replace(/\.$/,"")+". "+j,moisC:x.toLocaleDateString("fr-FR",Object.assign({month:"short"},o))});}
+  J.push({k:x.toISOString().slice(0,10),auj:i===0,demain:i===1,heures:i===0?HA:RDV_HEURES,sem:sem,j:j,mois:mois,court:x.toLocaleDateString("fr-FR",Object.assign({weekday:"short"},o)).replace(/\.$/,"")+". "+j,moisC:x.toLocaleDateString("fr-FR",Object.assign({month:"short"},o))});}
  return J;}
-var rdvChoix={j:0,h:1},rdvEnvoi=false;
+var rdvChoix=null,rdvEnvoi=false;
+function rdvDefaut(J){rdvChoix=J[0].auj?{k:J[0].k,h:J[0].heures[0]}:{k:J[0].k,h:"11 h"};}
+function rdvJour(J,k){return J.filter(function(d){return d.k===k;})[0]||null;}
 function rdvCle(){return "santeo-rdv-"+e;}
 function rdvLu(){try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
 function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">Prenez rendez-vous avec Antony</b><span>Votre conseiller Santéo, par téléphone</span></div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
  if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong><p>'+esc("Antony vous appelle "+fait.quand+".")+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
- var J=rdvJours(),ph=rdvPhrase();
+ var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k)||rdvJour(J,rdvChoix.k).heures.indexOf(rdvChoix.h)<0)rdvDefaut(J);
  c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch" role="group" aria-labelledby="rdvJ">'+
-  J.map(function(d,i){return '<button type="button" data-j="'+i+'" aria-pressed="'+(i===rdvChoix.j)+'"><small>'+esc(d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
-  '</div><h3 id="rdvH">À quelle heure ?</h3><div class="rdv-ch" role="group" aria-labelledby="rdvH">'+RDV_HEURES.map(function(h,i){return '<button type="button" data-h="'+i+'" aria-pressed="'+(i===rdvChoix.h)+'">'+esc(h)+'</button>';}).join("")+
+  J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
+  '</div><h3 id="rdvH">À quelle heure ?</h3><div class="rdv-ch" role="group" aria-labelledby="rdvH" id="rdvHs">'+rdvHeuresHtml(J)+
   '</div><button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button>';
  rdvMaj(J);}
-function rdvMaj(J){J=J||rdvJours();var d=J[rdvChoix.j],h=RDV_HEURES[rdvChoix.h];$("rdvOk").textContent="Confirmer : "+(d.demain?"demain":d.sem+" "+d.j)+" à "+h;$("rdvOk").disabled=rdvEnvoi;}
-function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J=rdvJours(),d=J[rdvChoix.j],h=RDV_HEURES[rdvChoix.h],quand=rdvQuand(d,h);
+function rdvHeuresHtml(J){return rdvJour(J,rdvChoix.k).heures.map(function(h){return '<button type="button" data-h="'+esc(h)+'" aria-pressed="'+(h===rdvChoix.h)+'">'+esc(h)+'</button>';}).join("");}
+function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.h;$("rdvOk").textContent="Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h;$("rdvOk").disabled=rdvEnvoi;}
+function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J0=rdvChoix,J=rdvJours();
+ // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
+ var d=rdvJour(J,J0.k);if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
+ var h=J0.h,quand=rdvQuand(d,h);
  var texte="Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";rdvEnvoi=true;rdvMaj(J);$("rdvErr").hidden=true;
  // par le chemin du chat (même envoi que la discussion) ; il passe aussi la nuit (la page ne bloque que la saisie du chat)
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:texte})})
@@ -976,7 +987,9 @@ function rdvFermer(){var d=$("rdvD");if(d.close)d.close();else d.removeAttribute
 (function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
  d.addEventListener("click",function(ev){if(ev.target===d){var r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rdvFermer();return;}
   var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
-  if(b.dataset.j!=null){rdvChoix.j=+b.dataset.j;}else if(b.dataset.h!=null){rdvChoix.h=+b.dataset.h;}else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}else return;
+  if(b.dataset.j!=null){var J=rdvJours(),dj=rdvJour(J,b.dataset.j);if(!dj){rdvChoix=null;rdvRendre();return;}rdvChoix.k=dj.k;if(dj.heures.indexOf(rdvChoix.h)<0)rdvChoix.h=dj.heures.indexOf("11 h")>=0?"11 h":dj.heures[0];
+   b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});$("rdvHs").innerHTML=rdvHeuresHtml(J);rdvMaj(J);return;}
+  else if(b.dataset.h!=null){rdvChoix.h=b.dataset.h;}else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}else return;
   b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});rdvMaj();});})();
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
