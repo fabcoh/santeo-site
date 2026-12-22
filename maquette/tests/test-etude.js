@@ -12,7 +12,7 @@ const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conj
 const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
-(async()=>{const b=await chromium.launch();const err=[];let apq=[],accCliT=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TAP='eq_'+'A'.repeat(43),TAPK='eq_'+'B'.repeat(43),TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
+(async()=>{const b=await chromium.launch();const err=[];let apq=[],accCliT=null,lecWa=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TAP='eq_'+'A'.repeat(43),TAPK='eq_'+'B'.repeat(43),TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
  async function ctx(opts,mode){const c=await b.newContext(opts);
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
@@ -32,7 +32,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(q.method()==='GET'&&new URL(q.url()).searchParams.get('ct')===CE)eqGet++;
    if(q.method()==='POST'){const j=JSON.parse(q.postData()||'{}');if(j.ct===CE){eqPost.push(j);if(j.texte)msgs.unshift({sens:'nous',auteur:'Antony',texte:j.texte+'.',heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(attT?{ok:true,equipe:true,surLaPage:true,enAttente:true}:{ok:true})});}
     if(j.texte)msgs.unshift({sens:'client',auteur:'Vous',texte:j.texte,heure:new Date().toISOString()});return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
-   if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,...(sansPres?{}:{presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null}}),...(accCliT?{accueilClient:accCliT}:{}),fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp'}].concat(msgs.map(m=>({...m,canal:'page'})))})});
+   if(new URL(q.url()).searchParams.get('ct')===CE)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,messages:msgs,...(sansPres?{}:{presence:{etat:'present',arrivee:'2026-12-17T09:55:00.000Z',depart:null}}),...(accCliT?{accueilClient:accCliT}:{}),fil:[{sens:'nous',auteur:'Antony',texte:'Bonjour, voici votre devis',heure:'2026-12-16T09:00:00Z',canal:'whatsapp',...(lecWa?{lecture:lecWa}:{})}].concat(msgs.map(m=>({...m,canal:'page'})))})});
    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,equipeEnLigne:true,messages:msgs})});});
   // relais APICIL et APRIL (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies ») : prix inventés, très chers, pour
   // qu'elles soient les seules autres compagnies plus chères que l'Avenir du cas « dentaire très fort »
@@ -294,6 +294,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  for(const [nom,o,h] of [['pc',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z'],['tel',{...devices['iPhone 13']},'2026-12-17T10:00:00Z'],['pc-nuit',{viewport:{width:1366,height:900}},'2026-12-17T01:00:00Z'],['pc-vide',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z']]){
   sansPres=nom==='pc-nuit';   // lecture du chat sans présence : le bandeau garde celle de l'étude (parti)
   attT=nom==='pc-nuit';       // CRM (21/12/2026) : déposé sur sa page, client absent → « enAttente »
+  lecWa=nom==='pc'?'lu':null;
   accCliT=nom==='pc'?['Bonjour, je suis Antony, votre conseiller.','Une question sur votre devis ?']:nom==='pc-vide'?[]:null;
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;eqPost=[];eqGet=0;msgs=[{sens:'client',auteur:'Vous',texte:'Une question sur le dentaire',heure:'2026-12-17T09:58:00Z'}];
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(5000);
@@ -316,8 +317,21 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(nom.startsWith('pc')&&v.large>322)err.push(nom+' : panneau trop large '+v.large);}
 
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
+  // encoches de lecture (Fabrice, 22/12/2026 : « deux encoches type WhatsApp ») : lu = deux bleues ; le CRM passe à « recu » :
+  // l'encoche change sans réécrire la bulle ; champ absent : rien
+  {const lec=()=>p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .lec')].filter(x=>x.dataset.lec).map(x=>x.dataset.lec+'|'+x.getAttribute('aria-label')+'|'+getComputedStyle(x).color+'|'+getComputedStyle(x,'::after').content));
+   const l1=await lec();await p.evaluate(()=>{const b=document.querySelector('#pvMsgs .m.vwa');if(b)b._marque=1;});
+   if(nom==='pc'){lecWa='recu';await p.clock.runFor(4500);await p.waitForTimeout(300);}
+   const l2=await lec(),meme=await p.evaluate(()=>{const b=document.querySelector('#pvMsgs .m.vwa');return !!(b&&b._marque);});
+   console.log('encoches',nom,JSON.stringify(l1),JSON.stringify(l2),meme);
+   if(nom==='pc'&&(l1.length!==1||!/^lu\|Vu\|rgb\(29, 155, 240\)\|"✓✓"$/.test(l1[0])||l2.length!==1||!/^recu\|Reçu\|rgb\(82, 107, 119\)\|"✓✓"$/.test(l2[0])||!meme))err.push(nom+' : encoches '+JSON.stringify([l1,l2,meme]));
+   if(nom!=='pc'&&(l1.length||l2.length))err.push(nom+' : encoches sans champ lecture '+JSON.stringify(l1));
+   if(nom==='pc')await p.screenshot({path:OUT+'/vue-equipe-encoches.png'});}
   await p.fill('#pvMsg','Bonjour, je regarde votre question');await p.press('#pvMsg','Enter');await p.clock.runFor(5000);await p.waitForTimeout(400);await p.clock.runFor(5000);
   const moi=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].map(x=>x.textContent));
+  // un message de la page (canal « page ») : texte normal, pas grisé ; seul « whatsapp » est grisé (pilote, 22/12/2026)
+  {const g=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi .m')].filter(x=>/je regarde votre question/.test(x.textContent)).map(x=>x.classList.contains('vwa')+'|'+getComputedStyle(x).fontSize));
+   if(!g.length||g.some(x=>x!=='false|13px'))err.push(nom+' : message de la page grisé '+JSON.stringify(g));}
   {const at=await p.evaluate(()=>[...document.querySelectorAll('#pvMsgs .ln.moi')].filter(l=>/en attente : le client le verra à son retour sur sa page/.test(l.querySelector('time').textContent)).map(l=>l.querySelector('.m').textContent));
    console.log('en attente',nom,JSON.stringify(at));if(nom==='pc-nuit'){await p.waitForTimeout(900);await p.screenshot({path:OUT+'/vue-equipe-en-attente.png'});}
    if(JSON.stringify(at)!==(attT?'["Bonjour, je regarde votre question."]':'[]'))err.push(nom+' : « en attente » '+JSON.stringify(at));}

@@ -148,6 +148,9 @@ body.eq-chat .m.moi{border-radius:14px 14px 4px 14px}
 body.eq-chat .ln{margin-top:5px;gap:6px}body.eq-chat .ln.suite{margin-top:2px}
 body.eq-chat .mav{width:22px;height:22px;font-size:11px}
 body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
+.lec{display:inline-block;margin-left:3px;font-weight:700;font-size:12px;line-height:1;letter-spacing:-4px;padding-right:4px;color:var(--muted)}
+.lec:not([data-lec]),.lec[data-lec=""]{display:none}.lec[data-lec="envoye"]::after{content:"✓"}.lec[data-lec="recu"]::after,.lec[data-lec="lu"]::after{content:"✓✓"}
+.lec[data-lec="lu"]{color:light-dark(#1d9bf0,#53bdeb)}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
@@ -724,10 +727,14 @@ function heure(h){if(!h)return "";var d=/^\d{4}-\d{2}-\d{2}T/.test(h)?new Date(h
 /* allure des chats des sites (pilote, 17/12/2026, Fabrice : « un peu plus chat ») : conseiller à gauche avec sa photo
    (sur la dernière bulle d'une suite), visiteur à droite en couleur, l'heure en petit sous chaque bulle */
 // vue équipe : l'équipe à droite (en couleur), le client à gauche avec son initiale
+// vue équipe : encoches de lecture type WhatsApp sous nos messages (Fabrice, 22/12/2026 : « deux encoches type WhatsApp ») :
+// champ « lecture » du CRM : envoye = une grise, recu = deux grises, lu = deux bleues ; absent : rien. Jamais sur la page du client.
+var LEC={envoye:"Envoyé",recu:"Reçu",lu:"Vu"};
+function lecture(m){var l=LEC[m.lecture]?m.lecture:"";return ' <span class="lec" data-lec="'+l+'"'+(l?' role="img" title="'+LEC[l]+'" aria-label="'+LEC[l]+'"':'')+'></span>';}
 function viaWa(m){return /whatsapp/i.test(m.canal||"");}
 function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.conseiller):(C.prenom||"Client")):(m.auteur||(nous?C.conseiller:"Vous")),gauche=CEQ?!nous:nous;
  var ini=CEQ?esc((C.prenom||"C").charAt(0).toUpperCase()):AVH;
- return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":CEQ&&nous&&!m.ko&&presEtat!=="present"&&(m.att||attTx[m.texte])?' · <span class="att">en attente : le client le verra à son retour sur sa page</span>':"")+'</time></div></div>';}
+ return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ&&nous?lecture(m):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":CEQ&&nous&&!m.ko&&presEtat!=="present"&&(m.att||attTx[m.texte])?' · <span class="att">en attente : le client le verra à son retour sur sa page</span>':"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
  var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accEquipe().map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
@@ -737,7 +744,13 @@ function afficher(liste){
  var bas=defil.scrollHeight-defil.scrollTop-defil.clientHeight<40;
  var nh=h.join("");
  // réécrit seulement si le fil a changé : sinon toutes les bulles rejouent leur apparition toutes les 4 s (« ça clignote », Fabrice, 21/12/2026)
- if(box._h!==nh){box._h=nh;box.innerHTML=nh;
+ // seules les encoches ont changé : on les met à jour sur place, sans réécrire les bulles (pas de clignotement)
+ var cle=nh.replace(/<span class="lec"[^>]*><\/span>/g,"<lec>");
+ if(box._h!==nh&&box._k===cle){var nl=nh.match(/<span class="lec"[^>]*><\/span>/g)||[],el=box.querySelectorAll(".lec");
+  nl.forEach(function(t,i){var d=document.createElement("div");d.innerHTML=t;var n=d.firstChild,o=el[i];if(!o)return;
+   ["data-lec","role","title","aria-label"].forEach(function(k){if(n.hasAttribute(k))o.setAttribute(k,n.getAttribute(k));else o.removeAttribute(k);});});
+  box._h=nh;}
+ if(box._h!==nh){box._h=nh;box._k=cle;box.innerHTML=nh;
   box.querySelectorAll(".m.ko").forEach(function(el,i){el.addEventListener("click",function(){var m=enAttente.filter(function(x){return x.ko;}).reverse()[i];if(m){m.ko=false;envoyer(m);}});});
   if(bas||!box.dataset.vu){defil.scrollTop=defil.scrollHeight;box.dataset.vu="1";}}
  proposer(tout);}

@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Vue équipe du devis : encoches de lecture type WhatsApp (demande de la pilote, 13 h)
+Statut : FAIT (visible quand le CRM enverra le champ, publication CRM de 18 h)
+- Fabrice : « Il faut aussi indiquer quand il a été vu ou pas… deux encoches type WhatsApp ».
+- Champ `lecture` des messages du `fil` écrits par nous : « envoye » → ✓ gris, « recu » → ✓✓ gris, « lu » → ✓✓ bleu ; à côté de
+  l'heure, vue équipe seulement ; « Envoyé », « Reçu », « Vu » au survol et pour les lecteurs d'écran ; champ absent : rien. Quand
+  seule l'encoche change, elle est mise à jour sur place (les bulles ne sont pas réécrites, pas de clignotement).
+- Vérifié : un message `canal: 'page'` s'affiche en texte normal ; seul `canal: 'whatsapp'` est grisé. Tests ajoutés.
+
 ### 22/12/2026 — Vue équipe du devis : la phrase d'accueil du client en tête du chat (demande de la pilote, 12 h 55)
 Statut : FAIT
 - Fabrice : « Tu aurais dû mettre le texte de démarrage. Pourquoi tu l'as pas mis sur le chat ». Cause (pilote) : le relais
