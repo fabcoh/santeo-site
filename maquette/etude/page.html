@@ -968,7 +968,7 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
    INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
    la carte « Bienvenue ». Date de création : champ « cree » de l'étude s'il existe, sinon l'expiration du lien moins 14 jours (le CRM
    fixe l'expiration à 14 jours après le tirage, EXPIRATION_JETON_MS de devisAttend.ts) ; aucune des deux → pas de fenêtre. Jamais en vue équipe. */
-var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-23T00:00:00+01:00"};   // actif:false coupe tout
+var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-24T00:00:00+01:00"};   // actif:false coupe tout
 /* secours (pilote, 22/12/2026, 18 h 24) : sans date de création, la fenêtre s'affiche, pendant [debut, fin[ (heure de Paris, maintenant),
    pour une étude JAMAIS ouverte dans ce navigateur : aucune clé « santeo-vu-<étude>-… » avant cette visite (lu avant l'écriture du « vu ») */
 var RDV_JAMAIS_VU=(function(){try{var p="santeo-vu-"+e+"-";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)return false;}return true;}catch(x){return false;}})();
@@ -981,6 +981,25 @@ function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.ex
 // vue équipe (pilote, 22/12/2026, 20 h 28) : le client de cette étude a-t-il la fenêtre ? sans date : oui pendant la période
 function rdvPourClient(){if(!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return n>=a&&n<b;}
 var rdvApercu=false,rdvApercuFait=null;
+// ouverture automatique (Fabrice, 22/12/2026, 21 h 22 : « Il arrive trop tôt, laisser les prospects au moins 15 secondes ») :
+// après RDV_DELAI_MS de page VISIBLE, comptées une fois le devis affiché ; jamais par-dessus ce que le client fait (simulateur,
+// recherche, tableau de garanties, documents, chat ouvert, saisie, « Adhérer » en cours) : il finit, puis RDV_CALME_MS
+var RDV_DELAI_MS=15000,RDV_CALME_MS=3000,rdvAuto=null;
+function rdvOccupe(){var a=document.activeElement;
+ if([].some.call(document.querySelectorAll("dialog[open]"),function(d){return d.id!=="rdvD";}))return true;
+ if([].some.call(document.querySelectorAll(".fen[role=dialog]"),function(f){return !f.hidden;}))return true;
+ if(document.body.classList.contains("chat-ouvert"))return true;
+ if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;
+ return !!document.querySelector(".choisir[disabled]");}
+function rdvAutoAnnuler(){if(rdvAuto){clearInterval(rdvAuto);rdvAuto=null;}}
+function rdvAutoLancer(){rdvAutoAnnuler();if(rdvLu())return;var vis=0,calme=0,gene=false,t0=Date.now();
+ rdvAuto=setInterval(function(){var n=Date.now(),dt=Math.max(0,Math.min(n-t0,1000));t0=n;
+  if(document.visibilityState!=="visible")return;
+  var d=$("rdvD");if(rdvLu()||!d||d.open){rdvAutoAnnuler();return;}
+  if(vis<RDV_DELAI_MS){vis+=dt;if(vis<RDV_DELAI_MS)return;}
+  if(rdvOccupe()){gene=true;calme=0;return;}
+  if(gene){calme+=dt;if(calme<RDV_CALME_MS)return;}
+  rdvAutoAnnuler();rdvOuvrir();},250);}
 function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();
  if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return RDV_JAMAIS_VU&&n>=a&&n<b;}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
@@ -1074,7 +1093,7 @@ sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFerm
 // vue équipe : bouton « Voir la fenêtre de rendez-vous du client », en aperçu (jamais d'ouverture automatique)
 // vue équipe (Fabrice, 22/12/2026, 20 h 28 : « Mettre le popup dans la vue équipe comme le verrait un prospect ») : la fenêtre
 // s'ouvre seule comme chez le client, en APERÇU (aucun envoi, aucune mémoire locale) ; le bouton du bandeau la rouvre
-if(VEQ){rdvApercu=true;sansRisque(function(){if(!rdvPourClient())return;var b=$("veqRdv");b.hidden=false;b.addEventListener("click",function(){rdvApercuFait=null;rdvChoix=null;rdvOuvrir();});});}
+if(VEQ){rdvApercu=true;sansRisque(function(){if(!rdvPourClient())return;var b=$("veqRdv");b.hidden=false;b.addEventListener("click",function(){rdvAutoAnnuler();rdvApercuFait=null;rdvChoix=null;rdvOuvrir();});});}
 sansRisque(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
@@ -1087,8 +1106,8 @@ sansRisque(function(){
  carte.innerHTML='<button type="button" class="acl-x" aria-label="Fermer">✕</button><b class="acl-t">'+esc("Bienvenue"+(C.prenom?" "+C.prenom:""))+'</b><p>Comparez, simulez, posez vos questions.</p><div class="acl-ic">'+boutons()+'</div>';
  var barre=document.createElement("nav");barre.className="acl-bar";barre.setAttribute("aria-label","Raccourcis du devis");barre.innerHTML=boutons();
  carte.hidden=vu;barre.hidden=!vu;document.body.appendChild(carte);document.body.appendChild(barre);document.documentElement.classList.add("acl-on");
- // fenêtre de rendez-vous : à la place de la carte, à chaque ouverture tant que la demande n'est pas faite ; pas de fermeture automatique
- if(RDV&&!rdvLu())setTimeout(rdvOuvrir,600);
+ // fenêtre de rendez-vous : à la place de la carte, à chaque visite tant que la demande n'est pas faite, après 15 s visibles ; pas de fermeture automatique
+ if(RDV)rdvAutoLancer();
  var t=null;function enBarre(){clearTimeout(t);if(carte.hidden)return;carte.hidden=true;barre.hidden=false;if(!VEQ)try{localStorage.setItem(K,"barre");}catch(x){}}
  if(!vu){t=setTimeout(enBarre,8000);["pointerdown","keydown","focusin"].forEach(function(ev){carte.addEventListener(ev,function(){clearTimeout(t);});});}
  carte.querySelector(".acl-x").addEventListener("click",enBarre);
@@ -1098,7 +1117,7 @@ sansRisque(function(){
  function agir(q){if(q==="comparer"){var b=document.querySelector(".besoins");if(b){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;b.scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}}
   else if(q==="simuler"&&typeof simuOuvrir==="function")simuOuvrir();
   else if(q==="chercher")rechercheOuvrir();
-  else if(q==="rdv")rdvOuvrir();}
+  else if(q==="rdv"){rdvAutoAnnuler();rdvOuvrir();}}
  [carte,barre].forEach(function(z){z.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-acl]");if(!b)return;agir(b.getAttribute("data-acl"));enBarre();});});
  // clavier du téléphone ouvert (un champ a le focus) : rien en bas
  document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
