@@ -154,6 +154,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    const av=await p.evaluate(()=>document.querySelectorAll('#cmp tr').length);await p.click('#cmp .poste[data-det="hospO"]');await p.waitForTimeout(150);
    const ap=await p.evaluate(()=>({n:document.querySelectorAll('#cmp tr').length,det:[...document.querySelectorAll('#cmp tr.det td:first-child')].map(x=>x.textContent),exp:document.querySelector('#cmp .poste[data-det="hospO"]').getAttribute('aria-expanded')}));
    if(ap.n!==av+3||ap.exp!=='true'||!/OPTAM/.test(ap.det.join()))err.push(nom+' : détail hospitalisation '+JSON.stringify(ap));
+   // détail ouvert : pas de fond sur les lignes (Fabrice, 22/12/2026 : « EVITER DE METTRE UN FOND LORSQUE ON OUVRE LES DETAIL ») ; la colonne recommandée garde le sien
+   {const f=await p.evaluate(()=>[...document.querySelectorAll('#cmp tr.det td:not(.reco)')].map(td=>getComputedStyle(td).backgroundColor).filter(c=>c!=='rgba(0, 0, 0, 0)'));
+    if(f.length)err.push(nom+' : fond sur le détail '+f[0]);}
    await p.click('#cmp .poste[data-det="dent"]');await p.waitForTimeout(150);
    await p.evaluate(()=>document.getElementById('cmp').scrollIntoView());await p.screenshot({path:OUT+'/etude-'+nom+'-comparatif.png',fullPage:nom==='pc'});
    const u=await p.url();await p.click('#cmp .tgv');await p.waitForTimeout(500);
