@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Bouton « Simuler vos remboursements » : effet de survol toutes les 3 secondes
+Statut : FAIT
+- Fabrice (22/12/2026) : « Peux-tu le faire un petit peu clignoter, comme si qu'on passait la souris… toutes les 3 secondes… toutes
+  les 2 secondes… je la place, je la déplace ».
+- Animation de 3 s (le bouton reste « survolé » environ 0,8 s, bord bleu, ombre, soulevé de 2 px, puis environ 2 s au repos) ;
+  arrêtée au vrai survol et quand l'appareil demande moins d'animations. Test ajouté.
+
 ### 22/12/2026 — Comparatif de l'étude : plus de fond sur les lignes du détail
 Statut : FAIT
 - Fabrice (22/12/2026) : « TU POURRAIT EVITER DE METTRE UBN FOND LORSQUE ON OUVRE LES DETAIL DES GARANTIES ».
