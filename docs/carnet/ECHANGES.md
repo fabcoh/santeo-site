@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Guide : l'étiquette interne « Mon idée » retirée des articles (demande de la pilote, 14 h 11)
+Statut : FAIT
+- 9 passages dans 8 articles disaient aux visiteurs « Cet exemple est Mon idée : … ». Remplacés par « Cet exemple est fictif : … »
+  (ou « Exemple fictif », « des exemples fictifs », « Exemple (prix et garanties fictifs, … » , « Pour ces exemples : … ») ; chiffres et
+  reste du texte inchangés.
+- Garde : `build.py` s'arrête si « Mon idée » ou « Vos mots » apparaît dans un article ; règle ajoutée dans
+  `docs/redaction/article-du-jour.md`. La page d'accueil n'en montre aucun (le seul est dans les notes cachées du site).
+
 ### 22/12/2026 — Vue équipe du devis : encoches de lecture type WhatsApp (demande de la pilote, 13 h)
 Statut : FAIT (visible quand le CRM enverra le champ, publication CRM de 18 h)
 - Fabrice : « Il faut aussi indiquer quand il a été vu ou pas… deux encoches type WhatsApp ».

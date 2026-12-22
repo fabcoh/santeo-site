@@ -217,6 +217,10 @@ else:
     for f in sorted(glob.glob(S + "/guide/*.json")):
         a = json.load(open(f, encoding="utf-8"))
         a["contenu"] = open(f[:-5] + ".html", encoding="utf-8").read().strip()
+        # étiquettes internes (« Mon idée », « Vos mots ») : jamais dans un article publié (pilote, 22/12/2026)
+        for etq in ("Mon idée", "Vos mots"):
+            if etq in a["contenu"] or etq in json.dumps(a, ensure_ascii=False).replace(a["contenu"], ""):
+                raise SystemExit("ERREUR : étiquette interne « %s » dans l'article %s : la remplacer (ex. « Cet exemple est fictif : »)" % (etq, a.get("slug", f)))
         articles.append(a)
     articles.sort(key=lambda a: (a.get("ordre", 99), a["slug"]))
     AUJ = datetime.date.today().isoformat()

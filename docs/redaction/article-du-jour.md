@@ -36,7 +36,7 @@ Ce fichier est la procédure. Il ne dépend d'aucune conversation : une conversa
 - **Le rôle de la mutuelle** : dire ce que l'Assurance maladie rembourse, ce qui reste à payer et ce qu'une
   complémentaire peut prendre en charge, en général.
 - **Ton** : vouvoiement, neutre, phrases courtes, jargon expliqué. Aucun nom d'assureur ni de mutuelle, aucun prix
-  d'offre, aucune promesse (« le moins cher », « garanti », « meilleur »). Les textes sont « Mon idée » de Claude.
+  d'offre, aucune promesse (« le moins cher », « garanti », « meilleur »). Les textes sont « Mon idée » de Claude. Cette étiquette ne s'écrit jamais dans l'article publié : un exemple inventé se présente par « Cet exemple est fictif : … » (la construction du site s'arrête si « Mon idée » ou « Vos mots » apparaît dans un article ; pilote, 22/12/2026).
 - **Longueur** : 900 à 1 400 mots hors tableaux et sources ; 4 à 7 sections ; 4 à 6 questions fréquentes. Une section
   « Ce qui a changé » seulement si une règle a vraiment changé.
 - **Liens** : 2 à 4 liens vers des articles du guide (`../<slug>/`), jamais dans un titre, la FAQ ou les sources.
