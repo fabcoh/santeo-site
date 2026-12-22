@@ -197,6 +197,8 @@ dialog.rdv::backdrop{background:rgba(15,36,48,.35)}
 .rdv-roue{height:150px;overflow-y:auto;scroll-snap-type:y mandatory;padding:56px 0;box-sizing:border-box;text-align:center;font-weight:600;font-size:17px;line-height:38px;color:var(--muted);scrollbar-width:none;overscroll-behavior:contain;outline:none}
 .rdv-roue::-webkit-scrollbar{display:none}.rdv-roue div{height:38px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1;scroll-snap-align:center;cursor:pointer}
 .rdv-roue .m{color:light-dark(#fff,#0f2430);background:var(--acc);border-radius:12px;margin:0 60px;font-weight:800;font-size:20px}
+.veq-rdv{margin-left:8px;border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.rdv-apercu{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#6b4e00,#ffd77a);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;margin:10px 0 0}
 .rdv-err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:10px 0 0}
 .rdv-fin{text-align:center}.rdv-fin .rdv-tete{text-align:left}.rdv-coche{width:62px;height:62px;border-radius:50%;background:light-dark(#e2f5ef,#173a32);color:var(--vert);font:800 32px/62px Nunito,sans-serif;margin:20px auto 8px}
 .rdv-fin strong{display:block;font:800 21px Nunito,sans-serif;color:var(--bleu)}.rdv-fin p{font-size:16.5px}
@@ -305,7 +307,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <body>
 <header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
 
-<div class="veq" id="bandeauVeq" hidden><span id="bandeauVeqT">Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</span><span class="voyant" id="voyant" role="status" hidden><i aria-hidden="true"></i><span id="voyantT"></span></span></div>
+<div class="veq" id="bandeauVeq" hidden><span id="bandeauVeqT">Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</span><button type="button" class="veq-rdv" id="veqRdv" hidden>Voir la fenêtre de rendez-vous du client</button><span class="voyant" id="voyant" role="status" hidden><i aria-hidden="true"></i><span id="voyantT"></span></span></div>
 <div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
 
 <div id="fin" class="pad" hidden><div class="carte-seule"><h1 id="finT"></h1><p id="finP"></p>
@@ -976,6 +978,9 @@ function rdvMin(h){var m=/^(\d+) h(?: (\d+))?$/.exec(h);return m?+m[1]*60+(+m[2]
 function rdvParis(){var p={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return +p.hour*60+(+p.minute);}
 function rdvHeuresAuj(){var n=rdvParis();return RDV_HEURES_AUJ.filter(function(h){return rdvMin(h)-n>15;});}
 function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.expireLe||(/T/.test(C.expire||"")?C.expire:"");c=Date.parse(x||"");return isNaN(c)?NaN:c-14*864e5;}
+// vue équipe (pilote, 22/12/2026, 20 h 28) : le client de cette étude a-t-il la fenêtre ? sans date : oui pendant la période
+function rdvPourClient(){if(!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return n>=a&&n<b;}
+var rdvApercu=false,rdvApercuFait=null;
 function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();
  if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return RDV_JAMAIS_VU&&n>=a&&n<b;}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
@@ -1008,17 +1013,17 @@ function rdvLibres(d){return d.heures.filter(function(h){return !rdvEstPris(d.k,
 function rdvHeurePour(d,h){var L=rdvLibres(d);return L.indexOf(h)>=0?h:L.indexOf("11 h")>=0?"11 h":(L[0]||d.heures[0]);}
 function rdvJour(J,k){return J.filter(function(d){return d.k===k;})[0]||null;}
 function rdvCle(){return "santeo-rdv-"+e;}
-function rdvLu(){try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
+function rdvLu(){if(rdvApercu)return rdvApercuFait;try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
 function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">Prenez rendez-vous avec Antony</b><span>Votre conseiller Santéo, par téléphone</span></div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
- if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong><p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
+ if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
  var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
  c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
   '</div><h3 id="rdvH">À quelle heure ?</h3><div id="rdvHs">'+rdvHeuresHtml(J)+
-  '</div><button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus rdv-per" data-rdv="roue">'+(rdvRoue?"Horaires proposés":"🕐 Autre horaire personnalisé")+'</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>';
+  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus rdv-per" data-rdv="roue">'+(rdvRoue?"Horaires proposés":"🕐 Autre horaire personnalisé")+'</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>';
  rdvMaj(J);rdvRoueInit();
  var jr=c.querySelector(".rdv-jrs [aria-pressed=true]");if(jr&&jr.scrollIntoView)jr.parentNode.scrollLeft=Math.max(0,jr.offsetLeft-jr.parentNode.offsetLeft-8);}
 function rdvHeuresHtml(J){var L=rdvJour(J,rdvChoix.k).heures;
@@ -1042,7 +1047,10 @@ function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J0=rdvChoix,J=rdvJours()
  // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
  var d=rdvJour(J,J0.k);if(d&&rdvEstPris(d.k,J0.h))return;if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
  var h=J0.h,quand=rdvQuand(d,h);
- var texte="Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";rdvEnvoi=true;rdvMaj(J);$("rdvErr").hidden=true;
+ var texte="Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";
+ // aperçu de l'équipe : l'écran « C'est noté » sans aucun envoi ni mémoire locale
+ if(rdvApercu){rdvApercuFait={quand:quand,texte:texte};rdvRendre();return;}
+ rdvEnvoi=true;rdvMaj(J);$("rdvErr").hidden=true;
  // par le chemin du chat (même envoi que la discussion) ; il passe aussi la nuit (la page ne bloque que la saisie du chat)
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:texte})})
   .then(function(r){return r.json();}).then(function(j){
@@ -1063,6 +1071,8 @@ sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFerm
   b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});rdvMaj();});});
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
+// vue équipe : bouton « Voir la fenêtre de rendez-vous du client », en aperçu (jamais d'ouverture automatique)
+if(VEQ)sansRisque(function(){if(!rdvPourClient())return;var b=$("veqRdv");b.hidden=false;b.addEventListener("click",function(){rdvApercu=true;rdvApercuFait=null;rdvChoix=null;rdvOuvrir();});});
 if(!VEQ)sansRisque(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
