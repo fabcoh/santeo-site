@@ -10,6 +10,18 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page d'étude : à l'ouverture, les offres préparées par le CRM (urgent, demande de la pilote 11 h 10)
+Statut : FAIT
+- Défaut vu par Fabrice sur un vrai devis (« pourquoi il y a des offres aussi forte au départ ») : l'écran montrait les offres de
+  `troisOffres()` dès la fin du calcul, sans étoile touchée (lot du 18/12, PR #153), au lieu des offres de l'étude.
+- Corrigé : sans étoile changée, les offres de l'étude dans son ordre (Fabrice, 21/12/2026 20 h 10 : « 1. Cap Essentiel 2. Cap
+  Évolution Accès 3. l'offre qui correspond à son vrai besoin autres compagnie »), recommandée = celle marquée par l'étude
+  (`RECO`), comparatif dans l'ordre de l'étude tant qu'aucune étoile ni case n'est touchée ; une étoile changée : `troisOffres()`
+  comme avant ; étoiles remises au départ : retour aux offres de l'étude. Sous-titres : textes existants (« … offres choisies pour
+  vos besoins ; celle que nous vous recommandons est en vert. » / « … offres pour vos besoins, de la moins chère à la plus chère :
+  changez une étoile pour les faire varier. »), nombre réel d'offres.
+- Test : étude inventée refaite (Cap Essentiel, Cap Évolution Accès recommandée, GCI 200, Flexia sans grille 2027).
+
 ### 22/12/2026 — Article du jour : plafond de la Sécurité sociale 2027
 Statut : FAIT
 - Sujet : liste épuisée ; actualité Service-Public A15386 (PASS 2027). Chiffres vérifiés par Claude (curl + grep) : 48 900 € / an,

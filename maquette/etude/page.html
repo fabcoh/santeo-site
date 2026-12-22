@@ -466,13 +466,16 @@ function troisOffres(){var C=candidats();if(!C.length)return null;
  var T=tri(autreCie.filter(function(f){return px(f)>pa;}))[0]||tri(autreCie)[0]||null;
  var B=ok.concat(hors).filter(function(f){return !meme(f,A)&&!meme(f,T)&&px(f)>=pa;})[0]||ok.concat(hors).filter(function(f){return !meme(f,A)&&!meme(f,T);})[0]||null;
  return [A,B,T].filter(Boolean).map(function(f){return {k:f.k,fi:f.fi,manque:!plein(f)};}).sort(pp);}
+// Tant qu'aucune étoile n'est changée : les offres de l'étude, dans son ordre (Fabrice, 21/12/2026 : « 1. Cap Essentiel 2. Cap
+// Évolution Accès 3. l'offre qui correspond à son vrai besoin autres compagnie ») ; une étoile changée : troisOffres()
 function offresAffichees(){
- var T3=calcule?troisOffres():null;if(T3&&T3.length)return T3;
+ var T3=change()?troisOffres():null;if(T3&&T3.length)return T3;
  return ordVisible().map(function(k){var fi=OFF[k].fi;if(EN27&&!FIXES[k]&&calcule&&!lignesOk(k).some(function(r){return r.fi===fi;}))fi=null;return {k:k,fi:fi,manque:false};}).filter(function(f){return f.fi!=null;});}
 // valeur rouge : en dessous du niveau choisi par le client (seulement après un changement d'étoile)
 function sousNiveau(p,v){return change()&&v!=null&&BES.some(function(x){return x[0]===p;})&&val(v)<SEUIL[niv[p]-1];}
 // la colonne recommandée : la formule (compagnie et formule : deux formules Cap NR peuvent se suivre)
-function recoDe(F){var a=F.filter(function(f){return estAvenir(f.k);})[0]||F[0];return a?a.k+"|"+a.fi:null;}
+function recoDe(F){if(!change()&&RECO){var r=F.filter(function(f){return f.k===RECO;})[0];if(r)return r.k+"|"+r.fi;}
+ var a=F.filter(function(f){return estAvenir(f.k);})[0]||F[0];return a?a.k+"|"+a.fi:null;}
 // autres offres (« Voir d'autres offres ») : les autres formules qui conviennent, par prix ; les offres à prix fixe de l'étude
 function autresOffres(F){var vus=F.map(function(f){return f.k+"|"+f.fi;}),out=[];
  if(!change()){ORD.forEach(function(k){(FIXES[k]||!calcule?[]:lignesOk(k)).forEach(function(r){if(vus.indexOf(k+"|"+r.fi)<0)out.push([k,r.fi]);});});}
@@ -498,8 +501,9 @@ function rendre(){
   return '<button type="button" role="radio" aria-checked="'+(niv[p]===n)+'" aria-label="'+b[1]+' : '+MOTS[n-1]+'" data-p="'+p+'" data-n="'+n+'" class="'+(n<=niv[p]?"on":"")+'"'+(calcule?"":" disabled")+'>★</button>';}).join("")+'</div></div>';}).join("");
  $("besNote").textContent=calcule||G?"":"Calcul des prix…";
  var F=offresAffichees(),S=selActuelle(),ch=change(),reco=recoDe(F),n=F.length,fam=C.foyer.conjoint||C.foyer.enfants.length;
- $("sousOff").textContent=n>1?"Trois offres pour vos besoins, de la moins chère à la plus chère : changez une étoile pour les faire varier.":ch?(n>1?"Les "+n+" offres les moins chères pour vos niveaux.":"L'offre la moins chère pour vos niveaux."):
-  (n>1?(n===2?"Deux":"Trois")+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):n?"L'offre choisie pour vos besoins.":
+ var NB={2:"Deux",3:"Trois",4:"Quatre"};
+ $("sousOff").textContent=ch&&n?(n>1?(NB[n]||n)+" offres pour vos besoins, de la moins chère à la plus chère : changez une étoile pour les faire varier.":"L'offre la moins chère pour vos niveaux."):
+  (n>1?(NB[n]||n)+" offres choisies pour vos besoins"+(reco?" ; celle que nous vous recommandons est en vert.":"."):n?"L'offre choisie pour vos besoins.":
    EN27&&!calculFini?"Calcul de vos tarifs 2027…":"Votre conseiller vous propose vos offres 2027 : écrivez-lui ci-dessous ou changez une étoile.");
  $("off").innerHTML=F.map(function(f){var k=f.k,fi=f.fi,p=prix(k,fi),lg=logo(k),m27=mention27(k,fi);
   return '<article class="offre'+(k+"|"+fi===reco?" reco":"")+'">'+(k+"|"+fi===reco?'<span class="badge">Recommandée pour vous</span>':'')+
@@ -522,7 +526,8 @@ function rendre(){
  c.hidden=!cmp||!L.length;
  if(cmp&&L.length){
   // du moins cher (à gauche) au plus cher, à chaque case cochée (Fabrice, 18/12/2026) ; jusqu'à 4 offres
-  L.sort(function(a,b){var pa=prix(a.k,a.fi),pb=prix(b.k,b.fi);return (pa==null)-(pb==null)||(pa||0)-(pb||0);});
+  // offres de l'étude non touchées (aucune étoile, aucune case) : l'ordre de l'étude (Fabrice, 21/12/2026)
+  if(ch||choisis)L.sort(function(a,b){var pa=prix(a.k,a.fi),pb=prix(b.k,b.fi);return (pa==null)-(pb==null)||(pa||0)-(pb||0);});
   var px=L.map(function(f){return prix(f.k,f.fi);}),pok=px.filter(function(v){return v!=null;}),pmin=pok.length>1?Math.min.apply(null,pok):null;
   var cel=function(f,p,cl){var v=gar(f.k,f.fi,p);return '<td class="'+(cl||"")+(f.k+"|"+f.fi===reco?" reco":"")+'">'+esc(aff(v))+'</td>';};
   var lignes=LIGP.map(function(l){var p=l[0],vs=L.map(function(f){return val(gar(f.k,f.fi,p));});
