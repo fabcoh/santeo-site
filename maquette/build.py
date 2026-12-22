@@ -172,6 +172,7 @@ else:
     shutil.copyfile(S + "/images-site/logo-mail.png", os.path.join(SITE, "images", "Logo_santeo_pt.png"))
     shutil.copyfile(S + "/images-site/couple.webp", os.path.join(SITE, "images", "couple.webp"))
     shutil.copyfile(S + "/images-site/oiseau.webp", os.path.join(SITE, "images", "oiseau.webp"))   # avatar d'Antony (pages du guide)
+    shutil.copyfile(S + "/images-site/antony.jpg", os.path.join(SITE, "images", "antony.jpg"))   # photo d'Antony (rendez-vous du devis, 22/12/2026)
     shutil.copytree(S + "/images-site/tg", os.path.join(SITE, "images", "tg"), dirs_exist_ok=True)
     # Logo en paysage pour l'en-tête du modèle Meta « carte de visite » (PNG, fond blanc, 1200 x 628 ; demande de la pilote, 15/12/2026)
     shutil.copyfile(S + "/images-site/logo-whatsapp.png", os.path.join(SITE, "images", "logo-whatsapp.png"))
