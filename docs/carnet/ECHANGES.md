@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Rendez-vous Antony : ouverture après 15 s de page visible, période prolongée (Fabrice via la pilote, 21 h 22)
+Statut : FAIT
+- Vos mots (relayés) : « Il arrive trop tôt, laisser les prospects au moins 15 secondes ».
+- `RDV_DELAI_MS` (15 000) de page VISIBLE comptées une fois le devis affiché (onglet caché / téléphone verrouillé : le compte
+  s'arrête). Jamais par-dessus simulateur, recherche, tableau de garanties, documents, chat ouvert, saisie, « Adhérer » en cours :
+  il finit, puis `RDV_CALME_MS` (3 s). Bouton « Rendez-vous » de la barre (ou du bandeau en vue équipe) : ouverture tout de suite,
+  l'automatique est annulé. Fermée sans réserver : pas de réouverture pendant la visite. Même délai en vue équipe.
+- Période : fin au 24/12/2026 0 h (devis du 22/12 18 h 15 au 23/12 minuit).
+
 ### 22/12/2026 — Vue équipe : la fenêtre de rendez-vous s'ouvre seule, comme chez le prospect (Fabrice via la pilote, 20 h 28)
 Statut : FAIT
 - Vos mots (relayés) : « Mettre le popup dans la vue équipe comme le verrait un prospect ». Remplace l'aperçu sur bouton seul (PR #185).
