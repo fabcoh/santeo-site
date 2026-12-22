@@ -4,7 +4,8 @@ const [SITE,TAR,OUT]=process.argv.slice(2);
 const E='A'.repeat(20)+'b'.repeat(23);
 const CODES_API=require(path.join(process.argv[3],'src/moteur.js')).CODES_APICIL;let relaisApi=[],relaisApr=[];
 const ETUDE={e:E,prenom:"Camille",conseiller:"Antony",foyer:{principal:1980,conjoint:1982,enfants:[2012]},cp:"75011",regime:"SAL",dateEffet:"2027-01-01",
- niveaux:{dent:4,opt:3,hospO:2,honoO:2},offres:[{cle:"o1",key:"CAPEVO",fi:2,compagnie:"Avenir Mutuelle",formule:"Cap Évolution Tranquillité",prix:150,reco:true},
+ niveaux:{dent:4,opt:3,hospO:2,honoO:2},offres:[{cle:"o0",key:"CAPNR",fi:0,compagnie:"Avenir Mutuelle",formule:"Cap Essentiel",prix:90,reco:false},
+ {cle:"o1",key:"CAPEVO",fi:0,compagnie:"Avenir Mutuelle",formule:"Cap Évolution Accès",prix:110,reco:true},
  {cle:"o2",key:"MV",fi:2,compagnie:"Mutuelle Verte",formule:"Mutuelle Verte GCI 200",prix:140,reco:false},{cle:"o3",key:"FLEXIA",fi:2,compagnie:"MCCI",formule:"Flexia Performance",prix:160,reco:false}],
  ct:"ctessai12345",accueil:"Camille, je suis à votre disposition si vous avez besoin d'informations complémentaires. Souhaitez-vous que je vous donne des précisions sur l'une de ces garanties ?",
  reponsesRapides:["Oui","Non"],expire:"",base:"https://fabcoh.github.io/santeo-tarifs/",relais:"https://capisante.fr/chat.php",photo:"",tel:"01 53 19 86 36",whatsapp:"https://wa.me/33153198636",audio:""};
@@ -58,7 +59,13 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    const ra=relaisApi[relaisApi.length-1]||{},rp=relaisApr[relaisApr.length-1]||{};
    if(ra.dateEffetContrat!=='2027-01-01'||ra.codePostalAssure!=='75011'||JSON.stringify((ra.beneficiaires||[]).map(b=>b.role+b.dateNaissance))!=='["ASSUR1980-01-01","CONJT1982-01-01","ENFNT2012-01-01"]'
     ||JSON.stringify(rp.produits)!=='["SanteMix"]'||rp.effet!=='2027-01-01'||rp.regime!=='SS')err.push(nom+' : demandes aux relais '+JSON.stringify([ra,rp]));
-   if(info.offres.length!==3||iA<0||!autre||!info.reco||info.offres.some(o=>/Flexia/.test(o)))err.push(nom+' : 3 offres '+JSON.stringify(info.offres)+' '+JSON.stringify(info.cies)+' '+px);}
+   // à l'ouverture, aucune étoile touchée : les offres de l'étude, dans son ordre (Fabrice, 21/12/2026 : « 1. Cap Essentiel 2. Cap
+   // Évolution Accès 3. l'offre qui correspond à son vrai besoin autres compagnie »), la recommandée = celle de l'étude
+   const sous=await p.evaluate(()=>document.getElementById('sousOff').textContent),rc=await p.evaluate(()=>(document.querySelector('#cmp th.reco .fn')||{}).textContent||'');
+   if(info.offres.length!==3||!/^Cap Essentiel/.test(info.offres[0])||!/^Cap Évolution Accès/.test(info.offres[1])||!/GCI 200/.test(info.offres[2])||!/Accès/.test(rc)
+    ||info.offres.some(o=>/Flexia/.test(o))||sous!=="Trois offres choisies pour vos besoins ; celle que nous vous recommandons est en vert.")
+    err.push(nom+' : offres de l\'étude '+JSON.stringify(info.offres)+' reco '+rc+' / '+sous);
+   void iA;void autre;}
   await p.screenshot({path:OUT+'/etude-'+nom+'.png',fullPage:nom==='pc'});
   if(nom==='tel'){await p.screenshot({path:OUT+'/etude-tel-haut.png'});}
   // étoiles : dentaire 1 -> formule change ?
@@ -74,6 +81,13 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   console.log(nom,'apres etoile',await p.evaluate(()=>[...document.querySelectorAll('#cmp th')].slice(1).map(t=>t.innerText.replace(/\s+/g,' ').trim()).join(' / ')));
   {const cies=await p.evaluate(()=>[...document.querySelectorAll('#cmp th img')].map(i=>i.alt));
    if(apres.prix.length!==3||!/Avenir/.test(cies[0])||!cies.some((c,i)=>!/Avenir/.test(c)&&apres.prix[i]>apres.prix[0]))err.push(nom+' : 3 offres après une étoile '+apres.prix+' '+cies);}
+  // étoiles remises au départ : retour aux offres de l'étude ; puis de nouveau l'étoile changée pour la suite des vérifications
+  {await p.click('.stars button[data-p="dent"][data-n="4"]');await p.waitForTimeout(200);
+   const r=await p.evaluate(()=>({o:[...document.querySelectorAll('#cmp th')].slice(1).map(t=>t.innerText.replace(/\s+/g,' ').trim()),s:document.getElementById('sousOff').textContent}));
+   if(r.o.length!==3||!/^Cap Essentiel/.test(r.o[0])||!/^Cap Évolution Accès/.test(r.o[1])||!/^Trois offres choisies/.test(r.s))err.push(nom+' : retour au départ '+JSON.stringify(r));
+   await p.click('.stars button[data-p="dent"][data-n="2"]');await p.waitForTimeout(200);
+   const s2=await p.evaluate(()=>document.getElementById('sousOff').textContent);
+   if(!/^(Deux|Trois) offres pour vos besoins, de la moins chère à la plus chère|^L'offre la moins chère/.test(s2))err.push(nom+' : sous-titre après une étoile '+s2);}
   // comparatif (Fabrice, 18/12/2026) : le tableau seul, colonnes du moins cher au plus cher, texte foncé, « + » qui déplie le détail,
   // vignette du tableau de garanties qui s'ouvre dans une fenêtre (Agrandir, sans quitter la page), sans cases à cocher (18/12/2026)
   {const k=await p.evaluate(()=>{const px=[...document.querySelectorAll('#cmp th .pz')].map(x=>parseFloat(x.textContent.replace(/\s/g,'').replace(',','.')));
@@ -175,11 +189,11 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const t=await p.evaluate(()=>[...document.querySelectorAll('#cmp tr.avant td')].slice(1).map(td=>td.innerText.replace(/\n/g,' / ')));console.log('avantages Talis / MV',JSON.stringify(t));
   if(t.length!==2||!/Pas de frais de dossier/.test(t[0])||/Garantie immédiate/.test(t[0])||!/Accès prioritaire au conseiller WhatsApp/.test(t[0])||t[1])err.push('avantages Talis / Mutuelle Verte '+JSON.stringify(t));
   await c.close();ETUDE.offres=o0;}
- // début en 2026 : la Flexia reste, avec les deux autres
+ // début en 2026 : la Flexia reste ; aucune étoile touchée : toutes les offres de l'étude (4), dans son ordre
  {const d0=ETUDE.dateEffet;ETUDE.dateEffet='2026-12-20';const c=await ctx({viewport:{width:1366,height:900},deviceScaleFactor:1}),p=await c.newPage();
   await p.goto(U);await p.waitForSelector('#cmp th .pz');await p.waitForFunction(()=>!document.querySelector('.stars button:disabled'),null,{timeout:15000}).catch(()=>{});
   const o=await p.evaluate(()=>[...document.querySelectorAll('#cmp th img')].map(i=>i.alt));console.log('2026',JSON.stringify(o));
-  if(o.length!==3||!/Avenir/.test(o.join())||o.every(x=>/Avenir/.test(x)))err.push('2026 : offres '+JSON.stringify(o));
+  if(JSON.stringify(o)!=='["Avenir Mutuelle","Avenir Mutuelle","Mutuelle Verte","MCCI"]')err.push('2026 : offres '+JSON.stringify(o));
   await c.close();ETUDE.dateEffet=d0;}
  // téléphones 360 et 390 px (16/12/2026 : mention écrasée et bouton « Discuter » sur « Choisir », vus par Fabrice, pas par ces essais) :
  // après des étoiles montées, aucun élément d'une carte n'en recouvre un autre, la barre « Discuter » ne cache aucun bouton,
