@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page du devis : fenêtre « Prenez rendez-vous avec Antony » (demande de Fabrice par la pilote, 18 h 17)
+Statut : PRÊT SUR LA BRANCHE `rdv-antony`, NON PUBLIÉ (attend le « ok » de la pilote après validation de Fabrice)
+- Maquette bureau `maquettes/devis-rdv-antony.html`. À la place de la carte « Bienvenue », seulement pour les études créées entre
+  `RDV_ANTONY.debut` et `RDV_ANTONY.fin` (22/12 18 h 30 → 23/12 0 h, heure de Paris) ; jamais en vue équipe.
+- Photo `images/antony.jpg` (copiée de la page de vente). Phrase selon les niveaux 3-4 ; phrase finale dans `RDV_PHRASE_FIN`.
+- 4 jours dès demain (sans dimanche, 25/12, 1/1), 8 heures, demain 11 h coché ; confirmation par le chemin du chat (`C.relais`,
+  {ct, texte}) une seule fois (mémoire locale par étude) ; « C'est noté » seulement si le relais répond ok, sinon message d'erreur avec
+  le numéro de la page. Croix, « Voir d'abord mon devis », voile ou Échap : la barre avec un 4e bouton « Rendez-vous ».
+- Bloquants côté CRM : l'étude ne porte pas sa date de création (champ `cree` attendu, date ISO) ; le mail interne
+  « Rendez-vous demandé » ne peut pas partir de la page (rien d'équivalent côté page) : à faire par le CRM à réception du texte.
+
 ### 22/12/2026 — Page du devis : recherche dans le guide (« Chercher »), 2e partie de l'accueil léger
 Statut : FAIT
 - Maquette validée par Fabrice (bureau `maquettes/accueil-devis-recherche.html`, écrans 2 et 3).

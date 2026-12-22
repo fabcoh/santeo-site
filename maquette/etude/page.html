@@ -170,6 +170,26 @@ dialog.rg::backdrop{background:rgba(15,36,48,.4)}
 .rg-ret{border:0;background:none;color:var(--acc);font:600 14px inherit;font-family:inherit;cursor:pointer;padding:8px 0}
 .rg button:focus-visible,.rg input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){dialog.rg{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.rg-in{max-height:92vh}}
+/* Rendez-vous téléphonique avec Antony (Fabrice, 22/12/2026, maquette devis-rdv-antony) : à la place de la carte « Bienvenue »,
+   seulement pour les études créées dans la fenêtre RDV_ANTONY ; jamais en vue équipe */
+dialog.rdv{border:0;padding:18px 16px 12px;margin:auto;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px;background:var(--bg);color:var(--fg);box-shadow:0 16px 50px rgba(15,36,48,.35)}
+dialog.rdv::backdrop{background:rgba(15,36,48,.35)}
+.rdv-x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:17px;width:40px;height:40px;color:var(--muted);border-radius:50%;cursor:pointer}.rdv-x:hover{background:var(--acc-f)}
+.rdv-tete{display:flex;gap:12px;align-items:center;padding-right:30px}.rdv-tete img{width:66px;height:66px;border-radius:50%;border:3px solid light-dark(#d6ecfa,#24475a);flex:none;object-fit:cover}
+.rdv-tete b{display:block;font:800 18px/1.2 Nunito,sans-serif;color:var(--bleu)}.rdv-tete span{color:var(--muted);font-size:13.5px}
+.rdv p{margin:12px 0 4px;font-size:15px;line-height:1.45}.rdv h3{font:800 14.5px Nunito,sans-serif;color:var(--bleu);margin:12px 0 7px}
+.rdv-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rdv-ch button{border:1.5px solid var(--line);background:var(--bg);border-radius:13px;min-height:44px;font:600 14.5px inherit;font-family:inherit;color:var(--fg);padding:4px 2px;cursor:pointer}
+.rdv-ch small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.rdv-ch button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f2430)}.rdv-ch button[aria-pressed="true"] small{color:light-dark(#e3f1f6,#0f2430)}
+#rdvT:focus{outline:none}
+.rdv-ok{width:100%;border:0;background:var(--vert);color:light-dark(#fff,#0f2430);border-radius:15px;min-height:52px;font:800 16.5px Nunito,sans-serif;margin-top:15px;cursor:pointer}.rdv-ok:disabled{opacity:.6;cursor:wait}
+.rdv-plus{width:100%;border:0;background:none;color:var(--acc);font:600 14px inherit;font-family:inherit;min-height:44px;cursor:pointer}
+.rdv-err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:10px 0 0}
+.rdv-fin{text-align:center}.rdv-fin .rdv-tete{text-align:left}.rdv-coche{width:62px;height:62px;border-radius:50%;background:light-dark(#e2f5ef,#173a32);color:var(--vert);font:800 32px/62px Nunito,sans-serif;margin:20px auto 8px}
+.rdv-fin strong{display:block;font:800 21px Nunito,sans-serif;color:var(--bleu)}.rdv-fin p{font-size:16.5px}
+.rdv button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){dialog.rdv{margin:auto 12px calc(14px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);max-width:none}}
+@media(max-width:350px){.rdv-ch button{font-size:13px}.rdv-ch small{font-size:10.5px}}
 /* Accueil léger du client (Fabrice, 22/12/2026 : « un pop-up plus léger ») : petite carte en bas, sans voile, puis barre discrète */
 .acl{position:fixed;z-index:29;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--fg);border:1px solid light-dark(#bfe0f2,#27404c);border-radius:20px;box-shadow:0 12px 40px light-dark(rgba(15,36,48,.25),rgba(0,0,0,.55));padding:14px 14px 12px;animation:aclEntre .35s ease-out}
 .acl[hidden]{display:none}.acl b.acl-t{display:block;font:800 18px/1.2 Nunito,sans-serif;color:var(--bleu);padding-right:30px}.acl p{margin:2px 0 10px;color:var(--muted);font-size:14px}
@@ -908,6 +928,56 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
   if(b.dataset.mot){$("rgQ").value=b.dataset.mot;rgChercher(b.dataset.mot);}else if(b.dataset.rg)rgLire(b.dataset.rg);else if(b.dataset.ret)rgChercher($("rgQ").value);});
  $("rgSim").addEventListener("click",function(){rgFermer();simuOuvrir();});
  $("rgAsk").addEventListener("click",function(){rgFermer();if(matchMedia("(max-width:980px)").matches)ouvrirChat();else{var m=$("pvMsg");m.scrollIntoView({block:"nearest"});m.focus();}});}
+/* ---------- Rendez-vous téléphonique avec Antony (Fabrice, 22/12/2026, 18 h 13 ; maquette devis-rdv-antony validée par Fabrice) ----------
+   INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
+   la carte « Bienvenue ». Date de création lue dans l'étude (champ « cree », date ISO) : absente → pas de fenêtre. Jamais en vue équipe. */
+var RDV_ANTONY={debut:"2026-12-22T18:30:00+01:00",fin:"2026-12-23T00:00:00+01:00"};
+var RDV_PHRASE_FIN="Un court entretien avec Antony pour vous guider dans votre choix ?";   // phrase finale (à confirmer par Fabrice)
+var RDV_HEURES=["10 h","11 h","12 h","13 h","14 h","18 h 30","19 h","19 h 30"];
+function rdvActif(){if(VEQ)return false;var c=Date.parse(C.cree||"");return !isNaN(c)&&c>=Date.parse(RDV_ANTONY.debut)&&c<Date.parse(RDV_ANTONY.fin);}
+// la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
+function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"],["hospO","hospitalisation"],["honoO","honoraires"]];
+ if(!P.some(function(x){return N[x[0]]>0;}))return "";
+ var f=P.filter(function(x){return N[x[0]]>=3;}).map(function(x){return x[1];}),p=C.prenom?C.prenom+", vous":"Vous";
+ if(f.length===1)return p+" avez exprimé des besoins surtout en "+f[0]+".";
+ if(f.length===2)return p+" avez exprimé des besoins surtout en "+f[0]+" et "+f[1]+".";
+ return p+" avez exprimé des besoins en dentaire, optique, hospitalisation et honoraires.";}
+// 4 jours à partir de demain (heure de Paris), sans dimanche, ni 25/12, ni 1/1
+function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"}),d=new Date(aujd+"T12:00:00Z");
+ for(var i=1;J.length<4&&i<15;i++){var x=new Date(d.getTime()+i*864e5),m=x.getUTCMonth()+1,j=x.getUTCDate();
+  if(x.getUTCDay()===0||(m===12&&j===25)||(m===1&&j===1))continue;
+  var o={timeZone:"UTC"},sem=x.toLocaleDateString("fr-FR",Object.assign({weekday:"long"},o)),mois=x.toLocaleDateString("fr-FR",Object.assign({month:"long"},o));
+  J.push({demain:i===1,sem:sem,j:j,mois:mois,court:x.toLocaleDateString("fr-FR",Object.assign({weekday:"short"},o)).replace(/\.$/,"")+". "+j,moisC:x.toLocaleDateString("fr-FR",Object.assign({month:"short"},o))});}
+ return J;}
+var rdvChoix={j:0,h:1},rdvEnvoi=false;
+function rdvCle(){return "santeo-rdv-"+e;}
+function rdvLu(){try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
+function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">Prenez rendez-vous avec Antony</b><span>Votre conseiller Santéo, par téléphone</span></div></div>';}
+function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
+function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
+ if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong><p>'+esc("Antony vous appelle "+fait.quand+".")+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
+ var J=rdvJours(),ph=rdvPhrase();
+ c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch" role="group" aria-labelledby="rdvJ">'+
+  J.map(function(d,i){return '<button type="button" data-j="'+i+'" aria-pressed="'+(i===rdvChoix.j)+'"><small>'+esc(d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
+  '</div><h3 id="rdvH">À quelle heure ?</h3><div class="rdv-ch" role="group" aria-labelledby="rdvH">'+RDV_HEURES.map(function(h,i){return '<button type="button" data-h="'+i+'" aria-pressed="'+(i===rdvChoix.h)+'">'+esc(h)+'</button>';}).join("")+
+  '</div><button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button>';
+ rdvMaj(J);}
+function rdvMaj(J){J=J||rdvJours();var d=J[rdvChoix.j],h=RDV_HEURES[rdvChoix.h];$("rdvOk").textContent="Confirmer : "+(d.demain?"demain":d.sem+" "+d.j)+" à "+h;$("rdvOk").disabled=rdvEnvoi;}
+function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J=rdvJours(),d=J[rdvChoix.j],h=RDV_HEURES[rdvChoix.h],quand=rdvQuand(d,h);
+ var texte="Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";rdvEnvoi=true;rdvMaj(J);$("rdvErr").hidden=true;
+ // par le chemin du chat (même envoi que la discussion) ; il passe aussi la nuit (la page ne bloque que la saisie du chat)
+ fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:texte})})
+  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw 0;
+   try{localStorage.setItem(rdvCle(),JSON.stringify({quand:quand,texte:texte}));}catch(x){}
+   rdvEnvoi=false;rdvRendre();var b=$("rdvC").querySelector("[data-rdv]");if(b)b.focus();if(typeof lire==="function")setTimeout(lire,600);})
+  .catch(function(){rdvEnvoi=false;rdvMaj(J);var t=($("tel")&&$("tel").textContent.trim())||"01 53 19 86 36";$("rdvErr").textContent="Un petit souci, réessayez ou appelez-nous au "+t+".";$("rdvErr").hidden=false;});}
+function rdvOuvrir(){var d=$("rdvD");rdvRendre();if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
+function rdvFermer(){var d=$("rdvD");if(d.close)d.close();else d.removeAttribute("open");}
+(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
+ d.addEventListener("click",function(ev){if(ev.target===d){var r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rdvFermer();return;}
+  var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
+  if(b.dataset.j!=null){rdvChoix.j=+b.dataset.j;}else if(b.dataset.h!=null){rdvChoix.h=+b.dataset.h;}else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}else return;
+  b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});rdvMaj();});})();
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
 if(!VEQ)(function(){
@@ -916,11 +986,14 @@ if(!VEQ)(function(){
  var K="santeo-accueil-leger",vu=false;try{vu=localStorage.getItem(K)==="barre";}catch(x){}
  ICO.r='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg>';
  var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c],["chercher","Chercher",ICO.r]];
+ var RDV=rdvActif();if(RDV){ICO.t='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>';A.push(["rdv","Rendez-vous",ICO.t]);vu=true;}
  function boutons(){return A.filter(function(b){return b[0]!=="simuler"||(SIMU&&SIMU.actes&&SIMU.actes.length);}).map(function(b){return '<button type="button" data-acl="'+b[0]+'">'+b[2]+b[1]+'</button>';}).join("");}
  var carte=document.createElement("div");carte.className="acl";carte.setAttribute("role","region");carte.setAttribute("aria-label","Bienvenue");
  carte.innerHTML='<button type="button" class="acl-x" aria-label="Fermer">✕</button><b class="acl-t">'+esc("Bienvenue"+(C.prenom?" "+C.prenom:""))+'</b><p>Comparez, simulez, posez vos questions.</p><div class="acl-ic">'+boutons()+'</div>';
  var barre=document.createElement("nav");barre.className="acl-bar";barre.setAttribute("aria-label","Raccourcis du devis");barre.innerHTML=boutons();
  carte.hidden=vu;barre.hidden=!vu;document.body.appendChild(carte);document.body.appendChild(barre);document.documentElement.classList.add("acl-on");
+ // fenêtre de rendez-vous : à la place de la carte, à chaque ouverture tant que la demande n'est pas faite ; pas de fermeture automatique
+ if(RDV&&!rdvLu())setTimeout(rdvOuvrir,600);
  var t=null;function enBarre(){clearTimeout(t);if(carte.hidden)return;carte.hidden=true;barre.hidden=false;try{localStorage.setItem(K,"barre");}catch(x){}}
  if(!vu){t=setTimeout(enBarre,8000);["pointerdown","keydown","focusin"].forEach(function(ev){carte.addEventListener(ev,function(){clearTimeout(t);});});}
  carte.querySelector(".acl-x").addEventListener("click",enBarre);
@@ -929,7 +1002,8 @@ if(!VEQ)(function(){
  var y0=window.scrollY;window.addEventListener("scroll",function(){if(!carte.hidden&&Math.abs(window.scrollY-y0)>60)enBarre();},{passive:true});
  function agir(q){if(q==="comparer"){var b=document.querySelector(".besoins");if(b){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;b.scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}}
   else if(q==="simuler"&&typeof simuOuvrir==="function")simuOuvrir();
-  else if(q==="chercher")rechercheOuvrir();}
+  else if(q==="chercher")rechercheOuvrir();
+  else if(q==="rdv")rdvOuvrir();}
  [carte,barre].forEach(function(z){z.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-acl]");if(!b)return;agir(b.getAttribute("data-acl"));enBarre();});});
  // clavier du téléphone ouvert (un champ a le focus) : rien en bas
  document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
@@ -945,6 +1019,7 @@ if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API
 }
 })();
 </script>
+<dialog id="rdvD" class="rdv" aria-labelledby="rdvT"><button type="button" class="rdv-x" id="rdvX" aria-label="Fermer">✕</button><div id="rdvC"></div></dialog>
 <dialog id="rgD" class="rg" aria-labelledby="rgT"><div class="rg-in">
 <div class="rg-h"><h2 id="rgT">Que voulez-vous savoir ?</h2><button type="button" class="rg-x" id="rgX" aria-label="Fermer">✕</button></div>
 <label class="rg-s"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg><input id="rgQ" type="search" placeholder="Tapez un mot…" aria-label="Chercher dans le guide de la mutuelle" autocomplete="off" enterkeyhint="search"></label>
