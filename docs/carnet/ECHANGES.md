@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page du devis : recherche dans le guide (« Chercher »), 2e partie de l'accueil léger
+Statut : FAIT
+- Maquette validée par Fabrice (bureau `maquettes/accueil-devis-recherche.html`, écrans 2 et 3).
+- « Chercher » dans la carte et la barre : panneau par-dessus le devis, « Que voulez-vous savoir ? », champ « Tapez un mot… »,
+  puces Lunettes / Dentaire / Hôpital rangées selon les étoiles du devis, 4 questions fréquentes (100 % Santé, 100 % / 200 %, délai
+  d'attente, changer de mutuelle). Un mot : les articles dont le titre ou les mots correspondent (accents et majuscules ignorés),
+  titre + phrase d'introduction publiée. Un article se lit dans le panneau (sinon nouvel onglet). « Simuler avec mes N offres »,
+  « Poser ma question à {conseiller} » (caché la nuit).
+- Index : `guide/recherche.json`, construit par `build.py` avec le site, chargé à la première ouverture ; sans l'article sur la
+  Complémentaire santé solidaire (décision de Fabrice).
+
 ### 22/12/2026 — Page du devis : accueil léger (carte puis barre), 1re partie (demande de la pilote, 14 h 53)
 Statut : FAIT pour Comparer et Simuler ; « Chercher » (recherche dans le guide) au lot suivant
 - Maquette validée par Fabrice (« un pop-up plus léger », bureau `maquettes/accueil-devis-leger.html`).

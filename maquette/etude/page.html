@@ -151,6 +151,25 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 .lec{display:inline-block;margin-left:3px;font-weight:700;font-size:12px;line-height:1;letter-spacing:-4px;padding-right:4px;color:var(--muted)}
 .lec:not([data-lec]),.lec[data-lec=""]{display:none}.lec[data-lec="envoye"]::after{content:"✓"}.lec[data-lec="recu"]::after,.lec[data-lec="lu"]::after{content:"✓✓"}
 .lec[data-lec="lu"]{color:light-dark(#1d9bf0,#53bdeb)}
+/* Recherche dans le guide, en panneau par-dessus le devis (pilote, 22/12/2026, maquette validée par Fabrice) */
+dialog.rg{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.rg::backdrop{background:rgba(15,36,48,.4)}
+.rg-in{display:flex;flex-direction:column;max-height:min(86vh,760px)}.rg-h{display:flex;align-items:center;gap:8px;padding:16px 16px 8px}
+.rg-h h2{margin:0;font:800 21px/1.2 Nunito,sans-serif;color:var(--bleu);flex:1}.rg-x{width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:18px;border-radius:50%;cursor:pointer}.rg-x:hover{background:var(--acc-f)}
+.rg-s{margin:0 16px;display:flex;align-items:center;gap:8px;border:2px solid var(--acc);border-radius:14px;padding:0 10px;background:var(--bg)}.rg-s svg{width:20px;height:20px;color:var(--acc);flex:none}
+.rg-s input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:12px 0;color:var(--fg);min-width:0}
+.rg-c{overflow:auto;padding:4px 16px 12px;flex:1}.rg-c h3{font-size:15px;margin:14px 0 8px}
+.rg-ch{display:flex;flex-wrap:wrap;gap:8px}.rg-ch button{border:0;background:var(--acc);color:#fff;border-radius:99px;padding:8px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:40px}
+.rg-a{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 13px;margin-top:8px;cursor:pointer;font:inherit;color:var(--fg)}
+.rg-a:hover{border-color:var(--acc)}.rg-a b{display:block;font-size:15px}.rg-a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:13.5px}
+.rg-v{color:var(--muted);font-size:14px;margin:12px 0}
+.rg-b{display:flex;flex-direction:column;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.rg-b button{border-radius:14px;padding:12px;font:700 15px inherit;font-family:inherit;cursor:pointer;min-height:46px}.rg-sim{border:0;background:var(--acc);color:#fff}.rg-q{border:1.5px solid var(--vert);background:var(--bg);color:var(--vert)}
+.rg-art{font-size:15px;line-height:1.55}.rg-art h1{font:800 20px/1.25 Nunito,sans-serif;color:var(--bleu);margin:6px 0 8px}.rg-art h2{font-size:17px;margin:18px 0 6px}.rg-art table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
+.rg-art td,.rg-art th{border:1px solid var(--line);padding:5px}.rg-art img,.rg-art svg{max-width:100%;height:auto}.rg-art .maj{color:var(--muted);font-size:12.5px}
+.rg-ret{border:0;background:none;color:var(--acc);font:600 14px inherit;font-family:inherit;cursor:pointer;padding:8px 0}
+.rg button:focus-visible,.rg input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){dialog.rg{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.rg-in{max-height:92vh}}
 /* Accueil léger du client (Fabrice, 22/12/2026 : « un pop-up plus léger ») : petite carte en bas, sans voile, puis barre discrète */
 .acl{position:fixed;z-index:29;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--fg);border:1px solid light-dark(#bfe0f2,#27404c);border-radius:20px;box-shadow:0 12px 40px light-dark(rgba(15,36,48,.25),rgba(0,0,0,.55));padding:14px 14px 12px;animation:aclEntre .35s ease-out}
 .acl[hidden]{display:none}.acl b.acl-t{display:block;font:800 18px/1.2 Nunito,sans-serif;color:var(--bleu);padding-right:30px}.acl p{margin:2px 0 10px;color:var(--muted);font-size:14px}
@@ -851,13 +870,52 @@ if(C.ct&&!CEQ){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
+/* Recherche dans le guide (pilote, 22/12/2026) : panneau par-dessus le devis ; index léger (guide/recherche.json, construit avec le
+   site, chargé à la première ouverture) ; titres et phrases d'introduction déjà publiés, rien de réécrit ; accents et majuscules ignorés */
+var RG=null,rgCharge=null;
+function rgNorm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function rgIndex(){if(RG)return Promise.resolve(RG);if(!rgCharge)rgCharge=fetch("../guide/recherche.json",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(j){RG=j.map(function(a){a.n=rgNorm(a.t+" "+a.k+" "+a.i);a.nt=rgNorm(a.t);return a;});return RG;}).catch(function(){rgCharge=null;throw 0;});return rgCharge;}
+var RG_FAQ=[["C'est quoi le « 100 % Santé » ?","Lunettes, dents, audition","reforme-100-sante"],["Que veut dire 100 %, 200 % ?","Lire un tableau de garanties","lire-tableau-de-garanties-mutuelle"],
+ ["Y a-t-il un délai d'attente ?","À partir de quand on est couvert","delai-de-carence-mutuelle"],["Comment changer de mutuelle ?","Résilier sans rester sans couverture","resiliation-infra-annuelle-mutuelle"]];
+function rgCarte(slug,t,i){return '<button type="button" class="rg-a" data-rg="'+esc(slug)+'"><b>'+esc(t)+'</b>'+(i?'<span>'+esc(i)+'</span>':'')+'</button>';}
+function rgAccueil(){var P=[["opt","Lunettes","lunettes"],["dent","Dentaire","dentaire"],["hospO","Hôpital","hospitalisation"]].map(function(x,i){return x.concat([i]);});
+ P.sort(function(a,b){return ((niv&&niv[b[0]])||0)-((niv&&niv[a[0]])||0)||a[3]-b[3];});
+ $("rgC").innerHTML='<h3>Selon vos besoins</h3><div class="rg-ch">'+P.map(function(x){return '<button type="button" data-mot="'+x[2]+'">'+x[1]+'</button>';}).join("")+'</div>'+
+  '<h3>Les questions fréquentes</h3>'+RG_FAQ.map(function(f){return rgCarte(f[2],f[0],f[1]);}).join("");}
+function rgChercher(q){var m=rgNorm(q).split(/[^a-z0-9%]+/).filter(function(w){return w.length>1||/\d/.test(w);});if(!m.length){rgAccueil();return;}
+ rgIndex().then(function(L){var r=L.filter(function(a){return m.every(function(w){return a.n.indexOf(w)>=0;});})
+   .sort(function(a,b){var ta=m.filter(function(w){return a.nt.indexOf(w)>=0;}).length,tb=m.filter(function(w){return b.nt.indexOf(w)>=0;}).length;return tb-ta;}).slice(0,8);
+  if(rgNorm($("rgQ").value)!==rgNorm(q))return;
+  $("rgC").innerHTML=r.length?'<h3>Dans le guide de la mutuelle</h3>'+r.map(function(a){return rgCarte(a.s,a.t,a.i);}).join(""):
+   '<p class="rg-v">Aucun article ne correspond à « '+esc(q)+' ». Posez votre question à '+esc(C.conseiller)+' : il vous répond.</p>';})
+ .catch(function(){$("rgC").innerHTML='<p class="rg-v">La recherche n\'est pas disponible pour le moment. Posez votre question à '+esc(C.conseiller)+'.</p>';});}
+// lire un article dans le panneau (sans quitter le devis) ; impossible : nouvel onglet
+function rgLire(slug){var u=new URL("../guide/"+encodeURIComponent(slug)+"/",location.href).href;$("rgC").innerHTML='<p class="rg-v">Chargement de l\'article…</p>';
+ fetch(u,{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html"),a=d.querySelector("main article");if(!a)throw 0;
+  a.querySelectorAll("script,style,iframe,form").forEach(function(x){x.remove();});
+  a.querySelectorAll("[href]").forEach(function(x){x.setAttribute("href",new URL(x.getAttribute("href"),u).href);x.setAttribute("target","_blank");x.setAttribute("rel","noopener");});
+  a.querySelectorAll("[src]").forEach(function(x){x.setAttribute("src",new URL(x.getAttribute("src"),u).href);});
+  $("rgC").innerHTML='<button type="button" class="rg-ret" data-ret="1">‹ Retour</button><div class="rg-art">'+a.innerHTML+'</div><p><a href="'+esc(u)+'" target="_blank" rel="noopener">Ouvrir l\'article dans un nouvel onglet</a></p>';$("rgC").scrollTop=0;})
+ .catch(function(){window.open(u,"_blank","noopener");rgChercher($("rgQ").value);});}
+function rechercheOuvrir(){rgInit();var d=$("rgD");$("rgQ").value="";rgAccueil();rgIndex().catch(function(){});
+ var n=document.querySelectorAll("#cmp th .pz").length;$("rgSim").textContent="Simuler avec mes "+(n>1?n+" offres":"offres");$("rgSim").hidden=!(SIMU&&SIMU.actes&&SIMU.actes.length);
+ $("rgAsk").textContent="Poser ma question à "+C.conseiller;$("rgAsk").hidden=nuitChat();
+ if(d.showModal)d.showModal();else d.setAttribute("open","");setTimeout(function(){if(matchMedia("(min-width:601px)").matches)$("rgQ").focus();},50);}
+function rgFermer(){var d=$("rgD");if(d.close)d.close();else d.removeAttribute("open");}
+var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rgQ").addEventListener("input",function(){clearTimeout(t);var q=this.value;t=setTimeout(function(){rgChercher(q);},150);});
+ $("rgX").addEventListener("click",rgFermer);$("rgD").addEventListener("click",function(ev){if(ev.target===this){rgFermer();return;}var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
+  if(b.dataset.mot){$("rgQ").value=b.dataset.mot;rgChercher(b.dataset.mot);}else if(b.dataset.rg)rgLire(b.dataset.rg);else if(b.dataset.ret)rgChercher($("rgQ").value);});
+ $("rgSim").addEventListener("click",function(){rgFermer();simuOuvrir();});
+ $("rgAsk").addEventListener("click",function(){rgFermer();if(matchMedia("(max-width:980px)").matches)ouvrirChat();else{var m=$("pvMsg");m.scrollIntoView({block:"nearest"});m.focus();}});}
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
-   la barre « Comparer · Simuler » ; page rouverte : la barre directement. Jamais en vue équipe. « Chercher » : au lot suivant. */
+   la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
 if(!VEQ)(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
  var K="santeo-accueil-leger",vu=false;try{vu=localStorage.getItem(K)==="barre";}catch(x){}
- var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c]];
+ ICO.r='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg>';
+ var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c],["chercher","Chercher",ICO.r]];
  function boutons(){return A.filter(function(b){return b[0]!=="simuler"||(SIMU&&SIMU.actes&&SIMU.actes.length);}).map(function(b){return '<button type="button" data-acl="'+b[0]+'">'+b[2]+b[1]+'</button>';}).join("");}
  var carte=document.createElement("div");carte.className="acl";carte.setAttribute("role","region");carte.setAttribute("aria-label","Bienvenue");
  carte.innerHTML='<button type="button" class="acl-x" aria-label="Fermer">✕</button><b class="acl-t">'+esc("Bienvenue"+(C.prenom?" "+C.prenom:""))+'</b><p>Comparez, simulez, posez vos questions.</p><div class="acl-ic">'+boutons()+'</div>';
@@ -870,7 +928,8 @@ if(!VEQ)(function(){
  document.addEventListener("pointerdown",function(ev){if(!carte.hidden&&!carte.contains(ev.target))enBarre();},true);
  var y0=window.scrollY;window.addEventListener("scroll",function(){if(!carte.hidden&&Math.abs(window.scrollY-y0)>60)enBarre();},{passive:true});
  function agir(q){if(q==="comparer"){var b=document.querySelector(".besoins");if(b){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;b.scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}}
-  else if(q==="simuler"&&typeof simuOuvrir==="function")simuOuvrir();}
+  else if(q==="simuler"&&typeof simuOuvrir==="function")simuOuvrir();
+  else if(q==="chercher")rechercheOuvrir();}
  [carte,barre].forEach(function(z){z.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-acl]");if(!b)return;agir(b.getAttribute("data-acl"));enBarre();});});
  // clavier du téléphone ouvert (un champ a le focus) : rien en bas
  document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
@@ -886,6 +945,12 @@ if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API
 }
 })();
 </script>
+<dialog id="rgD" class="rg" aria-labelledby="rgT"><div class="rg-in">
+<div class="rg-h"><h2 id="rgT">Que voulez-vous savoir ?</h2><button type="button" class="rg-x" id="rgX" aria-label="Fermer">✕</button></div>
+<label class="rg-s"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg><input id="rgQ" type="search" placeholder="Tapez un mot…" aria-label="Chercher dans le guide de la mutuelle" autocomplete="off" enterkeyhint="search"></label>
+<div class="rg-c" id="rgC" aria-live="polite"></div>
+<div class="rg-b"><button type="button" class="rg-sim" id="rgSim"></button><button type="button" class="rg-q" id="rgAsk"></button></div>
+</div></dialog>
 <dialog id="simuD" class="simu" aria-labelledby="simuT"><form method="dialog" class="simu-in">
 <div class="simu-h"><h2 id="simuT">Simulateur de remboursement</h2><button class="simu-x" value="x" aria-label="Fermer">✕</button></div>
 <div class="simu-c"><label class="simu-l">Le soin<select id="simuA"></select></label>

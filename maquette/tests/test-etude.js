@@ -53,7 +53,14 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   // accueil léger (Fabrice, 22/12/2026) : carte « Bienvenue Camille » en bas, Comparer et Simuler ; jamais sur le bouton du chat
   {const k=await p.evaluate(()=>{const a=document.querySelector('.acl'),b=document.querySelector('.acl-bar'),v=document.getElementById('bVers');const vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0;
     const r=e=>e.getBoundingClientRect(),sur=(x,y)=>vis(x)&&vis(y)&&r(x).bottom>r(y).top+1&&r(x).top<r(y).bottom;return {t:a?a.querySelector('.acl-t').textContent:'',vis:vis(a)||vis(b),btn:[...(vis(a)?a:b).querySelectorAll('[data-acl]')].map(x=>x.textContent),sur:sur(a,v)||sur(b,v)};});
-   if(k.t!=='Bienvenue Camille'||!k.vis||k.btn.join()!=='Comparer,Simuler'||k.sur)err.push(nom+' : accueil léger '+JSON.stringify(k));}
+   if(k.t!=='Bienvenue Camille'||!k.vis||k.btn.join()!=='Comparer,Simuler,Chercher'||k.sur)err.push(nom+' : accueil léger '+JSON.stringify(k));}
+   // recherche dans le guide (pilote, 22/12/2026) : panneau, puces, 4 questions, « lunettes » sans accent ni majuscule, lecture dans le panneau
+   if(nom==='pc'){await p.evaluate(()=>document.querySelector('[data-acl="chercher"]').click());await p.waitForTimeout(300);
+    await p.fill('#rgQ','LUNETTES');await p.waitForTimeout(700);
+    const g=await p.evaluate(()=>({open:document.getElementById('rgD').open,r:[...document.querySelectorAll('#rgC .rg-a b')].map(x=>x.textContent)}));
+    await p.click('#rgC .rg-a');await p.waitForTimeout(700);const h=await p.evaluate(()=>(document.querySelector('#rgC .rg-art h1')||{}).textContent||'');
+    await p.evaluate(()=>document.getElementById('rgD').close());
+    if(!g.open||!/^Lunettes et lentilles/.test(g.r[0]||'')||!/^Lunettes et lentilles/.test(h))err.push('recherche du guide '+JSON.stringify([g,h]));}
   if(await p.evaluate(()=>{const v=document.getElementById('voyant');return !!v&&(!v.hidden||!document.getElementById('bandeauVeq').hidden);}))err.push(nom+' : voyant de présence visible du client');
   // 3 offres d'office (Fabrice, 18/12/2026) : l'Avenir Mutuelle la moins chère d'abord, et toujours une autre compagnie plus chère ;
   // 2027, c'est 2027 (17/12/2026) : la Flexia (pas de grille 2027) n'est pas montrée
