@@ -122,6 +122,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
     // simulateur de remboursement v2 (Fabrice, 21/12/2026 : « il faut qu'il fasse la totalité ») : icône dans la case vide,
     // fenêtre sur la page, tous les soins (par rubrique), une carte par offre ; chaque carte : calcul complet (prix = Sécu +
     // mutuelle + reste) ou « voir le tableau de garanties », jamais un chiffre sur une garantie illisible ; libellés sur une ligne
+    // « Simuler » : comme un survol de souris toutes les 3 secondes (Fabrice, 22/12/2026)
+    {const an=await p.evaluate(()=>{const c=getComputedStyle(document.getElementById('simuB'));return c.animationName+' '+c.animationDuration+' '+c.animationIterationCount;});
+     if(an!=='simuSurvol 3s infinite')err.push(nom+' : animation du bouton Simuler '+an);}
     {const sx=await p.evaluate(async()=>{const b=document.querySelector('#cmp th #simuB');if(!b)return {icone:false};b.click();await new Promise(r=>setTimeout(r,200));
       const d=document.getElementById('simuD'),sel=document.getElementById('simuA'),o=[...sel.options].map(x=>x.textContent),res=[];
       for(let i=0;i<o.length;i++){sel.value=String(i);sel.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,30));
