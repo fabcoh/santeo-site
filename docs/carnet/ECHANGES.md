@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page d'étude : bouton « Simuler vos remboursements » refait (demande directe de Fabrice)
+Statut : FAIT
+- Fabrice (22/12/2026) : « arranger le simulateur de remboursement et le centre et le rendre plus jolie intégre centré ce modele
+  a la place du tien » (modèle d'icône : ticket bleu, euro jaune, coche dans un rond) ; « tu dois écrire en couleur bleu Simuler vos
+  remboursement sous l'icone ».
+- Icône dessinée en SVG dans la page (plus d'émoji 🧮), centrée dans sa case, texte bleu « Simuler vos remboursements », carte
+  blanche à bord fin et ombre légère ; PC et téléphone ; mode sombre pris en compte.
+
 ### 22/12/2026 — Page d'étude : à l'ouverture, les offres préparées par le CRM (urgent, demande de la pilote 11 h 10)
 Statut : FAIT
 - Défaut vu par Fabrice sur un vrai devis (« pourquoi il y a des offres aussi forte au départ ») : l'écran montrait les offres de

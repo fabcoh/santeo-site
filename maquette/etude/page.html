@@ -151,8 +151,7 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
-.simu-b{display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed var(--acc);background:var(--acc-f);color:var(--bleu);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;font-size:13px;line-height:1.2;cursor:pointer;max-width:150px}
-.simu-b span{font-size:26px;line-height:1}.simu-b:hover{background:var(--ciel)}
+.cmp th.simu-th{vertical-align:middle}.simu-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0 auto;border:1.5px solid var(--line);background:var(--bg);color:var(--bleu);border-radius:14px;padding:10px 12px;font:inherit;font-weight:700;font-size:13.5px;line-height:1.25;cursor:pointer;max-width:150px;box-shadow:0 2px 8px light-dark(rgba(7,95,130,.10),rgba(0,0,0,.35));transition:border-color .15s,box-shadow .15s,transform .15s}.simu-b svg{width:44px;height:44px;display:block}.simu-b .eu{stroke:light-dark(#d99a00,#f2b632)}.simu-b .ck{fill:var(--bg)}.simu-b:hover{border-color:var(--acc);box-shadow:0 6px 16px light-dark(rgba(7,95,130,.18),rgba(0,0,0,.45));transform:translateY(-1px)}.simu-b:focus-visible{outline:2px solid var(--acc);outline-offset:2px}@media(prefers-reduced-motion:reduce){.simu-b{transition:none}.simu-b:hover{transform:none}}
 dialog.simu{border:0;border-radius:14px;padding:0;width:min(740px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--carte);color:var(--fg);box-shadow:0 12px 40px rgba(0,0,0,.25)}
 dialog.simu::backdrop{background:rgba(6,32,43,.45)}
 .simu-in{padding:10px 12px 10px;display:grid;gap:7px}.simu-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -172,7 +171,7 @@ dialog.simu::backdrop{background:rgba(6,32,43,.45)}
 .sc-r.z{background:light-dark(#eaf7f0,#12301f)}.sc-r.z b{color:var(--vert)}
 .sc-v{margin:0;font-size:13px;color:var(--fg);background:var(--ciel-c);border-radius:8px;padding:6px 9px}
 .simu-n{margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}.simu-f{margin:0;font-size:11px;line-height:1.35;color:var(--muted)}.simu-f a{color:var(--acc);font-weight:600}
-@media(max-width:520px){.simu-b{font-size:11.5px;padding:6px 6px}.simu-b span{font-size:22px}}
+@media(max-width:520px){.simu-b{font-size:11.5px;padding:8px 6px;gap:4px}.simu-b svg{width:34px;height:34px}}
 time .att{color:var(--orange)}
 body.nuit aside,body.nuit .vers{display:none!important}
 body.nuit main .wrap{grid-template-columns:minmax(0,1fr)}
@@ -546,7 +545,7 @@ function rendre(){
    return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(z?'<div class="tgc">'+z+'</div>':'—')+'</td>';}).join("")+'</tr>':'';
   var chx='<tr class="bas"><td></td>'+L.map(function(f){return '<td'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'><button class="btn choisir chx" type="button" data-choix="'+f.k+'|'+f.fi+'"'+(VEQ?(AP?' title="Aperçu : rien n\'est enregistré"':' aria-disabled="true" title="Réservé au client"'):'')+(unMois(f.k)?' aria-label="Adhérer, 1 mois offert"':'')+'>'+libAdh(f.k)+'</button></td>';}).join("")+'</tr>';
   SIMU_L=L;
-  c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th>'+(SIMU&&SIMU.actes.length?'<button class="simu-b" type="button" id="simuB"><span aria-hidden="true">🧮</span>Simuler un remboursement</button>':'')+'</th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
+  c.innerHTML='<div class="cmp"><table><colgroup><col class="lib">'+L.map(function(){return '<col>';}).join("")+'</colgroup><tr><th class="simu-th">'+(SIMU&&SIMU.actes.length?'<button class="simu-b" type="button" id="simuB"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.5a3.5 3.5 0 0 1 3.5-3.5h24a3.5 3.5 0 0 1 3.5 3.5V37M15 12.5V51.5c0 1 .9 1.6 1.7 1.1L20.5 50l4.2 2.9 4.2-2.9 4.2 2.9 4.2-2.9 2.2 1.5" stroke="currentColor" stroke-width="2.6"/><path class="eu" d="M36.3 18.6a8.6 8.6 0 1 0 0 13.2M19.6 23h11.4M19.6 27.4h11.4" stroke-width="2.7"/><path d="M21 38h14M21 43h10" stroke="currentColor" stroke-width="2.6"/><circle class="ck" cx="45" cy="46" r="10" stroke="currentColor" stroke-width="2.6"/><path d="M40.6 46.3l3 3.1 5.9-6" stroke="currentColor" stroke-width="2.6"/></svg>Simuler vos remboursements</button>':'')+'</th>'+L.map(function(f,j){var lg=logo(f.k),z=m27court(f.k,f.fi);
    return '<th'+(f.k+"|"+f.fi===reco?' class="reco"':'')+'>'+(lg?'<img src="'+esc(lg)+'" alt="'+esc(nomCie(f.k))+'" onerror="this.remove()">':'<div class="fn">'+esc(nomCie(f.k))+'</div>')+'<div class="fn">'+esc(nomF(f.k,f.fi))+'</div><div class="pz'+(pmin!=null&&px[j]===pmin?" best":"")+'">'+(px[j]!=null?esc(eur(px[j])):"sur demande")+'</div>'+(z?'<div class="p27">'+esc(z)+'</div>':'')+'</th>';}).join("")+'</tr>'+
    lignes+tg+chx+'</table>'+(L.some(function(f){return LIGP.some(function(l){return sousNiveau(l[0],gar(f.k,f.fi,l[0]));});})?'<p class="leg">En rouge : en dessous du niveau que vous avez choisi.</p>':'')+(L.some(function(f){return f.manque;})?'<p class="leg">Aucune formule n\'atteint tous vos niveaux chez certaines compagnies : voici leur formule la plus complète.</p>':'')+'</div>';}
  else c.innerHTML="";
