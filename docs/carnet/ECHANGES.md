@@ -10,6 +10,11 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Comparatif de l'étude : plus de fond sur les lignes du détail
+Statut : FAIT
+- Fabrice (22/12/2026) : « TU POURRAIT EVITER DE METTRE UBN FOND LORSQUE ON OUVRE LES DETAIL DES GARANTIES ».
+- Lignes du détail (« + ») sans fond ; seule la colonne recommandée garde sa teinte, comme sur les lignes principales. Test ajouté.
+
 ### 22/12/2026 — Page d'étude : bouton « Simuler vos remboursements » refait (demande directe de Fabrice)
 Statut : FAIT
 - Fabrice (22/12/2026) : « arranger le simulateur de remboursement et le centre et le rendre plus jolie intégre centré ce modele
