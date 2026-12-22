@@ -151,6 +151,24 @@ body.eq-chat .col time{font-size:10.5px;margin:2px 4px 0}
 .lec{display:inline-block;margin-left:3px;font-weight:700;font-size:12px;line-height:1;letter-spacing:-4px;padding-right:4px;color:var(--muted)}
 .lec:not([data-lec]),.lec[data-lec=""]{display:none}.lec[data-lec="envoye"]::after{content:"✓"}.lec[data-lec="recu"]::after,.lec[data-lec="lu"]::after{content:"✓✓"}
 .lec[data-lec="lu"]{color:light-dark(#1d9bf0,#53bdeb)}
+/* Accueil léger du client (Fabrice, 22/12/2026 : « un pop-up plus léger ») : petite carte en bas, sans voile, puis barre discrète */
+.acl{position:fixed;z-index:29;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--fg);border:1px solid light-dark(#bfe0f2,#27404c);border-radius:20px;box-shadow:0 12px 40px light-dark(rgba(15,36,48,.25),rgba(0,0,0,.55));padding:14px 14px 12px;animation:aclEntre .35s ease-out}
+.acl[hidden]{display:none}.acl b.acl-t{display:block;font:800 18px/1.2 Nunito,sans-serif;color:var(--bleu);padding-right:30px}.acl p{margin:2px 0 10px;color:var(--muted);font-size:14px}
+.acl-x{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;border-radius:50%}.acl-x:hover{background:var(--acc-f)}
+.acl-ic{display:flex;gap:8px}.acl-ic button{flex:1;border:0;background:var(--acc-f);border-radius:14px;padding:10px 4px;font:600 13.5px/1.2 inherit;font-family:inherit;color:var(--bleu);cursor:pointer;min-height:44px}
+.acl-ic svg,.acl-bar svg{width:24px;height:24px;display:block;margin:0 auto 4px;color:var(--acc)}.acl-ic button:hover{background:var(--ciel)}
+.acl-bar{position:fixed;z-index:29;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 18px light-dark(rgba(15,36,48,.16),rgba(0,0,0,.45));padding:4px}
+.acl-bar[hidden]{display:none}.acl-bar button{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;border:0;background:none;border-radius:99px;font:600 13.5px inherit;font-family:inherit;color:var(--bleu);padding:8px 2px;cursor:pointer;min-height:40px}
+.acl-bar button:hover{background:var(--acc-f)}.acl-bar svg{width:19px;height:19px;margin:0}
+.acl button:focus-visible,.acl-bar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@keyframes aclEntre{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:980px){body:not(.nuit) .acl,body:not(.nuit) .acl-bar{bottom:calc(54px + env(safe-area-inset-bottom,0px))}.acl,.acl-bar{left:50%;transform:translateX(-50%)}.acl{animation:none}}
+/* la barre ne cache jamais le bas de la page (boutons « Adhérer ») : place réservée en dessous, défilement qui en tient compte */
+html.acl-on{scroll-padding-bottom:84px}html.acl-on body{padding-bottom:76px}
+@media(max-width:980px){html.acl-on{scroll-padding-bottom:124px}html.acl-on body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}html.acl-on body.nuit{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body.chat-ouvert .acl,body.chat-ouvert .acl-bar,body.clavier .acl,body.clavier .acl-bar{display:none}
+@media print{.acl,.acl-bar{display:none}}
+@media(prefers-reduced-motion:reduce){.acl{animation:none}}
 body.eq-chat .m.vwa{background:light-dark(#f1f3f5,#2b3036);color:light-dark(#6b7280,#9aa3ad);border:1px dashed light-dark(#b9c1c9,#56606b);box-shadow:none;font-size:12px}
 @media(min-width:981px){body.eq-chat main .wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .m.ko{cursor:pointer;outline:2px solid var(--ko);outline-offset:1px}
@@ -833,6 +851,31 @@ if(C.ct&&!CEQ){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(C.relais,new Blob([JSON.stringify({ct:C.ct,etat:"parti"})],{type:"text/plain"}))))presence("parti");});
 }
 /* Arrivée : signalée une fois la page affichée (mail « A ouvert », alerte CRM, page_chargee) ; text/plain : pas de pré-vol CORS */
+/* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
+   la barre « Comparer · Simuler » ; page rouverte : la barre directement. Jamais en vue équipe. « Chercher » : au lot suivant. */
+if(!VEQ)(function(){
+ var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
+  c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
+ var K="santeo-accueil-leger",vu=false;try{vu=localStorage.getItem(K)==="barre";}catch(x){}
+ var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c]];
+ function boutons(){return A.filter(function(b){return b[0]!=="simuler"||(SIMU&&SIMU.actes&&SIMU.actes.length);}).map(function(b){return '<button type="button" data-acl="'+b[0]+'">'+b[2]+b[1]+'</button>';}).join("");}
+ var carte=document.createElement("div");carte.className="acl";carte.setAttribute("role","region");carte.setAttribute("aria-label","Bienvenue");
+ carte.innerHTML='<button type="button" class="acl-x" aria-label="Fermer">✕</button><b class="acl-t">'+esc("Bienvenue"+(C.prenom?" "+C.prenom:""))+'</b><p>Comparez, simulez, posez vos questions.</p><div class="acl-ic">'+boutons()+'</div>';
+ var barre=document.createElement("nav");barre.className="acl-bar";barre.setAttribute("aria-label","Raccourcis du devis");barre.innerHTML=boutons();
+ carte.hidden=vu;barre.hidden=!vu;document.body.appendChild(carte);document.body.appendChild(barre);document.documentElement.classList.add("acl-on");
+ var t=null;function enBarre(){clearTimeout(t);if(carte.hidden)return;carte.hidden=true;barre.hidden=false;try{localStorage.setItem(K,"barre");}catch(x){}}
+ if(!vu){t=setTimeout(enBarre,8000);["pointerdown","keydown","focusin"].forEach(function(ev){carte.addEventListener(ev,function(){clearTimeout(t);});});}
+ carte.querySelector(".acl-x").addEventListener("click",enBarre);
+ // le client touche la page ailleurs ou la fait défiler : la carte laisse place à la barre
+ document.addEventListener("pointerdown",function(ev){if(!carte.hidden&&!carte.contains(ev.target))enBarre();},true);
+ var y0=window.scrollY;window.addEventListener("scroll",function(){if(!carte.hidden&&Math.abs(window.scrollY-y0)>60)enBarre();},{passive:true});
+ function agir(q){if(q==="comparer"){var b=document.querySelector(".besoins");if(b){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;b.scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}}
+  else if(q==="simuler"&&typeof simuOuvrir==="function")simuOuvrir();}
+ [carte,barre].forEach(function(z){z.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-acl]");if(!b)return;agir(b.getAttribute("data-acl"));enBarre();});});
+ // clavier du téléphone ouvert (un champ a le focus) : rien en bas
+ document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
+ document.addEventListener("focusout",function(){document.body.classList.remove("clavier");});
+})();
 /* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
    ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
 function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}

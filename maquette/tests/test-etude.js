@@ -50,6 +50,10 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const info=await p.evaluate(()=>({titre:document.getElementById('titre').textContent,offres:[...document.querySelectorAll('#cmp th')].slice(1).map(t=>t.innerText.replace(/\s+/g,' ').trim()),
    cies:[...document.querySelectorAll('#cmp th img')].map(i=>i.alt),reco:!!document.querySelector('#cmp th.reco'),fil:document.getElementById('pvMsgs').innerText.slice(0,80),rr:document.getElementById('pvSugg').innerText,deb:document.documentElement.scrollWidth-innerWidth}));
   console.log(nom,JSON.stringify(info));
+  // accueil léger (Fabrice, 22/12/2026) : carte « Bienvenue Camille » en bas, Comparer et Simuler ; jamais sur le bouton du chat
+  {const k=await p.evaluate(()=>{const a=document.querySelector('.acl'),b=document.querySelector('.acl-bar'),v=document.getElementById('bVers');const vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0;
+    const r=e=>e.getBoundingClientRect(),sur=(x,y)=>vis(x)&&vis(y)&&r(x).bottom>r(y).top+1&&r(x).top<r(y).bottom;return {t:a?a.querySelector('.acl-t').textContent:'',vis:vis(a)||vis(b),btn:[...(vis(a)?a:b).querySelectorAll('[data-acl]')].map(x=>x.textContent),sur:sur(a,v)||sur(b,v)};});
+   if(k.t!=='Bienvenue Camille'||!k.vis||k.btn.join()!=='Comparer,Simuler'||k.sur)err.push(nom+' : accueil léger '+JSON.stringify(k));}
   if(await p.evaluate(()=>{const v=document.getElementById('voyant');return !!v&&(!v.hidden||!document.getElementById('bandeauVeq').hidden);}))err.push(nom+' : voyant de présence visible du client');
   // 3 offres d'office (Fabrice, 18/12/2026) : l'Avenir Mutuelle la moins chère d'abord, et toujours une autre compagnie plus chère ;
   // 2027, c'est 2027 (17/12/2026) : la Flexia (pas de grille 2027) n'est pas montrée
@@ -299,6 +303,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;eqPost=[];eqGet=0;msgs=[{sens:'client',auteur:'Vous',texte:'Une question sur le dentaire',heure:'2026-12-17T09:58:00Z'}];
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(5000);
   if(nom==='tel'){if(!await p.locator('#bVers').isVisible())err.push('équipe chat tel : pas de bouton');else{await p.click('#bVers');await p.clock.runFor(500);}}
+  if(await p.evaluate(()=>[...document.querySelectorAll('.acl,.acl-bar')].some(e=>!e.hidden)))err.push(nom+' : accueil léger en vue équipe');
   const z=await p.evaluate(()=>({url:location.search,bandeau:document.getElementById('bandeauVeq').textContent,chat:getComputedStyle(document.querySelector('aside')).display,
    bulles:document.querySelectorAll('#pvMsgs .m').length,client:[...document.querySelectorAll('#pvMsgs .ln:not(.moi) .m')].map(x=>x.textContent),wap:[...document.querySelectorAll('#pvMsgs .ln.moi')].some(l=>/WhatsApp/.test(l.querySelector('time').textContent)&&l.querySelector('.m').textContent==='Bonjour, voici votre devis'),sugg:document.querySelectorAll('#pvSugg button').length,
    ecrit:document.querySelectorAll('#pvMsgs .ecrit').length,voyant:document.getElementById('voyant').hidden?'':document.getElementById('voyantT').textContent,vert:document.getElementById('voyant').classList.contains('present'),saisie:!document.getElementById('pvMsg').disabled,wa:document.getElementById('pvWa').getClientRects().length,large:document.documentElement.scrollWidth<=innerWidth}));
