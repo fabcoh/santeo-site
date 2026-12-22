@@ -349,6 +349,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <script type="application/json" id="d-relais">__RELAIS__</script>
 <footer class="pad"><div class="wrap">Santéo · CAPI FINANCE, courtier en assurance santé, ORIAS 07001983 · <a href="../mentions-legales/">Mentions légales</a></div></footer>
 
+<dialog id="rdvD" class="rdv" aria-labelledby="rdvT"><button type="button" class="rdv-x" id="rdvX" aria-label="Fermer">✕</button><div id="rdvC"></div></dialog>
+<dialog id="rgD" class="rg" aria-labelledby="rgT"><div class="rg-in">
+<div class="rg-h"><h2 id="rgT">Que voulez-vous savoir ?</h2><button type="button" class="rg-x" id="rgX" aria-label="Fermer">✕</button></div>
+<label class="rg-s"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg><input id="rgQ" type="search" placeholder="Tapez un mot…" aria-label="Chercher dans le guide de la mutuelle" autocomplete="off" enterkeyhint="search"></label>
+<div class="rg-c" id="rgC" aria-live="polite"></div>
+<div class="rg-b"><button type="button" class="rg-sim" id="rgSim"></button><button type="button" class="rg-q" id="rgAsk"></button></div>
+</div></dialog>
+<dialog id="simuD" class="simu" aria-labelledby="simuT"><form method="dialog" class="simu-in">
+<div class="simu-h"><h2 id="simuT">Simulateur de remboursement</h2><button class="simu-x" value="x" aria-label="Fermer">✕</button></div>
+<div class="simu-c"><label class="simu-l">Le soin<select id="simuA"></select></label>
+<label class="simu-l">Prix payé<span class="simu-p"><input id="simuP" type="number" min="0" step="0.01" inputmode="decimal"> €</span></label></div>
+<div id="simuR"></div>
+<p class="simu-n" id="simuN"></p>
+<p class="simu-f">Estimation indicative, hors plafonds annuels et délais d'attente. Seul le tableau de garanties de la compagnie fait foi.
+<a href="https://www.santeo.net/simulateur-remboursement/" target="_blank" rel="noopener">Simulateur complet</a></p>
+</form></dialog>
 <script>
 (function(){
 "use strict";
@@ -368,6 +384,8 @@ if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",l
 
 // lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
 var ACCUEIL="https://www.santeo.net/";
+// une partie annexe en échec (fenêtre de rendez-vous, carte d'accueil, recherche) n'empêche JAMAIS d'afficher le devis (pilote, 22/12/2026)
+function sansRisque(f){try{f();}catch(x){try{console.error(x);}catch(y){}}}
 function finir(titre,texte){$("charge").hidden=true;$("page").hidden=true;$("fin").hidden=false;
  $("finT").textContent=titre;$("finP").textContent=texte;document.title=titre+" | Santéo";
  $("finWa").href=waLien("https://wa.me/"+WA_SITE,"Bonjour, je souhaite revoir mon devis de mutuelle santé.");}
@@ -386,8 +404,11 @@ fetch(API+(VEQ?"?t="+encodeURIComponent(T):"?e="+encodeURIComponent(e))+"&format
   if(x.j&&x.j.erreur==="preparation"){finir("Devis en préparation","Votre conseiller n'a pas encore ajouté d'offre à votre devis. Écrivez-lui, il vous répond.");return;}
   var C=x.j;
   if(x.s!==200||!C||!Array.isArray(C.offres)||!C.offres.length||(VEQ?C.equipe!==true:C.e!==e)){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");return;}
-  demarrer(C);})
- .catch(function(){finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){demarrer(C);});else demarrer(C);})
+ .catch(function(x){try{console.error(x);}catch(y){}
+  // le devis est déjà affiché : on ne le remplace pas par « indisponible »
+  if($("page")&&!$("page").hidden&&document.querySelector("#cmp th"))return;
+  finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
 
 function demarrer(C){
 C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};
@@ -931,7 +952,7 @@ function rgLire(slug){var u=new URL("../guide/"+encodeURIComponent(slug)+"/",loc
   a.querySelectorAll("[src]").forEach(function(x){x.setAttribute("src",new URL(x.getAttribute("src"),u).href);});
   $("rgC").innerHTML='<button type="button" class="rg-ret" data-ret="1">‹ Retour</button><div class="rg-art">'+a.innerHTML+'</div><p><a href="'+esc(u)+'" target="_blank" rel="noopener">Ouvrir l\'article dans un nouvel onglet</a></p>';$("rgC").scrollTop=0;})
  .catch(function(){window.open(u,"_blank","noopener");rgChercher($("rgQ").value);});}
-function rechercheOuvrir(){rgInit();var d=$("rgD");$("rgQ").value="";rgAccueil();rgIndex().catch(function(){});
+function rechercheOuvrir(){if(!$("rgD")||!$("rgC"))return;sansRisque(rgInit);var d=$("rgD");$("rgQ").value="";rgAccueil();rgIndex().catch(function(){});
  var n=document.querySelectorAll("#cmp th .pz").length;$("rgSim").textContent="Simuler avec mes "+(n>1?n+" offres":"offres");$("rgSim").hidden=!(SIMU&&SIMU.actes&&SIMU.actes.length);
  $("rgAsk").textContent="Poser ma question à "+C.conseiller;$("rgAsk").hidden=nuitChat();
  if(d.showModal)d.showModal();else d.setAttribute("open","");setTimeout(function(){if(matchMedia("(min-width:601px)").matches)$("rgQ").focus();},50);}
@@ -990,8 +1011,9 @@ function rdvCle(){return "santeo-rdv-"+e;}
 function rdvLu(){try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
 function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">Prenez rendez-vous avec Antony</b><span>Votre conseiller Santéo, par téléphone</span></div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
+function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
- if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong><p>'+esc("Antony vous appelle "+fait.quand+".")+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
+ if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong><p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
  var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
  c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
@@ -1015,7 +1037,7 @@ function rdvRoueInit(){var r=$("rdvRoue");if(!r)return;var t=null;
  r.addEventListener("keydown",function(ev){var i=rdvRoueIdx(),k=ev.key;if(k==="ArrowDown")i++;else if(k==="ArrowUp")i--;else if(k==="PageDown")i+=4;else if(k==="PageUp")i-=4;else if(k==="Home")i=0;else if(k==="End")i=r.children.length-1;else return;
   ev.preventDefault();rdvRoueAller(i,true);});
  r.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest("[data-q]");if(!o)return;rdvRoueAller([].indexOf.call(r.children,o),true);});}
-function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.h;var p=rdvEstPris(d.k,h);$("rdvOk").textContent=p?"Ce créneau est pris":"Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h;$("rdvOk").disabled=rdvEnvoi||p;}
+function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.h;var p=rdvEstPris(d.k,h);$("rdvOk").textContent=p?"Ce créneau est pris":rdvInsec("Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h);$("rdvOk").disabled=rdvEnvoi||p;}
 function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J0=rdvChoix,J=rdvJours();
  // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
  var d=rdvJour(J,J0.k);if(d&&rdvEstPris(d.k,J0.h))return;if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
@@ -1029,19 +1051,19 @@ function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J0=rdvChoix,J=rdvJours()
    try{localStorage.setItem(rdvCle(),JSON.stringify({quand:quand,texte:texte}));}catch(x){}
    rdvEnvoi=false;rdvRendre();var b=$("rdvC").querySelector("[data-rdv]");if(b)b.focus();if(typeof lire==="function")setTimeout(lire,600);})
   .catch(function(){rdvEnvoi=false;rdvMaj(J);var t=($("tel")&&$("tel").textContent.trim())||"01 53 19 86 36";$("rdvErr").textContent="Un petit souci, réessayez ou appelez-nous au "+t+".";$("rdvErr").hidden=false;});}
-function rdvOuvrir(){var d=$("rdvD");rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&!rdvLu()){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
+function rdvOuvrir(){var d=$("rdvD");if(!d||!$("rdvC"))return;rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&!rdvLu()){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
 function rdvFermer(){var d=$("rdvD");if(d.close)d.close();else d.removeAttribute("open");}
-(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
+sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
  d.addEventListener("click",function(ev){if(ev.target===d){var r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rdvFermer();return;}
   var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
   if(b.dataset.j!=null){var J=rdvJours(),dj=rdvJour(J,b.dataset.j);if(!dj){rdvChoix=null;rdvRendre();return;}rdvChoix.k=dj.k;rdvChoix.h=rdvHeurePour(dj,rdvChoix.h);
    b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});$("rdvHs").innerHTML=rdvHeuresHtml(J);rdvMaj(J);rdvRoueInit();return;}
   else if(b.dataset.rdv==="roue"){rdvRoue=!rdvRoue;rdvRendre();var p=$("rdvC").querySelector('[data-rdv="roue"]');if(p)p.focus();return;}
   else if(b.dataset.h!=null){rdvChoix.h=b.dataset.h;}else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}else return;
-  b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});rdvMaj();});})();
+  b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});rdvMaj();});});
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
-if(!VEQ)(function(){
+if(!VEQ)sansRisque(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
  var K="santeo-accueil-leger",vu=false;try{vu=localStorage.getItem(K)==="barre";}catch(x){}
@@ -1069,7 +1091,7 @@ if(!VEQ)(function(){
  // clavier du téléphone ouvert (un champ a le focus) : rien en bas
  document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
  document.addEventListener("focusout",function(){document.body.classList.remove("clavier");});
-})();
+});
 /* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
    ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
 function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}
@@ -1080,21 +1102,5 @@ if(!VEQ&&!vuDejaEnvoye())try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API
 }
 })();
 </script>
-<dialog id="rdvD" class="rdv" aria-labelledby="rdvT"><button type="button" class="rdv-x" id="rdvX" aria-label="Fermer">✕</button><div id="rdvC"></div></dialog>
-<dialog id="rgD" class="rg" aria-labelledby="rgT"><div class="rg-in">
-<div class="rg-h"><h2 id="rgT">Que voulez-vous savoir ?</h2><button type="button" class="rg-x" id="rgX" aria-label="Fermer">✕</button></div>
-<label class="rg-s"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg><input id="rgQ" type="search" placeholder="Tapez un mot…" aria-label="Chercher dans le guide de la mutuelle" autocomplete="off" enterkeyhint="search"></label>
-<div class="rg-c" id="rgC" aria-live="polite"></div>
-<div class="rg-b"><button type="button" class="rg-sim" id="rgSim"></button><button type="button" class="rg-q" id="rgAsk"></button></div>
-</div></dialog>
-<dialog id="simuD" class="simu" aria-labelledby="simuT"><form method="dialog" class="simu-in">
-<div class="simu-h"><h2 id="simuT">Simulateur de remboursement</h2><button class="simu-x" value="x" aria-label="Fermer">✕</button></div>
-<div class="simu-c"><label class="simu-l">Le soin<select id="simuA"></select></label>
-<label class="simu-l">Prix payé<span class="simu-p"><input id="simuP" type="number" min="0" step="0.01" inputmode="decimal"> €</span></label></div>
-<div id="simuR"></div>
-<p class="simu-n" id="simuN"></p>
-<p class="simu-f">Estimation indicative, hors plafonds annuels et délais d'attente. Seul le tableau de garanties de la compagnie fait foi.
-<a href="https://www.santeo.net/simulateur-remboursement/" target="_blank" rel="noopener">Simulateur complet</a></p>
-</form></dialog>
 </body>
 </html>

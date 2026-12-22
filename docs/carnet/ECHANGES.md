@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Page du devis : « indisponible » à tort quand l'étude arrive avant la fin du HTML (pilote, 20 h 25)
+Statut : RÉPARÉ (en local, 30 chargements à réponse immédiate, 0 échec)
+- Cause (trouvée par la pilote, confirmée par le code) : les fenêtres `rdvD`, `rgD`, `simuD` étaient écrites APRÈS le script ; une
+  réponse rapide d'etude.php lançait `demarrer()` avant leur lecture → `$("rdvD")` nul → exception → `.catch` → « indisponible ».
+- Correction : les trois fenêtres avant le script ; `demarrer` attend DOMContentLoaded ; fenêtre de rendez-vous, carte d'accueil et
+  recherche dans `sansRisque()` (une partie en échec n'empêche jamais le devis) ; le `.catch` ne remplace pas un devis déjà affiché.
+  Heures sans coupure (« 21 h » insécable) sur le bouton et l'écran « C'est noté » ; le message envoyé est inchangé.
+
 ### 22/12/2026 — Rendez-vous Antony : secours sans date de création (pilote, 18 h 24, reçu à 18 h 51)
 Statut : FAIT
 - Ordre : champ `cree` s'il existe ; sinon `expireLe` − 14 jours ; sinon, du 22/12 18 h 15 au 23/12 0 h (heure de Paris, maintenant),
