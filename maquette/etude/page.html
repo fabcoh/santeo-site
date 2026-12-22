@@ -968,7 +968,7 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
    INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
    la carte « Bienvenue ». Date de création : champ « cree » de l'étude s'il existe, sinon l'expiration du lien moins 14 jours (le CRM
    fixe l'expiration à 14 jours après le tirage, EXPIRATION_JETON_MS de devisAttend.ts) ; aucune des deux → pas de fenêtre. Jamais en vue équipe. */
-var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-24T00:00:00+01:00"};   // actif:false coupe tout
+var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-29T00:00:00+01:00"};   // actif:false coupe tout
 /* secours (pilote, 22/12/2026, 18 h 24) : sans date de création, la fenêtre s'affiche, pendant [debut, fin[ (heure de Paris, maintenant),
    pour une étude JAMAIS ouverte dans ce navigateur : aucune clé « santeo-vu-<étude>-… » avant cette visite (lu avant l'écriture du « vu ») */
 var RDV_JAMAIS_VU=(function(){try{var p="santeo-vu-"+e+"-";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)return false;}return true;}catch(x){return false;}})();

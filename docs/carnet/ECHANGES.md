@@ -10,6 +10,11 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Rendez-vous Antony : période prolongée jusqu'au 29/12/2026 0 h (Fabrice via la pilote, 21 h 52)
+Statut : FAIT
+- But (relayé) : comparer la fenêtre entre clients qui n'ont jamais répondu et ceux qui ont eu une conversation ; même règle de date.
+- `RDV_ANTONY.fin` = 2026-12-29T00:00:00+01:00. Essais : devis du 28/12 au soir → fenêtre ; du 29/12 → carte « Bienvenue ».
+
 ### 22/12/2026 — Rendez-vous Antony : ouverture après 15 s de page visible, période prolongée (Fabrice via la pilote, 21 h 22)
 Statut : FAIT
 - Vos mots (relayés) : « Il arrive trop tôt, laisser les prospects au moins 15 secondes ».
