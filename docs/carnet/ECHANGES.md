@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Rendez-vous Antony : secours sans date de création (pilote, 18 h 24, reçu à 18 h 51)
+Statut : FAIT
+- Ordre : champ `cree` s'il existe ; sinon `expireLe` − 14 jours ; sinon, du 22/12 18 h 15 au 23/12 0 h (heure de Paris, maintenant),
+  toute étude JAMAIS ouverte dans ce navigateur (aucune clé « santeo-vu-<étude>-… » lue avant l'écriture du « vu »). Étude déjà
+  ouverte : carte « Bienvenue ». Interrupteur `RDV_ANTONY.actif` (false coupe tout).
+- test-etude : les pages d'essai sont marquées « déjà vues » (sinon la fenêtre, ouverte à l'heure réelle, cachait la page).
+
 ### 22/12/2026 — Rendez-vous Antony : créneaux « Pris » (Fabrice, 18 h 23, par la pilote), partie page
 Statut : FAIT côté page ; côté CRM à faire par la pilote (dépôt WhatsApp_Solution)
 - La page marque « Pris » (grisé, barré, non cliquable, grille et rouleau) seulement : les créneaux du champ `creneauxPris` de

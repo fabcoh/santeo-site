@@ -945,14 +945,18 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
    INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
    la carte « Bienvenue ». Date de création : champ « cree » de l'étude s'il existe, sinon l'expiration du lien moins 14 jours (le CRM
    fixe l'expiration à 14 jours après le tirage, EXPIRATION_JETON_MS de devisAttend.ts) ; aucune des deux → pas de fenêtre. Jamais en vue équipe. */
-var RDV_ANTONY={debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-23T00:00:00+01:00"};
+var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-23T00:00:00+01:00"};   // actif:false coupe tout
+/* secours (pilote, 22/12/2026, 18 h 24) : sans date de création, la fenêtre s'affiche, pendant [debut, fin[ (heure de Paris, maintenant),
+   pour une étude JAMAIS ouverte dans ce navigateur : aucune clé « santeo-vu-<étude>-… » avant cette visite (lu avant l'écriture du « vu ») */
+var RDV_JAMAIS_VU=(function(){try{var p="santeo-vu-"+e+"-";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)return false;}return true;}catch(x){return false;}})();
 var RDV_PHRASE_FIN="Un court entretien avec Antony pour vous guider dans votre choix ?";   // phrase finale (à confirmer par Fabrice)
 var RDV_HEURES=["10 h","11 h","12 h","13 h","14 h","18 h 30","19 h","19 h 30"],RDV_HEURES_AUJ=["19 h","19 h 30","20 h","20 h 30","21 h"];   // aujourd'hui : à plus de 15 min d'ici
 function rdvMin(h){var m=/^(\d+) h(?: (\d+))?$/.exec(h);return m?+m[1]*60+(+m[2]||0):0;}
 function rdvParis(){var p={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return +p.hour*60+(+p.minute);}
 function rdvHeuresAuj(){var n=rdvParis();return RDV_HEURES_AUJ.filter(function(h){return rdvMin(h)-n>15;});}
 function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.expireLe||(/T/.test(C.expire||"")?C.expire:"");c=Date.parse(x||"");return isNaN(c)?NaN:c-14*864e5;}
-function rdvActif(){if(VEQ)return false;var c=rdvCree();return !isNaN(c)&&c>=Date.parse(RDV_ANTONY.debut)&&c<Date.parse(RDV_ANTONY.fin);}
+function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();
+ if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return RDV_JAMAIS_VU&&n>=a&&n<b;}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
 function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"],["hospO","hospitalisation"],["honoO","honoraires"]];
  if(!P.some(function(x){return N[x[0]]>0;}))return "";

@@ -14,6 +14,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(8765);
 (async()=>{const b=await chromium.launch();const err=[];let apq=[],accCliT=null,lecWa=null,sansPres=false,attT=false,vu=0,choix=null,msgs=[],lectT=0,chatReq=0;const TOK='eq_'+'Q'.repeat(20)+'r_-'.repeat(7)+'zz',TEXP='eq_'+'X'.repeat(43);const TAP='eq_'+'A'.repeat(43),TAPK='eq_'+'B'.repeat(43),TPREP='eq_'+'P'.repeat(43),TPANNE='eq_'+'N'.repeat(43),TCHAT='eq_'+'C'.repeat(43),CE='ce_'+'k'.repeat(43);let eqPost=[],eqGet=0;
  async function ctx(opts,mode){const c=await b.newContext(opts);
+  // fenêtre « Rendez-vous avec Antony » (22/12/2026) : ouverte pour une étude jamais vue dans le navigateur pendant sa période ;
+  // les tests d'avant la jouent « déjà vue » (clé santeo-vu-<étude>-…), les essais du rendez-vous sont faits à part
+  await c.addInitScript(()=>{try{const e=new URLSearchParams(location.search).get('e');if(e)localStorage.setItem('santeo-vu-'+e+'-essai','1');}catch(x){}});
   await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await c.route('https://fabcoh.github.io/santeo-tarifs/**',r=>{const f=path.join(TAR,new URL(r.request().url()).pathname.replace('/santeo-tarifs/',''));
    fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404});});
