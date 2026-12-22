@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Vue équipe : « Voir la fenêtre de rendez-vous du client » (pilote, 20 h 28)
+Statut : FAIT
+- Bouton dans le bandeau « Vue équipe », seulement si le client de cette étude a la fenêtre (`rdvPourClient` : cree, sinon
+  expireLe − 14 jours, sinon période en cours). Il ouvre la même fenêtre en APERÇU : mention « Aperçu : rien n'est envoyé. » ;
+  « Confirmer » montre l'écran « C'est noté » sans aucun envoi ni mémoire locale. Jamais d'ouverture automatique en vue équipe.
+
 ### 22/12/2026 — Page du devis : « indisponible » à tort quand l'étude arrive avant la fin du HTML (pilote, 20 h 25)
 Statut : RÉPARÉ (en local, 30 chargements à réponse immédiate, 0 échec)
 - Cause (trouvée par la pilote, confirmée par le code) : les fenêtres `rdvD`, `rgD`, `simuD` étaient écrites APRÈS le script ; une
