@@ -291,6 +291,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  // interet.php?t=ap_… dans un nouvel onglet, jamais « choisir » ni « vu » ; jeton absent ou mal formé : bouton inactif comme avant
  for(const [nom,o] of [['pc',{viewport:{width:1366,height:900}}],['tel',{...devices['iPhone 13']}]])for(const tk of [TAP,TAPK]){
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;apq=[];
+  // date fixe hors période du rendez-vous Antony : en vue équipe, la fenêtre s'ouvre seule depuis le 22/12/2026
+  await p.clock.install({time:new Date('2026-12-17T10:00:00Z')});
   await p.goto('http://localhost:8765/etude/?t='+tk);await p.waitForSelector('#cmp th .pz');await p.waitForTimeout(600);
   const z=await p.evaluate(()=>({bandeau:document.getElementById('bandeauVeqT').textContent,inactifs:[...document.querySelectorAll('.btn.choisir')].filter(b=>b.getAttribute('aria-disabled')==='true').length,n:document.querySelectorAll('.btn.choisir').length,large:document.documentElement.scrollWidth<=innerWidth}));
   if(tk===TAP)await p.screenshot({path:OUT+'/vue-equipe-apercu-'+nom+'.png'});
@@ -313,7 +315,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;eqPost=[];eqGet=0;msgs=[{sens:'client',auteur:'Vous',texte:'Une question sur le dentaire',heure:'2026-12-17T09:58:00Z'}];
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(5000);
   if(nom==='tel'){if(!await p.locator('#bVers').isVisible())err.push('équipe chat tel : pas de bouton');else{await p.click('#bVers');await p.clock.runFor(500);}}
-  if(await p.evaluate(()=>[...document.querySelectorAll('.acl,.acl-bar')].some(e=>!e.hidden)))err.push(nom+' : accueil léger en vue équipe');
+  // vue équipe « comme le verrait un prospect » (Fabrice, 22/12/2026) : accueil présent, mais rien gardé dans le navigateur
+  if(await p.evaluate(()=>Object.keys(localStorage).some(k=>/^santeo-(accueil-leger|rdv-)/.test(k))))err.push(nom+' : mémoire locale écrite en vue équipe');
   const z=await p.evaluate(()=>({url:location.search,bandeau:document.getElementById('bandeauVeq').textContent,chat:getComputedStyle(document.querySelector('aside')).display,
    bulles:document.querySelectorAll('#pvMsgs .m').length,client:[...document.querySelectorAll('#pvMsgs .ln:not(.moi) .m')].map(x=>x.textContent),wap:[...document.querySelectorAll('#pvMsgs .ln.moi')].some(l=>/WhatsApp/.test(l.querySelector('time').textContent)&&l.querySelector('.m').textContent==='Bonjour, voici votre devis'),sugg:document.querySelectorAll('#pvSugg button').length,
    ecrit:document.querySelectorAll('#pvMsgs .ecrit').length,voyant:document.getElementById('voyant').hidden?'':document.getElementById('voyantT').textContent,vert:document.getElementById('voyant').classList.contains('present'),saisie:!document.getElementById('pvMsg').disabled,wa:document.getElementById('pvWa').getClientRects().length,large:document.documentElement.scrollWidth<=innerWidth}));

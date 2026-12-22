@@ -1018,12 +1018,12 @@ function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg"
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
- if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
+ if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
  var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
  c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
   '</div><h3 id="rdvH">À quelle heure ?</h3><div id="rdvHs">'+rdvHeuresHtml(J)+
-  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus rdv-per" data-rdv="roue">'+(rdvRoue?"Horaires proposés":"🕐 Autre horaire personnalisé")+'</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>';
+  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus rdv-per" data-rdv="roue">'+(rdvRoue?"Horaires proposés":"🕐 Autre horaire personnalisé")+'</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>';
  rdvMaj(J);rdvRoueInit();
  var jr=c.querySelector(".rdv-jrs [aria-pressed=true]");if(jr&&jr.scrollIntoView)jr.parentNode.scrollLeft=Math.max(0,jr.offsetLeft-jr.parentNode.offsetLeft-8);}
 function rdvHeuresHtml(J){var L=rdvJour(J,rdvChoix.k).heures;
@@ -1072,14 +1072,16 @@ sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFerm
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
 // vue équipe : bouton « Voir la fenêtre de rendez-vous du client », en aperçu (jamais d'ouverture automatique)
-if(VEQ)sansRisque(function(){if(!rdvPourClient())return;var b=$("veqRdv");b.hidden=false;b.addEventListener("click",function(){rdvApercu=true;rdvApercuFait=null;rdvChoix=null;rdvOuvrir();});});
-if(!VEQ)sansRisque(function(){
+// vue équipe (Fabrice, 22/12/2026, 20 h 28 : « Mettre le popup dans la vue équipe comme le verrait un prospect ») : la fenêtre
+// s'ouvre seule comme chez le client, en APERÇU (aucun envoi, aucune mémoire locale) ; le bouton du bandeau la rouvre
+if(VEQ){rdvApercu=true;sansRisque(function(){if(!rdvPourClient())return;var b=$("veqRdv");b.hidden=false;b.addEventListener("click",function(){rdvApercuFait=null;rdvChoix=null;rdvOuvrir();});});}
+sansRisque(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
- var K="santeo-accueil-leger",vu=false;try{vu=localStorage.getItem(K)==="barre";}catch(x){}
+ var K="santeo-accueil-leger",vu=false;if(!VEQ)try{vu=localStorage.getItem(K)==="barre";}catch(x){}
  ICO.r='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg>';
  var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c],["chercher","Chercher",ICO.r]];
- var RDV=rdvActif();if(RDV){ICO.t='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>';A.push(["rdv","Rendez-vous",ICO.t]);vu=true;}
+ var RDV=VEQ?rdvPourClient():rdvActif();if(RDV){ICO.t='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>';A.push(["rdv","Rendez-vous",ICO.t]);vu=true;}
  function boutons(){return A.filter(function(b){return b[0]!=="simuler"||(SIMU&&SIMU.actes&&SIMU.actes.length);}).map(function(b){return '<button type="button" data-acl="'+b[0]+'">'+b[2]+b[1]+'</button>';}).join("");}
  var carte=document.createElement("div");carte.className="acl";carte.setAttribute("role","region");carte.setAttribute("aria-label","Bienvenue");
  carte.innerHTML='<button type="button" class="acl-x" aria-label="Fermer">✕</button><b class="acl-t">'+esc("Bienvenue"+(C.prenom?" "+C.prenom:""))+'</b><p>Comparez, simulez, posez vos questions.</p><div class="acl-ic">'+boutons()+'</div>';
@@ -1087,7 +1089,7 @@ if(!VEQ)sansRisque(function(){
  carte.hidden=vu;barre.hidden=!vu;document.body.appendChild(carte);document.body.appendChild(barre);document.documentElement.classList.add("acl-on");
  // fenêtre de rendez-vous : à la place de la carte, à chaque ouverture tant que la demande n'est pas faite ; pas de fermeture automatique
  if(RDV&&!rdvLu())setTimeout(rdvOuvrir,600);
- var t=null;function enBarre(){clearTimeout(t);if(carte.hidden)return;carte.hidden=true;barre.hidden=false;try{localStorage.setItem(K,"barre");}catch(x){}}
+ var t=null;function enBarre(){clearTimeout(t);if(carte.hidden)return;carte.hidden=true;barre.hidden=false;if(!VEQ)try{localStorage.setItem(K,"barre");}catch(x){}}
  if(!vu){t=setTimeout(enBarre,8000);["pointerdown","keydown","focusin"].forEach(function(ev){carte.addEventListener(ev,function(){clearTimeout(t);});});}
  carte.querySelector(".acl-x").addEventListener("click",enBarre);
  // le client touche la page ailleurs ou la fait défiler : la carte laisse place à la barre
