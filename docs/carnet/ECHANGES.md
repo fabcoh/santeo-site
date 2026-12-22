@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Vue équipe : la fenêtre de rendez-vous s'ouvre seule, comme chez le prospect (Fabrice via la pilote, 20 h 28)
+Statut : FAIT
+- Vos mots (relayés) : « Mettre le popup dans la vue équipe comme le verrait un prospect ». Remplace l'aperçu sur bouton seul (PR #185).
+- En vue équipe (avec ou sans chat) : même règle de date (`rdvPourClient`), ouverture seule, même contenu ; mention « Aperçu équipe :
+  rien n'est envoyé. » ; « Confirmer » → écran « C'est noté » sans aucun envoi ni mémoire locale ; bouton du bandeau pour la rouvrir.
+  Barre Comparer / Simuler / Chercher / Rendez-vous et carte « Bienvenue » comme chez le client, sans mémoire locale.
+- test-etude : la vue équipe ne doit écrire aucune mémoire locale (au lieu de « pas d'accueil ») ; essai d'aperçu « Adhérer » à date fixe.
+
 ### 22/12/2026 — Vue équipe : « Voir la fenêtre de rendez-vous du client » (pilote, 20 h 28)
 Statut : FAIT
 - Bouton dans le bandeau « Vue équipe », seulement si le client de cette étude a la fenêtre (`rdvPourClient` : cree, sinon
