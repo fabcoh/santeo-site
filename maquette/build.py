@@ -522,6 +522,10 @@ else:
         return d
     SIMU_ETUDE = {"actes": [_simu(*c) for c in _SIMU_CHOIX]}
     os.makedirs(os.path.join(SITE, "etude"), exist_ok=True)
+    # moments où Antony n'est pas disponible (liste donnée par la pilote ; jour et heure seulement, aucune donnée de client)
+    _ind = json.load(open(S + "/etude/indispo-antony.json", encoding="utf-8"))
+    assert isinstance(_ind, list) and all(isinstance(x, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d(/\d\d:\d\d)?", x) for x in _ind), "indispo-antony.json : liste de « AAAA-MM-JJTHH:MM » ou « AAAA-MM-JJTHH:MM/HH:MM »"
+    ecrire("etude/indispo-antony.json", json.dumps(_ind))
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
            .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
            .replace("/*__SIMU__*/null", js(SIMU_ETUDE))

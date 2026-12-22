@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Rendez-vous Antony : créneaux « Pris » (Fabrice, 18 h 23, par la pilote), partie page
+Statut : FAIT côté page ; côté CRM à faire par la pilote (dépôt WhatsApp_Solution)
+- La page marque « Pris » (grisé, barré, non cliquable, grille et rouleau) seulement : les créneaux du champ `creneauxPris` de
+  l'étude (envoyé par le CRM) et la liste du site `maquette/etude/indispo-antony.json` (Antony pas disponible ; vide au départ ;
+  « AAAA-MM-JJTHH:MM » ou plage « AAAA-MM-JJTHH:MM/HH:MM », vérifiée par build.py). Réponse du relais { ok:false, erreur:"pris" } :
+  « Ce créneau vient d'être pris, choisissez-en un autre. », créneau marqué, le suivant libre coché.
+- CRM : garder jour + heure à la réception du texte de rendez-vous (sans fiche ni nom), les renvoyer dans `creneauxPris`, refuser
+  en 409 « pris » ; vérifier que le relais etude.php laisse passer `creneauxPris` et `expireLe`.
+
 ### 22/12/2026 — Rendez-vous Antony : rouleau « Autre horaire personnalisé » (Fabrice, 18 h 20, par la pilote)
 Statut : FAIT
 - Bouton « 🕐 Autre horaire personnalisé » à côté de « Voir d'abord mon devis » : rouleau vertical des heures, 9 h – 20 h par quart
