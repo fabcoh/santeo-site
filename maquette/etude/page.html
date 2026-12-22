@@ -708,7 +708,11 @@ if(CEQ){$("pvMsg").placeholder="Écrire au client comme "+C.conseiller+"…";$("
  document.querySelector("aside").setAttribute("aria-label","Discussion avec le client");document.querySelectorAll(".nomc").forEach(function(x){x.textContent="le client";});}
 // accueil du CRM : un texte, ou plusieurs messages courts envoyés l'un après l'autre (pilote, 16/12/2026 : 2 à 3 s d'écart, « écrit… »)
 // vue équipe : l'accueil exact que voit le client (champ accueilClient du CRM, lecture du chat ou de l'étude) ; absent ou vide : rien
-var accCli=[];function lireAccCli(v){if(!Array.isArray(v))return;accCli=v.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});}
+// accueilClient absent (relais sans ce champ) : la phrase d'accueil du client, « Provenance du site » (pilote, 22/12/2026, texte de
+// Fabrice du 21/12/2026 20 h 34) ; une liste reçue, même vide (la nuit), fait foi ; la nuit, rien
+var accCliRecu=false;function accEquipe(){if(accCliRecu)return accCli;if(nuit())return [];var pr=(C.prenom||"").trim(),n=ORD.length;
+ return ["Bonjour "+(pr?pr+" ":"")+"😊 Je suis là pour vous accompagner dans le choix de votre mutuelle. "+(n>1?"Parmi les "+n+" propositions, laquelle":"Laquelle de ces propositions")+" vous semble aujourd'hui la plus intéressante pour vos besoins ?"];}
+var accCli=[];function lireAccCli(v){if(!Array.isArray(v))return;accCliRecu=true;accCli=v.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});}
 lireAccCli(C.accueilClient);
 function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
  return a.length?a:[defautAccueil()];}
@@ -726,7 +730,7 @@ function bulle(m,suite,av){var nous=m.sens!=="client",a=CEQ?(nous?(m.auteur||C.c
  return '<div class="ln'+(gauche?"":" moi")+(suite?" suite":"")+'">'+(gauche?'<span class="mav'+(av?"":" vide")+'" aria-hidden="true">'+ini+'</span>':"")+'<div class="col"><div class="m'+(gauche?"":" moi")+(m.ko?" ko":"")+(CEQ&&viaWa(m)?" vwa":"")+'">'+(nous?esc(m.texte).replace(/\*([^*\n]{1,300})\*/g,"<em>$1</em>"):esc(m.texte))+'</div><time>'+esc(a)+(m.heure?" · "+esc(heure(m.heure)):"")+(CEQ?' · <span class="prov">'+(viaWa(m)?"CRM WhatsApp":"Provenance du site")+'</span>':"")+(m.ko?" · non envoyé, touchez pour réessayer":CEQ&&nous&&!m.ko&&presEtat!=="present"&&(m.att||attTx[m.texte])?' · <span class="att">en attente : le client le verra à son retour sur sa page</span>':"")+'</time></div></div>';}
 // fil dans l'ordre de lecture (le plus récent en bas) ; le relais renvoie du plus récent au plus ancien
 function afficher(liste){
- var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accCli.map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
+ var tout=enAttente.concat(liste||[]),ecr=!accueilVu&&!nuitChat(),ms=(CEQ?accEquipe().map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t,canal:"site"};}):nuitChat()?[]:accueils().slice(0,nAcc).map(function(t){return {sens:"nous",auteur:C.conseiller,texte:t};})).concat(tout.slice().reverse());
  var nous=function(m){return !!m&&m.sens!=="client";},h=['<div class="jour">Aujourd\'hui</div>'];
  ms.forEach(function(m,i){var s=i>0&&nous(ms[i-1])===nous(m),apres=i<ms.length-1?nous(ms[i+1]):ecr;h.push(bulle(m,s,CEQ?!nous(m)&&(i===ms.length-1||nous(ms[i+1])):nous(m)&&!apres));});
  if(ecr)h.push('<div class="ln'+(nous(ms[ms.length-1])?" suite":"")+' ec"><span class="mav" aria-hidden="true">'+AVH+'</span><div class="ecrit" aria-label="'+esc(C.conseiller)+' écrit"><i></i><i></i><i></i></div></div>');

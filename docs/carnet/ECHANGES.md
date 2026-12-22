@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Vue équipe du devis : la phrase d'accueil du client en tête du chat (demande de la pilote, 12 h 55)
+Statut : FAIT
+- Fabrice : « Tu aurais dû mettre le texte de démarrage. Pourquoi tu l'as pas mis sur le chat ». Cause (pilote) : le relais
+  `etude.php`, branche équipe, ne recopie pas `accueilClient`.
+- Côté page : en vue équipe, `accueilClient` absent → en tête, « Provenance du site », la phrase de Fabrice (21/12/2026, 20 h 34) :
+  « Bonjour {Prénom} 😊 Je suis là pour vous accompagner dans le choix de votre mutuelle. Parmi les {n} propositions, laquelle vous
+  semble aujourd'hui la plus intéressante pour vos besoins ? » ({n} = offres de l'étude ; sans prénom « Bonjour 😊 … » ; une offre :
+  « Laquelle de ces propositions vous semble… »). `accueilClient` reçu (même vide) fait foi ; la nuit (23 h – 8 h 30) : rien. Rien
+  n'est envoyé ni enregistré ; côté client, rien de changé (vérifié : la phrase arrive au bout de 2 s, PC et téléphone).
+
 ### 22/12/2026 — Bouton « Simuler vos remboursements » : effet de survol toutes les 3 secondes
 Statut : FAIT
 - Fabrice (22/12/2026) : « Peux-tu le faire un petit peu clignoter, comme si qu'on passait la souris… toutes les 3 secondes… toutes

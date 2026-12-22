@@ -291,10 +291,10 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await c.close();}
  // vue équipe avec chat (pilote, 17/12/2026, Fabrice : « une vue où je peux interagir ») : jeton ce_…, le fil, écrire au client
  // comme Antony ; ni accueil, ni réponses proposées, ni présence, ni « vu », ni « choisir » ; ouvert même la nuit
- for(const [nom,o,h] of [['pc',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z'],['tel',{...devices['iPhone 13']},'2026-12-17T10:00:00Z'],['pc-nuit',{viewport:{width:1366,height:900}},'2026-12-17T01:00:00Z']]){
+ for(const [nom,o,h] of [['pc',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z'],['tel',{...devices['iPhone 13']},'2026-12-17T10:00:00Z'],['pc-nuit',{viewport:{width:1366,height:900}},'2026-12-17T01:00:00Z'],['pc-vide',{viewport:{width:1366,height:900}},'2026-12-17T10:00:00Z']]){
   sansPres=nom==='pc-nuit';   // lecture du chat sans présence : le bandeau garde celle de l'étude (parti)
   attT=nom==='pc-nuit';       // CRM (21/12/2026) : déposé sur sa page, client absent → « enAttente »
-  accCliT=nom==='pc'?['Bonjour, je suis Antony, votre conseiller.','Une question sur votre devis ?']:null;
+  accCliT=nom==='pc'?['Bonjour, je suis Antony, votre conseiller.','Une question sur votre devis ?']:nom==='pc-vide'?[]:null;
   const c=await ctx(o),p=await c.newPage();const v0=vu;choix=null;eqPost=[];eqGet=0;msgs=[{sens:'client',auteur:'Vous',texte:'Une question sur le dentaire',heure:'2026-12-17T09:58:00Z'}];
   await p.clock.install({time:new Date(h)});await p.goto('http://localhost:8765/etude/?t='+TCHAT);await p.waitForSelector('#cmp th .pz');await p.clock.runFor(5000);
   if(nom==='tel'){if(!await p.locator('#bVers').isVisible())err.push('équipe chat tel : pas de bouton');else{await p.click('#bVers');await p.clock.runFor(500);}}
@@ -309,7 +309,10 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(v.wa.length!==1||v.wa[0]!=='Bonjour, voici votre devis'||v.waPx!=='12px'||v.waBord!=='dashed'||v.etqWa!==1)err.push(nom+' : bulle WhatsApp non grisée/étiquetée '+JSON.stringify(v));
    if(v.autrePx!=='13px'||v.etqSite!==v.n-1)err.push(nom+' : bulles du site '+JSON.stringify(v));
    if(nom==='pc'&&(v.premier!=='Bonjour, je suis Antony, votre conseiller.'||v.n!==4))err.push('pc : accueilClient absent en tête '+JSON.stringify(v));
-   if(nom!=='pc'&&v.n!==2)err.push(nom+' : sans accueilClient, bulles en trop '+JSON.stringify(v));
+   // accueilClient absent, le jour : la phrase d'accueil du client (Fabrice, 21/12/2026) ; liste vide ou la nuit : rien (pilote, 22/12/2026)
+   const ACC="Bonjour Camille 😊 Je suis là pour vous accompagner dans le choix de votre mutuelle. Parmi les 4 propositions, laquelle vous semble aujourd'hui la plus intéressante pour vos besoins ?";
+   if(nom==='tel'&&(v.premier!==ACC||v.n!==3))err.push('tel : accueil du client absent en tête '+JSON.stringify(v));
+   if((nom==='pc-nuit'||nom==='pc-vide')&&v.n!==2)err.push(nom+' : accueil affiché à tort '+JSON.stringify(v));
    if(nom.startsWith('pc')&&v.large>322)err.push(nom+' : panneau trop large '+v.large);}
 
   await p.screenshot({path:OUT+'/vue-equipe-chat-'+nom+'.png'});
@@ -320,7 +323,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    if(JSON.stringify(at)!==(attT?'["Bonjour, je regarde votre question."]':'[]'))err.push(nom+' : « en attente » '+JSON.stringify(at));}
   if(nom!=='tel'){await p.click('#cmp .chx.choisir',{force:true});await p.clock.runFor(2000);}
   const ap={vu:vu-v0,choix,get:eqGet,post:eqPost};console.log('vue equipe chat',nom,JSON.stringify(z),JSON.stringify(moi),JSON.stringify(ap));
-  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==(nom==='pc'?4:2)||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large||z.voyant!==(nom==='pc-nuit'?'⚪ Client venu à 09 h 20, parti à 09 h 41':'🟢 Client sur sa page depuis 10 h 55')||z.vert!==(nom!=='pc-nuit'))err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
+  if(z.url!=='?t=lu'||!/vous écrivez au client comme Antony/.test(z.bandeau)||z.chat==='none'||z.bulles!==(nom==='pc'?4:nom==='tel'?3:2)||z.client[0]!=='Une question sur le dentaire'||!z.wap||z.sugg||z.ecrit||!z.saisie||z.wa||!z.large||z.voyant!==(nom==='pc-nuit'?'⚪ Client venu à 09 h 20, parti à 09 h 41':'🟢 Client sur sa page depuis 10 h 55')||z.vert!==(nom!=='pc-nuit'))err.push('vue équipe chat '+nom+' '+JSON.stringify(z));
   // le CRM range « …question. » (corrigé) : une seule bulle, la sienne (Fabrice, 21/12/2026 : « répétition du texte »)
   if(!moi.includes('Bonjour, je regarde votre question.')||moi.filter(x=>/je regarde votre question/.test(x)).length!==1)err.push('vue équipe chat '+nom+' message en double ou absent '+JSON.stringify(moi));
   if(ap.vu||ap.choix||!ap.get||ap.post.length!==1||ap.post[0].texte!=='Bonjour, je regarde votre question'||ap.post.some(j=>j.etat))err.push('vue équipe chat '+nom+' envois '+JSON.stringify(ap));
