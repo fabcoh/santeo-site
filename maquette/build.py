@@ -401,6 +401,17 @@ else:
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guide de la mutuelle santé", "url": ADRESSE + "guide/",
               "inLanguage": "fr-FR", "publisher": editeur,
               "hasPart": [{"@type": "Article", "headline": a["h1"], "url": ADRESSE + "guide/" + a["slug"] + "/"} for a in articles]}
+        # index léger pour la recherche de la page du devis (pilote, 22/12/2026) : titre et phrase d'introduction déjà publiés, mots
+        # pour chercher ; chargé seulement à l'ouverture de la recherche. Sans la Complémentaire santé solidaire (décision de Fabrice)
+        def _txt(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+        rg = []
+        for a in articles:
+            if "solidaire" in a["slug"]: continue
+            m = re.search(r'<p class="chapo">(.*?)</p>', a["contenu"], re.S)
+            h2 = " ".join(_txt(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", a["contenu"], re.S))
+            rg.append({"s": a["slug"], "t": a["h1"], "i": _txt(m.group(1)) if m else a["description"],
+                       "k": " ".join([a["h1"], a.get("lien", ""), a["description"], h2] + [q["q"] for q in a.get("faq", [])])})
+        ecrire("guide/recherche.json", json.dumps(rg, ensure_ascii=False, separators=(",", ":")))
         ecrire("guide/index.html", page_guide("../", ADRESSE + "guide/", g_titre, g_desc,
                                               '<a href="../">Accueil</a> › <span>Guide de la mutuelle</span>', contenu, ld, "website"))
     # ---------- Simulateur de remboursement (Fabrice, 12/11/2026) : maquette/simulateur/ -> /simulateur-remboursement/
