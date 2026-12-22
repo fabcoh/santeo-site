@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 22/12/2026 — Article du jour : plafond de la Sécurité sociale 2027
+Statut : FAIT
+- Sujet : liste épuisée ; actualité Service-Public A15386 (PASS 2027). Chiffres vérifiés par Claude (curl + grep) : 48 900 € / an,
+  4 075 € / mois, 224 € / jour, +1,74 % (A15386) ; IJ maladie 42,97 € max, 1,4 Smic (F3053) ; maternité/paternité 104,02 € max,
+  PMSS 2026 4 005 € (F2265, F3156) ; invalidité 338,31 € à 3 300,95 € (F672).
+- Non écrits (non confirmés ou bloqués) : maximums 2027 des IJ et de l'invalidité, déduction Madelin, exonération de la part
+  employeur. La fiche F672 écrit « 4 005 € par mois en 2025 » (valeur 2026 selon A15386) : non repris.
+
 ### 21/12/2026 — Simulateur de l'étude v2 et aperçu équipe sans prix (PR simulateur-v2)
 Statut : FAIT (go de la pilote 20 h 50, accord de Fabrice 20 h 44 : « Non, non, vas-y, fais-le »)
 - Fabrice : « il faut qu'il fasse la totalité… pas ergonomique… Il n'y a pas des logos… plus petit… prix payé, tu mets en rouge ».

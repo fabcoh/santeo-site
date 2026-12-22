@@ -98,3 +98,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Actualité : invalidité, pension, soins pris en charge et fin de la carte d'invalidité au 31/12/2026, remplacée par la CMI (Service-Public, « Ce qui change en janvier 2027 » du 16/12/2026 et actualité A19074, 19/12/2026)
 - [x] Kinésithérapie : remboursement, accord préalable, accès sans ordonnance (expérimentation) et bilan prévention par le kiné (sujet santé non encore traité, 20/12/2026)
 - [x] Soins infirmiers à domicile : remboursement, infirmier référent, service autonomie à domicile, hospitalisation à domicile (sujet santé non encore traité, 21/12/2026)
+- [x] Actualité : plafond de la Sécurité sociale 2027, ce qu'il change pour les indemnités et la mutuelle (Service-Public A15386, mise à jour du 02/12/2026, 22/12/2026)
