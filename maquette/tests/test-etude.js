@@ -47,7 +47,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
   return c;}
  const U='http://localhost:8765/etude/?e='+E;
  for(const [nom,opts] of [['pc',{viewport:{width:1366,height:900},deviceScaleFactor:1}],['tel',{...devices['iPhone 13']}]]){
-  const c=await ctx(opts),p=await c.newPage();p.on('pageerror',x=>err.push(nom+': '+x.message));p.on('console',m=>{if(m.type()==='error')err.push(nom+' console: '+m.text());});
+  const c=await ctx(opts),p=await c.newPage();p.on('pageerror',x=>err.push(nom+': '+x.message));
+  // heure fixe de jour (le chat est fermé la nuit ; la fenêtre de rendez-vous a sa période) : l'essai ne dépend plus de l'heure où il tourne
+  await p.clock.install({time:new Date('2026-12-17T10:00:00Z')});p.on('console',m=>{if(m.type()==='error')err.push(nom+' console: '+m.text());});
   await p.goto(U);await p.waitForSelector('#cmp th .pz');await p.waitForFunction(()=>!document.querySelector('.stars button:disabled'),null,{timeout:15000}).catch(()=>err.push(nom+': tarifs non calculés'));
   await p.waitForTimeout(2600);
   const info=await p.evaluate(()=>({titre:document.getElementById('titre').textContent,offres:[...document.querySelectorAll('#cmp th')].slice(1).map(t=>t.innerText.replace(/\s+/g,' ').trim()),
