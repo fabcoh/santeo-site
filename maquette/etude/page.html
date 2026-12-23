@@ -191,6 +191,10 @@ dialog.rdv::backdrop{background:rgba(15,36,48,.35)}
 .rdv-jrs::-webkit-scrollbar{display:none}.rdv-jrs button{scroll-snap-align:start}
 .rdv-bas{display:flex;gap:8px;margin-top:8px}.rdv-bas button{flex:1;margin:0;font-size:13.5px;line-height:1.2}
 .rdv-ph{margin:10px 0 0}.rdv-ph2{margin:6px 0 0}.rdv-ph b,.rdv-ph2 b{font-weight:800}
+.rdv-cal{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:16px 0 0;border:2px solid var(--acc);border-radius:14px;color:var(--acc);font:800 16px Nunito,sans-serif;text-decoration:none}
+.rdv-cal svg{width:22px;height:22px;flex:none}.rdv-cal:focus-visible,.rdv-chg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rdv-fin-bas{display:flex;gap:10px;margin-top:12px;align-items:center}.rdv-fin-bas>*{flex:1}
+.rdv-chg{min-height:46px;border:1px solid light-dark(#bfdcec,#2b5568);border-radius:12px;background:light-dark(#eef7fc,#15303d);color:var(--acc);font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
 .rdv-cies{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;text-align:center}
 .rdv-cies span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 .rdv-cies div{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -1032,7 +1036,7 @@ function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZon
   var o={timeZone:"UTC"},sem=x.toLocaleDateString("fr-FR",Object.assign({weekday:"long"},o)),mois=x.toLocaleDateString("fr-FR",Object.assign({month:"long"},o));
   J.push({k:x.toISOString().slice(0,10),auj:i===0,demain:i===1,heures:i===0?HA:rdvQuarts(false),sem:sem,j:j,mois:mois,court:x.toLocaleDateString("fr-FR",Object.assign({weekday:"short"},o)).replace(/\.$/,"")+". "+j,moisC:x.toLocaleDateString("fr-FR",Object.assign({month:"short"},o))});}
  return J;}
-var rdvChoix=null,rdvEnvoi=false;
+var rdvChoix=null,rdvEnvoi=false,rdvChange=false;   // rdvChange : « Changer l'horaire » ouvert sur le rendez-vous noté
 function rdvLab(m){var h=Math.floor(m/60),q=m%60;return h+" h"+(q?" "+q:"");}
 // curseur (Fabrice, 23/12/2026, maquette « adhesion-rdv » retenue) : de 9 h à 20 h par quart d'heure ; aujourd'hui jusqu'à 21 h, à plus de 15 min d'ici
 // (les heures du rouleau, qui couvraient déjà la grille 10 h – 19 h 30 et le soir 19 h – 21 h)
@@ -1044,7 +1048,7 @@ var RDV_PRIS=[],rdvPrisLu=null;
 function rdvPrisAjoute(L){(Array.isArray(L)?L:[]).forEach(function(x){var m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)(?:\/(\d\d):(\d\d))?$/.exec(String(x));if(!m)return;
  var a=+m[2]*60+(+m[3]),b=m[4]!=null?+m[4]*60+(+m[5]):a+1;if(b>a)RDV_PRIS.push({k:m[1],a:a,b:b});});}
 function rdvPrisCharger(){if(!rdvPrisLu){rdvPrisAjoute(C.creneauxPris);rdvPrisLu=fetch("indispo-antony.json",{cache:"no-store",credentials:"omit"}).then(function(r){return r.ok?r.json():[];}).then(rdvPrisAjoute).catch(function(){});}return rdvPrisLu;}
-function rdvEstPris(k,h){var m=rdvMin(h);return RDV_PRIS.some(function(p){return p.k===k&&m>=p.a&&m<p.b;});}
+function rdvEstPris(k,h){var m=rdvMin(h),f=rdvChange&&rdvKH(rdvLu());if(f&&f.k===k&&f.h===h)return false;return RDV_PRIS.some(function(p){return p.k===k&&m>=p.a&&m<p.b;});}
 function rdvLibres(d){return d.heures.filter(function(h){return !rdvEstPris(d.k,h);});}
 // l'heure demandée si elle est libre, sinon la plus proche libre (d'abord après) ; sans heure : 11 h ou la plus proche
 function rdvHeurePour(d,h){var L=rdvLibres(d);if(L.indexOf(h)>=0)return h;if(!L.length)return d.heures[0];var m=rdvMin(h||"11 h");
@@ -1056,13 +1060,46 @@ function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg"
 function rdvCies(){return '<div class="rdv-cies"><span>Antony compare pour vous plusieurs compagnies</span><div>'+RDV_CIES.map(function(x){return '<img src="../images/cies/'+x[0]+'.png" alt="'+esc(x[1])+'" height="20" loading="lazy" decoding="async">';}).join("")+'</div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
+/* « Changer l'horaire » et « Ajouter à mon calendrier » (Fabrice via la pilote, 23/12/2026, 5 h 57) : le rendez-vous noté garde
+   son jour « k » (AAAA-MM-JJ), son heure « h », un identifiant d'événement « uid » (au hasard, jamais le jeton) et une séquence « seq » */
+var RDV_MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+// jour et heure du rendez-vous noté ; une mémoire d'avant le 23/12 n'a que « quand » (« mercredi 23 décembre à 11 h ») : relu
+function rdvKH(f){if(!f)return null;if(f.k&&f.h)return {k:f.k,h:f.h};var m=/(\d{1,2}) (\S+) à (\d+ h(?: \d+)?)$/.exec(f.quand||"");if(!m)return null;
+ var mo=RDV_MOIS.indexOf(m[2]);if(mo<0)return null;var n=new Date(),y=n.getFullYear();if(mo<n.getMonth()-6)y++;else if(mo>n.getMonth()+6)y--;
+ return {k:y+"-"+String(mo+1).padStart(2,"0")+"-"+String(+m[1]).padStart(2,"0"),h:m[3]};}
+function rdvUid(){var a=new Uint8Array(12);try{crypto.getRandomValues(a);}catch(x){for(var i=0;i<a.length;i++)a[i]=Math.random()*256|0;}
+ return Array.prototype.map.call(a,function(b){return(b+256).toString(16).slice(1);}).join("")+"@santeo.net";}
+// heure de Paris → instant (UTC) : décalage de Paris lu par Intl pour ce jour-là (hiver +1 h, été +2 h)
+function rdvInstant(k,h){var p=k.split("-").map(Number),m=rdvMin(h),g=Date.UTC(p[0],p[1]-1,p[2],Math.floor(m/60),m%60);
+ var q={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(g)).forEach(function(x){q[x.type]=x.value;});
+ var vu=Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute);return new Date(g-(vu-g));}
+function rdvZ(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");}
+var RDV_CAL_TITRE="Appel d'Antony, votre conseiller Santéo",RDV_CAL_TEXTE="Antony, votre conseiller Santéo, vous appelle par téléphone.";
+// le fichier .ics (iPhone, ordinateur) : 30 min, rappel 10 min avant ; aucune donnée de santé, aucun tarif, aucun jeton
+function rdvIcs(f,kh){var a=rdvInstant(kh.k,kh.h),b=new Date(a.getTime()+30*60000);
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Santeo//Rendez-vous Antony//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+  "UID:"+f.uid,"SEQUENCE:"+(f.seq||0),"DTSTAMP:"+rdvZ(new Date()),"DTSTART:"+rdvZ(a),"DTEND:"+rdvZ(b),
+  "SUMMARY:"+RDV_CAL_TITRE.replace(/[,;]/g,"\\$&"),"DESCRIPTION:"+RDV_CAL_TEXTE.replace(/[,;]/g,"\\$&"),
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+RDV_CAL_TITRE.replace(/[,;]/g,"\\$&"),"TRIGGER:-PT10M","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");}
+// Android : le lien Google Agenda (le rappel est celui du compte Google ; un nouvel horaire y ajoute un nouvel événement)
+function rdvGoogle(kh){var a=rdvInstant(kh.k,kh.h),b=new Date(a.getTime()+30*60000);
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(RDV_CAL_TITRE)+"&dates="+rdvZ(a)+"/"+rdvZ(b)+"&details="+encodeURIComponent(RDV_CAL_TEXTE)+"&ctz=Europe%2FParis";}
+function rdvCalHtml(f){var kh=rdvKH(f);if(!kh||!f.uid)return "";var and=/Android/i.test(navigator.userAgent||"");
+ var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>';
+ var href=and?rdvGoogle(kh):"data:text/calendar;charset=utf-8,"+encodeURIComponent(rdvIcs(f,kh));
+ return '<a class="rdv-cal" id="rdvCal" href="'+esc(href)+'"'+(and?' target="_blank" rel="noopener"':' download="rendez-vous-antony.ics"')+'>'+ic+'Ajouter à mon calendrier</a>';}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
- if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
- var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
+ // mémoire d'avant le 23/12 : sans identifiant d'événement ; on lui en donne un, gardé pour les changements suivants
+ if(fait&&!fait.uid&&!rdvApercu&&rdvKH(fait)){fait.uid=rdvUid();fait.seq=0;try{localStorage.setItem(rdvCle(),JSON.stringify(fait));}catch(x){}}
+ if(fait&&!rdvChange){var pr=C.prenomDoute===true?"":C.prenom;c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(pr?", "+pr:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p>'+
+  rdvCalHtml(fait)+'<div class="rdv-fin-bas"><button type="button" class="rdv-chg" data-rdv="changer">Changer l\'horaire</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div></div>';return;}
+ var J=rdvJours(),ph=rdvPhrase();
+ if(fait&&rdvChange&&!rdvChoix){var kh=rdvKH(fait),dj=kh&&rdvJour(J,kh.k);if(dj)rdvChoix={k:dj.k,h:rdvHeurePour(dj,kh.h)};}
+ if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
  c.innerHTML=rdvTete()+(ph?'<p class="rdv-ph">'+ph+'</p>':'')+'<p class="rdv-ph2">'+RDV_PHRASE_FIN+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
   '</div><h3 id="rdvH">À quelle heure ?</h3><div id="rdvHs">'+rdvHeuresHtml(J)+
-  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>'+rdvCies();
+  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas">'+(fait?'<button type="button" class="rdv-plus" data-rdv="garder">Garder mon rendez-vous</button>':'<button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button>')+'</div>'+rdvCies();
  rdvMaj(J);rdvCurseurInit();
  var jr=c.querySelector(".rdv-jrs [aria-pressed=true]");if(jr&&jr.scrollIntoView)jr.parentNode.scrollLeft=Math.max(0,jr.offsetLeft-jr.parentNode.offsetLeft-8);}
 function rdvHeuresHtml(J){var d=rdvJour(J,rdvChoix.k),L=d.heures,i=Math.max(0,L.indexOf(rdvChoix.h)),n=L.length-1;
@@ -1079,23 +1116,27 @@ function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.
  var r=$("rdvCur");if(r){var i=d.heures.indexOf(h);if(i>=0)r.value=i;r.setAttribute("aria-valuetext",h+(p?", pris":""));r.style.setProperty("--p",(+r.max?r.value/r.max*100:0)+"%");
   $("rdvHv").textContent=rdvInsec(h);$("rdvHp").hidden=!p;$("rdvHv").parentNode.classList.toggle("pris",p);
   var q=$("rdvC").querySelectorAll("[data-pas]");q[0].disabled=+r.value<=0;q[1].disabled=+r.value>=+r.max;}$("rdvOk").textContent=p?"Ce créneau est pris":rdvInsec("Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h);$("rdvOk").disabled=rdvEnvoi||p;}
-function rdvConfirmer(){if(rdvEnvoi||rdvLu())return;var J0=rdvChoix,J=rdvJours();
+function rdvTexte(quand){return "Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";}
+function rdvConfirmer(){var avant=rdvLu();if(rdvEnvoi||(avant&&!rdvChange))return;var J0=rdvChoix,J=rdvJours();
  // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
  var d=rdvJour(J,J0.k);if(d&&rdvEstPris(d.k,J0.h))return;if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
- var h=J0.h,quand=rdvQuand(d,h);
- var texte="Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";
+ var h=J0.h,quand=rdvQuand(d,h),kh0=rdvKH(avant);
+ // même horaire que le rendez-vous noté : rien n'est renvoyé
+ if(avant&&kh0&&kh0.k===d.k&&kh0.h===h){rdvChange=false;rdvChoix=null;rdvRendre();return;}
+ var noter={quand:quand,texte:rdvTexte(quand),k:d.k,h:h,uid:(avant&&avant.uid)||rdvUid(),seq:avant?(avant.seq||0)+1:0};
+ var texte=noter.texte;
  // aperçu de l'équipe : l'écran « C'est noté » sans aucun envoi ni mémoire locale
- if(rdvApercu){rdvApercuFait={quand:quand,texte:texte};rdvRendre();return;}
+ if(rdvApercu){rdvApercuFait=noter;rdvChange=false;rdvChoix=null;rdvRendre();return;}
  rdvEnvoi=true;rdvMaj(J);$("rdvErr").hidden=true;
  // par le chemin du chat (même envoi que la discussion) ; il passe aussi la nuit (la page ne bloque que la saisie du chat)
  fetch(C.relais,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({ct:C.ct,texte:texte})})
   .then(function(r){return r.json();}).then(function(j){
    if(j&&j.ok===false&&j.erreur==="pris"){RDV_PRIS.push({k:d.k,a:rdvMin(h),b:rdvMin(h)+1});rdvEnvoi=false;rdvRendre();$("rdvErr").textContent="Ce créneau vient d'être pris, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
    if(!j||!j.ok)throw 0;
-   try{localStorage.setItem(rdvCle(),JSON.stringify({quand:quand,texte:texte}));}catch(x){}
-   rdvEnvoi=false;rdvRendre();var b=$("rdvC").querySelector("[data-rdv]");if(b)b.focus();if(typeof lire==="function")setTimeout(lire,600);})
+   try{localStorage.setItem(rdvCle(),JSON.stringify(noter));}catch(x){}
+   rdvEnvoi=false;rdvChange=false;rdvChoix=null;rdvRendre();var b=$("rdvC").querySelector("[data-rdv]");if(b)b.focus();if(typeof lire==="function")setTimeout(lire,600);})
   .catch(function(){rdvEnvoi=false;rdvMaj(J);var t=($("tel")&&$("tel").textContent.trim())||"01 53 19 86 36";$("rdvErr").textContent="Un petit souci, réessayez ou appelez-nous au "+t+".";$("rdvErr").hidden=false;});}
-function rdvOuvrir(){var d=$("rdvD");if(!d||!$("rdvC"))return;rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&!rdvLu()){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
+function rdvOuvrir(){var d=$("rdvD");if(!d||!$("rdvC"))return;rdvChange=false;rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&(!rdvLu()||rdvChange)){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
 function rdvFermer(){var d=$("rdvD");if(d.close)d.close();else d.removeAttribute("open");}
 sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
  d.addEventListener("click",function(ev){if(ev.target===d){var r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rdvFermer();return;}
@@ -1103,7 +1144,8 @@ sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFerm
   if(b.dataset.j!=null){var J=rdvJours(),dj=rdvJour(J,b.dataset.j);if(!dj){rdvChoix=null;rdvRendre();return;}rdvChoix.k=dj.k;rdvChoix.h=rdvHeurePour(dj,rdvChoix.h);
    b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});$("rdvHs").innerHTML=rdvHeuresHtml(J);rdvMaj(J);rdvCurseurInit();return;}
   else if(b.dataset.pas!=null){rdvPas(+b.dataset.pas);if(b.disabled&&$("rdvCur"))$("rdvCur").focus();return;}
-  else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}});});
+  else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}
+  else if(b.dataset.rdv==="changer"||b.dataset.rdv==="garder"){rdvChange=b.dataset.rdv==="changer";rdvChoix=null;rdvRendre();var t=$("rdvT");if(t)t.focus();return;}});});
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
 // vue équipe : bouton « Voir la fenêtre de rendez-vous du client », en aperçu (jamais d'ouverture automatique)

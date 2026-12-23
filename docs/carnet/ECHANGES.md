@@ -10,6 +10,20 @@ est résumé par Claude.
 
 ---
 
+### 23/12/2026 — Rendez-vous Antony : « Changer l'horaire » et « Ajouter à mon calendrier » (Fabrice via la pilote, 5 h 57)
+Statut : FAIT
+- Écran « C'est noté » : bouton « Ajouter à mon calendrier », puis « Changer l'horaire » à côté de « Voir mon devis ».
+- Changer : le choix du jour et de l'heure se rouvre sur le rendez-vous noté. Le lien du bas devient « Garder mon rendez-vous »
+  (Mon idée), qui revient à « C'est noté » sans rien envoyer. La confirmation envoie la même phrase fixe avec la nouvelle date.
+  Même horaire : rien n'est renvoyé. Le créneau du client n'est pas compté « pris » pendant son propre changement.
+- Mémoire locale `santeo-rdv-<étude>` : {quand, texte, k (AAAA-MM-JJ), h, uid (au hasard, jamais le jeton), seq}. Une mémoire
+  d'avant ce lot n'a que « quand » : relue (jour et heure) et dotée d'un uid au premier affichage.
+- Calendrier : iPhone et ordinateur, fichier .ics (lien data:, `download`) : « Appel d'Antony, votre conseiller Santéo », 30 min,
+  heures en UTC calculées depuis Paris (hiver et été vérifiés), rappel 10 min avant, même UID et SEQUENCE + 1 après un changement.
+  Android : lien Google Agenda (nouvel onglet ; rappel = celui du compte ; un changement y ajoute un nouvel événement).
+  C'est un lien : s'il ne s'ouvre pas, « C'est noté » reste affiché.
+- Pas vérifié : vrais iPhone et Android, navigateur intégré de WhatsApp, mise à jour réelle d'un événement déjà importé.
+
 ### 23/12/2026 — Rendez-vous Antony : « Besoin d'un conseil ? », nouvelle phrase, logos des compagnies (Fabrice via la pilote, 5 h 54)
 Statut : FAIT
 - Vos mots (relayés, maquette bureau `maquettes/devis-rdv-antony-curseur.html`) : titre « Besoin d'un conseil ? » ; dessous
