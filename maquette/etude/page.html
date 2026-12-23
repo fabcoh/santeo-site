@@ -175,8 +175,8 @@ dialog.rg::backdrop{background:rgba(15,36,48,.4)}
 dialog.rdv{border:0;padding:18px 16px 12px;margin:auto;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px;background:var(--bg);color:var(--fg);box-shadow:0 16px 50px rgba(15,36,48,.35)}
 dialog.rdv::backdrop{background:rgba(15,36,48,.35)}
 .rdv-x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:17px;width:40px;height:40px;color:var(--muted);border-radius:50%;cursor:pointer}.rdv-x:hover{background:var(--acc-f)}
-.rdv-tete{display:flex;gap:12px;align-items:center;padding-right:30px}.rdv-tete img{width:66px;height:66px;border-radius:50%;border:3px solid light-dark(#d6ecfa,#24475a);flex:none;object-fit:cover}
-.rdv-tete b{display:block;font:800 18px/1.2 Nunito,sans-serif;color:var(--bleu)}.rdv-tete span{color:var(--muted);font-size:13.5px}
+.rdv-tete{display:flex;gap:11px;align-items:center}.rdv-tete>div{min-width:0}.rdv-tete img{width:60px;height:60px;border-radius:50%;border:3px solid light-dark(#d6ecfa,#24475a);flex:none;object-fit:cover}
+.rdv-tete b{display:block;font:800 22px/1.2 Nunito,sans-serif;color:var(--bleu);padding-right:30px}.rdv-tete span{display:block;color:var(--fg);font-size:13px;line-height:1.35;margin-top:2px}
 .rdv p{margin:12px 0 4px;font-size:15px;line-height:1.45}.rdv h3{font:800 14.5px Nunito,sans-serif;color:var(--bleu);margin:12px 0 7px}
 .rdv-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rdv-ch button{border:1.5px solid var(--line);background:var(--bg);border-radius:13px;min-height:44px;font:600 14.5px inherit;font-family:inherit;color:var(--fg);padding:4px 2px;cursor:pointer}
 .rdv-ch small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
@@ -190,6 +190,13 @@ dialog.rdv::backdrop{background:rgba(15,36,48,.35)}
 .rdv-jrs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 4);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rdv-jrs::-webkit-scrollbar{display:none}.rdv-jrs button{scroll-snap-align:start}
 .rdv-bas{display:flex;gap:8px;margin-top:8px}.rdv-bas button{flex:1;margin:0;font-size:13.5px;line-height:1.2}
+.rdv-ph{margin:10px 0 0}.rdv-ph2{margin:6px 0 0}.rdv-ph b,.rdv-ph2 b{font-weight:800}
+.rdv-cies{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;text-align:center}
+.rdv-cies span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.rdv-cies div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rdv-cies img{height:20px;width:auto;max-width:19%;object-fit:contain;background:#fff;border-radius:5px;padding:2px 3px;box-sizing:content-box}
+@media(max-width:380px){.rdv-tete{gap:9px}.rdv-tete img{width:52px;height:52px}.rdv-tete b{font-size:20px;padding-right:26px}.rdv-tete span{font-size:12px;letter-spacing:-.1px}}
+@media(max-width:350px){.rdv-cies img{height:17px}}
 .rdv-cur{background:light-dark(#f5f9fc,#132c38);border-radius:16px;padding:10px 12px 8px}
 .rdv-gros{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rdv-pm{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--acc);background:var(--bg);color:var(--acc);font:800 24px/1 Nunito,sans-serif;cursor:pointer;padding:0}
@@ -979,7 +986,10 @@ var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-29T00:
 /* secours (pilote, 22/12/2026, 18 h 24) : sans date de création, la fenêtre s'affiche, pendant [debut, fin[ (heure de Paris, maintenant),
    pour une étude JAMAIS ouverte dans ce navigateur : aucune clé « santeo-vu-<étude>-… » avant cette visite (lu avant l'écriture du « vu ») */
 var RDV_JAMAIS_VU=(function(){try{var p="santeo-vu-"+e+"-";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)return false;}return true;}catch(x){return false;}})();
-var RDV_PHRASE_FIN="Un court entretien avec Antony pour vous guider dans votre choix ?";   // phrase finale (à confirmer par Fabrice)
+// textes validés par Fabrice (23/12/2026, maquette « devis-rdv-antony-curseur ») : titre, sous-titre, 2e phrase, logos
+var RDV_TITRE="Besoin d'un conseil\u00a0?",RDV_SOUS_TITRE="Rendez-vous avec Antony, sans engagement",
+ RDV_PHRASE_FIN='Je vous propose de <b>vous accompagner dans votre choix</b>.',
+ RDV_CIES=[["avenir","Avenir Mutuelle"],["apicil","Apicil"],["april","April"],["mverte","La Mutuelle Verte"],["revoluo","Révoluo"]];
 function rdvMin(h){var m=/^(\d+) h(?: (\d+))?$/.exec(h);return m?+m[1]*60+(+m[2]||0):0;}
 function rdvParis(){var p={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return +p.hour*60+(+p.minute);}
 function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.expireLe||(/T/.test(C.expire||"")?C.expire:"");c=Date.parse(x||"");return isNaN(c)?NaN:c-14*864e5;}
@@ -1008,12 +1018,13 @@ function rdvAutoLancer(){rdvAutoAnnuler();if(rdvLu())return;var vis=0,calme=0,ge
 function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();
  if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return RDV_JAMAIS_VU&&n>=a&&n<b;}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
+// prénom : celui de l'étude ; si le CRM signale un doute (prénom et nom peut-être inversés, « prenomDoute »), pas de prénom
 function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"],["hospO","hospitalisation"],["honoO","honoraires"]];
  if(!P.some(function(x){return N[x[0]]>0;}))return "";
- var f=P.filter(function(x){return N[x[0]]>=3;}).map(function(x){return x[1];}),p=C.prenom?C.prenom+", vous":"Vous";
+ var f=P.filter(function(x){return N[x[0]]>=3;}).map(function(x){return "<b>"+esc(x[1])+"</b>";}),pr=C.prenomDoute===true?"":C.prenom,p=pr?"<b>"+esc(pr)+"</b>, vous":"Vous";
  if(f.length===1)return p+" avez exprimé des besoins surtout en "+f[0]+".";
  if(f.length===2)return p+" avez exprimé des besoins surtout en "+f[0]+" et "+f[1]+".";
- return p+" avez exprimé des besoins en dentaire, optique, hospitalisation et honoraires.";}
+ return p+" avez exprimé des besoins en <b>dentaire</b>, <b>optique</b>, <b>hospitalisation</b> et <b>honoraires</b>.";}
 // 4 jours à partir de demain (heure de Paris), sans dimanche, ni 25/12, ni 1/1
 function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"}),d=new Date(aujd+"T12:00:00Z"),HA=rdvQuarts(true),N=4;
  for(var i=HA.length?0:1;J.length<N&&i<30;i++){var x=new Date(d.getTime()+i*864e5),m=x.getUTCMonth()+1,j=x.getUTCDate();
@@ -1041,16 +1052,17 @@ function rdvHeurePour(d,h){var L=rdvLibres(d);if(L.indexOf(h)>=0)return h;if(!L.
 function rdvJour(J,k){return J.filter(function(d){return d.k===k;})[0]||null;}
 function rdvCle(){return "santeo-rdv-"+e;}
 function rdvLu(){if(rdvApercu)return rdvApercuFait;try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
-function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">Prenez rendez-vous avec Antony</b><span>Votre conseiller Santéo, par téléphone</span></div></div>';}
+function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">'+esc(RDV_TITRE)+'</b><span>'+esc(RDV_SOUS_TITRE)+'</span></div></div>';}
+function rdvCies(){return '<div class="rdv-cies"><span>Antony compare pour vous plusieurs compagnies</span><div>'+RDV_CIES.map(function(x){return '<img src="../images/cies/'+x[0]+'.png" alt="'+esc(x[1])+'" height="20" loading="lazy" decoding="async">';}).join("")+'</div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
  if(fait){c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(C.prenom?", "+C.prenom:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div>';return;}
  var J=rdvJours(),ph=rdvPhrase();if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
- c.innerHTML=rdvTete()+'<p>'+esc((ph?ph+" ":"")+RDV_PHRASE_FIN)+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
+ c.innerHTML=rdvTete()+(ph?'<p class="rdv-ph">'+ph+'</p>':'')+'<p class="rdv-ph2">'+RDV_PHRASE_FIN+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
   '</div><h3 id="rdvH">À quelle heure ?</h3><div id="rdvHs">'+rdvHeuresHtml(J)+
-  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>';
+  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas"><button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button></div>'+rdvCies();
  rdvMaj(J);rdvCurseurInit();
  var jr=c.querySelector(".rdv-jrs [aria-pressed=true]");if(jr&&jr.scrollIntoView)jr.parentNode.scrollLeft=Math.max(0,jr.offsetLeft-jr.parentNode.offsetLeft-8);}
 function rdvHeuresHtml(J){var d=rdvJour(J,rdvChoix.k),L=d.heures,i=Math.max(0,L.indexOf(rdvChoix.h)),n=L.length-1;

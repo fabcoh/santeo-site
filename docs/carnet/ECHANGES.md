@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 23/12/2026 — Rendez-vous Antony : « Besoin d'un conseil ? », nouvelle phrase, logos des compagnies (Fabrice via la pilote, 5 h 54)
+Statut : FAIT
+- Vos mots (relayés, maquette bureau `maquettes/devis-rdv-antony-curseur.html`) : titre « Besoin d'un conseil ? » ; dessous
+  « Rendez-vous avec Antony, sans engagement » ; phrase « {Prénom}, vous avez exprimé des besoins surtout en {besoin} et {besoin}. »
+  (prénom et besoins en gras) puis « Je vous propose de vous accompagner dans votre choix. » ; en bas « Antony compare pour vous
+  plusieurs compagnies » et 5 logos (copies réduites de santeo-tarifs `docs/logo_*.png` dans `maquette/images-site/cies/`, fond
+  blanc pour le mode sombre). Sur 360×640, le bouton vert reste visible ; les logos passent sous le défilement.
+- « Nom Prénom » : la page ne reçoit que `prenom`. C'est le CRM qui y met les deux cases quand il doute de l'ordre (Fabrice,
+  16/12/2026, `prenomPourLesTextes`). La page ne devine pas ; elle sait déjà lire un futur `prenomDoute: true` (alors pas de prénom).
+
 ### 23/12/2026 — Rendez-vous Antony : choix de l'heure au curseur (Fabrice via la pilote, 5 h 38)
 Statut : FAIT
 - Modèle : bureau `maquettes/adhesion-rdv-antony.html` (bloc « À quelle heure ? ») : grosse heure, curseur, − et + par quart d'heure.
