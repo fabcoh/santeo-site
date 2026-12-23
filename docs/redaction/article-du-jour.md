@@ -99,3 +99,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Kinésithérapie : remboursement, accord préalable, accès sans ordonnance (expérimentation) et bilan prévention par le kiné (sujet santé non encore traité, 20/12/2026)
 - [x] Soins infirmiers à domicile : remboursement, infirmier référent, service autonomie à domicile, hospitalisation à domicile (sujet santé non encore traité, 21/12/2026)
 - [x] Actualité : plafond de la Sécurité sociale 2027, ce qu'il change pour les indemnités et la mutuelle (Service-Public A15386, mise à jour du 02/12/2026, 22/12/2026)
+- [x] Orthodontie : remboursement avant et après 16 ans, devis, accord préalable, rôle de la mutuelle (sujet santé non encore traité, aucune actualité officielle du jour sur les remboursements, 23/12/2026)
