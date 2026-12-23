@@ -1032,7 +1032,8 @@ function rdvPhrase(){var N=C.niveaux||{},P=[["dent","dentaire"],["opt","optique"
 // 4 jours à partir de demain (heure de Paris), sans dimanche, ni 25/12, ni 1/1
 function rdvJours(){var J=[],aujd=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"}),d=new Date(aujd+"T12:00:00Z"),HA=rdvQuarts(true),N=4;
  for(var i=HA.length?0:1;J.length<N&&i<30;i++){var x=new Date(d.getTime()+i*864e5),m=x.getUTCMonth()+1,j=x.getUTCDate();
-  if(x.getUTCDay()===0||(m===12&&j===25)||(m===1&&j===1))continue;
+  // ni samedi ni dimanche (Fabrice, 23/12/2026, 20 h 30 : « Oui retire le samedi et dimanche »), ni 25/12 ni 1/1
+  if(x.getUTCDay()===0||x.getUTCDay()===6||(m===12&&j===25)||(m===1&&j===1))continue;
   var o={timeZone:"UTC"},sem=x.toLocaleDateString("fr-FR",Object.assign({weekday:"long"},o)),mois=x.toLocaleDateString("fr-FR",Object.assign({month:"long"},o));
   J.push({k:x.toISOString().slice(0,10),auj:i===0,demain:i===1,heures:i===0?HA:rdvQuarts(false),sem:sem,j:j,mois:mois,court:x.toLocaleDateString("fr-FR",Object.assign({weekday:"short"},o)).replace(/\.$/,"")+". "+j,moisC:x.toLocaleDateString("fr-FR",Object.assign({month:"short"},o))});}
  return J;}

@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 23/12/2026 — Rendez-vous Antony : plus de samedi ni de dimanche (Fabrice via la pilote, 20 h 30)
+Statut : FAIT
+- Vos mots : « Oui retire le samedi et dimanche » (un prospect avait pris un samedi 26/12 à 14 h 15 ; Antony ne travaille pas le samedi).
+- `rdvJours` saute aussi le samedi (le dimanche, le 25/12 et le 1/1 l'étaient déjà). Les jours, le curseur et les « Pris » ne
+  portent que sur les jours proposés. Vendredi après 21 h : le premier jour est le lundi. Rien d'autre ne change.
+- La page « direct » d'adhésion (interet.php, capisante) n'est pas dans ce dépôt : elle relève du comparateur.
+
 ### 23/12/2026 — Article du jour : orthodontie, remboursement avant et après 16 ans
 Statut : FAIT
 - Sujet : liste épuisée, aucune actualité Service-Public du jour sur les remboursements (« Ce qui change en janvier 2027 » : volets
