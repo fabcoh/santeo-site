@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 23/12/2026 — Rendez-vous Antony : choix de l'heure au curseur (Fabrice via la pilote, 5 h 38)
+Statut : FAIT
+- Modèle : bureau `maquettes/adhesion-rdv-antony.html` (bloc « À quelle heure ? ») : grosse heure, curseur, − et + par quart d'heure.
+  Remplace la grille d'horaires fixes et le rouleau « Autre horaire personnalisé ».
+- Heures : celles du rouleau, qui couvraient déjà la grille (10 h – 19 h 30) et le soir (19 h – 21 h) : 9 h à 20 h par quart
+  d'heure ; aujourd'hui jusqu'à 21 h, à plus de 15 min d'ici. Jours : les 4 d'avant (sans dimanche, 25/12, 1/1).
+- Créneau pris : heure barrée, « Pris », bouton « Ce créneau est pris » désactivé. Heure par défaut : 11 h ou la libre la plus proche.
+- Inchangés : phrase, photo, jours, 15 s, « Voir mon devis », période, vue équipe sans envoi, texte envoyé mot pour mot.
+- test-etude : l'essai principal tourne à heure fixe de jour (il échouait la nuit : chat fermé de 23 h à 8 h 30).
+
 ### 22/12/2026 — Rendez-vous Antony : période prolongée jusqu'au 29/12/2026 0 h (Fabrice via la pilote, 21 h 52)
 Statut : FAIT
 - But (relayé) : comparer la fenêtre entre clients qui n'ont jamais répondu et ceux qui ont eu une conversation ; même règle de date.
