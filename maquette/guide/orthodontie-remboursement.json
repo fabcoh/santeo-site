@@ -1,0 +1,33 @@
+{
+ "slug": "orthodontie-remboursement",
+ "chapitre": "soins",
+ "lien": "Orthodontie : le remboursement",
+ "ordre": 69,
+ "publie": "2026-12-23",
+ "maj": "2026-12-23",
+ "titre_page": "Orthodontie : remboursement avant et après 16 ans",
+ "description": "Orthodontie : 193,50 € par semestre remboursés si le traitement commence avant 16 ans, après accord. Reste à payer et rôle de la mutuelle.",
+ "h1": "Orthodontie : ce que rembourse l'Assurance maladie, avant et après 16 ans",
+ "faq": [
+  {
+   "q": "Jusqu'à quel âge l'orthodontie est-elle remboursée ?",
+   "r": "L'Assurance maladie prend en charge le traitement s'il commence avant le 16e anniversaire, après son accord préalable. Après 16 ans, seul un semestre peut être pris en charge avant une chirurgie des mâchoires."
+  },
+  {
+   "q": "Combien rembourse l'Assurance maladie par semestre ?",
+   "r": "193,50 € par semestre de traitement, dans la limite de 6 semestres. Les séances de surveillance et la contention ont leurs propres montants."
+  },
+  {
+   "q": "Pourquoi le devis est-il plus élevé que le remboursement ?",
+   "r": "Les honoraires d'orthodontie sont libres. Le praticien peut demander plus que la base de remboursement de 193,50 € par semestre, et la différence n'est pas remboursée par l'Assurance maladie."
+  },
+  {
+   "q": "Faut-il attendre la réponse de la caisse avant de commencer ?",
+   "r": "Le remboursement suppose l'accord préalable de votre caisse. En règle générale, sans réponse dans les 15 jours qui suivent la réception de la demande, son silence vaut accord."
+  },
+  {
+   "q": "L'orthodontie adulte est-elle remboursée ?",
+   "r": "Pas par l'Assurance maladie, sauf un semestre avant une intervention chirurgicale sur les mâchoires. Certaines complémentaires santé prévoient un forfait : vérifiez votre tableau de garanties."
+  }
+ ]
+}

@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 23/12/2026 — Article du jour : orthodontie, remboursement avant et après 16 ans
+Statut : FAIT
+- Sujet : liste épuisée, aucune actualité Service-Public du jour sur les remboursements (« Ce qui change en janvier 2027 » : volets
+  santé déjà traités) ; l'orthodontie n'avait pas d'article propre. Chiffres vérifiés par Claude (curl + grep) sur F33956 (vérifiée
+  le 30/01/2026) : avant le 16e anniversaire + accord préalable ; 193,50 € par semestre à 100 % (6 au plus) ; surveillance 10,75 €
+  à 60 % = 6,45 € (2 par semestre) ; contention 161,25 € (1re année, 100 %), 107,50 € à 60 % = 64,50 € (2e année) ; un semestre
+  après 16 ans avant chirurgie des maxillaires ; 2 € si stomatologue. F165 : mineurs exonérés des 2 €. F168 : silence de 15 jours
+  = accord (règle générale, dite comme telle).
+- Exemple (600 € par semestre, garantie 200 % BR) : fictif, présenté comme tel.
+
 ### 23/12/2026 — Rendez-vous Antony : « Changer l'horaire » et « Ajouter à mon calendrier » (Fabrice via la pilote, 5 h 57)
 Statut : FAIT
 - Écran « C'est noté » : bouton « Ajouter à mon calendrier », puis « Changer l'horaire » à côté de « Voir mon devis ».
