@@ -1,0 +1,33 @@
+{
+ "slug": "angine-cystite-test-pharmacie",
+ "chapitre": "soins",
+ "lien": "Angine, cystite : test en pharmacie",
+ "ordre": 70,
+ "publie": "2026-12-24",
+ "maj": "2026-12-24",
+ "titre_page": "Angine, cystite : test et antibiotique en pharmacie",
+ "description": "Angine dès 10 ans, cystite de 16 à 65 ans : test en pharmacie remboursé à 70 %, antibiotique sans ordonnance. Ce que paie la mutuelle.",
+ "h1": "Angine, cystite : le test en pharmacie et l'antibiotique sans ordonnance",
+ "faq": [
+  {
+   "q": "Un pharmacien peut-il donner un antibiotique sans ordonnance ?",
+   "r": "Oui, dans deux cas : une angine ou une cystite confirmée par un test rapide réalisé à la pharmacie, par un pharmacien formé, si vous remplissez les conditions."
+  },
+  {
+   "q": "Qui peut faire le test de l'angine en pharmacie ?",
+   "r": "Les personnes de 10 ans et plus, lorsque les symptômes justifient le test, et sans critère d'exclusion comme une grossesse ou un système immunitaire affaibli."
+  },
+  {
+   "q": "Qui peut faire le test de la cystite en pharmacie ?",
+   "r": "Les femmes de 16 à 65 ans, sans critère d'exclusion. Dans les autres cas, consultez votre médecin."
+  },
+  {
+   "q": "Le test en pharmacie est-il remboursé ?",
+   "r": "Oui, l'Assurance maladie le prend en charge à 70 %. Le reste peut être couvert par une complémentaire santé."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle la franchise de 1 € sur les médicaments ?",
+   "r": "Dans la quasi-totalité des cas, non : les franchises médicales ne sont pas remboursées par une complémentaire santé avec un contrat responsable."
+  }
+ ]
+}

@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 24/12/2026 — Article du jour : angine, cystite, test en pharmacie et antibiotique sans ordonnance
+Statut : FAIT
+- Sujet : aucune actualité Service-Public du jour sur les remboursements ; sujet non encore traité. Vérifié par Claude (curl + grep) :
+  F37682 (vérifiée le 05/02/2026) : Trod par un pharmacien formé, angine dès 10 ans, cystite femmes de 16 à 65 ans, exclusions
+  (grossesse, immunodépression, informations insuffisantes), test pris en charge à 70 %, « le reste est couvert par une mutuelle »,
+  antibiotique si positif ; F21760 (01/10/2026) : taux 100 / 65 / 30 / 15 %, médecin traitant informé, ticket Vitale ; F165
+  (01/10/2026) : franchise 1 € par boîte, plafond 70 €, exonérations, non remboursée par un contrat responsable (« quasi-totalité »).
+- Non écrits : prix du test, taux précis d'un antibiotique.
+
 ### 23/12/2026 — Rendez-vous Antony : plus de samedi ni de dimanche (Fabrice via la pilote, 20 h 30)
 Statut : FAIT
 - Vos mots : « Oui retire le samedi et dimanche » (un prospect avait pris un samedi 26/12 à 14 h 15 ; Antony ne travaille pas le samedi).
