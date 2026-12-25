@@ -1,0 +1,33 @@
+{
+ "slug": "urgences-forfait-patient",
+ "chapitre": "soins",
+ "lien": "Urgences : le forfait de 23 €",
+ "ordre": 71,
+ "publie": "2026-12-25",
+ "maj": "2026-12-25",
+ "titre_page": "Urgences : le forfait de 23 € et la mutuelle",
+ "description": "Passage aux urgences sans hospitalisation : forfait de 23 € (9,96 € en ALD), remboursé intégralement par la mutuelle. Exonérations, hospitalisation.",
+ "h1": "Passage aux urgences : le forfait de 23 € et ce que paie la mutuelle",
+ "faq": [
+  {
+   "q": "Combien coûte un passage aux urgences sans hospitalisation ?",
+   "r": "Un forfait patient urgences de 23 € est dû. Il est réduit à 9,96 € pour les personnes en ALD et certaines victimes d'accident du travail ou de maladie professionnelle."
+  },
+  {
+   "q": "Ma mutuelle rembourse-t-elle le forfait des urgences ?",
+   "r": "Oui. Selon Service-Public, la mutuelle ou la complémentaire santé rembourse intégralement ce forfait."
+  },
+  {
+   "q": "Le forfait est-il dû si je suis hospitalisé ensuite ?",
+   "r": "Non. Il est dû seulement si le passage aux urgences n'est pas suivi d'une hospitalisation dans l'établissement. En cas d'hospitalisation, le forfait hospitalier de 23 € par jour s'applique, sauf exonération."
+  },
+  {
+   "q": "Qui est dispensé du forfait des urgences ?",
+   "r": "Notamment la femme enceinte bénéficiant de l'assurance maternité, le nouveau-né de moins d'un mois, et certains pensionnés ou victimes d'accident du travail avec une incapacité d'au moins 2/3."
+  },
+  {
+   "q": "Quel numéro appeler en cas d'urgence médicale ?",
+   "r": "Le 15 (Samu), ou le 112, numéro d'urgence européen. Ces appels sont gratuits et les services sont joignables 24 heures sur 24."
+  }
+ ]
+}

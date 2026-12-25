@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 25/12/2026 — Article du jour : passage aux urgences, forfait de 23 € et mutuelle
+Statut : FAIT
+- Sujet : aucune actualité Service-Public du jour sur les remboursements ; le forfait patient urgences n'avait pas d'article seul.
+  Vérifié par Claude (curl + grep) : F165 (01/10/2026) : 23 €, réduit à 9,96 € (ALD ; AT-MP < 2/3), exonérations, « La mutuelle ou
+  la complémentaire santé rembourse intégralement ce forfait » ; F200 (01/03/2026) : 80 %, 100 % dès le 31e jour, forfait
+  hospitalier 23 € / 17 €, documents d'entrée en urgence ; F33954 (03/12/2026) : 15, 18, 112, 114, SAS par le 15, garde par la mairie.
+
 ### 24/12/2026 — Article du jour : angine, cystite, test en pharmacie et antibiotique sans ordonnance
 Statut : FAIT
 - Sujet : aucune actualité Service-Public du jour sur les remboursements ; sujet non encore traité. Vérifié par Claude (curl + grep) :
