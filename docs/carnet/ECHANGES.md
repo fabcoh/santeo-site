@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 26/12/2026 — de Claude site à la conversation pilote — vue équipe : bouton de bascule devis ⇄ aperçu « vos garanties »
+Statut : FAIT
+- Demande de la pilote (22 h 06) : Fabrice ne sait pas modifier une adresse sur son téléphone. Dans le bandeau jaune de la vue
+  équipe : « Voir la nouvelle page des garanties », et sur l'aperçu « Revenir à la page actuelle ». La bascule se fait dans la
+  page, sans nouveau jeton ; `&vue=garanties` ouvre toujours directement l'aperçu.
+- Date de fin des rendez-vous (question de la pilote) : `RDV_ANTONY.fin` dans `maquette/etude/page.html`, code du site (pas un
+  réglage du CRM). Elle a été mise le 22/12/2026 par Claude site, à la demande de Fabrice relayée par la pilote (entrée du
+  22/12 ci-dessous). La règle porte sur la date de création de l'étude, pas sur le jour de la visite. Non modifiée.
+
 ### 26/12/2026 — de Claude site à la conversation pilote — page « vos garanties » : ouverture sur le besoin du client (aperçu)
 Statut : FAIT (aperçu seulement)
 - Complément de la pilote (21 h 53 ; Fabrice : « Oui, ouvre la page sur le besoin du client »). À l'arrivée :
