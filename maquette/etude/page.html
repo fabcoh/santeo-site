@@ -376,7 +376,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <body>
 <header class="pad"><div class="wrap"><a href="../"><img src="../images/santeo-logo.webp" alt="Santéo" width="120" height="38"></a><a class="tel" id="tel" href="tel:+33153198636">01 53 19 86 36</a></div></header>
 
-<div class="veq" id="bandeauVeq" hidden><span id="bandeauVeqT">Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</span><button type="button" class="veq-rdv" id="veqRdv" hidden>Voir la fenêtre de rendez-vous du client</button><span class="voyant" id="voyant" role="status" hidden><i aria-hidden="true"></i><span id="voyantT"></span></span></div>
+<div class="veq" id="bandeauVeq" hidden><span id="bandeauVeqT">Vue équipe : la page du client, en lecture seule. Rien n'est envoyé au client ni au CRM.</span><button type="button" class="veq-rdv" id="veqRdv" hidden>Voir la fenêtre de rendez-vous du client</button><button type="button" class="veq-rdv" id="veqGar" hidden>Voir la nouvelle page des garanties</button><span class="voyant" id="voyant" role="status" hidden><i aria-hidden="true"></i><span id="voyantT"></span></span></div>
 <div id="charge" class="chargement pad" aria-live="polite">Chargement de votre devis…</div>
 
 <div id="fin" class="pad" hidden><div class="carte-seule"><h1 id="finT"></h1><p id="finP"></p>
@@ -533,6 +533,7 @@ var AP=VEQ&&typeof C.apercu==="string"&&/^ap_[A-Za-z0-9_-]{16,200}$/.test(C.aper
 if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeqT").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". "+(AP?"":"Choisir une offre reste réservé au client.");}
  if(AP)$("bandeauVeqT").textContent+=(CEQ?"":" ")+"« Adhérer » ouvre un aperçu : rien n'est enregistré.";
  $("bandeauVeq").hidden=false;majPresence(C.presence);
+ var BAND0=$("bandeauVeqT").textContent;
  if(GARV)$("bandeauVeqT").textContent="Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.";}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
 var nuitChat=function(){return !CEQ&&nuit();};
@@ -1366,10 +1367,21 @@ function garRendre(){var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i
  $("garPage").textContent=(v.titre?v.titre+" · ":"")+"Page "+(p+1)+" sur "+P.length+" · tableau officiel";
  $("garPrec").disabled=p<=0;$("garSuiv").disabled=p>=P.length-1;
  var pdf=/^https:\/\//.test(v.pdf||"")?v.pdf:"";$("garPdf").hidden=!pdf;if(pdf)$("garPdf").href=pdf;}
-if(GARV)sansRisque(function(){var pr=C.prenomDoute===true?"":(C.prenom||"").trim();$("garT").textContent=pr?pr+", voici vos garanties":"Voici vos garanties";
+// bascule devis ⇄ aperçu dans la vue équipe, sans nouveau jeton (pilote, 26/12/2026, 22 h 06 : Fabrice ne sait pas modifier une adresse sur
+// son téléphone) : boutons « Voir la nouvelle page des garanties » / « Revenir à la page actuelle » du bandeau jaune
+var garFait=false,TITRE0="";
+function garOuvrir(){if(garFait)return;garFait=true;TITRE0=document.title;var pr=C.prenomDoute===true?"":(C.prenom||"").trim();$("garT").textContent=pr?pr+", voici vos garanties":"Voici vos garanties";
  document.title=(VEQ?"Équipe · ":"")+(pr?pr+", vos garanties":"Vos garanties")+" | Santéo";
  fetch(C.base+"src/garanties.json").then(function(r){return r.json();}).then(function(G2){sansRisque(function(){garInit(G2);});})
-  .catch(function(){$("garZt").hidden=true;$("garLogos").textContent="Les garanties ne sont pas disponibles pour l'instant. Réessayez dans une minute.";});});
+  .catch(function(){$("garZt").hidden=true;$("garLogos").textContent="Les garanties ne sont pas disponibles pour l'instant. Réessayez dans une minute.";});}
+function garBascule(on){GARV=on;$("page").hidden=on;$("gar").hidden=!on;document.body.classList.toggle("vue-gar",on);
+ $("bandeauVeqT").textContent=on?"Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.":BAND0;
+ $("veqGar").textContent=on?"Revenir à la page actuelle":"Voir la nouvelle page des garanties";
+ if(on){rdvAutoAnnuler();if(!garFait)garOuvrir();else if(GAR.vuT)document.title=GAR.vuT;}else if(TITRE0){GAR.vuT=document.title;document.title=TITRE0;}
+ var d=$("rdvD");if(d&&d.open)rdvFermer();try{scrollTo(0,0);}catch(x){}}
+if(GARV)sansRisque(garOuvrir);
+if(VEQ)sansRisque(function(){var b=$("veqGar");b.textContent=GARV?"Revenir à la page actuelle":"Voir la nouvelle page des garanties";b.hidden=false;
+ b.addEventListener("click",function(){sansRisque(function(){garBascule(!GARV);});});});
 /* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
    ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
 function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}
