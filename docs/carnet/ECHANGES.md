@@ -10,6 +10,20 @@ est résumé par Claude.
 
 ---
 
+### 26/12/2026 — de Claude site à la conversation pilote — APERÇU de la page « vos garanties » (devis)
+Statut : FAIT (aperçu seulement ; la page des clients ne change pas)
+- Demande de Fabrice relayée par la pilote (26/12, 21 h 46) : à la place du devis, les tableaux de garanties des compagnies,
+  logos en haut, zoom Dentaire / Optique / Hospi / Honoraires, aucun prix, un seul bouton « Obtenir un tarif et un conseil ! »
+  qui ouvre la fenêtre de rendez-vous existante (son lien devient « Voir d'abord les garanties »).
+- Visible seulement en vue équipe, en ajoutant `&vue=garanties` au lien de l'alerte (`?t=eq_…&vue=garanties`).
+- Tableaux : les images déjà en ligne de la fenêtre des logos (`garanties-officielles.json`) ; zoom : `garanties.json` du
+  comparateur claude, lu en ligne. Plus de 4 formules : petites cases « nom + valeur », 3 par ligne au téléphone, toutes sur
+  une ligne au PC (8 au plus).
+- Première compagnie : celle de l'offre recommandée du devis. Le rendez-vous emporte « Garanties regardées : compagnie · gamme ·
+  poste » dans son texte. Mesures prévues pour les clients (rien n'est envoyé en vue équipe) : `etape:"garanties"`, `action`
+  logo / gamme / zoom / rdv, à faire accepter par le relais avant l'ouverture aux clients.
+- Pas montrés faute de tableau en image ou de données : APRIL Cap Santé + (SanteCPS) et Santé Pro Privilège, Alptis.
+
 ### 26/12/2026 — Article du jour : mutuelle d'entreprise à la retraite (« loi Évin »)
 Statut : FAIT
 - Sujet : aucune actualité Service-Public du jour sur les remboursements ; le maintien « loi Évin » n'avait pas d'article seul

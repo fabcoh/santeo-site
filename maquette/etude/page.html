@@ -320,6 +320,48 @@ body.vue-eq #fin .b,body.vue-eq #fin .finTel{display:none}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:18px}
 @media(prefers-reduced-motion:no-preference){.m{animation:ap .25s ease-out}@keyframes ap{from{opacity:0;transform:translateY(6px)}}}
 @media(max-width:520px){.prix{font-size:20px}}
+/* Page « vos garanties » (Fabrice, 26/12/2026, par la pilote : « Cette page pourrait etre remplacer par le tableau de garantie de la
+   compagnie… Aucun prix juste un rdv téléphonique ») : APERÇU seulement, vue équipe avec &vue=garanties ; aucun prix */
+.vue-gar footer{padding-bottom:96px}
+.wrap.gar{display:block}
+.gar h1{font:800 clamp(22px,5.6vw,30px)/1.2 Nunito,sans-serif;margin:14px 0 4px;color:var(--bleu)}
+.gar .gar-sous{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.gar-logos{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.gar-logos button{flex:0 0 auto;width:92px;height:72px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gar-logos button[aria-pressed=true]{border:3px solid var(--bleu);box-shadow:0 0 0 4px var(--ciel)}
+.gar-logos img{max-width:100%;max-height:100%;object-fit:contain}
+.gar-logos .gar-nom{font:800 13px Nunito,sans-serif;color:#0f2430;text-align:center}
+.gar-gammes,.gar-postes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.gar-gammes button{border:0;border-radius:999px;background:var(--acc-f);color:var(--fg);font:700 14.5px Nunito,sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
+.gar-gammes button[aria-pressed=true]{background:var(--bleu);color:light-dark(#fff,#06202b)}
+.gar-z{font:800 15px Nunito,sans-serif;margin:14px 0 2px}
+.gar-postes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gar-postes button{border:1.5px solid var(--line);border-radius:14px;background:var(--carte);color:var(--bleu);font:800 clamp(13px,3.6vw,15px) Nunito,sans-serif;min-height:46px;padding:2px;cursor:pointer;overflow-wrap:anywhere}
+.gar-postes button[aria-pressed=true]{background:#f2a900;border-color:#f2a900;color:#1d1500}
+.gar-zoom{border:2.5px solid #f2a900;border-radius:18px;overflow:hidden;margin:12px 0 6px;background:var(--carte)}
+.gar-zoom .gz-tete{display:grid;background:var(--bleu);color:light-dark(#fff,#06202b);font:800 13.5px Nunito,sans-serif;text-align:center;padding:10px 6px;gap:4px}
+.gar-zoom .gz-l{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.gar-zoom .gz-l:nth-child(odd){background:light-dark(#fffaf0,#1d1a10)}
+.gar-zoom .gz-lib{font-weight:700;font-size:15px;margin-bottom:6px}
+.gar-zoom .gz-v{display:grid;gap:4px 6px;text-align:center}
+.gar-zoom .gz-v b{font:800 clamp(15px,4.4vw,19px) Nunito,sans-serif;color:var(--bleu);overflow-wrap:anywhere}
+.gar-zoom .gz-v b.nc{color:var(--muted);font-weight:700}
+.gar-zoom .gz-v.mini{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:700px){.gar-zoom .gz-v.mini{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important}}
+.gar-zoom .gz-v i{display:block;font:600 12px Nunito,sans-serif;font-style:normal;color:var(--muted)}
+.gar-zoom .gz-v.mini span{display:block;border-radius:10px;background:var(--acc-f);padding:5px 2px}
+.gar-zoom .gz-v.mini small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.gar-tg{margin:12px 0 0;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:8px}
+.gar-tg img{display:block;width:100%;height:auto}
+.gar-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0}
+.gar-pager button{width:52px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--carte);color:var(--bleu);font:800 20px Nunito,sans-serif;cursor:pointer}
+.gar-pager button:disabled{opacity:.35;cursor:default}
+.gar-pager span{text-align:center;color:var(--muted);font-size:14.5px}
+.gar-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:12px 0 4px;font-size:15px}
+.gar-liens a,.gar-liens button{color:var(--bleu);font:700 15px Nunito,sans-serif;background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline}
+.gar-bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(255,255,255,.96),rgba(12,22,27,.96));border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.gar-bas button{display:block;width:100%;max-width:640px;margin:0 auto;border:0;border-radius:16px;background:var(--bleu);color:light-dark(#fff,#06202b);font:800 17.5px Nunito,sans-serif;min-height:56px;cursor:pointer}
+.vue-gar #bVers,.vue-gar .acl-carte,.vue-gar .acl-bar{display:none!important}
 </style>
 </head>
 <body>
@@ -361,6 +403,21 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <button class="btn vers" id="bVers" type="button" hidden>💬 Discuter avec <span class="nomc">Antony</span></button>
 </div>
 
+<div id="gar" hidden><main class="pad"><div class="wrap gar">
+<h1 id="garT">Voici vos garanties</h1>
+<p class="gar-sous">Choisissez une compagnie, puis zoomez sur ce qui compte pour vous.</p>
+<div class="gar-logos" id="garLogos" aria-label="Compagnies"></div>
+<div class="gar-gammes" id="garGammes" aria-label="Gammes"></div>
+<p class="gar-z" id="garZt">Zoom sur</p>
+<div class="gar-postes" id="garPostes"></div>
+<div class="gar-zoom" id="garZoom" aria-live="polite" hidden></div>
+<div id="garTgB"><figure class="gar-tg"><a id="garImgA" href="#" target="_blank" rel="noopener"><img id="garImg" alt="" decoding="async"></a></figure>
+<div class="gar-pager"><button type="button" id="garPrec" aria-label="Page précédente">‹</button><span id="garPage" aria-live="polite"></span><button type="button" id="garSuiv" aria-label="Page suivante">›</button></div></div>
+<p class="gar-liens"><button type="button" id="garTgV" hidden>Revoir le tableau officiel</button><a id="garPdf" href="#" target="_blank" rel="noopener">Voir le tableau officiel complet (PDF)</a></p>
+<p class="note">Seul le tableau de garanties de la compagnie fait foi.</p>
+</div></main>
+<div class="gar-bas"><button type="button" id="garRdv">Obtenir un tarif et un conseil !</button></div></div>
+
 <div class="fen" id="fenDoc" role="dialog" aria-modal="true" aria-labelledby="fenDocT" hidden><div class="box"><h2 id="fenDocT"></h2><ul id="fenDocL"></ul><button class="btn" type="button" id="fenDocF">Fermer</button></div></div>
 <div class="fen" id="fenTg" role="dialog" aria-modal="true" aria-labelledby="fenTgT" hidden><div class="box"><div class="tt"><h2 id="fenTgT"></h2><button class="btn sec" type="button" id="fenTgG">Agrandir</button><button class="x" type="button" id="fenTgF" aria-label="Fermer">×</button></div>
 <div class="vue"><img id="fenTgI" alt=""></div>
@@ -400,6 +457,8 @@ var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),T=PRM.g
 /* Vue équipe (pilote, 17/12/2026, demande de Fabrice) : le lien « Voir son devis » de l'alerte porte ?t=eq_… ;
    jeton à usage unique : lu une seule fois, puis retiré de l'adresse (un rechargement affiche « Lien expiré ») */
 var VEQ=T!==null;
+// aperçu de la page « vos garanties » (pilote, 26/12/2026) : vue équipe seulement, avec &vue=garanties ; la page du client ne change pas
+var GARV=VEQ&&PRM.get("vue")==="garanties";
 if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
 // lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
@@ -441,6 +500,7 @@ var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https
 if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
+if(GARV){$("page").hidden=true;$("gar").hidden=false;document.body.classList.add("vue-gar");}
 // vue équipe : chat seulement avec un jeton d'équipe ce_… (8 h, cette conversation) ; sinon lecture seule, sans chat
 // voyant de présence du client, vue équipe seulement (Fabrice, 18/12/2026 : « on pourrait savoir si elle est connectée sur cette page
 // avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
@@ -462,7 +522,8 @@ var CEQ=VEQ&&!!C.ct&&/^ce_[A-Za-z0-9_-]{43}$/.test(C.ct);
 var AP=VEQ&&typeof C.apercu==="string"&&/^ap_[A-Za-z0-9_-]{16,200}$/.test(C.apercu)?C.apercu:"";
 if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVeqT").textContent="Vue équipe : vous écrivez au client comme "+C.conseiller+". "+(AP?"":"Choisir une offre reste réservé au client.");}
  if(AP)$("bandeauVeqT").textContent+=(CEQ?"":" ")+"« Adhérer » ouvre un aperçu : rien n'est enregistré.";
- $("bandeauVeq").hidden=false;majPresence(C.presence);}
+ $("bandeauVeq").hidden=false;majPresence(C.presence);
+ if(GARV)$("bandeauVeqT").textContent="Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.";}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
 var nuitChat=function(){return !CEQ&&nuit();};
 document.title=(VEQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
@@ -1100,7 +1161,7 @@ function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
  c.innerHTML=rdvTete()+(ph?'<p class="rdv-ph">'+ph+'</p>':'')+'<p class="rdv-ph2">'+RDV_PHRASE_FIN+'</p><h3 id="rdvJ">Quel jour ?</h3><div class="rdv-ch rdv-jrs" role="group" aria-labelledby="rdvJ">'+
   J.map(function(d){return '<button type="button" data-j="'+d.k+'" aria-pressed="'+(d.k===rdvChoix.k)+'"><small>'+esc(d.auj?"Aujourd'hui":d.demain?"Demain":d.sem.charAt(0).toUpperCase()+d.sem.slice(1))+'</small>'+esc(d.auj||d.demain?d.court:d.j+" "+d.moisC)+'</button>';}).join("")+
   '</div><h3 id="rdvH">À quelle heure ?</h3><div id="rdvHs">'+rdvHeuresHtml(J)+
-  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas">'+(fait?'<button type="button" class="rdv-plus" data-rdv="garder">Garder mon rendez-vous</button>':'<button type="button" class="rdv-plus" data-rdv="fermer">Voir d\'abord mon devis</button>')+'</div>'+rdvCies();
+  '</div>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<button type="button" class="rdv-ok" id="rdvOk"></button><p class="rdv-err" id="rdvErr" role="alert" hidden></p><div class="rdv-bas">'+(fait?'<button type="button" class="rdv-plus" data-rdv="garder">Garder mon rendez-vous</button>':'<button type="button" class="rdv-plus" data-rdv="fermer">'+(GARV?"Voir d'abord les garanties":"Voir d'abord mon devis")+'</button>')+'</div>'+rdvCies();
  rdvMaj(J);rdvCurseurInit();
  var jr=c.querySelector(".rdv-jrs [aria-pressed=true]");if(jr&&jr.scrollIntoView)jr.parentNode.scrollLeft=Math.max(0,jr.offsetLeft-jr.parentNode.offsetLeft-8);}
 function rdvHeuresHtml(J){var d=rdvJour(J,rdvChoix.k),L=d.heures,i=Math.max(0,L.indexOf(rdvChoix.h)),n=L.length-1;
@@ -1117,7 +1178,7 @@ function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.
  var r=$("rdvCur");if(r){var i=d.heures.indexOf(h);if(i>=0)r.value=i;r.setAttribute("aria-valuetext",h+(p?", pris":""));r.style.setProperty("--p",(+r.max?r.value/r.max*100:0)+"%");
   $("rdvHv").textContent=rdvInsec(h);$("rdvHp").hidden=!p;$("rdvHv").parentNode.classList.toggle("pris",p);
   var q=$("rdvC").querySelectorAll("[data-pas]");q[0].disabled=+r.value<=0;q[1].disabled=+r.value>=+r.max;}$("rdvOk").textContent=p?"Ce créneau est pris":rdvInsec("Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h);$("rdvOk").disabled=rdvEnvoi||p;}
-function rdvTexte(quand){return "Je souhaite un rendez-vous téléphonique avec Antony le "+quand+".";}
+function rdvTexte(quand){var g=typeof garRegard==="function"?garRegard():"";return "Je souhaite un rendez-vous téléphonique avec Antony le "+quand+"."+(g?" (Garanties regardées : "+g+".)":"");}
 function rdvConfirmer(){var avant=rdvLu();if(rdvEnvoi||(avant&&!rdvChange))return;var J0=rdvChoix,J=rdvJours();
  // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
  var d=rdvJour(J,J0.k);if(d&&rdvEstPris(d.k,J0.h))return;if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
@@ -1156,6 +1217,7 @@ if(VEQ){rdvApercu=true;sansRisque(function(){if(!rdvPourClient())return;var b=$(
 sansRisque(function(){
  var ICO={e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a00" d="M12 2l3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg>',
   c:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg>'};
+ if(GARV)return;
  var K="santeo-accueil-leger",vu=false;if(!VEQ)try{vu=localStorage.getItem(K)==="barre";}catch(x){}
  ICO.r='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></g></svg>';
  var A=[["comparer","Comparer",ICO.e],["simuler","Simuler",ICO.c],["chercher","Chercher",ICO.r]];
@@ -1182,6 +1244,101 @@ sansRisque(function(){
  document.addEventListener("focusin",function(ev){var x=ev.target;if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))document.body.classList.add("clavier");});
  document.addEventListener("focusout",function(){document.body.classList.remove("clavier");});
 });
+
+/* ---------- Page « vos garanties » (Fabrice, 26/12/2026, par la pilote ; APERÇU : vue équipe avec &vue=garanties) ----------
+   Ses mots : « Cette page pourrait etre remplacer par le tableau de garantie de la compagnie… défiler cie par compagnies… Zoom
+   Dentaire _ Optique _ Hospi _ Honoraires… Aucun prix juste un rdv téléphonique » ; « Tout le catalogue avec les logo comme
+   sélection en haut » ; « Oui, construis la page comme tu l'as suggéré / Tu ouvres le popup du rdv lors du clic sur / Obtenir un
+   tarifs et un conseil ! ». Tableaux : images des PDF officiels (garanties-officielles.json, comme la fenêtre des logos) ; zoom :
+   valeurs de garanties.json du comparateur claude, lues en ligne, jamais recopiées. AUCUN prix sur cette vue. */
+var GAR={cie:-1,g:0,p:0,poste:"",vu:{}};
+// postes du zoom : libellés sans abréviation ; une ligne sans aucune valeur, ou un poste sans ligne, n'est pas montré
+var GZ=[["dent","Dentaire",[["dentS","Soins dentaires"],["dent","Couronnes et prothèses dentaires"],["imp","Implants"],["paro","Parodontologie"],["orthR","Orthodontie remboursée par la Sécurité sociale"],["orthN","Orthodontie non remboursée"]]],
+ ["opt","Optique",[["opt","Lunettes, verres simples et monture"],["optC","Lunettes, verres complexes et monture"],["lentA","Lentilles remboursées par la Sécurité sociale"],["lentR","Lentilles non remboursées"]]],
+ ["hosp","Hospi",[["hospO","Chirurgien, anesthésiste à tarifs maîtrisés (OPTAM)"],["hospN","Chirurgien, anesthésiste sans OPTAM"],["ch","Chambre particulière"]]],
+ ["hono","Honoraires",[["honoG","Généraliste"],["honoO","Spécialiste à tarifs maîtrisés (OPTAM)"],["honoN","Spécialiste sans OPTAM"]]]];
+function garCat(G){var P=TG&&TG.produits||{},cat=[];
+ function tg(c){return Array.isArray(P[c])?P[c]:[];}
+ function gam(k,nom,idx,pages,src){var d=src||{g:G.gammes[k],x:G.extras&&G.extras[k]};if(!d.g||!d.g.names||!pages.length)return null;
+  if(!idx)idx=d.g.names.map(function(n,i){return i;});return {k:k,nom:nom,idx:idx,pages:pages,d:d};}
+ function cie(nom,ins,L){L=L.filter(Boolean);if(L.length)cat.push({nom:nom,ins:ins,gammes:L});}
+ var mv=EN27&&tg("2027:MV").length?tg("2027:MV"):tg("MV");
+ cie("Avenir Mutuelle","avenir",[gam("CAPEVO","Cap Évolution",null,tg("CAPEVO")),gam("CAPNR","Cap NR",null,tg("CAPNR")),gam("TALIS","Talis",null,tg("TALIS")),gam("LPSH","LPS Hospi",null,tg("LPSH"))]);
+ var A=G.april||{},AG=A.gammes||{};
+ cie("APRIL","april",Object.keys(AG).map(function(p){return gam("APRIL:"+p,String(AG[p].label||p).replace(/^APRIL\s+/,""),null,tg("APRIL:"+p),{g:AG[p],x:(A.extras||{})[p]});}));
+ var ap=G.gammes.APICIL,apT=tg("APICIL");
+ if(ap&&ap.names){var sp=function(re){return ap.names.map(function(n,i){return re.test(n)?i:-1;}).filter(function(i){return i>=0;});};
+  cie("APICIL","apicil",[gam("APICIL","API Santé Équilibre",sp(/^Équilibre/),apT.filter(function(v){return /^Équilibre/.test(v.titre||"");})),
+   gam("APICIL","API Santé Sérénité",sp(/^Sérénité/),apT.filter(function(v){return /^Sérénité/i.test(v.titre||"")||/serenite/.test(v.img||"");}))]);}
+ cie("MCCI","mcci",[gam("MCCINOVA","MCCINOVA",null,tg("MCCINOVA")),gam("FLEXIA","Flexia",null,tg("FLEXIA")),gam("SOLENCIA","Solencia",null,tg("SOLENCIA"))]);
+ cie("Mutuelle Verte","mverte",[gam("MV","GCI",null,mv)]);
+ cie("Révoluo","revoluo",[gam("REV","Révoluo",null,tg("REV"))]);
+ return cat;}
+// noms courts des formules : le début commun retiré, sauf s'il ne reste qu'un chiffre (« Rev 1 », « Équilibre 3 » restent entiers)
+function garNoms(n){if(n.length<2)return n.slice();var p=n[0];n.forEach(function(x){while(p&&x.indexOf(p)!==0)p=p.slice(0,-1);});
+ p=p.slice(0,p.lastIndexOf(" ")+1);
+ // « Santé Mix Proximité Niv. 1 » → « Niv. 1 » : on recule d'un mot tant qu'il ne resterait qu'un chiffre
+ while(p){var r=n.map(function(x){return x.slice(p.length).trim();});if(!r.some(function(x){return !x||/^\d+$/.test(x);}))return r;p=p.slice(0,p.slice(0,-1).lastIndexOf(" ")+1);}
+ return n.slice();}
+function garV(d,p,i){var a=(d.g&&d.g[p])||(d.x&&d.x[p]);var v=a&&a[i];return v==null||v===""?null:String(v);}
+function garAff(v){if(v==null||v==="—"||v==="-")return "";
+ return v.replace(/\s*%\s*BR\b/g," %").replace(/€\/j\b/g,"€ / jour").replace(/€\/an\b/g,"€ / an").replace(/(\d+)\s*[×x]\s*(\d+)\s*€/g,"$1 × $2 €");}
+function garMes(action,detail){if(VEQ||!API)return;var b=JSON.stringify({etape:"garanties",e:e,action:action,detail:String(detail||"").slice(0,80)});
+ try{if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:b,keepalive:true});}catch(x){}}
+function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML="";$("garZt").hidden=true;$("garTgB").hidden=true;$("garPdf").hidden=true;return;}
+ // la première compagnie : celle de l'offre recommandée du devis (sinon la première offre)
+ var rk=RECO||ORD[0]||"",ro=OFF[rk]||{},rfi=+ro.fi||0,ci=0,gi=0;
+ var trouve=false;CAT.forEach(function(c,i){c.gammes.forEach(function(g,j){if(trouve)return;
+  var ok=g.k===rk||(rk==="APRIL"&&/^APRIL:/.test(g.k)&&g.d.g.rang===Math.floor(rfi/100));if(ok&&rk==="APICIL")ok=g.idx.indexOf(rfi)>=0;
+  if(ok){trouve=true;ci=i;gi=j;}});});
+ if(ci>0){var c0=CAT.splice(ci,1)[0];CAT.unshift(c0);}
+ GAR.cat=CAT;GAR.cie=0;GAR.g=gi;
+ $("garLogos").innerHTML=CAT.map(function(c,i){var src=LOGOS[c.ins]?C.base+"docs/"+LOGOS[c.ins]:"";
+  return '<button type="button" data-gc="'+i+'" aria-pressed="false" aria-label="'+esc(c.nom)+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'gar-nom\',textContent:'+esc(JSON.stringify(c.nom))+'}))">':'<span class="gar-nom">'+esc(c.nom)+'</span>')+'</button>';}).join("");
+ $("garLogos").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gc]");if(!b)return;var i=+b.dataset.gc;if(i===GAR.cie)return;
+  GAR.cie=i;GAR.g=0;GAR.p=0;GAR.poste="";garRendre();garMes("logo",GAR.cat[i].nom);});
+ $("garGammes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gg]");if(!b)return;var j=+b.dataset.gg;if(j===GAR.g)return;
+  GAR.g=j;GAR.p=0;garRendre();garMes("gamme",garCie().nom+" · "+garGam().nom);});
+ $("garPostes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gp]");if(!b)return;var k=b.dataset.gp;
+  GAR.poste=GAR.poste===k?"":k;garRendre();if(GAR.poste){garMes("zoom",garCie().nom+" · "+garGam().nom+" · "+garPosteNom());var z=$("garZoom");if(z.scrollIntoView)z.scrollIntoView({block:"nearest",behavior:"smooth"});}});
+ $("garPrec").addEventListener("click",function(){if(GAR.p>0){GAR.p--;garRendre();}});
+ $("garSuiv").addEventListener("click",function(){if(GAR.p<garGam().pages.length-1){GAR.p++;garRendre();}});
+ $("garTgV").addEventListener("click",function(){GAR.poste="";garRendre();});
+ $("garRdv").addEventListener("click",function(){sansRisque(function(){rdvAutoAnnuler();if(VEQ){rdvApercuFait=null;rdvChoix=null;}rdvOuvrir();});garMes("rdv",garRegard());});
+ garRendre();}
+function garCie(){return GAR.cat[GAR.cie];}
+function garGam(){return garCie().gammes[GAR.g]||garCie().gammes[0];}
+function garPosteNom(){var z=GZ.filter(function(x){return x[0]===GAR.poste;})[0];return z?z[1]:"";}
+// ce que le client regardait, pour l'alerte du rendez-vous (« Avenir Mutuelle · Cap Évolution · Dentaire »)
+function garRegard(){if(!GARV||!GAR.cat)return "";var c=garCie(),g=garGam();return c.nom+(c.gammes.length>1||g.nom!==c.nom?" · "+g.nom:"")+(GAR.poste?" · "+garPosteNom():"");}
+function garRendre(){var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
+ [].forEach.call($("garLogos").children,function(b,i){b.setAttribute("aria-pressed",String(i===GAR.cie));});
+ var bl=$("garLogos").children[GAR.cie];if(bl&&bl.scrollIntoView&&GAR.vu.l)bl.scrollIntoView({block:"nearest",inline:"nearest"});GAR.vu.l=1;
+ $("garGammes").innerHTML=c.gammes.length>1?c.gammes.map(function(x,j){return '<button type="button" data-gg="'+j+'" aria-pressed="'+(j===GAR.g)+'">'+esc(x.nom)+'</button>';}).join(""):"";
+ $("garGammes").hidden=c.gammes.length<2;
+ // postes qui ont au moins une valeur pour cette gamme
+ var Z=GZ.map(function(z){var L=z[2].filter(function(l){return g.idx.some(function(i){return garV(g.d,l[0],i)!=null;});});return [z[0],z[1],L];}).filter(function(z){return z[2].length;});
+ if(!Z.some(function(z){return z[0]===GAR.poste;}))GAR.poste="";
+ $("garZt").hidden=!Z.length;
+ $("garPostes").innerHTML=Z.map(function(z){return '<button type="button" data-gp="'+z[0]+'" aria-pressed="'+(z[0]===GAR.poste)+'">'+esc(z[1])+'</button>';}).join("");
+ $("garPostes").style.gridTemplateColumns="repeat("+Math.max(1,Z.length)+",1fr)";
+ var zo=$("garZoom"),n=g.idx.length,mini=n>4;
+ if(GAR.poste){var z=Z.filter(function(x){return x[0]===GAR.poste;})[0],col="repeat("+(mini?Math.min(n,3):n)+",minmax(0,1fr))";
+  zo.innerHTML=(mini?"":'<div class="gz-tete" style="grid-template-columns:'+col+'">'+noms.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>')+
+   z[2].map(function(l){return '<div class="gz-l"><div class="gz-lib">'+esc(l[1])+'</div><div class="gz-v'+(mini?" mini":"")+'" style="grid-template-columns:'+col+';--n:'+Math.min(n,8)+'">'+
+    g.idx.map(function(i,j){var v=garAff(garV(g.d,l[0],i)),m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
+     return (mini?'<span><small>'+esc(noms[j])+'</small>':'<span>')+'<b'+(v?'':' class="nc" aria-label="non couvert"')+'>'+(v?esc(v):"—")+'</b>'+(nt?'<i>'+esc(nt)+'</i>':'')+'</span>';}).join("")+'</div></div>';}).join("");
+  zo.setAttribute("aria-label",z[1]+" : "+c.nom+" "+g.nom);zo.hidden=false;$("garTgB").hidden=true;$("garTgV").hidden=false;}
+ else{zo.hidden=true;zo.innerHTML="";$("garTgB").hidden=false;$("garTgV").hidden=true;}
+ var P=g.pages,p=Math.min(GAR.p,P.length-1),v=P[p]||{},src=v.img?TG.base+v.img:"";
+ $("garImg").src=src;$("garImg").alt="Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(p+1)+" sur "+P.length;$("garImgA").href=src||"#";
+ $("garPage").textContent=(v.titre?v.titre+" · ":"")+"Page "+(p+1)+" sur "+P.length+" · tableau officiel";
+ $("garPrec").disabled=p<=0;$("garSuiv").disabled=p>=P.length-1;
+ var pdf=/^https:\/\//.test(v.pdf||"")?v.pdf:"";$("garPdf").hidden=!pdf;if(pdf)$("garPdf").href=pdf;}
+if(GARV)sansRisque(function(){var pr=C.prenomDoute===true?"":(C.prenom||"").trim();$("garT").textContent=pr?pr+", voici vos garanties":"Voici vos garanties";
+ document.title=(VEQ?"Équipe · ":"")+(pr?pr+", vos garanties":"Vos garanties")+" | Santéo";
+ fetch(C.base+"src/garanties.json").then(function(r){return r.json();}).then(function(G2){sansRisque(function(){garInit(G2);});})
+  .catch(function(){$("garZt").hidden=true;$("garLogos").textContent="Les garanties ne sont pas disponibles pour l'instant. Réessayez dans une minute.";});});
 /* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet
    ne renvoient pas « vu » (Fabrice, 21/12/2026 : « tu devais bloquer les alertes multiples des personnes qui cliquent ») */
 function vuDejaEnvoye(){var j;try{j=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});}catch(x){j=new Date().toISOString().slice(0,10);}
