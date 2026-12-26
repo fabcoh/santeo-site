@@ -329,9 +329,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .gar-logos{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
 .gar-logos button{flex:0 0 auto;width:92px;height:72px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .gar-logos button[aria-pressed=true]{border:3px solid var(--bleu);box-shadow:0 0 0 4px var(--ciel)}
+.gar-logos button{position:relative}
+.gar-logos .gar-pv{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--bleu);color:light-dark(#fff,#06202b);font:800 11.5px Nunito,sans-serif;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gar-logos{padding-bottom:14px}
+.gar-cit{margin:6px 0 12px;border-left:4px solid var(--bleu);background:var(--ciel-c);border-radius:0 12px 12px 0;padding:8px 12px;font-size:15.5px}
+.gar-zoom .gz-l.dem{background:light-dark(#fff1c7,#3a2f10)!important;box-shadow:inset 5px 0 0 #f2a900}
+.gar-zoom .gz-dem{display:inline-block;margin-left:6px;background:#f2a900;color:#1d1500;font:800 12px Nunito,sans-serif;border-radius:999px;padding:1px 8px;vertical-align:1px}
 .gar-logos img{max-width:100%;max-height:100%;object-fit:contain}
 .gar-logos .gar-nom{font:800 13px Nunito,sans-serif;color:#0f2430;text-align:center}
 .gar-gammes,.gar-postes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+/* gammes sur une ligne qui glisse (APRIL en a 11) : le zoom reste haut sur l'écran du téléphone */
+.gar-gammes{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.gar-gammes button{flex:0 0 auto;white-space:nowrap}
 .gar-gammes button{border:0;border-radius:999px;background:var(--acc-f);color:var(--fg);font:700 14.5px Nunito,sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
 .gar-gammes button[aria-pressed=true]{background:var(--bleu);color:light-dark(#fff,#06202b)}
 .gar-z{font:800 15px Nunito,sans-serif;margin:14px 0 2px}
@@ -405,6 +414,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 
 <div id="gar" hidden><main class="pad"><div class="wrap gar">
 <h1 id="garT">Voici vos garanties</h1>
+<p class="gar-cit" id="garCit" hidden></p>
 <p class="gar-sous">Choisissez une compagnie, puis zoomez sur ce qui compte pour vous.</p>
 <div class="gar-logos" id="garLogos" aria-label="Compagnies"></div>
 <div class="gar-gammes" id="garGammes" aria-label="Gammes"></div>
@@ -1292,9 +1302,14 @@ function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML=""
   var ok=g.k===rk||(rk==="APRIL"&&/^APRIL:/.test(g.k)&&g.d.g.rang===Math.floor(rfi/100));if(ok&&rk==="APICIL")ok=g.idx.indexOf(rfi)>=0;
   if(ok){trouve=true;ci=i;gi=j;}});});
  if(ci>0){var c0=CAT.splice(ci,1)[0];CAT.unshift(c0);}
- GAR.cat=CAT;GAR.cie=0;GAR.g=gi;
+ GAR.cat=CAT;GAR.cie=0;GAR.g=gi;GAR.reco=trouve?gi:-1;
+ var B=garBesoin();GAR.besoin=B;GAR.poste=B.poste;
+ var pr=C.prenomDoute===true?"":(C.prenom||"").trim(),bn=(GBES.filter(function(b){return b[0]===B.poste;})[0]||[])[1];
+ if(bn){$("garT").textContent=(pr?pr+", vos":"Vos")+" garanties en "+bn;var so=document.querySelector("#gar .gar-sous");if(so)so.hidden=true;}
+ // citation exacte et courte du client, seulement si le CRM la transmet (jamais inventée ni reformulée)
+ var cit=typeof C.citation==="string"?C.citation.trim():"";if(cit&&cit.length<=140&&!/[\n\r]/.test(cit)){$("garCit").textContent="";$("garCit").append("Vous nous avez écrit : ",Object.assign(document.createElement("b"),{textContent:"« "+cit.replace(/^[«"“\s]+|[»"”\s]+$/g,"")+" »"}));$("garCit").hidden=false;}
  $("garLogos").innerHTML=CAT.map(function(c,i){var src=LOGOS[c.ins]?C.base+"docs/"+LOGOS[c.ins]:"";
-  return '<button type="button" data-gc="'+i+'" aria-pressed="false" aria-label="'+esc(c.nom)+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'gar-nom\',textContent:'+esc(JSON.stringify(c.nom))+'}))">':'<span class="gar-nom">'+esc(c.nom)+'</span>')+'</button>';}).join("");
+  return '<button type="button" data-gc="'+i+'" aria-pressed="false" aria-label="'+esc(c.nom)+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'gar-nom\',textContent:'+esc(JSON.stringify(c.nom))+'}))">':'<span class="gar-nom">'+esc(c.nom)+'</span>')+(i===0&&trouve?'<span class="gar-pv">Pour vous</span>':'')+'</button>';}).join("");
  $("garLogos").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gc]");if(!b)return;var i=+b.dataset.gc;if(i===GAR.cie)return;
   GAR.cie=i;GAR.g=0;GAR.p=0;GAR.poste="";garRendre();garMes("logo",GAR.cat[i].nom);});
  $("garGammes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gg]");if(!b)return;var j=+b.dataset.gg;if(j===GAR.g)return;
@@ -1306,6 +1321,21 @@ function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML=""
  $("garTgV").addEventListener("click",function(){GAR.poste="";garRendre();});
  $("garRdv").addEventListener("click",function(){sansRisque(function(){rdvAutoAnnuler();if(VEQ){rdvApercuFait=null;rdvChoix=null;}rdvOuvrir();});garMes("rdv",garRegard());});
  garRendre();}
+// le besoin du client, par règles fixes, aucun LLM (pilote, 26/12/2026, 21 h 53 ; Fabrice : « Oui, ouvre la page sur le besoin du
+// client ») : 1) les besoins lus dans ses messages par le CRM (C.besoinsDits : liste de mots, ou niveaux comme C.niveaux), 2) sinon
+// le poste le plus fort de la fiche (niveau 3 ou 4 ; à égalité dentaire, optique, hospitalisation, honoraires) ; rien : pas de zoom.
+// « Votre demande » : la ligne reconnue par un mot de C.besoinsDits seulement (lentilles, implants…) ; sinon rien de surligné.
+var GBES=[["dent","dentaire","dent"],["opt","optique","opt"],["hosp","hospitalisation","hospO"],["hono","honoraires","honoO"]];
+var GMOTS=[[/dentaire|dents?\b/,"dent",[]],[/implant/,"dent",["imp"]],[/orthodont|appareil dentaire/,"dent",["orthR","orthN"]],[/couronne|proth[eè]se|bridge/,"dent",["dent"]],[/parodont/,"dent",["paro"]],
+ [/optique|vue\b/,"opt",[]],[/lunette|verres?\b|monture/,"opt",["opt","optC"]],[/progressi|complexe/,"opt",["optC"]],[/lentille/,"opt",["lentA","lentR"]],
+ [/hospi|hôpital|hopital|op[eé]ration|chirurg/,"hosp",[]],[/chambre/,"hosp",["ch"]],
+ [/honorair|sp[eé]cialiste|m[eé]decin|consultation/,"hono",[]],[/d[eé]passement/,"hono",["honoN","hospN"]],[/g[eé]n[eé]raliste/,"hono",["honoG"]]];
+function garBesoin(){var bd=C.besoinsDits,r={poste:"",lignes:[]};
+ if(Array.isArray(bd)){var ps=[];bd.forEach(function(m){if(typeof m!=="string")return;var t=m.toLowerCase();
+   GMOTS.forEach(function(x){if(x[0].test(t)){if(ps.indexOf(x[1])<0)ps.push(x[1]);x[2].forEach(function(l){r.lignes.push([x[1],l]);});}});});
+  if(ps.length){r.poste=GBES.map(function(b){return b[0];}).filter(function(k){return ps.indexOf(k)>=0;})[0];r.lignes=r.lignes.filter(function(l){return l[0]===r.poste;}).map(function(l){return l[1];});return r;}}
+ var N=(bd&&typeof bd==="object"&&!Array.isArray(bd))?bd:(C.niveaux||{}),m=0;
+ GBES.forEach(function(b){var v=+N[b[2]]||+N[b[0]]||0;if(v>=3&&v>m){m=v;r.poste=b[0];}});r.lignes=[];return r;}
 function garCie(){return GAR.cat[GAR.cie];}
 function garGam(){return garCie().gammes[GAR.g]||garCie().gammes[0];}
 function garPosteNom(){var z=GZ.filter(function(x){return x[0]===GAR.poste;})[0];return z?z[1]:"";}
@@ -1325,7 +1355,8 @@ function garRendre(){var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i
  var zo=$("garZoom"),n=g.idx.length,mini=n>4;
  if(GAR.poste){var z=Z.filter(function(x){return x[0]===GAR.poste;})[0],col="repeat("+(mini?Math.min(n,3):n)+",minmax(0,1fr))";
   zo.innerHTML=(mini?"":'<div class="gz-tete" style="grid-template-columns:'+col+'">'+noms.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>')+
-   z[2].map(function(l){return '<div class="gz-l"><div class="gz-lib">'+esc(l[1])+'</div><div class="gz-v'+(mini?" mini":"")+'" style="grid-template-columns:'+col+';--n:'+Math.min(n,8)+'">'+
+   z[2].map(function(l){var dem=GAR.besoin&&GAR.besoin.poste===GAR.poste&&GAR.besoin.lignes.indexOf(l[0])>=0;
+    return '<div class="gz-l'+(dem?' dem':'')+'"><div class="gz-lib">'+esc(l[1])+(dem?'<span class="gz-dem">Votre demande</span>':'')+'</div><div class="gz-v'+(mini?" mini":"")+'" style="grid-template-columns:'+col+';--n:'+Math.min(n,8)+'">'+
     g.idx.map(function(i,j){var v=garAff(garV(g.d,l[0],i)),m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
      return (mini?'<span><small>'+esc(noms[j])+'</small>':'<span>')+'<b'+(v?'':' class="nc" aria-label="non couvert"')+'>'+(v?esc(v):"—")+'</b>'+(nt?'<i>'+esc(nt)+'</i>':'')+'</span>';}).join("")+'</div></div>';}).join("");
   zo.setAttribute("aria-label",z[1]+" : "+c.nom+" "+g.nom);zo.hidden=false;$("garTgB").hidden=true;$("garTgV").hidden=false;}

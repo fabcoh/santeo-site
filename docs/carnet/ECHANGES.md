@@ -10,6 +10,20 @@ est résumé par Claude.
 
 ---
 
+### 26/12/2026 — de Claude site à la conversation pilote — page « vos garanties » : ouverture sur le besoin du client (aperçu)
+Statut : FAIT (aperçu seulement)
+- Complément de la pilote (21 h 53 ; Fabrice : « Oui, ouvre la page sur le besoin du client »). À l'arrivée :
+  - la compagnie et la gamme de l'offre recommandée, avec l'étiquette « Pour vous » ;
+  - le zoom déjà ouvert sur son besoin ;
+  - le titre « {Prénom}, vos garanties en dentaire / optique / hospitalisation / honoraires ».
+- Besoin choisi par règles fixes, aucun LLM :
+  1. `C.besoinsDits` du CRM d'abord (liste de mots, ou niveaux comme `C.niveaux`) ;
+  2. sinon le poste le plus fort de `C.niveaux`, à 3 ou 4 (à égalité : dentaire, optique, hospitalisation, honoraires) ;
+  3. sinon pas de zoom : le tableau d'abord, « voici vos garanties ».
+- « Votre demande » sur une ligne seulement si un mot de `C.besoinsDits` la reconnaît (lentilles, implants, orthodontie, chambre…).
+- « Vous nous avez écrit : « … » » seulement si le CRM transmet `C.citation` (140 signes au plus, une ligne), recopiée telle quelle.
+- Aujourd'hui l'étude ne transmet ni `besoinsDits` ni `citation` : seuls la fiche et les niveaux servent.
+
 ### 26/12/2026 — de Claude site à la conversation pilote — APERÇU de la page « vos garanties » (devis)
 Statut : FAIT (aperçu seulement ; la page des clients ne change pas)
 - Demande de Fabrice relayée par la pilote (26/12, 21 h 46) : à la place du devis, les tableaux de garanties des compagnies,
