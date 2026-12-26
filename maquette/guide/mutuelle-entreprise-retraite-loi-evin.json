@@ -1,0 +1,33 @@
+{
+ "slug": "mutuelle-entreprise-retraite-loi-evin",
+ "chapitre": "entreprise",
+ "lien": "Loi Évin : la mutuelle à la retraite",
+ "ordre": 72,
+ "publie": "2026-12-26",
+ "maj": "2026-12-26",
+ "titre_page": "Mutuelle d'entreprise à la retraite : la loi Évin",
+ "description": "Garder la mutuelle de son entreprise à la retraite : demande sous 6 mois, garanties identiques, tarif plafonné 3 ans (+25 %, +50 %). Bien choisir.",
+ "h1": "Mutuelle d'entreprise et retraite : le maintien de la couverture (« loi Évin »)",
+ "faq": [
+  {
+   "q": "Puis-je garder la mutuelle de mon entreprise à la retraite ?",
+   "r": "Oui. L'assureur doit vous proposer de maintenir vos garanties santé à titre individuel. Le contrat est payant, sans limite de durée, et ne concerne que les frais de santé."
+  },
+  {
+   "q": "Dans quel délai dois-je demander le maintien ?",
+   "r": "Au plus tard 6 mois après la fin de votre contrat de travail. L'assureur doit vous adresser sa proposition au plus tard 2 mois après la fin de ce contrat."
+  },
+  {
+   "q": "Combien coûte la mutuelle d'entreprise maintenue à la retraite ?",
+   "r": "La 1re année, au plus le tarif global des actifs (part employeur et part salarié réunies) ; la 2e année, au plus 25 % de plus ; la 3e année, au plus 50 % de plus. Ensuite, le tarif est libre."
+  },
+  {
+   "q": "Les garanties sont-elles les mêmes qu'avant ?",
+   "r": "Oui, la garantie frais de santé est maintenue à l'identique de celle dont vous bénéficiiez en quittant l'entreprise."
+  },
+  {
+   "q": "Suis-je obligé d'accepter le maintien ?",
+   "r": "Non. C'est une possibilité. Vous pouvez aussi choisir une complémentaire santé individuelle adaptée à vos besoins de retraité."
+  }
+ ]
+}

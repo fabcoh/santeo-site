@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 26/12/2026 — Article du jour : mutuelle d'entreprise à la retraite (« loi Évin »)
+Statut : FAIT
+- Sujet : aucune actualité Service-Public du jour sur les remboursements ; le maintien « loi Évin » n'avait pas d'article seul
+  (cité dans la portabilité). Vérifié par Claude (curl + grep) sur F20744 (vérifiée le 26/11/2025, la plus récente) :
+  proposition sous 2 mois, demande sous 6 mois, contrat payant, sans limite de durée, frais de santé seuls, garanties à
+  l'identique, tarif global des actifs la 1re année, +25 % au plus la 2e, +50 % au plus la 3e, libre ensuite ; ayants droit
+  non obligatoires (précisé seulement pour la fin de portabilité, dit comme tel). Exemple chiffré annoncé comme fictif.
+
 ### 25/12/2026 — Article du jour : passage aux urgences, forfait de 23 € et mutuelle
 Statut : FAIT
 - Sujet : aucune actualité Service-Public du jour sur les remboursements ; le forfait patient urgences n'avait pas d'article seul.

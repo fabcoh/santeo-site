@@ -102,3 +102,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Orthodontie : remboursement avant et après 16 ans, devis, accord préalable, rôle de la mutuelle (sujet santé non encore traité, aucune actualité officielle du jour sur les remboursements, 23/12/2026)
 - [x] Angine, cystite : test rapide en pharmacie et antibiotique sans ordonnance, remboursements (sujet santé non encore traité, aucune actualité officielle du jour sur les remboursements, 24/12/2026)
 - [x] Urgences : le forfait patient urgences de 23 €, exonérations, rôle de la mutuelle, hospitalisation ensuite (sujet santé non encore traité seul, aucune actualité officielle du jour sur les remboursements, 25/12/2026)
+- [x] Mutuelle d'entreprise à la retraite (maintien « loi Évin ») : délais de 2 et 6 mois, garanties identiques, tarif encadré 3 ans (sujet non encore traité seul, aucune actualité officielle du jour sur les remboursements, 26/12/2026)
