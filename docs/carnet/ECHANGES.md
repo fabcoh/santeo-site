@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — rendez-vous avec Antony sans date de fin
+Statut : FAIT
+- Fabrice via la pilote (19 h 36) : « Oui on continue après sans limite ». `RDV_ANTONY.fin` vide = pas de limite : la fenêtre de
+  rendez-vous reste active après le 29/12, sur la page du devis et sur la page des garanties. Début, jours, heures, ni samedi ni dimanche,
+  créneaux pris : inchangés.
+- Vérifié (étude inventée, horloge simulée) : devis créé le 30/12, ouvert le 31/12 → la fenêtre s'ouvre seule. Jours proposés :
+  aujourd'hui 31, lundi 4, mardi 5, mercredi 6 janvier, donc le 1er janvier n'est pas proposé. Même chose le 10/02/2027.
+- Côté CRM (lecture de creneauxRdvPage.ts) : aucune date de fin trouvée ; l'année suivante est gérée (« jeudi 2 janvier » écrit le 30/12).
+
 ### 27/12/2026 — de Claude site à la conversation pilote — page « vos garanties » ouverte aux clients par le lien &vue=garanties
 Statut : FAIT côté site ; relais etude.php à déposer par Manus (lot `fichiers/a-deposer/garanties-client-2026-12-27/` du bureau)
 - Fabrice via la pilote (19 h 32) : « tu finalises ce soir » ; bouton validé ; modèle WhatsApp « Voir les offres » approuvé chez Meta.
