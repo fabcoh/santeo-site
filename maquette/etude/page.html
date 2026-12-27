@@ -534,6 +534,9 @@ var VEQ=T!==null;
 // page « vos garanties » (pilote, 26/12/2026) : avec &vue=garanties ; d'abord en aperçu de la vue équipe, puis aussi pour le client
 // (Fabrice via la pilote, 27/12/2026, 19 h 32 : « tu finalises ce soir ») ; SANS &vue=garanties, la page du devis ne change pas
 var GARV=PRM.get("vue")==="garanties";
+// lien du bouton de modèle WhatsApp, suite encodée (pilote, 27/12/2026, 20 h 20) : ?e=<jeton>%26vue%3Dgaranties donne
+// e = « <jeton>&vue=garanties » : on sépare le jeton de la vue ; le relais reçoit le jeton SEUL ; toute autre suite reste refusée
+(function(){var m=/^([A-Za-z0-9_-]{43})&vue=garanties$/.exec(e);if(m){e=m[1];GARV=true;}})();
 if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
 // lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
@@ -565,6 +568,8 @@ fetch(API+(VEQ?"?t="+encodeURIComponent(T):"?e="+encodeURIComponent(e))+"&format
   finir("Devis momentanément indisponible","Nous n'arrivons pas à afficher votre devis pour l'instant. Réessayez dans une minute, ou écrivez-nous.");});
 
 function demarrer(C){
+// autre filet (pilote, 27/12/2026) : le CRM peut demander la page des garanties dans l'étude (champ vue: "garanties") ; client seulement
+if(!VEQ&&C.vue==="garanties")GARV=true;
 C.foyer=C.foyer||{};C.foyer.enfants=C.foyer.enfants||[];C.niveaux=C.niveaux||{};
 // réponses rapides (relais 2026-12-16d) : absentes ou null = « Oui / Non » ; [] = aucun bouton (la nuit, ou le CRM n'en veut pas)
 var RR=Array.isArray(C.reponsesRapides)?C.reponsesRapides.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,3):null;

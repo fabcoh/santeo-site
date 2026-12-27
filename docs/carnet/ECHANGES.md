@@ -10,6 +10,13 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — lien des garanties encodé par WhatsApp
+Statut : FAIT
+- Pilote (20 h 20) : un bouton de modèle WhatsApp peut encoder la suite : `?e=<jeton>%26vue%3Dgaranties`. La page sépare maintenant le
+  jeton (43 caractères) de « &vue=garanties ». Le relais reçoit le jeton seul. Toute autre suite reste refusée (renvoi à l'accueil du site).
+- Autre filet : champ `vue: "garanties"` de l'étude (CRM), pour le client seulement. Le relais en ligne ne le laisse pas passer : ajouté
+  au lot etude.php du bureau (garanties-client-2026-12-27).
+
 ### 27/12/2026 — de Claude site à la conversation pilote — rendez-vous avec Antony sans date de fin
 Statut : FAIT
 - Fabrice via la pilote (19 h 36) : « Oui on continue après sans limite ». `RDV_ANTONY.fin` vide = pas de limite : la fenêtre de
