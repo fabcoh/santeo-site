@@ -10,6 +10,19 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — page « vos garanties » ouverte aux clients par le lien &vue=garanties
+Statut : FAIT côté site ; relais etude.php à déposer par Manus (lot `fichiers/a-deposer/garanties-client-2026-12-27/` du bureau)
+- Fabrice via la pilote (19 h 32) : « tu finalises ce soir » ; bouton validé ; modèle WhatsApp « Voir les offres » approuvé chez Meta.
+- `…/etude/?e=<jeton>&vue=garanties` ouvre la page des garanties pour le client : la même que l'aperçu, sans le bandeau de l'équipe,
+  avec la vraie prise de rendez-vous et les mesures. SANS `&vue=garanties`, la page du devis ne change pas. Personne ne reçoit encore ce lien.
+- Discussion accessible sur la page des garanties : barre « Discuter avec Antony » en bas (PC et téléphone). Son accueil est la phrase
+  de la page sur les garanties : l'accueil du CRM parle des prix et des étoiles du devis.
+- La nuit (23 h – 8 h 30), le rendez-vous part sans la parenthèse « Garanties regardées » : chat.php n'accepte alors que la phrase fixe.
+- Relais en ligne (2026-12-23) : il refuse les mesures (« étape inconnue ») et ne transmet pas `besoinsDits`. Nouveau etude.php préparé
+  et essayé sur un banc (faux CRM) ; à déposer.
+- Après le 29/12 (fin de RDV_ANTONY) : sur la page des garanties, le bouton et la fenêtre de rendez-vous restent actifs. La date ne joue
+  que sur la page du devis.
+
 ### 27/12/2026 — de Claude site à la conversation pilote — aperçu : bas de la fenêtre de rendez-vous
 Statut : FAIT (aperçu seulement)
 - Signalé par la pilote (19 h 20) : la ligne « Antony compare pour vous plusieurs compagnies » paraissait coupée en bas de la fenêtre.

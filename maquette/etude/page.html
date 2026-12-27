@@ -370,7 +370,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .gar-liens a,.gar-liens button{color:var(--bleu);font:700 15px Nunito,sans-serif;background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline}
 .gar-bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(255,255,255,.96),rgba(12,22,27,.96));border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .gar-bas button{display:block;width:100%;max-width:640px;margin:0 auto;border:0;border-radius:16px;background:var(--bleu);color:light-dark(#fff,#06202b);font:800 17.5px Nunito,sans-serif;min-height:56px;cursor:pointer}
-.vue-gar #bVers,.vue-gar .acl-carte,.vue-gar .acl-bar{display:none!important}
+.vue-gar .acl-carte,.vue-gar .acl-bar{display:none!important}
+/* page des garanties : la discussion reste accessible (pilote, 27/12/2026, 19 h 32) : barre « Discuter avec Antony » en bas, sobre,
+   sur PC comme sur téléphone ; la discussion s'ouvre par-dessus (plein écran au téléphone, panneau en bas à droite sur PC) */
+body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+.vue-gar .vers{display:block;background:var(--carte);color:var(--nav);border:0;border-top:1px solid var(--gl);box-shadow:0 -2px 10px light-dark(rgba(29,53,87,.08),rgba(0,0,0,.4));font-weight:700}
+.vue-gar .vers[hidden]{display:none}
+.vue-gar aside:not(.ouvert){display:none}.vue-gar .fermer{display:block}
+@media(min-width:981px){.vue-gar aside.ouvert{display:flex;position:fixed;right:16px;bottom:16px;top:auto;width:380px;height:min(640px,calc(100dvh - 32px));z-index:60}}
 /* version sobre (Fabrice, 27/12/2026, via la pilote : « Ca fait carnaval trop de couleur soit plus sobre » ; « Un tableau par logo ») :
    blanc, gris, un seul bleu foncé ; ces règles passent après les précédentes et les remplacent */
 .vue-gar{--nav:light-dark(#1d3557,#a9c7ea);--gris:light-dark(#f4f5f7,#16232b);--gl:light-dark(#dfe3e8,#2a3a44)}
@@ -516,12 +523,17 @@ var $=function(i){return document.getElementById(i);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function eur(n){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
 function waLien(base,t){return base+"?text="+encodeURIComponent(t);}
+// discussion et barre « Discuter » : sorties de la page du devis pour la page des garanties, remises en place au retour (vue équipe)
+var garChatOu=null;function garChat(on){var a=document.querySelector("aside"),v=$("bVers");if(!a||!v)return;
+ if(on){if(!garChatOu)garChatOu=[a.parentNode,a.nextSibling,v.parentNode,v.nextSibling];document.body.appendChild(a);document.body.appendChild(v);}
+ else if(garChatOu){garChatOu[0].insertBefore(a,garChatOu[1]);garChatOu[2].insertBefore(v,garChatOu[3]);}}
 var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),T=PRM.get("t");
 /* Vue équipe (pilote, 17/12/2026, demande de Fabrice) : le lien « Voir son devis » de l'alerte porte ?t=eq_… ;
    jeton à usage unique : lu une seule fois, puis retiré de l'adresse (un rechargement affiche « Lien expiré ») */
 var VEQ=T!==null;
-// aperçu de la page « vos garanties » (pilote, 26/12/2026) : vue équipe seulement, avec &vue=garanties ; la page du client ne change pas
-var GARV=VEQ&&PRM.get("vue")==="garanties";
+// page « vos garanties » (pilote, 26/12/2026) : avec &vue=garanties ; d'abord en aperçu de la vue équipe, puis aussi pour le client
+// (Fabrice via la pilote, 27/12/2026, 19 h 32 : « tu finalises ce soir ») ; SANS &vue=garanties, la page du devis ne change pas
+var GARV=PRM.get("vue")==="garanties";
 if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
 // lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
@@ -563,7 +575,9 @@ var waBase=/^https:\/\/wa\.me\/\d{8,15}$/.test(C.whatsapp||"")?C.whatsapp:"https
 if(C.tel&&/^[\d ]{10,14}$/.test(C.tel)){$("tel").textContent=C.tel;$("tel").href="tel:+33"+C.tel.replace(/\D/g,"").slice(1);}
 document.querySelectorAll(".nomc").forEach(function(x){x.textContent=C.conseiller;});
 $("charge").hidden=true;$("page").hidden=false;
-if(GARV){$("page").hidden=true;$("gar").hidden=false;document.body.classList.add("vue-gar");}
+if(GARV){$("page").hidden=true;$("gar").hidden=false;document.body.classList.add("vue-gar");
+ // la discussion et sa barre sont rangées dans la page du devis (cachée ici) : on les sort pour qu'elles restent accessibles
+ sansRisque(function(){garChat(true);});}
 // vue équipe : chat seulement avec un jeton d'équipe ce_… (8 h, cette conversation) ; sinon lecture seule, sans chat
 // voyant de présence du client, vue équipe seulement (Fabrice, 18/12/2026 : « on pourrait savoir si elle est connectée sur cette page
 // avec un voyant ? connecté ou partie, heure de connexion et de départ, invisible par le prospect, juste pour l'équipe ») ;
@@ -953,7 +967,8 @@ var accCliRecu=false;function accEquipe(){if(accCliRecu)return accCli;if(nuit())
  return ["Bonjour "+(pr?pr+" ":"")+"😊 Je suis là pour vous accompagner dans le choix de votre mutuelle. "+(n>1?"Parmi les "+n+" propositions, laquelle":"Laquelle de ces propositions")+" vous semble aujourd'hui la plus intéressante pour vos besoins ?"];}
 var accCli=[];function lireAccCli(v){if(!Array.isArray(v))return;accCliRecu=true;accCli=v.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});}
 lireAccCli(C.accueilClient);
-function accueils(){var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
+// page des garanties : l'accueil du CRM parle des prix et des étoiles du devis : à la place, la phrase de la page sur les garanties
+function accueils(){if(GARV)return [defautAccueil()];var a=Array.isArray(C.accueil)?C.accueil:[C.accueil];a=a.filter(function(t){return typeof t==="string"&&t.trim();}).slice(0,6).map(function(t){return t.slice(0,600);});
  return a.length?a:[defautAccueil()];}
 var nAcc=0;
 function defautAccueil(){return ((C.prenom?C.prenom+", je":"Je")+" suis à votre disposition si vous avez besoin d'informations complémentaires. Souhaitez-vous que je vous donne des précisions sur l'une de ces garanties ?");}
@@ -1242,7 +1257,9 @@ function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.
  var r=$("rdvCur");if(r){var i=d.heures.indexOf(h);if(i>=0)r.value=i;r.setAttribute("aria-valuetext",h+(p?", pris":""));r.style.setProperty("--p",(+r.max?r.value/r.max*100:0)+"%");
   $("rdvHv").textContent=rdvInsec(h);$("rdvHp").hidden=!p;$("rdvHv").parentNode.classList.toggle("pris",p);
   var q=$("rdvC").querySelectorAll("[data-pas]");q[0].disabled=+r.value<=0;q[1].disabled=+r.value>=+r.max;}$("rdvOk").textContent=p?"Ce créneau est pris":rdvInsec("Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h);$("rdvOk").disabled=rdvEnvoi||p;}
-function rdvTexte(quand){var g=typeof garRegard==="function"?garRegard():"";return "Je souhaite un rendez-vous téléphonique avec Antony le "+quand+"."+(g?" (Garanties regardées : "+g+".)":"");}
+function rdvTexte(quand){var g=typeof garRegard==="function"?garRegard():"";return "Je souhaite un rendez-vous téléphonique avec Antony le "+quand+"."+(g&&!nuit()?" (Garanties regardées : "+g+".)":"");}
+// la nuit (23 h – 8 h 30), le relais du chat n'accepte que la phrase fixe du rendez-vous, sans rien après : pas de parenthèse ;
+// ce que le client regardait arrive alors par la mesure « rdv » de la page des garanties
 function rdvConfirmer(){var avant=rdvLu();if(rdvEnvoi||(avant&&!rdvChange))return;var J0=rdvChoix,J=rdvJours();
  // l'heure choisie est-elle encore possible (aujourd'hui : à plus de 15 min) ? sinon on redessine avec un autre créneau coché
  var d=rdvJour(J,J0.k);if(d&&rdvEstPris(d.k,J0.h))return;if(!d||d.heures.indexOf(J0.h)<0){rdvChoix=null;rdvRendre();$("rdvErr").textContent="Cet horaire est passé, choisissez-en un autre.";$("rdvErr").hidden=false;return;}
@@ -1436,7 +1453,7 @@ function garOuvrir(){if(garFait)return;garFait=true;TITRE0=document.title;var pr
  document.title=(VEQ?"Équipe · ":"")+(pr?pr+", vos garanties":"Vos garanties")+" | Santéo";
  fetch(C.base+"src/garanties.json").then(function(r){return r.json();}).then(function(G2){sansRisque(function(){garInit(G2);});})
   .catch(function(){$("garZt").hidden=true;$("garLogos").textContent="Les garanties ne sont pas disponibles pour l'instant. Réessayez dans une minute.";});}
-function garBascule(on){GARV=on;$("page").hidden=on;$("gar").hidden=!on;document.body.classList.toggle("vue-gar",on);
+function garBascule(on){GARV=on;sansRisque(function(){garChat(on);});$("page").hidden=on;$("gar").hidden=!on;document.body.classList.toggle("vue-gar",on);
  $("bandeauVeqT").textContent=on?"Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.":BAND0;
  $("veqGar").textContent=on?"Revenir à la page actuelle":"Voir la nouvelle page des garanties";
  if(on){rdvAutoAnnuler();if(!garFait)garOuvrir();else if(GAR.vuT)document.title=GAR.vuT;}else if(TITRE0){GAR.vuT=document.title;document.title=TITRE0;}
