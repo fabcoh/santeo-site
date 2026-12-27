@@ -1126,7 +1126,8 @@ var rgPret=false;function rgInit(){if(rgPret)return;rgPret=true;var t=null;$("rg
    INTERRUPTEUR : seules les études créées entre RDV_ANTONY.debut et RDV_ANTONY.fin (heure de Paris) ont la fenêtre ; les autres gardent
    la carte « Bienvenue ». Date de création : champ « cree » de l'étude s'il existe, sinon l'expiration du lien moins 14 jours (le CRM
    fixe l'expiration à 14 jours après le tirage, EXPIRATION_JETON_MS de devisAttend.ts) ; aucune des deux → pas de fenêtre. Jamais en vue équipe. */
-var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:"2026-12-29T00:00:00+01:00"};   // actif:false coupe tout
+// sans date de fin (Fabrice, 27/12/2026, via la pilote : « Oui on continue après sans limite ») ; fin vide = pas de limite
+var RDV_ANTONY={actif:true,debut:"2026-12-22T18:15:00+01:00",fin:""};   // actif:false coupe tout
 /* secours (pilote, 22/12/2026, 18 h 24) : sans date de création, la fenêtre s'affiche, pendant [debut, fin[ (heure de Paris, maintenant),
    pour une étude JAMAIS ouverte dans ce navigateur : aucune clé « santeo-vu-<étude>-… » avant cette visite (lu avant l'écriture du « vu ») */
 var RDV_JAMAIS_VU=(function(){try{var p="santeo-vu-"+e+"-";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)return false;}return true;}catch(x){return false;}})();
@@ -1138,7 +1139,7 @@ function rdvMin(h){var m=/^(\d+) h(?: (\d+))?$/.exec(h);return m?+m[1]*60+(+m[2]
 function rdvParis(){var p={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return +p.hour*60+(+p.minute);}
 function rdvCree(){var c=Date.parse(C.cree||"");if(!isNaN(c))return c;var x=C.expireLe||(/T/.test(C.expire||"")?C.expire:"");c=Date.parse(x||"");return isNaN(c)?NaN:c-14*864e5;}
 // vue équipe (pilote, 22/12/2026, 20 h 28) : le client de cette étude a-t-il la fenêtre ? sans date : oui pendant la période
-function rdvPourClient(){if(!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return n>=a&&n<b;}
+function rdvPourClient(){if(!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=RDV_ANTONY.fin?Date.parse(RDV_ANTONY.fin):Infinity,c=rdvCree();if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return n>=a&&n<b;}
 var rdvApercu=false,rdvApercuFait=null;
 // ouverture automatique (Fabrice, 22/12/2026, 21 h 22 : « Il arrive trop tôt, laisser les prospects au moins 15 secondes ») :
 // après RDV_DELAI_MS de page VISIBLE, comptées une fois le devis affiché ; jamais par-dessus ce que le client fait (simulateur,
@@ -1159,7 +1160,7 @@ function rdvAutoLancer(){rdvAutoAnnuler();if(rdvLu())return;var vis=0,calme=0,ge
   if(rdvOccupe()){gene=true;calme=0;return;}
   if(gene){calme+=dt;if(calme<RDV_CALME_MS)return;}
   rdvAutoAnnuler();rdvOuvrir();},250);}
-function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=Date.parse(RDV_ANTONY.fin),c=rdvCree();
+function rdvActif(){if(VEQ||!RDV_ANTONY.actif)return false;var a=Date.parse(RDV_ANTONY.debut),b=RDV_ANTONY.fin?Date.parse(RDV_ANTONY.fin):Infinity,c=rdvCree();
  if(!isNaN(c))return c>=a&&c<b;var n=Date.now();return RDV_JAMAIS_VU&&n>=a&&n<b;}
 // la phrase selon les besoins forts (niveau 3 ou 4) ; aucun niveau connu : pas de phrase
 // prénom : celui de l'étude ; si le CRM signale un doute (prénom et nom peut-être inversés, « prenomDoute »), pas de prénom
