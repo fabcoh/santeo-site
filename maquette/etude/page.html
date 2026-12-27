@@ -407,8 +407,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .gar-bas{text-align:center}
 .gar-bas button{background:var(--nav);color:light-dark(#fff,#0c161b);border-radius:14px}
 .gar-bas p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
-.vue-gar footer{padding-bottom:120px}
-.vue-gar .rdv-ok{background:var(--nav);color:light-dark(#fff,#0c161b)}
+.vue-gar footer{padding-bottom:0}
+/* bouton fin, dans le flux sous le tableau (Fabrice, 27/12/2026, via la pilote : « Oui corrige avec le bouton fin ») */
+.gar-bas{position:static;background:none;border:0;padding:8px 0 6px}
+.gar-bas button{background:var(--carte);color:var(--nav);border:1.5px solid var(--nav);border-radius:14px;min-height:48px;font:700 16px Figtree,system-ui,sans-serif}
+.gar-bas button:hover{background:var(--gris)}
+.vue-gar .rdv{--acc:var(--nav);--vert:var(--nav);--bleu:var(--nav)}
+.vue-gar .rdv-ok{background:var(--bg);color:var(--nav);border:1.5px solid var(--nav);border-radius:14px;min-height:48px;font:700 16px Figtree,system-ui,sans-serif}
+.vue-gar .rdv-chg{background:var(--bg);border-color:var(--gl);color:var(--nav)}
+.vue-gar .rdv-cur{background:var(--gris)}
 .vue-gar .rdv-coche{background:var(--gris);color:var(--nav)}
 .vue-gar header .tel{color:var(--nav)}
 .gar-logos button{min-height:0;padding:12px 6px}
@@ -462,12 +469,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <p class="gar-z" id="garZt">Zoom sur</p>
 <div class="gar-postes" id="garPostes"></div>
 <div class="gar-zoom" id="garZoom" aria-live="polite" hidden></div>
+<div class="gar-bas"><button type="button" id="garRdv">Obtenir un tarif et un conseil !</button><p>Rendez-vous téléphonique, sans engagement</p></div>
 <div id="garTgB"><figure class="gar-tg"><a id="garImgA" href="#" target="_blank" rel="noopener"><img id="garImg" alt="" decoding="async"></a></figure>
 <div class="gar-pager"><button type="button" id="garPrec" aria-label="Page précédente">‹</button><span id="garPage" aria-live="polite"></span><button type="button" id="garSuiv" aria-label="Page suivante">›</button></div></div>
 <p class="gar-liens"><button type="button" id="garTgV" aria-expanded="false">Voir le tableau officiel</button><a id="garPdf" href="#" target="_blank" rel="noopener">Voir le tableau officiel complet (PDF)</a></p>
 <p class="note">Seul le tableau de garanties de la compagnie fait foi.</p>
-</div></main>
-<div class="gar-bas"><button type="button" id="garRdv">Obtenir un tarif et un conseil !</button><p>Rendez-vous téléphonique, sans engagement</p></div></div>
+</div></main></div>
 
 <div class="fen" id="fenDoc" role="dialog" aria-modal="true" aria-labelledby="fenDocT" hidden><div class="box"><h2 id="fenDocT"></h2><ul id="fenDocL"></ul><button class="btn" type="button" id="fenDocF">Fermer</button></div></div>
 <div class="fen" id="fenTg" role="dialog" aria-modal="true" aria-labelledby="fenTgT" hidden><div class="box"><div class="tt"><h2 id="fenTgT"></h2><button class="btn sec" type="button" id="fenTgG">Agrandir</button><button class="x" type="button" id="fenTgF" aria-label="Fermer">×</button></div>
