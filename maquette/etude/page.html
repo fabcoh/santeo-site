@@ -416,6 +416,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .vue-gar .rdv-ok{background:var(--bg);color:var(--nav);border:1.5px solid var(--nav);border-radius:14px;min-height:48px;font:700 16px Figtree,system-ui,sans-serif}
 .vue-gar .rdv-chg{background:var(--bg);border-color:var(--gl);color:var(--nav)}
 .vue-gar .rdv-cur{background:var(--gris)}
+/* contour plus marqué et relief (Fabrice, 27/12/2026, 19 h 11, via la pilote : « Fait un contour plus marqué et type 3d ») */
+.gar-bas button,.vue-gar .rdv-ok{border:2.5px solid var(--nav);border-bottom-width:5px;box-shadow:0 3px 8px light-dark(rgba(29,53,87,.18),rgba(0,0,0,.45));transition:transform .08s,box-shadow .08s,border-bottom-width .08s}
+.gar-bas button:active,.vue-gar .rdv-ok:active{transform:translateY(3px);border-bottom-width:2.5px;box-shadow:0 1px 2px light-dark(rgba(29,53,87,.18),rgba(0,0,0,.45))}
 .vue-gar .rdv-coche{background:var(--gris);color:var(--nav)}
 .vue-gar header .tel{color:var(--nav)}
 .gar-logos button{min-height:0;padding:12px 6px}

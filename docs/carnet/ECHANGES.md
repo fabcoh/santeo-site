@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : bouton en relief
+Statut : FAIT (aperçu seulement)
+- Fabrice via la pilote (19 h 11) : « Fait un contour plus marqué et type 3d ». Bouton « Obtenir un tarif et un conseil ! » et « Confirmer »
+  de la fenêtre de rendez-vous de l'aperçu : contour bleu foncé de 2,5 px, bord inférieur de 5 px, légère ombre, le bouton s'enfonce au
+  toucher ; fond blanc, même taille, même place.
+
 ### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : bouton fin sous le tableau
 Statut : FAIT (aperçu seulement)
 - Fabrice via la pilote (18 h 50) : « J'aime pas tes gros boutons vert » ; à la proposition de la pilote : « Oui corrige avec le bouton fin » ;
