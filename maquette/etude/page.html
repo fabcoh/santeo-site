@@ -1315,13 +1315,18 @@ function garCat(G){var P=TG&&TG.produits||{},cat=[];
   if(!idx)idx=d.g.names.map(function(n,i){return i;});return {k:k,nom:nom,idx:idx,pages:pages,d:d};}
  function cie(nom,ins,L){L=L.filter(Boolean);if(L.length)cat.push({nom:nom,ins:ins,gammes:L});}
  // un tableau par logo (Fabrice, 27/12/2026, via la pilote) : Avenir Mutuelle = Cap Évolution, Veralti = Sérénité (logo APICIL),
- // April = Santé Mix Proximité. MCCI, Mutuelle Verte et Révoluo : pas affichés tant que Fabrice n'a pas choisi leur gamme.
+ // April = Santé Mix Proximité ; (Fabrice, 27/12/2026, 18 h, via la pilote) Mutuelle Verte = GCI ; MCCI = Solencia si l'âge le permet,
+ // sinon Flexia : Solencia à 62 ans et plus dans l'année d'effet (grille 62–99 ans), avant ou âge inconnu : Flexia. Révoluo : pas affiché.
  cie("Avenir Mutuelle","avenir",[gam("CAPEVO","Cap Évolution",null,tg("CAPEVO"))]);
  var A=G.april||{},AG=A.gammes||{},am=Object.keys(AG).filter(function(p){return /mix\s*proximit/i.test(String(AG[p].label||""));})[0];
  if(am)cie("APRIL","april",[gam("APRIL:"+am,"Santé Mix Proximité",null,tg("APRIL:"+am),{g:AG[am],x:(A.extras||{})[am]})]);
  var ap=G.gammes.APICIL,apT=tg("APICIL");
  if(ap&&ap.names){var sp=ap.names.map(function(n,i){return /^Sérénité/.test(n)?i:-1;}).filter(function(i){return i>=0;});
   cie("Veralti","apicil",[gam("APICIL","Sérénité",sp,apT.filter(function(v){return /^Sérénité/i.test(v.titre||"")||/serenite/.test(v.img||"");}))]);}
+ var an=parseInt(String(C.dateEffet||"").slice(0,4),10)||new Date().getFullYear(),nais=C.foyer&&+C.foyer.principal,age=nais?an-nais:null;
+ cie("MCCI","mcci",[(age!=null&&age>=62&&gam("SOLENCIA","Solencia",null,tg("SOLENCIA")))||gam("FLEXIA","Flexia",null,tg("FLEXIA"))]);
+ var mv=EN27&&tg("2027:MV").length?tg("2027:MV"):tg("MV");
+ cie("Mutuelle Verte","mverte",[gam("MV","GCI",null,mv)]);
  return cat;}
 // noms courts des formules : le début commun retiré, sauf s'il ne reste qu'un chiffre (« Rev 1 », « Équilibre 3 » restent entiers)
 function garNoms(n){if(n.length<2)return n.slice();var p=n[0];n.forEach(function(x){while(p&&x.indexOf(p)!==0)p=p.slice(0,-1);});

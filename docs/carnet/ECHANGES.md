@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : MCCI et Mutuelle Verte ajoutés
+Statut : FAIT (aperçu seulement)
+- Décision de Fabrice relayée par la pilote (18 h) : Mutuelle Verte = GCI ; MCCI = Solencia si l'âge le permet, sinon Flexia ;
+  Révoluo retiré. Règle appliquée : âge = année de la date d'effet moins année de naissance du principal ; 62 ans et plus → Solencia
+  (grille 62–99 ans), avant ou âge inconnu → Flexia.
+
 ### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » en version sobre, un tableau par logo
 Statut : FAIT (aperçu seulement ; la page des clients ne change pas)
 - Demande relayée par la pilote (17 h 58), mots de Fabrice : « Ca fait carnaval trop de couleur soit plus sobre / Un tableau par logo /
