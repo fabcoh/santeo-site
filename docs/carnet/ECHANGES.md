@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — Article du jour : la Puma (protection universelle maladie)
+Statut : FAIT
+- Chiffres vérifiés sur Service-Public F34308 (vérifié le 13/05/2026) : droits ouverts après 3 mois de résidence sans activité, maintenus
+  avec 6 mois par an en France ; exceptions (réfugiés, volontariat international, AAH, Asi) ; ayant droit jusqu'à l'année des 18 ans,
+  Puma personnelle possible dès 16 ans ; refus d'affiliation : 6 mois et 15 000 € ; participation financière (LFSS 2026) en attente de
+  décret. F739 (07/08/2026) : aucune durée d'activité minimale pour un salarié. F10027 (01/07/2026) : C2S gratuite ou payante.
+- Retiré à la relecture : « moins de 1 € par jour » pour la C2S (non confirmé sur la page lue).
+
 ### 26/12/2026 — de Claude site à la conversation pilote — vue équipe : bouton de bascule devis ⇄ aperçu « vos garanties »
 Statut : FAIT
 - Demande de la pilote (22 h 06) : Fabrice ne sait pas modifier une adresse sur son téléphone. Dans le bandeau jaune de la vue
