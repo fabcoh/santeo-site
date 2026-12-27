@@ -416,6 +416,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .vue-gar .rdv-ok{background:var(--bg);color:var(--nav);border:1.5px solid var(--nav);border-radius:14px;min-height:48px;font:700 16px Figtree,system-ui,sans-serif}
 .vue-gar .rdv-chg{background:var(--bg);border-color:var(--gl);color:var(--nav)}
 .vue-gar .rdv-cur{background:var(--gris)}
+/* fenêtre plus haute que l'écran : un léger fondu en bas signale la suite, au lieu d'une ligne coupée net (pilote, 27/12/2026, 19 h 20) */
+.vue-gar .rdv.suite::after{content:"";position:sticky;display:block;bottom:-12px;height:40px;margin:-40px -16px -12px;background:linear-gradient(light-dark(rgba(255,255,255,0),rgba(12,22,27,0)),var(--bg) 85%);pointer-events:none}
 /* contour plus marqué et relief (Fabrice, 27/12/2026, 19 h 11, via la pilote : « Fait un contour plus marqué et type 3d ») */
 .gar-bas button,.vue-gar .rdv-ok{border:2.5px solid var(--nav);border-bottom-width:5px;box-shadow:0 3px 8px light-dark(rgba(29,53,87,.18),rgba(0,0,0,.45));transition:transform .08s,box-shadow .08s,border-bottom-width .08s}
 .gar-bas button:active,.vue-gar .rdv-ok:active{transform:translateY(3px);border-bottom-width:2.5px;box-shadow:0 1px 2px light-dark(rgba(29,53,87,.18),rgba(0,0,0,.45))}
@@ -1181,7 +1183,7 @@ function rdvJour(J,k){return J.filter(function(d){return d.k===k;})[0]||null;}
 function rdvCle(){return "santeo-rdv-"+e;}
 function rdvLu(){if(rdvApercu)return rdvApercuFait;try{return JSON.parse(localStorage.getItem(rdvCle())||"null");}catch(x){return null;}}
 function rdvTete(){return '<div class="rdv-tete"><img src="../images/antony.jpg" alt="" width="66" height="66"><div><b id="rdvT" tabindex="-1">'+esc(RDV_TITRE)+'</b><span>'+esc(RDV_SOUS_TITRE)+'</span></div></div>';}
-function rdvCies(){return '<div class="rdv-cies"><span>Antony compare pour vous plusieurs compagnies</span><div>'+RDV_CIES.map(function(x){return '<img src="../images/cies/'+x[0]+'.png" alt="'+esc(x[1])+'" height="20" loading="lazy" decoding="async">';}).join("")+'</div></div>';}
+function rdvCies(){return '<div class="rdv-cies"><span>Antony compare pour vous plusieurs compagnies</span><div>'+RDV_CIES.filter(function(x){return !(GARV&&x[0]==="revoluo");}).map(function(x){return '<img src="../images/cies/'+x[0]+'.png" alt="'+esc(x[1])+'" height="20" loading="lazy" decoding="async">';}).join("")+'</div></div>';}
 function rdvQuand(J,h){var d=J;return d.sem+" "+d.j+" "+d.mois+" à "+h;}
 function rdvInsec(t){return String(t).replace(/(\d) h\b/g,"$1\u00a0h").replace(/\bh (\d)/g,"h\u00a0$1").replace(/ à (\d)/g," à\u00a0$1");}
 /* « Changer l'horaire » et « Ajouter à mon calendrier » (Fabrice via la pilote, 23/12/2026, 5 h 57) : le rendez-vous noté garde
@@ -1440,6 +1442,10 @@ function garBascule(on){GARV=on;$("page").hidden=on;$("gar").hidden=!on;document
  if(on){rdvAutoAnnuler();if(!garFait)garOuvrir();else if(GAR.vuT)document.title=GAR.vuT;}else if(TITRE0){GAR.vuT=document.title;document.title=TITRE0;}
  var d=$("rdvD");if(d&&d.open)rdvFermer();try{scrollTo(0,0);}catch(x){}}
 if(GARV)sansRisque(garOuvrir);
+// fondu du bas de la fenêtre de rendez-vous tant qu'il reste du contenu à faire défiler (aperçu seulement)
+function rdvSuite(){var d=$("rdvD");if(d)d.classList.toggle("suite",GARV&&d.open&&d.scrollTop+d.clientHeight<d.scrollHeight-4);}
+sansRisque(function(){var d=$("rdvD");if(!d)return;d.addEventListener("scroll",rdvSuite,{passive:true});d.addEventListener("click",function(){setTimeout(rdvSuite,60);});
+ if(window.ResizeObserver)new ResizeObserver(rdvSuite).observe($("rdvC"));addEventListener("resize",rdvSuite);});
 if(VEQ)sansRisque(function(){var b=$("veqGar");b.textContent=GARV?"Revenir à la page actuelle":"Voir la nouvelle page des garanties";b.hidden=false;
  b.addEventListener("click",function(){sansRisque(function(){garBascule(!GARV);});});});
 /* une seule fois par étude et par jour de Paris dans ce navigateur : un rechargement, un retour depuis l'adhésion ou un 2e onglet

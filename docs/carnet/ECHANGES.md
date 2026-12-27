@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — aperçu : bas de la fenêtre de rendez-vous
+Statut : FAIT (aperçu seulement)
+- Signalé par la pilote (19 h 20) : la ligne « Antony compare pour vous plusieurs compagnies » paraissait coupée en bas de la fenêtre.
+  Constat : réel, mais ce n'est pas un débordement. Sur un iPhone 13, la fenêtre (640 px de haut) contient 689 px : elle défile, et
+  la dernière ligne était coupée net par le bord. Derrière, c'est la page vue à travers le fond assombri.
+- Fait dans l'aperçu : léger fondu blanc en bas tant qu'il reste à défiler ; Révoluo retiré des logos de la fenêtre (Fabrice : « Oui retire
+  Révoluo »). La page des clients a la même coupure et garde Révoluo dans sa fenêtre : non modifiée.
+
 ### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : bouton en relief
 Statut : FAIT (aperçu seulement)
 - Fabrice via la pilote (19 h 11) : « Fait un contour plus marqué et type 3d ». Bouton « Obtenir un tarif et un conseil ! » et « Confirmer »
