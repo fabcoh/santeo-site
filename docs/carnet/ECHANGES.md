@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : bouton fin sous le tableau
+Statut : FAIT (aperçu seulement)
+- Fabrice via la pilote (18 h 50) : « J'aime pas tes gros boutons vert » ; à la proposition de la pilote : « Oui corrige avec le bouton fin » ;
+  « Oui retire Révoluo ».
+- Fait : bouton « Obtenir un tarif et un conseil ! » fin (48 px), fond blanc, contour et texte bleu foncé, placé juste sous le tableau
+  (plus de barre fixe) ; dans l'aperçu, la fenêtre de rendez-vous prend le même bouton et le bleu foncé (plus aucun vert). Page des
+  clients inchangée. Révoluo reste retiré.
+
 ### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : MCCI et Mutuelle Verte ajoutés
 Statut : FAIT (aperçu seulement)
 - Décision de Fabrice relayée par la pilote (18 h) : Mutuelle Verte = GCI ; MCCI = Solencia si l'âge le permet, sinon Flexia ;
