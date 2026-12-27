@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 27/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » en version sobre, un tableau par logo
+Statut : FAIT (aperçu seulement ; la page des clients ne change pas)
+- Demande relayée par la pilote (17 h 58), mots de Fabrice : « Ca fait carnaval trop de couleur soit plus sobre / Un tableau par logo /
+  Avenir = cap évolutions / Veralti = sérénité / April = sante mixte proximité / … / Les boutons sont pas jolie avec ce fond vert… ».
+- Fait : blanc, gris, un seul bleu foncé ; plus d'orange ni de pastilles ; bouton du bas et bouton de la fenêtre de rendez-vous en bleu
+  foncé (dans l'aperçu seulement) ; trois logos avec leur gamme : Avenir Mutuelle Cap Évolution, April Santé Mix Proximité, Veralti
+  Sérénité (logo APICIL) ; toutes les formules en colonnes ; un poste toujours ouvert (le besoin, sinon Dentaire) ; « 100 € / an »
+  écrit « 100 € » avec « par an » dans le libellé ; tableau officiel sur demande (« Voir le tableau officiel »).
+- MCCI, Mutuelle Verte, Révoluo : retirés de l'aperçu en attendant le choix de Fabrice (propositions envoyées à la pilote).
+
 ### 27/12/2026 — Article du jour : la Puma (protection universelle maladie)
 Statut : FAIT
 - Chiffres vérifiés sur Service-Public F34308 (vérifié le 13/05/2026) : droits ouverts après 3 mois de résidence sans activité, maintenus
