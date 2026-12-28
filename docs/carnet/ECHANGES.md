@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 28/12/2026 — article du jour : la mutuelle des fonctionnaires
+Statut : FAIT
+- `maquette/guide/mutuelle-fonctionnaires-protection-sociale-complementaire` (chapitre situation, ordre 74).
+- Chiffres vérifiés sur Service-Public : F35900 (vérifié le 27/03/2026 : moitié de la cotisation, options 5 € par mois au plus, dispense
+  12 mois au plus, conjoint plafonné à 110 %, retraité 100/125/150/175 %, plus de hausse après 75 ans, adhésion dans l'année du départ,
+  prévoyance 7 €, socle dentaire 125 %, optique 100 € / 150 € / 200 €) ; F38327 (30/10/2026 : 15 € par mois depuis le 01/01/2026,
+  prévoyance 7 €, contrat collectif de prévoyance au plus tard le 01/01/2029) ; F38328 (27/03/2026 : au moins 50 % à partir du 01/01/2027).
+- Retiré : le versement forfaitaire transitoire 2027 de la fonction publique hospitalière, lu seulement dans le projet de loi
+  (texte final non vérifié).
+
 ### 27/12/2026 — de Claude site à la conversation pilote — lien des garanties encodé par WhatsApp
 Statut : FAIT
 - Pilote (20 h 20) : un bouton de modèle WhatsApp peut encoder la suite : `?e=<jeton>%26vue%3Dgaranties`. La page sépare maintenant le
