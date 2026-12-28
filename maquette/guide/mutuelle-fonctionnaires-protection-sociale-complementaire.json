@@ -1,0 +1,33 @@
+{
+ "slug": "mutuelle-fonctionnaires-protection-sociale-complementaire",
+ "chapitre": "situation",
+ "lien": "La mutuelle des agents publics",
+ "ordre": 74,
+ "publie": "2026-12-28",
+ "maj": "2026-12-28",
+ "titre_page": "Mutuelle des fonctionnaires : la part de l'employeur",
+ "description": "État, territoriale, hôpital : participation de l'employeur public à la mutuelle, garanties minimales, dispenses, retraités et échéance 2027.",
+ "h1": "Mutuelle des fonctionnaires : ce que paie l'employeur public",
+ "faq": [
+  {
+   "q": "La mutuelle est-elle obligatoire pour tous les fonctionnaires ?",
+   "r": "Non. Dans la fonction publique de l'État, l'adhésion au contrat collectif santé est obligatoire, sauf cas de dispense. Dans la territoriale, le contrat collectif santé, quand il existe, peut être facultatif ou obligatoire. Dans l'hospitalière, Service-Public indique qu'un accord collectif pourra prévoir une souscription obligatoire."
+  },
+  {
+   "q": "Les agents contractuels sont-ils concernés ?",
+   "r": "Oui. Dans la territoriale et l'hospitalière, la participation de l'employeur concerne les fonctionnaires comme les contractuels. Dans la fonction publique de l'État, l'obligation d'adhérer vise les agents employés et rémunérés par une administration de l'État."
+  },
+  {
+   "q": "Puis-je garder ma mutuelle individuelle dans la fonction publique de l'État ?",
+   "r": "En partie. Si vous avez une mutuelle individuelle à la mise en place du contrat collectif ou à votre recrutement, vous pouvez être dispensé jusqu'à son échéance, dans la limite de 12 mois. Les agents en CDD qui ont une mutuelle individuelle peuvent aussi être dispensés."
+  },
+  {
+   "q": "Mon conjoint peut-il profiter du contrat de mon administration de l'État ?",
+   "r": "Oui, il peut demander à y adhérer à tout moment, sans condition d'âge. L'employeur ne participe pas à sa cotisation, qui est plafonnée à 110 % de celle d'un agent en activité."
+  },
+  {
+   "q": "Que devient la mutuelle d'un agent de l'État qui part à la retraite ?",
+   "r": "Il peut demander à adhérer au contrat collectif de sa dernière administration, dans l'année qui suit son départ. L'employeur ne participe plus, mais la cotisation est plafonnée par paliers."
+  }
+ ]
+}
