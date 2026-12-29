@@ -10,6 +10,11 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — « vos garanties » : retour à l'ordre de la v4 dans la fenêtre
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Pilote (20 h 20) : au téléphone, tableau simple d'abord puis rubrique officielle pleine largeur (comme la v4, celle que Fabrice a
+  vue) ; libellés figés retirés ; correction des notes de la v5 gardée. Ordinateur : rubrique officielle d'abord.
+
 ### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v5 : libellés figés dans la fenêtre
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Pilote (19 h 54) : la rubrique à libellés figés de la v3 va DANS la fenêtre du zoom (au téléphone), suivie du tableau simple ;
