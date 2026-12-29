@@ -10,6 +10,17 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : zoom dans le tableau officiel, glisser, « En savoir plus »
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Demandes de Fabrice relayées par la pilote (19 h 18, 19 h 20, 19 h 22). Zoom = la rubrique (dentaire, optique, hospi, honoraires)
+  découpée dans le tableau officiel, agrandie ; zones lues dans les PDF officiels par `maquette/outils/zones-tg.py`
+  (`maquette/garanties-zones.json`, 57 pages). Pas de zone (PDF en image : MCC Inova, Flexia, Solencia, Alptis) : pas de découpe.
+- Le tableau officiel s'ouvre sur la page du besoin ; au téléphone il tient en largeur (vue d'ensemble), le zoom est lisible
+  (défilement sur le côté pour les colonnes). Glisser sur le tableau ou le zoom : compagnie suivante ou précédente.
+- Bouton « En savoir plus » (Vos mots, 19 h 12), fond vert pastel, même contour et relief ; même fenêtre de rendez-vous ;
+  la mesure « rdv » ne dépend pas du texte.
+- Mise en ligne pour les clients : `var T1_CLIENTS=false` → `true` dans `maquette/etude/page.html`. Retour arrière : le remettre à false.
+
 ### 29/12/2026 — de Claude site à la conversation pilote — aperçu « tableau d'abord » (vue équipe seulement)
 Statut : FAIT (aperçu ; clients inchangés, attend le oui de Fabrice)
 - Fabrice via la pilote (19 h 06) : « Pourquoi on ne voit pas le tableau de garantie d'abord ??? ». Vue équipe avec &vue=garanties :

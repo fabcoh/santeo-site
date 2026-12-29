@@ -86,12 +86,14 @@ logos = json.load(open(S + "/logos/logos.json"))
 out = out.replace("__CATALOGUE__", js(CATALOGUE)).replace("__APRIL__", js(dict(APRIL_DATA, url=APRIL_URL if SITE else "")))
 # Tableaux de garanties officiels (pages des PDF des assureurs, en images) pour la fenêtre des logos (Fabrice, 15/12/2026)
 TG = json.load(open(S + "/garanties-officielles.json", encoding="utf-8"))
+# zones du zoom dans les tableaux officiels (outils/zones-tg.py, 29/12/2026)
+TGZ = json.load(open(S + "/garanties-zones.json", encoding="utf-8"))
 for _code, _vues in TG.items():
     for _v in _vues:
         assert os.path.exists(S + "/images-site/tg/" + _v["img"]), "image absente : " + _v["img"]
         # vignette recadrée sur le début du tableau (outils/vignettes-tg.py, Fabrice, 17/12/2026)
         assert os.path.exists(S + "/images-site/tg/v/" + _v["img"]), "vignette absente : " + _v["img"]
-out = out.replace("__TG__", js({"base": "images/tg/" if SITE else "https://www.santeo.net/images/tg/", "produits": TG}))
+out = out.replace("__TG__", js({"base": "images/tg/" if SITE else "https://www.santeo.net/images/tg/", "produits": TG, "zones": TGZ}))
 out = out.replace("__LOGOS__", "".join('<span class="logo-box" data-co="%s"><img src="%s" alt="%s"></span>' % (l["nom"], l["src"], l["nom"]) for l in logos))
 # Logo Santéo (sans fond blanc depuis le 13/11/2026) : fichier à part sur le site (mis en cache, page plus légère), intégré dans la maquette
 LOGO_B64 = open(S + "/logos/santeo.b64").read().strip()
@@ -530,7 +532,7 @@ else:
     ecrire("etude/index.html", open(S + "/etude/page.html", encoding="utf-8").read()
            .replace("__ETUDE_API__", ETUDE_API).replace("__WA__", WA_NUMERO)
            .replace("/*__SIMU__*/null", js(SIMU_ETUDE))
-           .replace("__TG__", js({"base": "../images/tg/", "produits": TG}))
+           .replace("__TG__", js({"base": "../images/tg/", "produits": TG, "zones": TGZ}))
            # APRIL et API SANTÉ (APICIL) dans le choix des 3 offres (Fabrice, 18/12/2026 : « tu dois ajouter toutes les compagnies ») :
            # adresses des relais de Santéo, garanties APRIL telles que le comparateur du site les construit
            .replace("__RELAIS__", js({"apicil": APICIL if SITE else "", "april": APRIL_URL if SITE else "", "ordre": APRIL_ORDRE,
