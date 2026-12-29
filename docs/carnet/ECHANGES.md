@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v3 : libellés figés, une rubrique par écran
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Demande de la pilote (19 h 33). Au téléphone : la rubrique du tableau officiel, libellés figés à gauche (40 %), valeurs qui glissent,
+  assez grandes pour lire deux colonnes sans glisser ; un écran de haut au plus ; un toucher ouvre la page entière. Onglets juste
+  au-dessus. Sur ordinateur : la rubrique entière sur la largeur. Sans rubrique sûre (MCC Flexia, Inova, Solencia, Alptis) : page
+  entière sans marges blanches.
+- `zones-tg.py` lit aussi les colonnes de valeurs (début, fin, nombre) et les bords utiles des images (`_b`).
+
 ### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » : zoom dans le tableau officiel, glisser, « En savoir plus »
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Demandes de Fabrice relayées par la pilote (19 h 18, 19 h 20, 19 h 22). Zoom = la rubrique (dentaire, optique, hospi, honoraires)
