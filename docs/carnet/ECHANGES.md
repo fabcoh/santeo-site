@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v4 : tableau en avant, zoom par-dessus
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Fabrice (19 h 46, via la pilote) : « Il faut le tableau de garantie en avant et en suite quand on zoom dentaire cela s'affiche par
+  dessus cest simple non? ». Remplace la v3 (plus de colonne figée).
+- Page : logos, boutons des postes (aucun présélectionné), tableau officiel entier sans marges sur la page du besoin, « En savoir plus »,
+  PDF. Toucher un poste : fenêtre par-dessus (compagnie, quatre boutons, croix ; au téléphone le tableau simple puis la rubrique
+  officielle ; sur ordinateur la rubrique puis le tableau simple ; « En savoir plus » en bas). Fermer : croix, à côté, retour.
+- MCC, Alptis, Solencia (PDF en image) : la fenêtre montre le tableau simple seul.
+
 ### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v3 : libellés figés, une rubrique par écran
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Demande de la pilote (19 h 33). Au téléphone : la rubrique du tableau officiel, libellés figés à gauche (40 %), valeurs qui glissent,
