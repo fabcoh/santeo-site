@@ -399,7 +399,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .fg-postes{margin:0 0 10px}
 .fg-corps{overflow:auto;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
 .fg-corps .gar-zoom,.fg-corps .gar-ztg{margin:0}
-@media(max-width:700px){.fg-corps #garZoom{order:-1}}
+
 .fg-bas{margin:10px 0 0}
 .fg-tete,.fg-postes,.fg-bas,.fg-corps>*{flex-shrink:0}
 .fg-bas p{display:none}
@@ -1483,7 +1483,7 @@ function garRatio(src,f){if(GRAT[src])return f(GRAT[src]);var i=new Image();i.on
 // sur ordinateur (ou sans colonnes sûres), la rubrique entière sur la largeur. Un toucher ouvre la page entière.
 function garZtgRendre(zt,src,zz,alt){zt.hidden=false;var n0=(zt.dataset.k=src+zz.join());
  garRatio(src,function(r){if(zt.dataset.k!==n0)return;var Wc=zt.clientWidth||340,y0=zz[0],y1=zz[1],gz=zz[2]||0,lien='<a href="'+esc(src)+'" target="_blank" rel="noopener"';
-  if(false){var xv=zz[3],xr=zz[4],nc=zz[5],L=Math.round(Wc*.4),R=Wc-L-3,cw=(xr-xv)/nc,S=Math.min(4*Wc,R/(Math.min(nc,2)*cw+.02)),Ph=S/r,H=Math.round((y1-y0)*Ph);
+  if(Wc<700&&zz.length>=6){var xv=zz[3],xr=zz[4],nc=zz[5],L=Math.round(Wc*.4),R=Wc-L-3,cw=(xr-xv)/nc,S=Math.min(4*Wc,R/(Math.min(nc,2)*cw+.02)),Ph=S/r,H=Math.round((y1-y0)*Ph);
    var im=function(x){return '<img alt="'+esc(alt)+'" src="'+esc(src)+'" style="width:'+Math.round(S)+'px;left:'+Math.round(-x*S)+'px;top:'+Math.round(-y0*Ph)+'px">';};
    zt.className="gar-ztg gz2";zt.innerHTML=lien+' class="gz2-l" style="width:'+L+'px;height:'+H+'px">'+im(gz)+'</a><div class="gz2-r">'+lien+' style="width:'+Math.round((xr-xv)*S)+'px;height:'+H+'px">'+im(xv)+'</a></div>';}
   else{zt.className="gar-ztg";zt.innerHTML=lien+'>'+garCoupe(src,alt,gz,zz.length>=6?zz[4]:1,y0,y1,r)+'</a>';}});}
@@ -1502,7 +1502,7 @@ function garT1Placer(){var b=$("garTgB"),ap=$("garPostes"),fc=$("fenGarC");if(b&
  if($("garZtg").parentNode!==fc){fc.appendChild($("garZtg"));fc.appendChild($("garZoom"));}document.body.classList.add("gar-t1");}
 // la fenêtre du zoom : croix, toucher à côté ou bouton retour du téléphone ; on retrouve la page où on était
 var GFH=false;
-function garFen(on){var f=$("fenGar");if(on){if(!f.hidden)return;f.hidden=false;document.body.style.overflow="hidden";$("fenGarC").scrollTop=0;
+function garFen(on){var f=$("fenGar");if(on){if(!f.hidden)return;f.hidden=false;document.body.style.overflow="hidden";$("fenGarC").scrollTop=0;$("garZtg").dataset.k="";garRendre();
   try{history.pushState({garFen:1},"");GFH=true;}catch(e){GFH=false;}$("fenGarF").focus();}
  else{if(f.hidden)return;f.hidden=true;document.body.style.overflow="";if(GFH){GFH=false;try{history.back();}catch(e){}}}}
 function garFenInit(){if(garFenInit.f)return;garFenInit.f=1;

@@ -60,10 +60,17 @@ def colonnes(ws):
     """Colonnes de valeurs de la rubrique : groupes de mots-valeurs (100%, 300 €, BR…) alignés sur au moins 3 lignes.
     Rend [début des valeurs, fin des valeurs, nombre de colonnes], ou [] si rien de sûr."""
     v = sorted((w[0], w[1], w[4], w[2]) for w in ws if VAL.match(w[3].strip()) and w[0] > .2)
+    # une ligne du tableau porte au moins deux mots-valeurs ; une note en petits caractères, rarement
+    nl = {}
+    for x0, y0, x1, y1 in v:
+        nl[round(y0, 3)] = nl.get(round(y0, 3), 0) + 1
     gr = []
     for x0, y0, x1, y1 in v:
         if gr and x0 - gr[-1]["x"] < .06:
-            gr[-1]["ys"].add(round(y0, 3)); gr[-1]["x1"] = max(gr[-1]["x1"], x1); gr[-1]["y1"] = max(gr[-1]["y1"], y1)
+            gr[-1]["ys"].add(round(y0, 3)); gr[-1]["x1"] = max(gr[-1]["x1"], x1)
+            # bas des valeurs : seulement les mots alignés sur la colonne (pas ceux d'une note en petits caractères)
+            if x0 - gr[-1]["x"] < .025 and nl[round(y0, 3)] >= 2:
+                gr[-1]["y1"] = max(gr[-1]["y1"], y1)
         else:
             gr.append({"x": x0, "ys": {round(y0, 3)}, "x1": x1, "y1": y1})
     mx = max([len(g["ys"]) for g in gr] + [0])
@@ -98,7 +105,7 @@ for code, vues in TG.items():
                         co = colonnes([w for w in ws if y0 <= w[1] <= bas])
                         if co:
                             # bas : sous la dernière ligne de valeurs (les notes de bas de rubrique restent sur la page entière)
-                            z[k][1] = round(min(z[k][1], co.pop() + .012), 4)
+                            z[k][1] = round(min(z[k][1], co.pop() + .005), 4)
                             z[k] += co
         if z:
             Z[v["img"]] = z
