@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — article du jour : congé de paternité et de naissance
+Statut : FAIT
+- `maquette/guide/conge-paternite-naissance-indemnites` (chapitre situation, ordre 75).
+- Chiffres vérifiés sur Service-Public : F2266 (vérifié le 01/06/2026 : 3 jours ouvrables) ; F3156 (01/06/2026 : 25 jours, 32 en cas
+  de naissances multiples, 4 jours obligatoires, 6 mois, préavis de 1 mois, 150 heures sur 3 mois, abattement de 21 %, 104,02 € par jour
+  au plus en 2026) ; F39685 (03/06/2026 : congé supplémentaire de naissance, 70 % puis 60 % du net, entre le 01/07/2026 et le 31/03/2027) ;
+  F16620 (13/11/2024 : rattachement de l'enfant).
+- Retiré : le délai de déclaration du nouveau-né et le maintien de la mutuelle d'entreprise pendant le congé (non confirmés).
+
 ### 28/12/2026 — article du jour : la mutuelle des fonctionnaires
 Statut : FAIT
 - `maquette/guide/mutuelle-fonctionnaires-protection-sociale-complementaire` (chapitre situation, ordre 74).
