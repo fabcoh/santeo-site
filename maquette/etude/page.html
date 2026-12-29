@@ -388,7 +388,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .gar-ztg a{display:block}
 .gzt-in{position:relative;overflow:hidden;width:100%;max-width:1075px;margin:0 auto}
 .gzt-in img{position:absolute;height:auto;max-width:none;display:block}
-@media(max-width:700px){.gzt-in{width:760px;max-width:none}}
+.gar-t1 #garTgB.t1z{display:none}
+.gar-t1 .gar-tg #garImg{display:none}
+.gar-ztg.gz2{display:flex;overflow-y:auto;overflow-x:hidden;max-height:calc(100dvh - 150px)}
+.gz2 a{position:relative;overflow:hidden;display:block}
+.gz2-l{flex:0 0 auto;border-right:1px solid #d5dbe0;box-shadow:5px 0 6px -5px rgba(0,0,0,.3);z-index:1}
+.gz2-r{flex:1 1 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.gz2 img{position:absolute;max-width:none;height:auto;display:block}
 /* « En savoir plus » (Fabrice, 29/12/2026, 19 h 12 : « fond pastel vert léger ») : même contour et même relief qu'au 27/12 */
 .gar-t1 .gar-bas button{background:#dcf2e1;color:#1d3557}
 .gar-t1 .gar-bas button:hover{background:#cdebd5}
@@ -1451,14 +1457,31 @@ var T1_CLIENTS=false;
 function garT1(){return GARV&&(VEQ||T1_CLIENTS);}
 // la page de la gamme où se trouve la rubrique (zones lues dans le PDF officiel : outils/zones-tg.py)
 function garZonePage(g,k){var Z=(TG&&TG.zones)||{};for(var i=0;i<g.pages.length;i++){var z=Z[g.pages[i].img];if(z&&z[k])return i;}return -1;}
+// une partie d'une image : x0..x1, y0..y1 en fractions de la page ; r = largeur / hauteur de l'image
+function garCoupe(src,alt,x0,x1,y0,y1,r){var w=x1-x0,h=y1-y0;
+ return '<div class="gzt-in" style="aspect-ratio:'+(r*w/h).toFixed(4)+'"><img alt="'+esc(alt)+'" src="'+esc(src)+'" style="width:'+(100/w).toFixed(3)+'%;left:'+(-x0/w*100).toFixed(3)+'%;top:'+(-y0/h*100).toFixed(3)+'%"></div>';}
+var GRAT={};
+function garRatio(src,f){if(GRAT[src])return f(GRAT[src]);var i=new Image();i.onload=function(){GRAT[src]=i.naturalWidth/i.naturalHeight;f(GRAT[src]);};i.onerror=function(){f(1075/1521);};i.src=src;}
+// zoom officiel : au téléphone, libellés figés à gauche (40 %) et valeurs qui glissent, assez grandes pour lire deux colonnes ;
+// sur ordinateur (ou sans colonnes sûres), la rubrique entière sur la largeur. Un toucher ouvre la page entière.
+function garZtgRendre(zt,src,zz,alt){zt.hidden=false;var n0=(zt.dataset.k=src+zz.join());
+ garRatio(src,function(r){if(zt.dataset.k!==n0)return;var Wc=zt.clientWidth||340,y0=zz[0],y1=zz[1],gz=zz[2]||0,lien='<a href="'+esc(src)+'" target="_blank" rel="noopener"';
+  if(Wc<700&&zz.length>=6){var xv=zz[3],xr=zz[4],nc=zz[5],L=Math.round(Wc*.4),R=Wc-L-3,cw=(xr-xv)/nc,S=Math.min(4*Wc,R/(Math.min(nc,2)*cw+.02)),Ph=S/r,H=Math.round((y1-y0)*Ph);
+   var im=function(x){return '<img alt="'+esc(alt)+'" src="'+esc(src)+'" style="width:'+Math.round(S)+'px;left:'+Math.round(-x*S)+'px;top:'+Math.round(-y0*Ph)+'px">';};
+   zt.className="gar-ztg gz2";zt.innerHTML=lien+' class="gz2-l" style="width:'+L+'px;height:'+H+'px">'+im(gz)+'</a><div class="gz2-r">'+lien+' style="width:'+Math.round((xr-xv)*S)+'px;height:'+H+'px">'+im(xv)+'</a></div>';}
+  else{zt.className="gar-ztg";zt.innerHTML=lien+'>'+garCoupe(src,alt,gz,zz.length>=6?zz[4]:1,y0,y1,r)+'</a>';}});}
+// page entière sans ses marges blanches (vue équipe), quand il n'y a pas de rubrique sûre
+function garPleine(src,img){var b=TG.zones&&TG.zones._b&&TG.zones._b[img],f=document.querySelector("#garTgB .gar-tg");if(!f)return;var a=$("garImgA");
+ var old=f.querySelector(".gzt-in");if(old)old.parentNode.removeChild(old);if(!b||!src){a.hidden=false;return;}
+ garRatio(src,function(r){var o=f.querySelector(".gzt-in");if(o)o.parentNode.removeChild(o);a.insertAdjacentHTML("afterbegin",garCoupe(src,$("garImg").alt,b[0],b[2],b[1],b[3],r));});}
 // passer d'une compagnie à l'autre en glissant (en plus des logos) ; dans un cadre qui défile sur le côté, seulement depuis son bord
 function garCieVa(d){var n=GAR.cat.length,i=GAR.cie+d;if(i<0||i>=n)return;GAR.cie=i;GAR.g=0;GAR.p=0;garRendre();garMes("logo",GAR.cat[i].nom);}
 function garGlisse(el){var x0=null,y0,sl;
- el.addEventListener("touchstart",function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;sl=el.scrollLeft;},{passive:true});
+ var sc=el;el.addEventListener("touchstart",function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;sc=(e.target.closest&&e.target.closest(".gz2-r"))||el;sl=sc.scrollLeft;},{passive:true});
  el.addEventListener("touchend",function(e){if(x0==null||!garT1())return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;var mx=el.scrollWidth-el.clientWidth;
+  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;var mx=sc.scrollWidth-sc.clientWidth;
   if(mx>2){if(dx<0&&sl<mx-2)return;if(dx>0&&sl>2)return;}garCieVa(dx<0?1:-1);},{passive:true});}
-function garT1Placer(){var b=$("garTgB"),ap=$("garGammes");if(b&&ap&&ap.nextSibling!==b)ap.parentNode.insertBefore(b,ap.nextSibling);document.body.classList.add("gar-t1");}
+function garT1Placer(){var b=$("garTgB"),ap=$("garZoom");if(b&&ap&&ap.previousSibling!==b)ap.parentNode.insertBefore(b,ap);document.body.classList.add("gar-t1");}
 function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
  [].forEach.call($("garLogos").children,function(b,i){b.setAttribute("aria-pressed",String(i===GAR.cie));});
  var bl=$("garLogos").children[GAR.cie];if(bl&&bl.scrollIntoView&&GAR.vu.l)bl.scrollIntoView({block:"nearest",inline:"nearest"});GAR.vu.l=1;
@@ -1487,12 +1510,12 @@ function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=gar
  var t1=garT1(),zt=$("garZtg");
  if(t1&&GAR.poste){var cle=GAR.cie+"|"+GAR.g+"|"+GAR.poste;if(GAR.pz!==cle){GAR.pz=cle;var iz=garZonePage(g,GAR.poste);if(iz>=0)GAR.p=iz;}}
  var izp=t1&&GAR.poste?garZonePage(g,GAR.poste):-1;
- if(izp>=0){var vz=g.pages[izp],zz=TG.zones[vz.img][GAR.poste],hz=zz[1]-zz[0],gz=1-(zz[2]||0),sz=TG.base+vz.img;
-  zt.innerHTML='<a href="'+esc(sz)+'" target="_blank" rel="noopener"><div class="gzt-in" style="aspect-ratio:'+(1075*gz/(1521*hz)).toFixed(4)+'"><img alt="'+esc(garPosteNom()+" : tableau officiel "+c.nom+" "+g.nom)+'" src="'+esc(sz)+'" style="top:'+(-zz[0]/hz*100).toFixed(3)+'%;width:'+(100/gz).toFixed(3)+'%;left:'+(-(1-gz)/gz*100).toFixed(3)+'%"></div></a>';
-  var zi=zt.querySelector("img");zi.onload=function(){if(zi.naturalWidth)zi.parentNode.style.aspectRatio=(zi.naturalWidth*gz/(zi.naturalHeight*hz)).toFixed(4);};zt.hidden=false;}
+ if(izp>=0){var vz=g.pages[izp];garZtgRendre(zt,TG.base+vz.img,TG.zones[vz.img][GAR.poste],garPosteNom()+" : tableau officiel "+c.nom+" "+g.nom);}
  else{zt.hidden=true;zt.innerHTML="";}
+ $("garTgB").classList.toggle("t1z",izp>=0);
  $("garRdv").textContent=t1?"En savoir plus":"Obtenir un tarif et un conseil !";
  var P=g.pages,p=Math.min(GAR.p,P.length-1),v=P[p]||{},src=v.img?TG.base+v.img:"";
+ if(t1)garPleine(src,v.img);
  $("garImg").src=src;$("garImg").alt="Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(p+1)+" sur "+P.length;$("garImgA").href=src||"#";
  $("garPage").textContent=(v.titre?v.titre+" · ":"")+"Page "+(p+1)+" sur "+P.length+" · tableau officiel";
  $("garPrec").disabled=p<=0;$("garSuiv").disabled=p>=P.length-1;
