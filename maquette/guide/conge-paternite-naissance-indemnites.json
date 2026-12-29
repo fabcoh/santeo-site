@@ -1,0 +1,33 @@
+{
+ "slug": "conge-paternite-naissance-indemnites",
+ "chapitre": "situation",
+ "lien": "Paternité et congé de naissance",
+ "ordre": 75,
+ "publie": "2026-12-29",
+ "maj": "2026-12-29",
+ "titre_page": "Congé de paternité et de naissance : indemnités",
+ "description": "Congé de naissance, paternité, congé supplémentaire de naissance : durées, indemnités, délais, et comment couvrir la santé du bébé.",
+ "h1": "Congé de paternité et de naissance : durée et indemnités",
+ "faq": [
+  {
+   "q": "Combien de jours dure le congé de paternité ?",
+   "r": "Pour un salarié du privé, il dure 25 jours calendaires pour un enfant et 32 jours en cas de naissances multiples. Il s'ajoute au congé de naissance de 3 jours ouvrables."
+  },
+  {
+   "q": "Le congé de paternité est-il payé en entier ?",
+   "r": "Pas forcément. La Sécurité sociale verse des indemnités journalières, sous conditions, avec un maximum par jour. Une convention collective peut prévoir mieux, jusqu'au maintien du salaire."
+  },
+  {
+   "q": "Qu'est-ce que le congé supplémentaire de naissance ?",
+   "r": "C'est un congé indemnisé de 1 ou 2 mois pour chaque parent, ouvert depuis le 1er juillet 2026. Il s'ajoute aux congés de maternité, de paternité ou d'adoption et ne les remplace pas."
+  },
+  {
+   "q": "Mon enfant est né début 2026 : jusqu'à quand puis-je prendre ce congé ?",
+   "r": "Pour un enfant né entre le 1er janvier et le 30 juin 2026, Service-Public indique qu'il doit être pris avant le 31 mars 2027. Des délais allongés existent dans certains cas."
+  },
+  {
+   "q": "Comment rattacher mon bébé à la Sécurité sociale ?",
+   "r": "Un enfant de moins de 16 ans peut être rattaché à l'un de ses parents ou aux deux. La demande se fait en ligne avec le compte Ameli ou par courrier."
+  }
+ ]
+}
