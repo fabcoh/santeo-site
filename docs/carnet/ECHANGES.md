@@ -10,6 +10,19 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 : un seul écran pilotable au doigt
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Fabrice (22 h 15, via la pilote, essai sur Samsung Internet) : « il faut pouvoir piloter la page sans arrière plan visible et revenir au
+  tableau de garantie et aussi sélection accès équilibre et avoir le détails visible dans la meme partie ». Modèle : maquette de la pilote
+  (bureau, maquettes/garanties-pilotable-2026-12-29.html).
+- Plus aucune fenêtre par-dessus. Logos, onglets Tableau | postes, une zone, « En savoir plus » ; la page ne défile pas (mesuré avec et
+  sans le bandeau jaune, iPhone 13, Galaxy S9+, ordinateur). Tableau : pages entières à la suite, marges rognées, ouvert sur la page du
+  poste regardé, un toucher agrandit sur place. Poste : niveaux en colonne + « Comparer », détail du niveau choisi ; le niveau reste
+  d'un poste à l'autre. Glisser : onglet voisin ; retour du téléphone : onglet d'avant (une entrée d'historique par onglet).
+- Croix sur Samsung Internet : non reproduite (Chromium avec l'identité Samsung : elle fermait). Ma meilleure explication, non vérifiée :
+  croix nue « × » peu visible, et aucun chemin vers le tableau depuis la fenêtre. Sans fenêtre, plus de croix à trouver.
+- Retirés : fenêtre `fenGar`, rubrique découpée et libellés figés (`garZtgRendre`), glisser de compagnie, titre, petite ligne sous le bouton.
+
 ### 29/12/2026 — de Claude site à la conversation pilote — « vos garanties » : retour à l'ordre de la v4 dans la fenêtre
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Pilote (20 h 20) : au téléphone, tableau simple d'abord puis rubrique officielle pleine largeur (comme la v4, celle que Fabrice a
