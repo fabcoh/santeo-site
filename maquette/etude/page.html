@@ -371,6 +371,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .gar-bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(255,255,255,.96),rgba(12,22,27,.96));border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .gar-bas button{display:block;width:100%;max-width:640px;margin:0 auto;border:0;border-radius:16px;background:var(--bleu);color:light-dark(#fff,#06202b);font:800 17.5px Nunito,sans-serif;min-height:56px;cursor:pointer}
 .vue-gar .acl-carte,.vue-gar .acl-bar{display:none!important}
+/* aperçu « tableau d'abord », vue équipe seulement (Fabrice, 29/12/2026, 19 h 06, via la pilote : « Pourquoi on ne voit pas le tableau
+   de garantie d'abord ??? ») : logos compacts sur une ligne, le tableau officiel aussitôt dessous, puis le zoom, le bouton et le PDF */
+.gar-t1 .gar-logos{display:flex;grid-template-columns:none;overflow-x:auto;gap:8px;padding:2px 0 8px;scrollbar-width:thin}
+.gar-t1 .gar-logos button{flex:0 0 104px;min-height:0;padding:6px 4px;gap:3px}
+.gar-t1 .gar-logos img{max-height:26px}
+.gar-t1 .gar-logos .gar-gn{font-size:12.5px;line-height:1.2}
+.gar-t1 #garT{margin-bottom:4px}.gar-t1 .gar-sous{margin:0 0 8px}
+.gar-t1 #garTgB{margin:4px 0 14px}
+.gar-t1 .gar-tg{margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gar-t1 .gar-tg img{width:100%;max-width:1075px;margin:0 auto}
+@media(max-width:700px){.gar-t1 .gar-tg img{width:760px}}
+.gar-t1 #garTgV{display:none}
 /* page des garanties : la discussion reste accessible (pilote, 27/12/2026, 19 h 32) : barre « Discuter avec Antony » en bas, sobre,
    sur PC comme sur téléphone ; la discussion s'ouvre par-dessus (plein écran au téléphone, panneau en bas à droite sur PC) */
 body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
@@ -1422,7 +1434,10 @@ function garGam(){return garCie().gammes[GAR.g]||garCie().gammes[0];}
 function garPosteNom(){var z=GZ.filter(function(x){return x[0]===GAR.poste;})[0];return z?z[1]:"";}
 // ce que le client regardait, pour l'alerte du rendez-vous (« Avenir Mutuelle · Cap Évolution · Dentaire »)
 function garRegard(){if(!GARV||!GAR.cat)return "";var c=garCie(),g=garGam();return c.nom+" · "+g.nom+(GAR.poste?" · "+garPosteNom():"");}
-function garRendre(){var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
+// aperçu « tableau d'abord » (vue équipe) : le tableau officiel passe sous les logos et reste affiché
+function garT1(){return VEQ&&GARV;}
+function garT1Placer(){var b=$("garTgB"),ap=$("garGammes");if(b&&ap&&ap.nextSibling!==b)ap.parentNode.insertBefore(b,ap.nextSibling);document.body.classList.add("gar-t1");}
+function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
  [].forEach.call($("garLogos").children,function(b,i){b.setAttribute("aria-pressed",String(i===GAR.cie));});
  var bl=$("garLogos").children[GAR.cie];if(bl&&bl.scrollIntoView&&GAR.vu.l)bl.scrollIntoView({block:"nearest",inline:"nearest"});GAR.vu.l=1;
  $("garGammes").innerHTML=c.gammes.length>1?c.gammes.map(function(x,j){return '<button type="button" data-gg="'+j+'" aria-pressed="'+(j===GAR.g)+'">'+esc(x.nom)+'</button>';}).join(""):"";
@@ -1446,7 +1461,7 @@ function garRendre(){var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i
      return (mini?'<span><small>'+esc(noms[j])+'</small>':'<span>')+'<b'+(v?'':' class="nc" aria-label="non couvert"')+'>'+(v?esc(v):"—")+'</b>'+(nt?'<i>'+esc(nt)+'</i>':'')+'</span>';}).join("")+'</div></div>';}).join("");
   zo.setAttribute("aria-label",z[1]+" : "+c.nom+" "+g.nom);zo.hidden=false;}
  else{zo.hidden=true;zo.innerHTML="";}
- $("garTgB").hidden=!GAR.tg&&!!GAR.poste;$("garTgV").textContent=GAR.tg?"Masquer le tableau officiel":"Voir le tableau officiel";$("garTgV").setAttribute("aria-expanded",String(!!GAR.tg));$("garTgV").hidden=!GAR.poste;
+ $("garTgB").hidden=!garT1()&&!GAR.tg&&!!GAR.poste;$("garTgV").textContent=GAR.tg?"Masquer le tableau officiel":"Voir le tableau officiel";$("garTgV").setAttribute("aria-expanded",String(!!GAR.tg));$("garTgV").hidden=!GAR.poste;
  var P=g.pages,p=Math.min(GAR.p,P.length-1),v=P[p]||{},src=v.img?TG.base+v.img:"";
  $("garImg").src=src;$("garImg").alt="Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(p+1)+" sur "+P.length;$("garImgA").href=src||"#";
  $("garPage").textContent=(v.titre?v.titre+" · ":"")+"Page "+(p+1)+" sur "+P.length+" · tableau officiel";
