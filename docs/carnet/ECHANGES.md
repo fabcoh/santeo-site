@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — aperçu « tableau d'abord » (vue équipe seulement)
+Statut : FAIT (aperçu ; clients inchangés, attend le oui de Fabrice)
+- Fabrice via la pilote (19 h 06) : « Pourquoi on ne voit pas le tableau de garantie d'abord ??? ». Vue équipe avec &vue=garanties :
+  logos compacts sur une ligne qui défile, le tableau officiel aussitôt dessous (toujours affiché, défilement sur le côté au téléphone,
+  un toucher l'ouvre en grand), puis le zoom sur le besoin, le bouton et le lien PDF. Aucun texte nouveau.
+- Limites vues : au téléphone, le premier écran montre les libellés du tableau, les colonnes de valeurs sont à droite (à faire défiler) ;
+  la page 1 du tableau peut ne pas être celle du besoin (dentaire de Cap Évolution en page 2).
+
 ### 29/12/2026 — article du jour : congé de paternité et de naissance
 Statut : FAIT
 - `maquette/guide/conge-paternite-naissance-indemnites` (chapitre situation, ordre 75).
