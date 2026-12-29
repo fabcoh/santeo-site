@@ -392,27 +392,52 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
    par dessus ») : la page = logos, boutons, tableau officiel entier, bouton ; le zoom s'ouvre dans une fenêtre par-dessus */
 .gar-t1 #garZt{display:none}
 .gar-t1 #garTgB .gar-tg{margin-top:2px}
-.fg .box{max-width:960px;padding:14px 14px 12px;display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
-.fg-tete{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.fg-tete h2{flex:1;margin:0;font-size:18px}
-.fg-x{all:unset;cursor:pointer;font-size:30px;line-height:1;padding:2px 10px;color:var(--nav)}
-.fg-postes{margin:0 0 10px}
-.fg-corps{overflow:auto;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
-.fg-corps .gar-zoom,.fg-corps .gar-ztg{margin:0}
-
-.fg-bas{margin:10px 0 0}
-@media(max-width:700px){.fg-corps #garZoom{order:-1}}
-.fg-tete,.fg-postes,.fg-bas,.fg-corps>*{flex-shrink:0}
-.fg-bas p{display:none}
-@media(max-width:700px){.fen.fg{padding:0;align-items:stretch}.fg .box{max-width:none;max-height:none;height:100%;border-radius:0}}
 .gar-t1 .gar-tg #garImg{display:none}
-.gar-ztg.gz2{display:flex;overflow-y:auto;overflow-x:hidden;max-height:calc(100dvh - 150px)}
-.gz2 a{position:relative;overflow:hidden;display:block}
-.gz2-l{flex:0 0 auto;border-right:1px solid #d5dbe0;box-shadow:5px 0 6px -5px rgba(0,0,0,.3);z-index:1}
-.gz2-r{flex:1 1 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
-.gz2 img{position:absolute;max-width:none;height:auto;display:block}
+/* v6, un seul écran (Fabrice, 29/12/2026, 22 h 15, via la pilote : « il faut pouvoir piloter la page sans arrière plan visible et
+   revenir au tableau de garantie et aussi sélection accès équilibre et avoir le détails visible dans la meme partie ») : logos, onglets
+   Tableau | postes, UNE zone qui change de contenu, le bouton ; rien ne s'ouvre par-dessus, la page ne défile pas */
+.gar-t1 #garSous,.gar-t1 #garCit,.gar-t1 #garTgB,.gar-t1 #garZoom,.gar-t1 .gar-liens,.gar-t1 #gar .note,.gar-t1 .gar-bas p{display:none!important}
+.gar-t1 #gar main{padding-top:8px;padding-bottom:0}
+.gar-t1 #gar .wrap.gar{max-width:820px;padding-top:0;padding-bottom:0}
+.gar-t1 #garT{display:none}
+.gar-t1 #gar main{padding-top:6px}
+@media(max-width:700px){.gar-t1 .veq{font-size:12px;line-height:1.3;padding:4px 10px}.gar-t1 .veq-rdv{font-size:11.5px;padding:2px 8px;margin-top:2px}.gar-t1 .veq .voyant{margin-top:2px}}
+.gar-t1 .gar-logos{padding:2px 0 4px}
+.gar-t1 #garPostes{display:flex;margin:4px 0 8px;gap:4px}
+.gar-t1 #garPostes button{flex:1 1 auto;min-height:44px;font-size:clamp(12px,3.3vw,15px);padding:2px 4px;white-space:nowrap;overflow-wrap:normal}
+.gz-zone{display:flex;flex-direction:column;min-height:200px;touch-action:pan-x pan-y}
+.gz-vt{flex:1;min-height:0;display:flex;flex-direction:column}
+.gz-vt[hidden],.gz-vp[hidden]{display:none}
+.gz-cadre{flex:1;min-height:0;overflow:auto;position:relative;border:1.5px solid var(--line);border-radius:16px;background:#fff;-webkit-overflow-scrolling:touch;cursor:zoom-in;overscroll-behavior:contain}
+.gz-cadre.gros{cursor:zoom-out}
+.gz-pages{width:100%;display:flex;flex-direction:column;gap:6px;background:#e3e8ed}
+.gz-cadre.gros .gz-pages{width:230%}
+.gz-pg{background:#fff;min-height:40px}
+.gz-pg .gzt-in{max-width:none}
+.gz-aide{margin:5px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.gz-aide a{color:var(--bleu);font-weight:700;margin-left:6px}
+.gz-vp{flex:1;min-height:0;display:flex;gap:10px}
+.gz-niv{flex:0 0 116px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain}
+.gz-niv button{flex:1 0 auto;min-height:44px;max-height:84px;border:1.5px solid var(--line);border-radius:14px;background:var(--carte);color:var(--bleu);font:800 14px Nunito,sans-serif;padding:4px;cursor:pointer;overflow-wrap:normal;word-break:normal}
+.gz-niv button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:light-dark(#fff,#06202b)}
+.gz-niv .gz-tous{font-weight:700;color:var(--muted)}
+.gz-det{flex:1;min-width:0;overflow-y:auto;border:1.5px solid var(--line);border-radius:16px;background:var(--carte);padding:0 14px;overscroll-behavior:contain}
+.gz-dl{padding:11px 0;border-bottom:1px solid var(--line)}.gz-dl:last-child{border:0}
+.gz-dn{font-size:14.5px;line-height:1.3}
+.gz-dn .gz-dem{margin-left:6px}
+.gz-dv{font:800 23px Nunito,sans-serif;color:var(--bleu);margin-top:2px;font-variant-numeric:tabular-nums}
+.gz-dv.nc{color:var(--muted)}
+.gz-dv small{display:block;font:600 12.5px Nunito,sans-serif;color:var(--muted)}
+.gz-det.gz-cmp{padding:0}
+.gz-det.gz-cmp .gar-zoom{margin:0;border:0;border-radius:0}
+.gz-det.gz-cmp .gz-tete{position:sticky;top:0;z-index:1;font-size:12.5px;padding:9px 4px}
+.gz-det.gz-cmp .gz-tete span{overflow-wrap:normal}
+.gz-det.gz-cmp .gz-l{padding:9px 8px 10px}.gz-det.gz-cmp .gz-lib{font-size:14px}
+.gz-det.gz-cmp .gz-v b{font-size:clamp(13px,3.6vw,17px);white-space:nowrap}.gz-det.gz-cmp .gz-v.p5 b{font-size:clamp(12px,3.2vw,16px)}
+.gz-vp.cmp .gz-niv{flex-basis:76px}.gz-vp.cmp .gz-niv button{font-size:12px}
+@media(min-width:701px){.gz-niv{flex-basis:150px}.gz-vp.cmp .gz-niv{flex-basis:120px}}
 /* « En savoir plus » (Fabrice, 29/12/2026, 19 h 12 : « fond pastel vert léger ») : même contour et même relief qu'au 27/12 */
-.gar-t1 .gar-bas button,.fg-bas button{background:#dcf2e1;color:#1d3557}
+.gar-t1 .gar-bas button{background:#dcf2e1;color:#1d3557}
 .gar-t1 .gar-bas button:hover{background:#cdebd5}
 /* page des garanties : la discussion reste accessible (pilote, 27/12/2026, 19 h 32) : barre « Discuter avec Antony » en bas, sobre,
    sur PC comme sur téléphone ; la discussion s'ouvre par-dessus (plein écran au téléphone, panneau en bas à droite sur PC) */
@@ -523,7 +548,6 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 <div class="gar-gammes" id="garGammes" aria-label="Gammes"></div>
 <p class="gar-z" id="garZt">Zoom sur</p>
 <div class="gar-postes" id="garPostes"></div>
-<div class="gar-ztg" id="garZtg" hidden></div>
 <div class="gar-zoom" id="garZoom" aria-live="polite" hidden></div>
 <div class="gar-bas"><button type="button" id="garRdv">Obtenir un tarif et un conseil !</button><p>Rendez-vous téléphonique, sans engagement</p></div>
 <div id="garTgB"><figure class="gar-tg"><a id="garImgA" href="#" target="_blank" rel="noopener"><img id="garImg" alt="" decoding="async"></a></figure>
@@ -532,7 +556,6 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 <p class="note">Seul le tableau de garanties de la compagnie fait foi.</p>
 </div></main></div>
 
-<div class="fen fg" id="fenGar" role="dialog" aria-modal="true" aria-labelledby="fenGarT" hidden><div class="box"><div class="fg-tete"><h2 id="fenGarT"></h2><button class="fg-x" type="button" id="fenGarF" aria-label="Fermer">×</button></div><div class="gar-postes fg-postes" id="fenGarP"></div><div class="fg-corps" id="fenGarC"></div><div class="gar-bas fg-bas"><button type="button" id="fenGarR">En savoir plus</button></div></div></div>
 <div class="fen" id="fenDoc" role="dialog" aria-modal="true" aria-labelledby="fenDocT" hidden><div class="box"><h2 id="fenDocT"></h2><ul id="fenDocL"></ul><button class="btn" type="button" id="fenDocF">Fermer</button></div></div>
 <div class="fen" id="fenTg" role="dialog" aria-modal="true" aria-labelledby="fenTgT" hidden><div class="box"><div class="tt"><h2 id="fenTgT"></h2><button class="btn sec" type="button" id="fenTgG">Agrandir</button><button class="x" type="button" id="fenTgF" aria-label="Fermer">×</button></div>
 <div class="vue"><img id="fenTgI" alt=""></div>
@@ -1426,7 +1449,9 @@ function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML=""
   var ok=g.k===rk||(rk==="APRIL"&&/^APRIL:/.test(g.k)&&g.d.g.rang===Math.floor(rfi/100));if(ok&&rk==="APICIL")ok=g.idx.indexOf(rfi)>=0;
   if(ok){trouve=true;ci=i;gi=j;}});});
  if(ci>0){var c0=CAT.splice(ci,1)[0];CAT.unshift(c0);}
- GAR.cat=CAT;GAR.cie=0;GAR.g=gi;GAR.reco=trouve?gi:-1;
+ GAR.cat=CAT;GAR.cie=0;GAR.g=gi;GAR.reco=trouve?gi:-1;GAR.o="tab";
+ // niveau montré d'abord dans un poste : celui de l'offre du devis s'il est connu, sinon le 2e
+ var g0=CAT[0].gammes[gi],j0=trouve&&rk!=="APRIL"?g0.idx.indexOf(rfi):-1;GAR.niv=j0>=0?j0:Math.min(1,g0.idx.length-1);
  var B=garBesoin();GAR.besoin=B;GAR.poste=B.poste||"dent";
  var pr=C.prenomDoute===true?"":(C.prenom||"").trim(),bn=(GBES.filter(function(b){return b[0]===B.poste;})[0]||[])[1];
  if(bn){$("garT").textContent=(pr?pr+", vos":"Vos")+" garanties en "+bn;var dits=Array.isArray(C.besoinsDits)?C.besoinsDits.filter(function(m){return typeof m==="string"&&m.trim()&&m.length<=40;}).slice(0,4):[];
@@ -1441,13 +1466,13 @@ function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML=""
  $("garGammes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gg]");if(!b)return;var j=+b.dataset.gg;if(j===GAR.g)return;
   GAR.g=j;GAR.p=0;garRendre();garMes("gamme",garCie().nom+" · "+garGam().nom);});
  $("garPostes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gp]");if(!b)return;var k=b.dataset.gp;
-  if(garT1()){GAR.poste=k;garRendre();garFen(true);garMes("zoom",garCie().nom+" · "+garGam().nom+" · "+garPosteNom());return;}
+  if(garT1()){garT1Aller(k,true);return;}
   if(k===GAR.poste)return;GAR.poste=k;garRendre();if(GAR.poste){garMes("zoom",garCie().nom+" · "+garGam().nom+" · "+garPosteNom());var z=$("garZoom");if(z.scrollIntoView)z.scrollIntoView({block:"nearest",behavior:"smooth"});}});
  $("garPrec").addEventListener("click",function(){if(GAR.p>0){GAR.p--;garRendre();}});
  $("garSuiv").addEventListener("click",function(){if(GAR.p<garGam().pages.length-1){GAR.p++;garRendre();}});
  $("garTgV").addEventListener("click",function(){GAR.tg=!GAR.tg;garRendre();if(GAR.tg){var t=$("garTgB");if(t.scrollIntoView)t.scrollIntoView({block:"nearest",behavior:"smooth"});garMes("tableau",garCie().nom);}});
  $("garRdv").addEventListener("click",function(){sansRisque(function(){rdvAutoAnnuler();if(VEQ){rdvApercuFait=null;rdvChoix=null;}rdvOuvrir();});garMes("rdv",garRegard());});
- [document.querySelector("#garTgB .gar-tg")].forEach(function(el){if(el)garGlisse(el);});garFenInit();
+ if(garT1())garT1Init();
  garRendre();}
 // le besoin du client, par règles fixes, aucun LLM (pilote, 26/12/2026, 21 h 53 ; Fabrice : « Oui, ouvre la page sur le besoin du
 // client ») : 1) les besoins lus dans ses messages par le CRM (C.besoinsDits : liste de mots, ou niveaux comme C.niveaux), 2) sinon
@@ -1468,7 +1493,9 @@ function garCie(){return GAR.cat[GAR.cie];}
 function garGam(){return garCie().gammes[GAR.g]||garCie().gammes[0];}
 function garPosteNom(){var z=GZ.filter(function(x){return x[0]===GAR.poste;})[0];return z?z[1]:"";}
 // ce que le client regardait, pour l'alerte du rendez-vous (« Avenir Mutuelle · Cap Évolution · Dentaire »)
-function garRegard(){if(!GARV||!GAR.cat)return "";var c=garCie(),g=garGam();return c.nom+" · "+g.nom+(GAR.poste?" · "+garPosteNom():"");}
+function garRegard(){if(!GARV||!GAR.cat)return "";var c=garCie(),g=garGam();
+ if(garT1()){if(GAR.o==="tab")return c.nom+" · "+g.nom+" · Tableau";return c.nom+" · "+g.nom+" · "+garPosteNom()+" · "+garNiv();}
+ return c.nom+" · "+g.nom+(GAR.poste?" · "+garPosteNom():"");}
 // aperçu « tableau d'abord » (vue équipe) : le tableau officiel passe sous les logos et reste affiché
 // T1_CLIENTS : passe à true après le oui de Fabrice (retour arrière : le remettre à false)
 var T1_CLIENTS=false;
@@ -1480,41 +1507,53 @@ function garCoupe(src,alt,x0,x1,y0,y1,r){var w=x1-x0,h=y1-y0;
  return '<div class="gzt-in" style="aspect-ratio:'+(r*w/h).toFixed(4)+'"><img alt="'+esc(alt)+'" src="'+esc(src)+'" style="width:'+(100/w).toFixed(3)+'%;left:'+(-x0/w*100).toFixed(3)+'%;top:'+(-y0/h*100).toFixed(3)+'%"></div>';}
 var GRAT={};
 function garRatio(src,f){if(GRAT[src])return f(GRAT[src]);var i=new Image();i.onload=function(){GRAT[src]=i.naturalWidth/i.naturalHeight;f(GRAT[src]);};i.onerror=function(){f(1075/1521);};i.src=src;}
-// zoom officiel : au téléphone, libellés figés à gauche (40 %) et valeurs qui glissent, assez grandes pour lire deux colonnes ;
-// sur ordinateur (ou sans colonnes sûres), la rubrique entière sur la largeur. Un toucher ouvre la page entière.
-function garZtgRendre(zt,src,zz,alt){zt.hidden=false;var n0=(zt.dataset.k=src+zz.join());
- garRatio(src,function(r){if(zt.dataset.k!==n0)return;var Wc=zt.clientWidth||340,y0=zz[0],y1=zz[1],gz=zz[2]||0,lien='<a href="'+esc(src)+'" target="_blank" rel="noopener"';
-  if(false){var xv=zz[3],xr=zz[4],nc=zz[5],L=Math.round(Wc*.4),R=Wc-L-3,cw=(xr-xv)/nc,S=Math.min(4*Wc,R/(Math.min(nc,2)*cw+.02)),Ph=S/r,H=Math.round((y1-y0)*Ph);
-   var im=function(x){return '<img alt="'+esc(alt)+'" src="'+esc(src)+'" style="width:'+Math.round(S)+'px;left:'+Math.round(-x*S)+'px;top:'+Math.round(-y0*Ph)+'px">';};
-   zt.className="gar-ztg gz2";zt.innerHTML=lien+' class="gz2-l" style="width:'+L+'px;height:'+H+'px">'+im(gz)+'</a><div class="gz2-r">'+lien+' style="width:'+Math.round((xr-xv)*S)+'px;height:'+H+'px">'+im(xv)+'</a></div>';}
-  else{zt.className="gar-ztg";zt.innerHTML=lien+'>'+garCoupe(src,alt,gz,zz.length>=6?zz[4]:1,y0,y1,r)+'</a>';}});}
-// page entière sans ses marges blanches (vue équipe), quand il n'y a pas de rubrique sûre
-function garPleine(src,img){var b=TG.zones&&TG.zones._b&&TG.zones._b[img],f=document.querySelector("#garTgB .gar-tg");if(!f)return;var a=$("garImgA");
- var old=f.querySelector(".gzt-in");if(old)old.parentNode.removeChild(old);if(!b||!src){a.hidden=false;return;}
- garRatio(src,function(r){var o=f.querySelector(".gzt-in");if(o)o.parentNode.removeChild(o);a.insertAdjacentHTML("afterbegin",garCoupe(src,$("garImg").alt,b[0],b[2],b[1],b[3],r));});}
-// passer d'une compagnie à l'autre en glissant (en plus des logos) ; dans un cadre qui défile sur le côté, seulement depuis son bord
-function garCieVa(d){var n=GAR.cat.length,i=GAR.cie+d;if(i<0||i>=n)return;GAR.cie=i;GAR.g=0;GAR.p=0;garRendre();garMes("logo",GAR.cat[i].nom);}
-function garGlisse(el){var x0=null,y0,sl;
- var sc=el;el.addEventListener("touchstart",function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;sc=(e.target.closest&&e.target.closest(".gz2-r"))||el;sl=sc.scrollLeft;},{passive:true});
- el.addEventListener("touchend",function(e){if(x0==null||!garT1())return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;var mx=sc.scrollWidth-sc.clientWidth;
-  if(mx>2){if(dx<0&&sl<mx-2)return;if(dx>0&&sl>2)return;}garCieVa(dx<0?1:-1);},{passive:true});}
-function garT1Placer(){var b=$("garTgB"),ap=$("garPostes"),fc=$("fenGarC");if(b&&ap&&ap.nextSibling!==b)ap.parentNode.insertBefore(b,ap.nextSibling);
- if($("garZtg").parentNode!==fc){fc.appendChild($("garZtg"));fc.appendChild($("garZoom"));}document.body.classList.add("gar-t1");}
-// la fenêtre du zoom : croix, toucher à côté ou bouton retour du téléphone ; on retrouve la page où on était
-var GFH=false;
-function garFen(on){var f=$("fenGar");if(on){if(!f.hidden)return;f.hidden=false;document.body.style.overflow="hidden";$("fenGarC").scrollTop=0;$("garZtg").dataset.k="";garRendre();
-  try{history.pushState({garFen:1},"");GFH=true;}catch(e){GFH=false;}$("fenGarF").focus();}
- else{if(f.hidden)return;f.hidden=true;document.body.style.overflow="";if(GFH){GFH=false;try{history.back();}catch(e){}}}}
-function garFenInit(){if(garFenInit.f)return;garFenInit.f=1;
- $("fenGarF").addEventListener("click",function(){garFen(false);});
- $("fenGar").addEventListener("click",function(ev){if(ev.target===this)garFen(false);});
- document.addEventListener("keydown",function(ev){if(ev.key==="Escape")garFen(false);});
- window.addEventListener("popstate",function(){if(!$("fenGar").hidden){GFH=false;garFen(false);}});
- $("fenGarP").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gp]");if(!b||b.dataset.gp===GAR.poste)return;GAR.poste=b.dataset.gp;garRendre();$("fenGarC").scrollTop=0;
-  garMes("zoom",garCie().nom+" · "+garGam().nom+" · "+garPosteNom());});
- $("fenGarR").addEventListener("click",function(){garFen(false);$("garRdv").click();});}
-function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
+// v6, un seul écran (Fabrice, 29/12/2026, 22 h 15, via la pilote) : onglets Tableau | postes ; « Tableau » montre le tableau officiel
+// entier (pages à la suite, marges rognées), ouvert sur la page du poste regardé, un toucher l'agrandit sur place ; dans un poste, les
+// niveaux en colonne à gauche et le détail du niveau choisi à droite, « Comparer » montre tous les niveaux ; glisser de côté passe à
+// l'onglet voisin ; le bouton retour du téléphone revient à l'onglet d'avant (une entrée d'historique par onglet, aucune fenêtre)
+function garNiv(){if(GAR.niv<0)return "Comparer";var g=garGam(),n=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));return n[Math.min(GAR.niv,n.length-1)]||"";}
+function garT1Init(){if($("garZn"))return;document.body.classList.add("gar-t1");
+ $("garPostes").insertAdjacentHTML("afterend",'<div class="gz-zone" id="garZn"><div class="gz-vt" id="garVt"><div class="gz-cadre" id="garCd" role="button" tabindex="0" aria-label="Agrandir le tableau"></div><p class="gz-aide"><span id="garAd">Touchez le tableau pour l\'agrandir</span><a id="garPdf2" target="_blank" rel="noopener" hidden>PDF complet</a></p></div><div class="gz-vp" id="garVp" hidden><div class="gz-niv" id="garNv" role="group" aria-label="Niveaux"></div><div class="gz-det" id="garDt" aria-live="polite"></div></div></div>');
+ $("garNv").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gn]");if(!b)return;var j=+b.dataset.gn;if(j===GAR.niv)return;GAR.niv=j;garRendre();garMes("zoom",garRegard());});
+ var cd=$("garCd");function gros(ev){if(Date.now()-(GAR.sw||0)<400)return;var r=cd.getBoundingClientRect(),P=cd.firstChild;if(!P)return;
+  var fx=ev&&ev.clientX!=null?(cd.scrollLeft+ev.clientX-r.left)/P.offsetWidth:.5,fy=ev&&ev.clientY!=null?(cd.scrollTop+ev.clientY-r.top)/P.offsetHeight:(cd.scrollTop+r.height/2)/P.offsetHeight;
+  var g=cd.classList.toggle("gros");$("garAd").textContent=g?"Touchez encore pour revoir tout le tableau":"Touchez le tableau pour l'agrandir";cd.setAttribute("aria-label",g?"Revoir tout le tableau":"Agrandir le tableau");
+  cd.scrollLeft=g?fx*P.offsetWidth-r.width/2:0;cd.scrollTop=fy*P.offsetHeight-(ev&&ev.clientY!=null?ev.clientY-r.top:r.height/2);if(g)garMes("tableau",garCie().nom+" · agrandi");}
+ cd.addEventListener("click",gros);cd.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();gros(null);}});
+ var x0=null,y0;$("garZn").addEventListener("touchstart",function(e){if(e.touches.length!==1){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ $("garZn").addEventListener("touchend",function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;if(GAR.o==="tab"&&cd.classList.contains("gros"))return;
+  var L=GAR.t1L||[],k=L[L.indexOf(GAR.o)+(dx<0?1:-1)];if(k){GAR.sw=Date.now();garT1Aller(k,true);}},{passive:true});
+ try{history.replaceState({gT:"tab"},"");}catch(x){}
+ window.addEventListener("popstate",function(e){if(!GARV||!garT1()||!GAR.cat)return;var k=e.state&&e.state.gT;if(!k)k="tab";if(k===GAR.o)return;garT1Aller(k,false);});
+ addEventListener("resize",garT1Taille);[300,1200,3000].forEach(function(t){setTimeout(garT1Taille,t);});}
+function garT1Aller(k,push){if(k===GAR.o)return;GAR.o=k;if(k!=="tab")GAR.poste=k;GAR.tabK="";var cd=$("garCd");if(cd&&cd.classList.contains("gros")){cd.classList.remove("gros");$("garAd").textContent="Touchez le tableau pour l'agrandir";}
+ if(push)try{history.pushState({gT:k},"");}catch(x){}
+ garRendre();garMes(k==="tab"?"tableau":"zoom",k==="tab"?garCie().nom:garRegard());}
+// la zone prend toute la hauteur qui reste : la page elle-même ne défile pas
+function garT1Taille(){var zn=$("garZn");if(!zn||!GARV||$("gar").hidden)return;var b=document.querySelector("#gar .gar-bas"),bh=b?b.offsetHeight:0;
+ var h=Math.max(200,Math.floor(innerHeight-(zn.getBoundingClientRect().top+scrollY)-bh-8));zn.style.height=h+"px";
+ var de=document.documentElement.scrollHeight-innerHeight;if(de>0)zn.style.height=Math.max(200,h-de)+"px";}
+function garT1Vue(c,g,noms,Z){var tab=GAR.o==="tab";$("garVt").hidden=!tab;$("garVp").hidden=tab;
+ if(tab){var cd=$("garCd"),P=g.pages,ip=Math.max(0,garZonePage(g,GAR.poste)),cle=GAR.cie+"|"+GAR.g,B=(TG.zones&&TG.zones._b)||{};
+  var pdf=(P.filter(function(v){return /^https:\/\//.test(v.pdf||"");})[0]||{}).pdf;$("garPdf2").hidden=!pdf;if(pdf)$("garPdf2").href=pdf;
+  var aller=function(){var k=cle+"|"+ip;if(GAR.tabK===k)return;var el=cd.querySelector('[data-i="'+ip+'"]');if(!el)return;GAR.tabK=k;cd.scrollTop=el.offsetTop;cd.scrollLeft=0;};
+  if(cd.dataset.k!==cle){cd.dataset.k=cle;GAR.tabK="";cd.classList.remove("gros");$("garAd").textContent="Touchez le tableau pour l'agrandir";var fait=0;
+   cd.innerHTML='<div class="gz-pages">'+P.map(function(v,i){return '<div class="gz-pg" data-i="'+i+'"></div>';}).join("")+'</div>';
+   P.forEach(function(v,i){var src=TG.base+v.img,b=B[v.img]||[0,0,1,1];garRatio(src,function(r){if(cd.dataset.k!==cle)return;
+    cd.querySelector('[data-i="'+i+'"]').innerHTML=garCoupe(src,"Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(i+1)+" sur "+P.length,b[0],b[2],b[1],b[3],r);if(++fait===P.length)aller();});});}
+  else aller();}
+ else{var n=g.idx.length,z=Z.filter(function(x){return x[0]===GAR.o;})[0],d=$("garDt");if(GAR.niv>=n)GAR.niv=n-1;
+  $("garNv").innerHTML=noms.map(function(x,j){return '<button type="button" data-gn="'+j+'" aria-pressed="'+(j===GAR.niv)+'">'+esc(x)+'</button>';}).join("")+'<button type="button" class="gz-tous" data-gn="-1" aria-pressed="'+(GAR.niv<0)+'">Comparer</button>';
+  $("garVp").classList.toggle("cmp",GAR.niv<0);d.scrollTop=0;
+  if(GAR.niv<0){d.className="gz-det gz-cmp";d.innerHTML='<div class="gar-zoom">'+$("garZoom").innerHTML+'</div>';
+   if(innerWidth<=700)[].forEach.call(d.querySelectorAll(".gz-tete span"),function(sp){var x=sp.textContent,a=/\d/.test(x)?x.replace(/^(\S{3})\S{2,}\s+/,"$1. "):(x.length>8?x.slice(0,5)+".":x);if(a!==x){sp.title=x;sp.textContent=a;}});}
+  else{d.className="gz-det";d.innerHTML=z[2].map(function(l){var v=garAff(garV(g.d,l[0],g.idx[GAR.niv])),m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
+    var dem=GAR.besoin&&GAR.besoin.poste===GAR.o&&GAR.besoin.lignes.indexOf(l[0])>=0;
+    return '<div class="gz-dl'+(dem?' dem':'')+'"><div class="gz-dn">'+esc(l[1])+(dem?'<span class="gz-dem">votre demande</span>':'')+'</div><div class="gz-dv'+(v?'':' nc')+'"'+(v?'':' aria-label="non couvert"')+'>'+(v?esc(v):"—")+(nt?'<small>'+esc(nt)+'</small>':'')+'</div></div>';}).join("");}
+  var bs=$("garNv").querySelector("[aria-pressed=true]");if(bs){var nv=$("garNv");if(bs.offsetTop<nv.scrollTop||bs.offsetTop+bs.offsetHeight>nv.scrollTop+nv.clientHeight)nv.scrollTop=bs.offsetTop-8;}}
+ garT1Taille();}
+function garRendre(){if(garT1())garT1Init();var c=garCie(),g=garGam(),noms=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));
  [].forEach.call($("garLogos").children,function(b,i){b.setAttribute("aria-pressed",String(i===GAR.cie));});
  var bl=$("garLogos").children[GAR.cie];if(bl&&bl.scrollIntoView&&GAR.vu.l)bl.scrollIntoView({block:"nearest",inline:"nearest"});GAR.vu.l=1;
  $("garGammes").innerHTML=c.gammes.length>1?c.gammes.map(function(x,j){return '<button type="button" data-gg="'+j+'" aria-pressed="'+(j===GAR.g)+'">'+esc(x.nom)+'</button>';}).join(""):"";
@@ -1523,11 +1562,9 @@ function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=gar
  var Z=GZ.map(function(z){var L=z[2].filter(function(l){return g.idx.some(function(i){return garV(g.d,l[0],i)!=null;});});return [z[0],z[1],L];}).filter(function(z){return z[2].length;});
  if(!Z.some(function(z){return z[0]===GAR.poste;}))GAR.poste=Z.length?Z[0][0]:"";
  $("garZt").hidden=!Z.length;
- $("garPostes").innerHTML=Z.map(function(z){return '<button type="button" data-gp="'+z[0]+'" aria-pressed="'+(!garT1()&&z[0]===GAR.poste)+'">'+esc(z[1])+'</button>';}).join("");
- // fenêtre du zoom (vue t1) : mêmes boutons, celui ouvert est marqué ; en titre la compagnie
- $("fenGarP").innerHTML=Z.map(function(z){return '<button type="button" data-gp="'+z[0]+'" aria-pressed="'+(z[0]===GAR.poste)+'">'+esc(z[1])+'</button>';}).join("");
- $("fenGarP").style.gridTemplateColumns="repeat("+Math.max(1,Z.length)+",1fr)";$("fenGarT").textContent=c.nom+(c.gammes.length>1||g.nom!==c.nom?" · "+g.nom:"");
- $("garPostes").style.gridTemplateColumns="repeat("+Math.max(1,Z.length)+",1fr)";
+ var t1=garT1();if(t1&&GAR.o!=="tab"&&!Z.some(function(z){return z[0]===GAR.o;}))GAR.o="tab";GAR.t1L=["tab"].concat(Z.map(function(z){return z[0];}));
+ $("garPostes").innerHTML=(t1?[["tab","Tableau"]]:[]).concat(Z).map(function(z){var on=t1?z[0]===GAR.o:z[0]===GAR.poste;return '<button type="button" data-gp="'+z[0]+'"'+(t1?' role="tab" aria-selected="'+on+'"':'')+' aria-pressed="'+on+'">'+esc(z[1])+'</button>';}).join("");
+ $("garPostes").style.gridTemplateColumns=t1?"auto repeat("+Math.max(1,Z.length)+",1fr)":"repeat("+Math.max(1,Z.length)+",1fr)";
  var zo=$("garZoom"),n=g.idx.length,mini=false;
  if(GAR.poste){var z=Z.filter(function(x){return x[0]===GAR.poste;})[0],col="repeat("+(mini?Math.min(n,3):n)+",minmax(0,1fr))";
   zo.innerHTML=(mini?"":'<div class="gz-tete" style="grid-template-columns:'+col+'">'+noms.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>')+
@@ -1542,18 +1579,13 @@ function garRendre(){if(garT1())garT1Placer();var c=garCie(),g=garGam(),noms=gar
   zo.setAttribute("aria-label",z[1]+" : "+c.nom+" "+g.nom);zo.hidden=false;}
  else{zo.hidden=true;zo.innerHTML="";}
  $("garTgB").hidden=!garT1()&&!GAR.tg&&!!GAR.poste;$("garTgV").textContent=GAR.tg?"Masquer le tableau officiel":"Voir le tableau officiel";$("garTgV").setAttribute("aria-expanded",String(!!GAR.tg));$("garTgV").hidden=!GAR.poste;
- var t1=garT1(),zt=$("garZtg");
- if(t1&&GAR.poste){var cle=GAR.cie+"|"+GAR.g+"|"+GAR.poste;if(GAR.pz!==cle){GAR.pz=cle;var iz=garZonePage(g,GAR.poste);if(iz>=0)GAR.p=iz;}}
- var izp=t1&&GAR.poste?garZonePage(g,GAR.poste):-1;
- if(izp>=0){var vz=g.pages[izp];garZtgRendre(zt,TG.base+vz.img,TG.zones[vz.img][GAR.poste],garPosteNom()+" : tableau officiel "+c.nom+" "+g.nom);}
- else{zt.hidden=true;zt.innerHTML="";}
  $("garRdv").textContent=t1?"En savoir plus":"Obtenir un tarif et un conseil !";
  var P=g.pages,p=Math.min(GAR.p,P.length-1),v=P[p]||{},src=v.img?TG.base+v.img:"";
- if(t1)garPleine(src,v.img);
  $("garImg").src=src;$("garImg").alt="Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(p+1)+" sur "+P.length;$("garImgA").href=src||"#";
  $("garPage").textContent=(v.titre?v.titre+" · ":"")+"Page "+(p+1)+" sur "+P.length+" · tableau officiel";
  $("garPrec").disabled=p<=0;$("garSuiv").disabled=p>=P.length-1;
- var pdf=/^https:\/\//.test(v.pdf||"")?v.pdf:"";$("garPdf").hidden=!pdf;if(pdf)$("garPdf").href=pdf;}
+ var pdf=/^https:\/\//.test(v.pdf||"")?v.pdf:"";$("garPdf").hidden=!pdf;if(pdf)$("garPdf").href=pdf;
+ if(t1)garT1Vue(c,g,noms,Z);}
 // bascule devis ⇄ aperçu dans la vue équipe, sans nouveau jeton (pilote, 26/12/2026, 22 h 06 : Fabrice ne sait pas modifier une adresse sur
 // son téléphone) : boutons « Voir la nouvelle page des garanties » / « Revenir à la page actuelle » du bandeau jaune
 var garFait=false,TITRE0="";
