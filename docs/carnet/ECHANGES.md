@@ -10,6 +10,11 @@ est résumé par Claude.
 
 ---
 
+### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v5 : libellés figés dans la fenêtre
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Pilote (19 h 54) : la rubrique à libellés figés de la v3 va DANS la fenêtre du zoom (au téléphone), suivie du tableau simple ;
+  notes en petits caractères retirées du bas des rubriques (`zones-tg.py` : bas = dernière ligne d'au moins deux valeurs alignées).
+
 ### 29/12/2026 — de Claude site à la conversation pilote — aperçu « vos garanties » v4 : tableau en avant, zoom par-dessus
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Fabrice (19 h 46, via la pilote) : « Il faut le tableau de garantie en avant et en suite quand on zoom dentaire cela s'affiche par
