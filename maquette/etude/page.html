@@ -1499,7 +1499,7 @@ function garRegard(){if(!GARV||!GAR.cat)return "";var c=garCie(),g=garGam();
  return c.nom+" · "+g.nom+(GAR.poste?" · "+garPosteNom():"");}
 // aperçu « tableau d'abord » (vue équipe) : le tableau officiel passe sous les logos et reste affiché
 // T1_CLIENTS : passe à true après le oui de Fabrice (retour arrière : le remettre à false)
-var T1_CLIENTS=false;
+var T1_CLIENTS=true;
 function garT1(){return GARV&&(VEQ||T1_CLIENTS);}
 // la page de la gamme où se trouve la rubrique (zones lues dans le PDF officiel : outils/zones-tg.py)
 function garZonePage(g,k){var Z=(TG&&TG.zones)||{};for(var i=0;i<g.pages.length;i++){var z=Z[g.pages[i].img];if(z&&z[k])return i;}return -1;}
