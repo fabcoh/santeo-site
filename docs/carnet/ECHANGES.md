@@ -10,6 +10,19 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v7 : tout visible, popup du tableau
+Statut : FAIT
+- Fabrice (12 h 30, via la pilote) : « Tu devrais réduire et agrandir la fenêtre de visualisation... tout doit être visible et si il clique
+  sur le tableau de garantie ne le fait pas ouvrir une nouvelle page ca fait 15 fois que je te répète ... un popup uniquement ».
+- Autour de la zone réduit (en-tête, bandeau équipe sur une ligne « Vue équipe · page vue par le client », logos en ligne basse, onglets,
+  bouton, mentions) ; niveaux et détail tiennent sans défiler, taille de texte calculée (13 px au moins) ; « Comparer » pleine largeur
+  quand 6 niveaux ne tiennent pas avec la colonne (accord de la pilote, 13 h 20) ; unités « par implant / oreille / acte » passées dans
+  le libellé.
+- Tableau : une page entière dans la zone (‹ 1/2 ›) ; toucher, « Agrandir » ou « PDF complet » ouvrent un popup plein écran dans la même
+  page (toutes les pages, pincer, double toucher, − +, « ✕ Fermer », bouton retour) ; plus aucun target=_blank dans « garanties ».
+- Essai automatique (outil de travail hors dépôt) : vue équipe et vue client, Samsung 360×536 et 412×811, iPhone SE, SE 3, 13, ordinateur,
+  5 compagnies × 5 onglets × chaque niveau : 0 problème.
+
 ### 30/12/2026 — article du jour : télésurveillance médicale, téléexpertise, télésoin
 Statut : FAIT
 - Sujet non encore traité seul ; aucune actualité officielle du jour sur les remboursements (Service-Public, actualités du 30/12).

@@ -500,6 +500,78 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .vue-gar .rdv-coche{background:var(--gris);color:var(--nav)}
 .vue-gar header .tel{color:var(--nav)}
 .gar-logos button{min-height:0;padding:12px 6px}
+/* v7 (Fabrice, 30/12/2026, 12 h 30, via la pilote : « Tu devrais réduire et agrandir la fenêtre de visualisation... tout doit être
+   visible et si il clique sur le tableau de garantie ne le fait pas ouvrir une nouvelle page... un popup uniquement ») : tout ce qui
+   entoure la zone de lecture est réduit ; niveaux et détail tiennent sans défiler (taille calculée) ; le tableau tient dans la zone,
+   un toucher l'ouvre dans un popup plein écran de la même page (zoom à deux doigts et double toucher, « Fermer », bouton retour) */
+.gar-t1 header .wrap{padding-block:5px}.gar-t1 header img{height:24px}.gar-t1 header .tel{font-size:13px}
+.gar-t1 .veq{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:11.5px;line-height:1.3;padding:2px 8px}
+.gar-t1 .veq #bandeauVeqT{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gar-t1 .veq .veq-rdv{flex:0 0 auto;font-size:11px;padding:0 7px;margin:0}
+.gar-t1 .veq #veqRdv{display:none}
+.gar-t1 .veq .voyant{display:inline-flex!important;margin:0;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.gar-t1 .veq .voyant[hidden]{display:none!important}
+.gar-t1 #gar main{padding-top:4px}
+.gar-t1 #gar .wrap.gar{padding-left:10px;padding-right:10px}
+.gar-t1 .gar-logos{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;margin:0}
+.gar-t1 .gar-logos button{flex:0 0 auto;flex-direction:row;align-items:center;min-height:0;height:34px;width:auto;padding:2px 8px;gap:6px;border-radius:10px}
+.gar-t1 .gar-logos button[aria-pressed=true]{border-width:2px}
+.gar-t1 .gar-logos img{max-height:18px;max-width:58px;width:auto}
+.gar-t1 .gar-logos .gar-nom{font-size:11.5px}
+.gar-t1 .gar-logos .gar-gn{font-size:12px;line-height:1.1;white-space:nowrap}
+.gar-t1 .gar-logos .gar-pv{position:static;transform:none;font-size:10px;padding:1px 5px}
+.gar-t1 .gar-gammes{margin:0 0 4px;padding:0 0 2px;gap:5px}
+.gar-t1 .gar-gammes button{min-height:28px;font-size:12.5px;padding:3px 10px}
+.gar-t1 #garPostes{margin:0 0 5px;gap:3px}
+.gar-t1 #garPostes button{min-height:32px;font-size:clamp(12px,3.4vw,14px);border-radius:10px}
+.gar-t1 .gar-bas{padding:5px 0 2px}
+.gar-t1 .gar-bas button{min-height:38px;font-size:15px;border-width:2px;border-bottom-width:4px;border-radius:12px}
+.gar-t1 footer{font-size:10.5px;line-height:1.3;padding-block:2px 3px}
+.gar-t1.vue-gar footer{padding-bottom:3px}
+.gar-t1 .vue-gar .vers,.gar-t1.vue-gar .vers{min-height:38px;font-size:13.5px}
+.gar-t1.vue-gar{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
+.gar-t1 .gz-zone{min-height:150px}
+.gar-t1 .gz-cadre{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;cursor:zoom-in}
+.gar-t1 .gz-cadre .gz-pg{flex:0 0 auto;min-height:0;box-shadow:0 0 0 1px var(--gl)}
+.gar-t1 .gz-aide{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0 0;font-size:12.5px;min-height:28px}
+.gar-t1 .gz-aide button{border:1.5px solid var(--gl);background:var(--carte);color:var(--nav);border-radius:8px;font:800 13px Nunito,sans-serif;min-width:34px;min-height:28px;padding:0 8px;cursor:pointer}
+.gar-t1 .gz-aide button:disabled{opacity:.35}
+.gar-t1 .gz-aide span{white-space:nowrap;font-weight:700;color:var(--nav)}
+.gar-t1 .gz-vcmp .gz-niv{display:none}
+.gar-t1 .gz-cmpt{margin:0;padding:3px 6px;font:700 12px Figtree,system-ui,sans-serif;color:var(--muted);text-align:center;border-bottom:1px solid var(--gl)}
+.gar-t1 .gz-det.gz-cmp .gz-tete span[data-gn]{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.gar-t1 .gz-aide #garPdf2{font-weight:800;text-decoration:underline;border:0;background:none;min-width:0;padding:0 2px;margin:0}
+.gar-t1 .gz-vp{gap:6px}
+.gar-t1 .gz-niv{flex:0 0 76px;gap:4px;overflow:hidden}
+.gar-t1 .gz-niv button{flex:1 1 0;min-height:0;max-height:60px;font-size:13px;line-height:1.15;padding:1px 3px;border-radius:10px}
+@media(min-width:701px){.gar-t1 .gz-niv{flex-basis:130px}.gar-t1 .gz-niv button{font-size:14px}}
+.gar-t1 .gz-det{overflow:hidden;padding:0 10px;border-radius:12px;--gf:15px}
+.gar-t1 .gz-det[data-deborde="1"]{overflow-y:auto}
+@media(max-height:600px),(max-width:340px){.gar-t1 header .wrap{padding-block:3px}.gar-t1 header img{height:20px}.gar-t1 .gar-logos button{height:30px}.gar-t1 #garPostes button{min-height:30px}
+ .gar-t1 .gar-bas{padding:4px 0 1px}.gar-t1 .gar-bas button{min-height:35px;font-size:14.5px}.gar-t1 footer{font-size:10px;padding-block:1px 2px}.gar-t1 .gz-aide{margin-top:2px}
+ .gar-t1.vue-gar .vers{min-height:34px;font-size:13px}.gar-t1.vue-gar{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}.gar-t1 .gz-det{padding:0 8px}.gar-t1 .gz-dl{gap:6px}}
+.gar-t1 .gz-dl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(var(--gf)*.42*var(--gk,1)) 0}
+.gar-t1 .gz-dn{flex:1 1 auto;min-width:0;font-size:var(--gf);line-height:1.25}
+.gar-t1 .gz-dv{flex:0 0 auto;max-width:52%;margin:0;text-align:right;font-size:calc(var(--gf)*1.2);line-height:1.15}
+.gar-t1 .gz-dv small{font-size:calc(var(--gf)*.8)}
+.gar-t1 .gz-det.gz-cmp{padding:0}
+.gar-t1 .gz-det.gz-cmp .gz-tete{font-size:calc(var(--gf)*.9);padding:calc(var(--gf)*.25*var(--gk,1)) 2px;line-height:1.15}
+.gar-t1 .gz-det.gz-cmp .gz-l{padding:calc(var(--gf)*.18*var(--gk,1)) 5px calc(var(--gf)*.22*var(--gk,1))}
+.gar-t1 .gz-det.gz-cmp .gz-lib{font-size:var(--gf);margin-bottom:1px;line-height:1.15}
+.gar-t1 .gz-det.gz-cmp .gz-v b{line-height:1.15}
+.gar-t1 .gz-det.gz-cmp .gz-v{gap:2px 3px}
+.gar-t1 .gz-det.gz-cmp .gz-v b,.gar-t1 .gz-det.gz-cmp .gz-v.p5 b{font-size:calc(var(--gf)*1.05)}
+.gar-t1 .gz-det.gz-cmp .gz-v i{font-size:calc(var(--gf)*.78)}
+.gp-pop{position:fixed;inset:0;z-index:300;background:#2b3238;display:flex;flex-direction:column}
+.gp-pop[hidden]{display:none}
+.gp-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 8px calc(6px);padding-top:max(6px,env(safe-area-inset-top));background:#1d3557;color:#fff}
+.gp-bar .gp-t{flex:1;min-width:0;font:700 14px Figtree,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-bar button{flex:0 0 auto;border:2px solid #fff;background:none;color:#fff;border-radius:12px;font:800 16px Nunito,sans-serif;min-height:46px;min-width:46px;padding:0 12px;cursor:pointer}
+.gp-bar .gp-x{background:#fff;color:#1d3557;font-size:17px}
+.gp-sc{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.gp-in{width:calc(var(--z,1)*100%);margin:0 auto;padding:8px 0 24px}
+.gp-in img{display:block;width:100%;height:auto;background:#fff;margin:0 0 8px}
+@media(min-width:900px){.gp-in{width:calc(var(--z,1)*860px);max-width:none}}
+.gp-aide{flex:0 0 auto;text-align:center;color:#dfe6ec;font:600 12.5px Figtree,system-ui,sans-serif;padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -551,9 +623,9 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 <div class="gar-postes" id="garPostes"></div>
 <div class="gar-zoom" id="garZoom" aria-live="polite" hidden></div>
 <div class="gar-bas"><button type="button" id="garRdv">Obtenir un tarif et un conseil !</button><p>Rendez-vous téléphonique, sans engagement</p></div>
-<div id="garTgB"><figure class="gar-tg"><a id="garImgA" href="#" target="_blank" rel="noopener"><img id="garImg" alt="" decoding="async"></a></figure>
+<div id="garTgB"><figure class="gar-tg"><a id="garImgA" href="#"><img id="garImg" alt="" decoding="async"></a></figure>
 <div class="gar-pager"><button type="button" id="garPrec" aria-label="Page précédente">‹</button><span id="garPage" aria-live="polite"></span><button type="button" id="garSuiv" aria-label="Page suivante">›</button></div></div>
-<p class="gar-liens"><button type="button" id="garTgV" aria-expanded="false">Voir le tableau officiel</button><a id="garPdf" href="#" target="_blank" rel="noopener">Voir le tableau officiel complet (PDF)</a></p>
+<p class="gar-liens"><button type="button" id="garTgV" aria-expanded="false">Voir le tableau officiel</button><a id="garPdf" href="#">Voir le tableau officiel complet (PDF)</a></p>
 <p class="note">Seul le tableau de garanties de la compagnie fait foi.</p>
 </div></main></div>
 
@@ -675,7 +747,7 @@ if(VEQ){if(!CEQ)C.ct="";else{document.body.classList.add("eq-chat");$("bandeauVe
  if(AP)$("bandeauVeqT").textContent+=(CEQ?"":" ")+"« Adhérer » ouvre un aperçu : rien n'est enregistré.";
  $("bandeauVeq").hidden=false;majPresence(C.presence);
  var BAND0=$("bandeauVeqT").textContent;
- if(GARV)$("bandeauVeqT").textContent="Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.";}
+ if(GARV)$("bandeauVeqT").textContent="Vue équipe · page vue par le client";}
 // pas de chat la nuit pour le client ; le chat de l'équipe reste ouvert la nuit
 var nuitChat=function(){return !CEQ&&nuit();};
 document.title=(VEQ?"Équipe · ":"")+(C.prenom?C.prenom+", votre devis":"Votre devis")+" | Santéo";
@@ -1466,6 +1538,9 @@ function garInit(G){var CAT=garCat(G);if(!CAT.length){$("garLogos").innerHTML=""
   GAR.cie=i;GAR.g=0;GAR.p=0;garRendre();garMes("logo",GAR.cat[i].nom);});
  $("garGammes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gg]");if(!b)return;var j=+b.dataset.gg;if(j===GAR.g)return;
   GAR.g=j;GAR.p=0;garRendre();garMes("gamme",garCie().nom+" · "+garGam().nom);});
+ $("garImgA").addEventListener("click",function(ev){ev.preventDefault();garPop(GAR.p||0);});
+ $("garPdf").addEventListener("click",function(ev){ev.preventDefault();garPop(GAR.p||0);});
+ window.addEventListener("popstate",function(e){if(!(e.state&&e.state.gP))garPopFermer();});
  $("garPostes").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gp]");if(!b)return;var k=b.dataset.gp;
   if(garT1()){garT1Aller(k,true);return;}
   if(k===GAR.poste)return;GAR.poste=k;garRendre();if(GAR.poste){garMes("zoom",garCie().nom+" · "+garGam().nom+" · "+garPosteNom());var z=$("garZoom");if(z.scrollIntoView)z.scrollIntoView({block:"nearest",behavior:"smooth"});}});
@@ -1514,40 +1589,91 @@ function garRatio(src,f){if(GRAT[src])return f(GRAT[src]);var i=new Image();i.on
 // l'onglet voisin ; le bouton retour du téléphone revient à l'onglet d'avant (une entrée d'historique par onglet, aucune fenêtre)
 function garNiv(){if(GAR.niv<0)return "Comparer";var g=garGam(),n=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));return n[Math.min(GAR.niv,n.length-1)]||"";}
 function garT1Init(){if($("garZn"))return;document.body.classList.add("gar-t1");
- $("garPostes").insertAdjacentHTML("afterend",'<div class="gz-zone" id="garZn"><div class="gz-vt" id="garVt"><div class="gz-cadre" id="garCd" role="button" tabindex="0" aria-label="Agrandir le tableau"></div><p class="gz-aide"><span id="garAd">Touchez le tableau pour l\'agrandir</span><a id="garPdf2" target="_blank" rel="noopener" hidden>PDF complet</a></p></div><div class="gz-vp" id="garVp" hidden><div class="gz-niv" id="garNv" role="group" aria-label="Niveaux"></div><div class="gz-det" id="garDt" aria-live="polite"></div></div></div>');
+ $("garPostes").insertAdjacentHTML("afterend",'<div class="gz-zone" id="garZn"><div class="gz-vt" id="garVt"><div class="gz-cadre" id="garCd" role="button" tabindex="0" aria-label="Agrandir le tableau"></div><p class="gz-aide"><button type="button" id="garPp" aria-label="Page précédente">‹</button><span id="garPn"></span><button type="button" id="garPs" aria-label="Page suivante">›</button><button type="button" id="garAd">Agrandir</button><button type="button" id="garPdf2">PDF complet</button></p></div><div class="gz-vp" id="garVp" hidden><div class="gz-niv" id="garNv" role="group" aria-label="Niveaux"></div><div class="gz-det" id="garDt" aria-live="polite"></div></div></div>');
+ $("garDt").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".gz-tete [data-gn]");if(!b)return;GAR.niv=+b.dataset.gn;garRendre();garMes("zoom",garRegard());});
+ $("garDt").addEventListener("keydown",function(ev){var b=ev.target.closest&&ev.target.closest(".gz-tete [data-gn]");if(b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();b.click();}});
  $("garNv").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gn]");if(!b)return;var j=+b.dataset.gn;if(j===GAR.niv)return;GAR.niv=j;garRendre();garMes("zoom",garRegard());});
- var cd=$("garCd");function gros(ev){if(Date.now()-(GAR.sw||0)<400)return;var r=cd.getBoundingClientRect(),P=cd.firstChild;if(!P)return;
-  var fx=ev&&ev.clientX!=null?(cd.scrollLeft+ev.clientX-r.left)/P.offsetWidth:.5,fy=ev&&ev.clientY!=null?(cd.scrollTop+ev.clientY-r.top)/P.offsetHeight:(cd.scrollTop+r.height/2)/P.offsetHeight;
-  var g=cd.classList.toggle("gros");$("garAd").textContent=g?"Touchez encore pour revoir tout le tableau":"Touchez le tableau pour l'agrandir";cd.setAttribute("aria-label",g?"Revoir tout le tableau":"Agrandir le tableau");
-  cd.scrollLeft=g?fx*P.offsetWidth-r.width/2:0;cd.scrollTop=fy*P.offsetHeight-(ev&&ev.clientY!=null?ev.clientY-r.top:r.height/2);if(g)garMes("tableau",garCie().nom+" · agrandi");}
+ var cd=$("garCd");function gros(ev){if(Date.now()-(GAR.sw||0)<400)return;garPop(GAR.tp||0);}
  cd.addEventListener("click",gros);cd.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();gros(null);}});
+ $("garPdf2").addEventListener("click",function(){garPop(GAR.tp||0);});$("garAd").addEventListener("click",function(){garPop(GAR.tp||0);});
+ $("garPp").addEventListener("click",function(){if(GAR.tp>0){GAR.tp--;GAR.tabK="x";garRendre();}});
+ $("garPs").addEventListener("click",function(){if(GAR.tp<garGam().pages.length-1){GAR.tp++;GAR.tabK="x";garRendre();}});
  var x0=null,y0;$("garZn").addEventListener("touchstart",function(e){if(e.touches.length!==1){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  $("garZn").addEventListener("touchend",function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;if(GAR.o==="tab"&&cd.classList.contains("gros"))return;
+  if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;
   var L=GAR.t1L||[],k=L[L.indexOf(GAR.o)+(dx<0?1:-1)];if(k){GAR.sw=Date.now();garT1Aller(k,true);}},{passive:true});
  try{history.replaceState({gT:"tab"},"");}catch(x){}
- window.addEventListener("popstate",function(e){if(!GARV||!garT1()||!GAR.cat)return;var k=e.state&&e.state.gT;if(!k)k="tab";if(k===GAR.o)return;garT1Aller(k,false);});
+ window.addEventListener("popstate",function(e){if(!GARV||!garT1()||!GAR.cat)return;if(!(e.state&&e.state.gP)&&garPopOuvert()){garPopFermer();return;}if(e.state&&e.state.gP)return;var k=e.state&&e.state.gT;if(!k)k="tab";if(k===GAR.o)return;garT1Aller(k,false);});
  addEventListener("resize",garT1Taille);[300,1200,3000].forEach(function(t){setTimeout(garT1Taille,t);});}
-function garT1Aller(k,push){if(k===GAR.o)return;GAR.o=k;if(k!=="tab")GAR.poste=k;GAR.tabK="";var cd=$("garCd");if(cd&&cd.classList.contains("gros")){cd.classList.remove("gros");$("garAd").textContent="Touchez le tableau pour l'agrandir";}
+function garT1Aller(k,push){if(k===GAR.o)return;GAR.o=k;if(k!=="tab")GAR.poste=k;GAR.tabK="";
  if(push)try{history.pushState({gT:k},"");}catch(x){}
  garRendre();garMes(k==="tab"?"tableau":"zoom",k==="tab"?garCie().nom:garRegard());}
 // la zone prend toute la hauteur qui reste : la page elle-même ne défile pas
 function garT1Taille(){var zn=$("garZn");if(!zn||!GARV||$("gar").hidden)return;var b=document.querySelector("#gar .gar-bas"),bh=b?b.offsetHeight:0;
  var h=Math.max(200,Math.floor(innerHeight-(zn.getBoundingClientRect().top+scrollY)-bh-8));zn.style.height=h+"px";
- var de=document.documentElement.scrollHeight-innerHeight;if(de>0)zn.style.height=Math.max(200,h-de)+"px";}
-function garT1Vue(c,g,noms,Z){var tab=GAR.o==="tab";$("garVt").hidden=!tab;$("garVp").hidden=tab;
- if(tab){var cd=$("garCd"),P=g.pages,ip=Math.max(0,garZonePage(g,GAR.poste)),cle=GAR.cie+"|"+GAR.g,B=(TG.zones&&TG.zones._b)||{};
-  var pdf=(P.filter(function(v){return /^https:\/\//.test(v.pdf||"");})[0]||{}).pdf;$("garPdf2").hidden=!pdf;if(pdf)$("garPdf2").href=pdf;
-  var aller=function(){var k=cle+"|"+ip;if(GAR.tabK===k)return;var el=cd.querySelector('[data-i="'+ip+'"]');if(!el)return;GAR.tabK=k;cd.scrollTop=el.offsetTop;cd.scrollLeft=0;};
-  if(cd.dataset.k!==cle){cd.dataset.k=cle;GAR.tabK="";cd.classList.remove("gros");$("garAd").textContent="Touchez le tableau pour l'agrandir";var fait=0;
-   cd.innerHTML='<div class="gz-pages">'+P.map(function(v,i){return '<div class="gz-pg" data-i="'+i+'"></div>';}).join("")+'</div>';
-   P.forEach(function(v,i){var src=TG.base+v.img,b=B[v.img]||[0,0,1,1];garRatio(src,function(r){if(cd.dataset.k!==cle)return;
-    cd.querySelector('[data-i="'+i+'"]').innerHTML=garCoupe(src,"Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(i+1)+" sur "+P.length,b[0],b[2],b[1],b[3],r);if(++fait===P.length)aller();});});}
-  else aller();}
+ var de=document.documentElement.scrollHeight-innerHeight;if(de>0)zn.style.height=Math.max(150,h-de)+"px";
+ garT1Ajuste();}
+// v7 : rien ne défile dans la zone. Le détail et « Comparer » prennent la plus grande taille de texte qui tient (13 px au moins pour
+// le détail) ; la page du tableau prend la plus grande taille qui tient entière dans le cadre
+function garT1Ajuste(){var d=$("garDt"),cd=$("garCd");
+ var nv=$("garNv");if(nv&&!$("garVp").hidden&&nv.children.length){var w=0;[].forEach.call(nv.children,function(x){x.style.whiteSpace="nowrap";w=Math.max(w,x.scrollWidth);x.style.whiteSpace="";});
+  var mx=innerWidth>700?170:104;nv.style.flexBasis=Math.min(mx,Math.max(innerWidth>700?130:64,w+4))+"px";}
+ if(d&&!$("garVp").hidden&&d.clientHeight){$("garVp").classList.remove("gz-vcmp");garT1Fit(d,13);
+  // « Comparer » trop serré avec la colonne des niveaux (6 niveaux sur un petit téléphone) : la colonne s'efface, les niveaux se
+  // choisissent dans l'en-tête du tableau
+  if(d.classList.contains("gz-cmp")&&d.dataset.deborde==="1"){$("garVp").classList.add("gz-vcmp");d.querySelectorAll(".gz-tete span").forEach(function(sp){if(sp.title){sp.textContent=sp.title;}});garT1Fit(d,12);}}
+ if(cd&&!$("garVt").hidden){var pg=cd.querySelector(".gz-pg"),r=+(pg&&pg.dataset.r)||0;if(pg&&r){var w=Math.min(cd.clientWidth-4,(cd.clientHeight-4)*r);pg.style.width=Math.max(40,Math.floor(w))+"px";}}}
+function garT1Fit(d,mc){if(true){var cmp=d.classList.contains("gz-cmp"),f=cmp?16:18,mn=cmp?mc:13,tient=function(){if(d.scrollHeight>d.clientHeight+1)return false;
+   var bs=d.querySelectorAll(".gz-tete span,.gz-dv");for(var i=0;i<bs.length;i++)if(bs[i].scrollWidth>bs[i].clientWidth+1)return false;
+   var vb=d.querySelectorAll(".gz-v b");for(i=0;i<vb.length;i++)if(vb[i].getBoundingClientRect().width>vb[i].parentNode.getBoundingClientRect().width+.5)return false;return true;};
+  d.style.setProperty("--gk","1");for(;f>=mn;f-=.5){d.style.setProperty("--gf",f+"px");if(tient())break;}
+  if(f<mn){f=mn;d.style.setProperty("--gf",f+"px");
+   // en-têtes de « Comparer » trop larges sur un très petit écran : « Sérénité » → « Sére. » (le nom entier reste en info-bulle)
+   [].forEach.call(d.querySelectorAll(".gz-tete span"),function(sp){if(sp.scrollWidth>sp.clientWidth+1){var x=sp.title||sp.textContent;sp.title=x;sp.textContent=/\d/.test(x)?x.replace(/^(\S{2})\S*\.?\s+/,"$1. "):x.slice(0,4)+".";}});
+   for(var k=.8;k>.15&&!tient();k-=.2)d.style.setProperty("--gk",String(k));}
+  // encore trop long sur un très petit écran : rien n'est coupé, le détail défile (signalé par data-deborde)
+  d.dataset.gf=f;d.dataset.deborde="0";d.dataset.deborde=tient()?"0":"1";}}
+// v7 : le tableau officiel en plein écran, dans la même page (jamais un nouvel onglet) : toutes les pages, zoom à deux doigts, double
+// toucher, boutons − et +, « Fermer » toujours visible ; le bouton retour du téléphone ferme le popup
+function garPopOuvert(){var P=$("garPop");return !!P&&!P.hidden;}
+function garPopFermer(){var P=$("garPop");if(!P||P.hidden)return;P.hidden=true;document.documentElement.style.overflow="";var r=GAR.popR;GAR.popR=null;if(r&&r.focus)try{r.focus();}catch(x){}}
+function garPop(ip){var c=garCie(),g=garGam(),P=g.pages;if(!P||!P.length)return;
+ if(!$("garPop")){document.body.insertAdjacentHTML("beforeend",'<div class="gp-pop" id="garPop" role="dialog" aria-modal="true" aria-labelledby="garPopT" hidden><div class="gp-bar"><span class="gp-t" id="garPopT"></span><button type="button" id="garPopM" aria-label="Réduire">−</button><button type="button" id="garPopP" aria-label="Agrandir">+</button><button type="button" class="gp-x" id="garPopX">✕ Fermer</button></div><div class="gp-sc" id="garPopS"><div class="gp-in" id="garPopI"></div></div><p class="gp-aide">Écartez deux doigts ou touchez deux fois pour zoomer</p></div>');
+  var S=$("garPopS"),I=$("garPopI"),z=1;
+  var zoom=function(nz,cx,cy){nz=Math.max(1,Math.min(4,nz));var r=S.getBoundingClientRect();cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;
+   var fx=(S.scrollLeft+cx)/I.offsetWidth,fy=(S.scrollTop+cy)/I.offsetHeight;z=nz;I.style.setProperty("--z",String(z));S.scrollLeft=fx*I.offsetWidth-cx;S.scrollTop=fy*I.offsetHeight-cy;};
+  GAR.popZ=function(v){z=v;I.style.setProperty("--z",String(v));};
+  $("garPopM").addEventListener("click",function(){zoom(z/1.5);});$("garPopP").addEventListener("click",function(){zoom(z*1.5);});
+  $("garPopX").addEventListener("click",function(){if(history.state&&history.state.gP)history.back();else garPopFermer();});
+  $("garPop").addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();$("garPopX").click();}});
+  var d0=0,z0=1,mx,my,t1=0,tx,ty;
+  S.addEventListener("touchstart",function(e){if(e.touches.length===2){var a=e.touches[0],b=e.touches[1];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z;mx=(a.clientX+b.clientX)/2;my=(a.clientY+b.clientY)/2;}},{passive:true});
+  S.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0){e.preventDefault();var a=e.touches[0],b=e.touches[1];zoom(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0,mx,my);}},{passive:false});
+  S.addEventListener("touchend",function(e){if(e.touches.length<2)d0=0;if(e.touches.length||e.changedTouches.length!==1)return;var t=e.changedTouches[0],n=Date.now();
+   if(n-t1<320&&Math.abs(t.clientX-tx)<30&&Math.abs(t.clientY-ty)<30){t1=0;zoom(z>1.2?1:2.5,t.clientX,t.clientY);e.preventDefault();}else{t1=n;tx=t.clientX;ty=t.clientY;}});
+  S.addEventListener("dblclick",function(e){zoom(z>1.2?1:2.5,e.clientX,e.clientY);});}
+ $("garPopT").textContent=c.nom+" · "+g.nom+" · tableau officiel";
+ $("garPopI").innerHTML=P.map(function(v,i){return v.img?'<img data-i="'+i+'" src="'+esc(TG.base+v.img)+'" alt="Tableau de garanties officiel '+esc(c.nom+" "+g.nom)+', page '+(i+1)+' sur '+P.length+'">':"";}).join("");
+ GAR.popZ(1);GAR.popR=document.activeElement;$("garPop").hidden=false;document.documentElement.style.overflow="hidden";
+ try{history.pushState({gT:GAR.o||"tab",gP:1},"");}catch(x){}
+ var S=$("garPopS"),im=$("garPopI").querySelector('[data-i="'+(ip||0)+'"]');S.scrollTop=0;S.scrollLeft=0;
+ var aller=function(){if(im)S.scrollTop=im.getBoundingClientRect().top-S.getBoundingClientRect().top+S.scrollTop-8;};aller();if(im&&!im.complete)im.addEventListener("load",aller,{once:true});
+ try{$("garPopX").focus({preventScroll:true});}catch(x){}
+ garMes("tableau",c.nom+" · agrandi");}
+function garT1Vue(c,g,noms,Z){var tab=GAR.o==="tab";$("garVt").hidden=!tab;$("garVp").hidden=tab;$("garVp").classList.remove("gz-vcmp");
+ if(tab){var cd=$("garCd"),P=g.pages,cle=GAR.cie+"|"+GAR.g,B=(TG.zones&&TG.zones._b)||{};
+  if(GAR.tabK!=="x"&&cd.dataset.k2!==cle+"|"+GAR.poste){GAR.tp=Math.max(0,garZonePage(g,GAR.poste));cd.dataset.k2=cle+"|"+GAR.poste;}
+  GAR.tabK="";var ip=Math.min(Math.max(0,GAR.tp||0),P.length-1);GAR.tp=ip;
+  $("garPp").hidden=$("garPs").hidden=$("garPn").hidden=P.length<2;$("garPp").disabled=ip<=0;$("garPs").disabled=ip>=P.length-1;$("garPn").textContent=(ip+1)+"/"+P.length;$("garPn").title="Page "+(ip+1)+" sur "+P.length;
+  var v=P[ip]||{},src=v.img?TG.base+v.img:"",b=B[v.img]||[0,0,1,1],k=cle+"|"+ip;
+  if(cd.dataset.k!==k){cd.dataset.k=k;cd.innerHTML='<div class="gz-pg" data-i="'+ip+'"></div>';
+   if(src)garRatio(src,function(r){if(cd.dataset.k!==k)return;var pg=cd.firstChild;pg.dataset.r=(r*(b[2]-b[0])/(b[3]-b[1])).toFixed(4);
+    pg.innerHTML=garCoupe(src,"Tableau de garanties officiel "+c.nom+" "+g.nom+", page "+(ip+1)+" sur "+P.length,b[0],b[2],b[1],b[3],r);garT1Ajuste();});}}
  else{var n=g.idx.length,z=Z.filter(function(x){return x[0]===GAR.o;})[0],d=$("garDt");if(GAR.niv>=n)GAR.niv=n-1;
   $("garNv").innerHTML=noms.map(function(x,j){return '<button type="button" data-gn="'+j+'" aria-pressed="'+(j===GAR.niv)+'">'+esc(x)+'</button>';}).join("")+'<button type="button" class="gz-tous" data-gn="-1" aria-pressed="'+(GAR.niv<0)+'">Comparer</button>';
   d.scrollTop=0;
-  if(GAR.niv<0){d.className="gz-det gz-cmp";d.innerHTML='<div class="gar-zoom">'+$("garZoom").innerHTML+'</div>';
+  if(GAR.niv<0){d.className="gz-det gz-cmp";d.innerHTML='<p class="gz-cmpt">Comparer · touchez un niveau pour son détail</p><div class="gar-zoom">'+$("garZoom").innerHTML+'</div>';
+   [].forEach.call(d.querySelectorAll(".gz-tete span"),function(sp,j){sp.setAttribute("role","button");sp.tabIndex=0;sp.dataset.gn=j;sp.setAttribute("aria-label","Voir "+sp.textContent);});
    if(innerWidth<=700)[].forEach.call(d.querySelectorAll(".gz-tete span"),function(sp){var x=sp.textContent,a=/\d/.test(x)?x.replace(/^(\S{3})\S{2,}\s+/,"$1. "):(x.length>8?x.slice(0,5)+".":x);if(a!==x){sp.title=x;sp.textContent=a;}});}
   else{d.className="gz-det";d.innerHTML=z[2].map(function(l){var v=garAff(garV(g.d,l[0],g.idx[GAR.niv])),m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
     var dem=GAR.besoin&&GAR.besoin.poste===GAR.o&&GAR.besoin.lignes.indexOf(l[0])>=0;
@@ -1572,10 +1698,12 @@ function garRendre(){if(garT1())garT1Init();var c=garCie(),g=garGam(),noms=garNo
    z[2].map(function(l){
     // « 100 € / an » sur chaque formule : l'unité passe dans le libellé (« Lentilles…, par an ») pour garder les montants sur une ligne
     var vs=g.idx.map(function(i){return garAff(garV(g.d,l[0],i));}).filter(Boolean),un="";
-    [["€ / an","par an"],["€ / jour","par jour"]].forEach(function(u){if(!un&&vs.length&&vs.every(function(v){v=v.replace(/\s*\([^)]*\)\s*$/,"");return v.slice(-u[0].length)===u[0];}))un=u;});
+    // aussi « €/impl », « € / oreille », « € / acte » (v7, 30/12/2026 : sinon les montants se chevauchent dans « Comparer » au téléphone)
+    var U={an:"par an",jour:"par jour",impl:"par implant","impl.":"par implant",oreille:"par oreille",acte:"par acte"},m0=vs.length?/€\s*\/\s*([a-zé.]+)\s*$/.exec(vs[0].replace(/\s*\([^)]*\)\s*$/,"")):null;
+    if(m0&&U[m0[1]]&&vs.every(function(v){var m=/€\s*\/\s*([a-zé.]+)\s*$/.exec(v.replace(/\s*\([^)]*\)\s*$/,""));return m&&m[1]===m0[1];}))un=[m0[1],U[m0[1]]];
     var dem=GAR.besoin&&GAR.besoin.poste===GAR.poste&&GAR.besoin.lignes.indexOf(l[0])>=0;
     return '<div class="gz-l'+(dem?' dem':'')+'"><div class="gz-lib">'+esc(l[1]+(un?", "+un[1]:""))+(dem?'<span class="gz-dem">votre demande</span>':'')+'</div><div class="gz-v'+(n>4?" p5":"")+'" style="grid-template-columns:'+col+';--n:'+Math.min(n,8)+'">'+
-    g.idx.map(function(i,j){var v=garAff(garV(g.d,l[0],i));if(un&&v)v=v.replace(/€ \/ (an|jour)(?=\s*(\(|$))/,"€");var m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
+    g.idx.map(function(i,j){var v=garAff(garV(g.d,l[0],i));if(un&&v)v=v.replace(/€\s*\/\s*[a-zé.]+(?=\s*(\(|$))/,"€");var m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(v),nt=m?m[2]:"";if(m)v=m[1];
      return (mini?'<span><small>'+esc(noms[j])+'</small>':'<span>')+'<b'+(v?'':' class="nc" aria-label="non couvert"')+'>'+(v?esc(v):"—")+'</b>'+(nt?'<i>'+esc(nt)+'</i>':'')+'</span>';}).join("")+'</div></div>';}).join("");
   zo.setAttribute("aria-label",z[1]+" : "+c.nom+" "+g.nom);zo.hidden=false;}
  else{zo.hidden=true;zo.innerHTML="";}
@@ -1595,7 +1723,7 @@ function garOuvrir(){if(garFait)return;garFait=true;TITRE0=document.title;var pr
  fetch(C.base+"src/garanties.json").then(function(r){return r.json();}).then(function(G2){sansRisque(function(){garInit(G2);});})
   .catch(function(){$("garZt").hidden=true;$("garLogos").textContent="Les garanties ne sont pas disponibles pour l'instant. Réessayez dans une minute.";});}
 function garBascule(on){GARV=on;sansRisque(function(){garChat(on);});$("page").hidden=on;$("gar").hidden=!on;document.body.classList.toggle("vue-gar",on);
- $("bandeauVeqT").textContent=on?"Vue équipe · APERÇU de la page « vos garanties » : les clients voient encore leur devis. Rien n'est envoyé.":BAND0;
+ $("bandeauVeqT").textContent=on?"Vue équipe · page vue par le client":BAND0;
  $("veqGar").textContent=on?"Revenir à la page actuelle":"Voir la nouvelle page des garanties";
  if(on){rdvAutoAnnuler();if(!garFait)garOuvrir();else if(GAR.vuT)document.title=GAR.vuT;}else if(TITRE0){GAR.vuT=document.title;document.title=TITRE0;}
  var d=$("rdvD");if(d&&d.open)rdvFermer();try{scrollTo(0,0);}catch(x){}}
