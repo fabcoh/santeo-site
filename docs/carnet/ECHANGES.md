@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 en ligne pour les clients
+Statut : FAIT
+- Pilote (07 h 30), mots de Fabrice : « Oui la maquette me convient » (29/12, 22 h 20) ; ce matin, à la question de la mise en ligne :
+  « Tu fais chier pourquoi n'as tu pas fini ! ». `T1_CLIENTS=true` (retour arrière : le remettre à false).
+- Essayé avant la fusion en vue client (étude inventée « Camille »), téléphone, Samsung, ordinateur, sombre : 5 compagnies, 5 onglets,
+  retour au tableau, glisser, bouton retour, « En savoir plus » ouvre le rendez-vous, mesures envoyées (logo, tableau, zoom avec le
+  niveau, rdv), aucun prix, la page ne défile pas.
+
 ### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 : deux finitions
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Pilote (07 h 30) : niveau choisi et chiffres en bleu foncé (`--nav`, comme les onglets) ; « Comparer » sans double cadre, même colonne
