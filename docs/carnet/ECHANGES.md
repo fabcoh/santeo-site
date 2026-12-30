@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — article du jour : télésurveillance médicale, téléexpertise, télésoin
+Statut : FAIT
+- Sujet non encore traité seul ; aucune actualité officielle du jour sur les remboursements (Service-Public, actualités du 30/12).
+- Chiffres vérifiés sur Service-Public F34696 (vérifié le 27 juin 2026) : 5 actes de télémédecine ; 8 indications de télésurveillance ;
+  montant réglementé, seul dû, pris en charge à 100 % par l'Assurance maladie et la mutuelle (« forfaits responsables ») ; arrêt de
+  travail limité à 3 jours en télémédecine, sauf médecin traitant ou sage-femme référente ; téléconsultation généraliste 25 €.
+- Retiré avant publication : une phrase sur la part des contrats responsables, non confirmée par la source.
+
 ### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 en ligne pour les clients
 Statut : FAIT
 - Pilote (07 h 30), mots de Fabrice : « Oui la maquette me convient » (29/12, 22 h 20) ; ce matin, à la question de la mise en ligne :
