@@ -698,7 +698,10 @@ var VEQ=T!==null,RDV1=/[?&]rdv1=1(&|$)/.test(location.search);
 var GARV=PRM.get("vue")==="garanties";
 // lien du bouton de modèle WhatsApp, suite encodée (pilote, 27/12/2026, 20 h 20) : ?e=<jeton>%26vue%3Dgaranties donne
 // e = « <jeton>&vue=garanties » : on sépare le jeton de la vue ; le relais reçoit le jeton SEUL ; toute autre suite reste refusée
-(function(){var m=/^([A-Za-z0-9_-]{43})&vue=garanties$/.exec(e);if(m){e=m[1];GARV=true;}})();
+// fenêtre du rendez-vous ouverte dès l'arrivée (Fabrice, 30/12/2026, 22 h 11 – 22 h 22, via la pilote : « Le lien avec l'horaire sur
+// santeo.net ») : &rdv=1, aussi dans la suite encodée du bouton WhatsApp (<jeton>&rdv=1 ou <jeton>&vue=garanties&rdv=1)
+var RDVW=PRM.get("rdv")==="1";
+(function(){var m=/^([A-Za-z0-9_-]{43})(&vue=garanties)?(&rdv=1)?$/.exec(e);if(m&&(m[2]||m[3])){e=m[1];if(m[2])GARV=true;if(m[3])RDVW=true;}})();
 if(VEQ){document.body.classList.add("vue-eq");try{history.replaceState(null,"",location.pathname+"?t=lu");}catch(x){}}
 
 // lien périmé ou inconnu : renvoi direct vers l'accueil du site (Fabrice, 20/12/2026)
@@ -1319,7 +1322,7 @@ function rdvOccupe(){var a=document.activeElement;
  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;
  return !!document.querySelector(".choisir[disabled]");}
 function rdvAutoAnnuler(){if(rdvAuto){clearInterval(rdvAuto);rdvAuto=null;}}
-function rdvAutoLancer(){rdvAutoAnnuler();if(rdvLu())return;var vis=0,calme=0,gene=false,t0=Date.now();
+function rdvAutoLancer(){rdvAutoAnnuler();if(rdvLu()||RDVW)return;var vis=0,calme=0,gene=false,t0=Date.now();
  rdvAuto=setInterval(function(){var n=Date.now(),dt=Math.max(0,Math.min(n-t0,1000));t0=n;
   if(document.visibilityState!=="visible")return;
   var d=$("rdvD");if(rdvLu()||!d||d.open){rdvAutoAnnuler();return;}
@@ -1779,6 +1782,10 @@ function garBascule(on){GARV=on;sansRisque(function(){garChat(on);});$("page").h
  if(on){rdvAutoAnnuler();if(!garFait)garOuvrir();else if(GAR.vuT)document.title=GAR.vuT;}else if(TITRE0){GAR.vuT=document.title;document.title=TITRE0;}
  var d=$("rdvD");if(d&&d.open)rdvFermer();try{scrollTo(0,0);}catch(x){}}
 if(GARV)sansRisque(garOuvrir);
+// &rdv=1 : la fenêtre actuelle (jour et heure) s'ouvre tout de suite, si le rendez-vous avec Antony est en service (RDV_ANTONY.actif) ;
+// « Voir d'abord… » la ferme et laisse la page comme d'habitude ; pas de réouverture automatique pendant cette visite ;
+// mesure à part « rdv_whatsapp » (client seulement, jamais en vue équipe)
+if(RDVW&&RDV_ANTONY.actif)sansRisque(function(){rdvAutoAnnuler();if(VEQ){rdvApercuFait=null;rdvChoix=null;}rdvOuvrir();garMes("rdv_whatsapp",GARV?"garanties":"devis");});
 // fondu du bas de la fenêtre de rendez-vous tant qu'il reste du contenu à faire défiler (aperçu seulement)
 function rdvSuite(){var d=$("rdvD");if(d)d.classList.toggle("suite",GARV&&d.open&&d.scrollTop+d.clientHeight<d.scrollHeight-4);}
 sansRisque(function(){var d=$("rdvD");if(!d)return;d.addEventListener("scroll",rdvSuite,{passive:true});d.addEventListener("click",function(){setTimeout(rdvSuite,60);});

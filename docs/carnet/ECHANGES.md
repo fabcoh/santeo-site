@@ -10,6 +10,19 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — `&rdv=1` : la fenêtre du rendez-vous s'ouvre dès l'arrivée (lien « Une autre heure » de WhatsApp)
+
+Fabrice via la pilote (30/12, 22 h 11 et 22 h 22 : « Mettre le vrai lien de prise de rdv », « Le lien avec l'horaire sur santeo.net »).
+
+- `&rdv=1` dans l'adresse de la page d'étude : la fenêtre actuelle (jour, curseur d'heure) s'ouvre tout de suite, client comme vue
+  équipe (aperçu), si `RDV_ANTONY.actif`. Aussi dans la suite encodée du bouton WhatsApp : `<jeton>%26rdv%3D1` ou
+  `<jeton>%26vue%3Dgaranties%26rdv%3D1`. Toute autre suite reste refusée.
+- « Voir d'abord… » ferme la fenêtre, page comme d'habitude ; pas de réouverture automatique pendant cette visite.
+- Mesure à part (client seulement) : `{etape:"garanties", action:"rdv_whatsapp", detail:"garanties"|"devis"}`.
+- La maquette « une seule heure » (`&rdv1=1`, vue équipe) n'est pas concernée.
+- La page ne lit pas de paramètre `offre` ; le texte du rendez-vous porte déjà « Garanties regardées : … » quand le client a regardé
+  des garanties sur la page.
+
 ### 30/12/2026 — maquette « une seule heure proposée » (vue équipe seulement)
 
 Commande de Fabrice relayée par la pilote (30/12, vers 18 h : « Oui lance la maquette avec une seule heure proposée »).
