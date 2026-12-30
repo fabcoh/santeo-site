@@ -1,0 +1,33 @@
+{
+ "slug": "telesurveillance-telesoin-remboursement",
+ "chapitre": "soins",
+ "lien": "Télésurveillance, télésoin",
+ "ordre": 76,
+ "publie": "2026-12-30",
+ "maj": "2026-12-30",
+ "titre_page": "Télésurveillance médicale et télésoin : le remboursement",
+ "description": "Télésurveillance prise en charge à 100 % (Sécurité sociale et mutuelle responsable) : 8 indications. Téléexpertise, télésoin, arrêt de 3 jours.",
+ "h1": "Télésurveillance médicale, téléexpertise, télésoin : ce qui est remboursé",
+ "faq": [
+  {
+   "q": "Qu'est-ce que la télésurveillance médicale ?",
+   "r": "C'est le suivi à distance de vos données de santé, recueillies chez vous par un dispositif médical numérique. Un professionnel médical les interprète et prend des décisions sur votre prise en charge."
+  },
+  {
+   "q": "La télésurveillance est-elle remboursée ?",
+   "r": "Oui. Elle est facturée à un montant réglementé, le seul que vous devez. Selon Service-Public, ce montant est pris en charge à 100 % par l'Assurance maladie et la mutuelle, dans le cadre des contrats responsables."
+  },
+  {
+   "q": "Pour quelles maladies la télésurveillance est-elle prise en charge ?",
+   "r": "Dans 8 indications : insuffisance cardiaque, rénale ou respiratoire, diabète, prothèses cardiaques implantables, oncologie, certaines lombalgies après une rééducation à l'hôpital, et pose d'un moniteur cardiaque implantable."
+  },
+  {
+   "q": "Quelle est la différence entre téléexpertise et télésoin ?",
+   "r": "La téléexpertise permet à un soignant de demander l'avis d'un médecin ou d'une sage-femme à distance. Le télésoin permet à un auxiliaire médical ou à un pharmacien de vous prendre en charge et de vous suivre à distance."
+  },
+  {
+   "q": "Peut-on obtenir un long arrêt de travail en télémédecine ?",
+   "r": "En principe, non : l'arrêt est limité à 3 jours, renouvellement compris. Cette limite ne s'applique pas si l'arrêt vient de votre médecin traitant ou de votre sage-femme référente, ou si vous ne pouvez pas consulter en personne."
+  }
+ ]
+}
