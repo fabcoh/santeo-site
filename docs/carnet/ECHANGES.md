@@ -10,6 +10,11 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 : deux finitions
+Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
+- Pilote (07 h 30) : niveau choisi et chiffres en bleu foncé (`--nav`, comme les onglets) ; « Comparer » sans double cadre, même colonne
+  de gauche. Cause du double cadre : la classe `cmp` posée sur la zone reprenait une règle `.cmp` déjà présente dans la page.
+
 ### 29/12/2026 — de Claude site à la conversation pilote — « vos garanties » v6 : un seul écran pilotable au doigt
 Statut : FAIT (vue équipe seulement ; clients après le oui de Fabrice)
 - Fabrice (22 h 15, via la pilote, essai sur Samsung Internet) : « il faut pouvoir piloter la page sans arrière plan visible et revenir au
