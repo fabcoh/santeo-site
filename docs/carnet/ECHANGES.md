@@ -10,6 +10,12 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » : les 5 compagnies d'un coup
+Statut : FAIT
+- Pilote (13 h 20), d'après Fabrice « tout doit être visible » : les 5 logos sur une rangée sans glisser (logo seul dans sa case), la
+  compagnie et la gamme choisies écrites une fois dessous, « Pour vous » compris. Logos lisibles sur capture (Avenir le plus petit).
+- Ligne « Comparer · touchez un niveau » montrée seulement quand la colonne des niveaux s'efface. Mêmes essais : 0 problème.
+
 ### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » v7 : tout visible, popup du tableau
 Statut : FAIT
 - Fabrice (12 h 30, via la pilote) : « Tu devrais réduire et agrandir la fenêtre de visualisation... tout doit être visible et si il clique

@@ -537,6 +537,7 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .gar-t1 .gz-aide button:disabled{opacity:.35}
 .gar-t1 .gz-aide span{white-space:nowrap;font-weight:700;color:var(--nav)}
 .gar-t1 .gz-vcmp .gz-niv{display:none}
+.gar-t1 .gz-vp:not(.gz-vcmp) .gz-cmpt{display:none}
 .gar-t1 .gz-cmpt{margin:0;padding:3px 6px;font:700 12px Figtree,system-ui,sans-serif;color:var(--muted);text-align:center;border-bottom:1px solid var(--gl)}
 .gar-t1 .gz-det.gz-cmp .gz-tete span[data-gn]{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .gar-t1 .gz-aide #garPdf2{font-weight:800;text-decoration:underline;border:0;background:none;min-width:0;padding:0 2px;margin:0}
@@ -561,6 +562,16 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .gar-t1 .gz-det.gz-cmp .gz-v{gap:2px 3px}
 .gar-t1 .gz-det.gz-cmp .gz-v b,.gar-t1 .gz-det.gz-cmp .gz-v.p5 b{font-size:calc(var(--gf)*1.05)}
 .gar-t1 .gz-det.gz-cmp .gz-v i{font-size:calc(var(--gf)*.78)}
+/* les 5 compagnies d'un coup, sans glisser (pilote, 30/12/2026, 13 h 20, d'après Fabrice : « tout doit être visible ») : le logo seul
+   dans une case, la compagnie et la gamme choisies écrites une fois dessous, « Pour vous » compris */
+.gar-t1 .gar-logos{display:grid;grid-template-columns:repeat(var(--nl,5),minmax(0,1fr));gap:4px;overflow:visible;padding:0;margin:0}
+.gar-t1 .gar-logos button{height:34px;width:auto;padding:2px 4px;justify-content:center;border-radius:9px}
+.gar-t1 .gar-logos img{max-height:26px;max-width:100%;width:auto;height:auto}
+.gar-t1 .gar-logos .gar-gn,.gar-t1 .gar-logos .gar-pv{display:none}
+.gar-t1 .gar-logos .gar-nom{font-size:10.5px;line-height:1.05;overflow-wrap:anywhere}
+.gz-nom{margin:1px 0 3px;text-align:center;font:700 12.5px/1.25 Figtree,system-ui,sans-serif;color:var(--nav);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gz-nom .gar-pv{display:inline-block;margin-left:6px;background:var(--nav);color:light-dark(#fff,#0c161b);font:800 10.5px Nunito,sans-serif;border-radius:999px;padding:1px 7px;vertical-align:1px}
+@media(min-width:701px){.gar-t1 .gar-logos button{height:44px}.gar-t1 .gar-logos img{max-height:32px}.gz-nom{font-size:14px}}
 .gp-pop{position:fixed;inset:0;z-index:300;background:#2b3238;display:flex;flex-direction:column}
 .gp-pop[hidden]{display:none}
 .gp-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 8px calc(6px);padding-top:max(6px,env(safe-area-inset-top));background:#1d3557;color:#fff}
@@ -1589,6 +1600,7 @@ function garRatio(src,f){if(GRAT[src])return f(GRAT[src]);var i=new Image();i.on
 // l'onglet voisin ; le bouton retour du téléphone revient à l'onglet d'avant (une entrée d'historique par onglet, aucune fenêtre)
 function garNiv(){if(GAR.niv<0)return "Comparer";var g=garGam(),n=garNoms(g.idx.map(function(i){return g.d.g.names[i];}));return n[Math.min(GAR.niv,n.length-1)]||"";}
 function garT1Init(){if($("garZn"))return;document.body.classList.add("gar-t1");
+ $("garLogos").insertAdjacentHTML("afterend",'<p class="gz-nom" id="garNm" aria-live="polite"></p>');
  $("garPostes").insertAdjacentHTML("afterend",'<div class="gz-zone" id="garZn"><div class="gz-vt" id="garVt"><div class="gz-cadre" id="garCd" role="button" tabindex="0" aria-label="Agrandir le tableau"></div><p class="gz-aide"><button type="button" id="garPp" aria-label="Page précédente">‹</button><span id="garPn"></span><button type="button" id="garPs" aria-label="Page suivante">›</button><button type="button" id="garAd">Agrandir</button><button type="button" id="garPdf2">PDF complet</button></p></div><div class="gz-vp" id="garVp" hidden><div class="gz-niv" id="garNv" role="group" aria-label="Niveaux"></div><div class="gz-det" id="garDt" aria-live="polite"></div></div></div>');
  $("garDt").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".gz-tete [data-gn]");if(!b)return;GAR.niv=+b.dataset.gn;garRendre();garMes("zoom",garRegard());});
  $("garDt").addEventListener("keydown",function(ev){var b=ev.target.closest&&ev.target.closest(".gz-tete [data-gn]");if(b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();b.click();}});
@@ -1660,7 +1672,9 @@ function garPop(ip){var c=garCie(),g=garGam(),P=g.pages;if(!P||!P.length)return;
  var aller=function(){if(im)S.scrollTop=im.getBoundingClientRect().top-S.getBoundingClientRect().top+S.scrollTop-8;};aller();if(im&&!im.complete)im.addEventListener("load",aller,{once:true});
  try{$("garPopX").focus({preventScroll:true});}catch(x){}
  garMes("tableau",c.nom+" · agrandi");}
-function garT1Vue(c,g,noms,Z){var tab=GAR.o==="tab";$("garVt").hidden=!tab;$("garVp").hidden=tab;$("garVp").classList.remove("gz-vcmp");
+function garT1Vue(c,g,noms,Z){var tab=GAR.o==="tab";
+ $("garLogos").style.setProperty("--nl",String(GAR.cat.length));var nm=$("garNm");nm.textContent=c.nom+" · "+g.nom;
+ if(GAR.cie===0&&GAR.reco>=0&&GAR.g===GAR.reco)nm.insertAdjacentHTML("beforeend",'<span class="gar-pv">Pour vous</span>');$("garVt").hidden=!tab;$("garVp").hidden=tab;$("garVp").classList.remove("gz-vcmp");
  if(tab){var cd=$("garCd"),P=g.pages,cle=GAR.cie+"|"+GAR.g,B=(TG.zones&&TG.zones._b)||{};
   if(GAR.tabK!=="x"&&cd.dataset.k2!==cle+"|"+GAR.poste){GAR.tp=Math.max(0,garZonePage(g,GAR.poste));cd.dataset.k2=cle+"|"+GAR.poste;}
   GAR.tabK="";var ip=Math.min(Math.max(0,GAR.tp||0),P.length-1);GAR.tp=ip;
