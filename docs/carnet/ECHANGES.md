@@ -10,6 +10,21 @@ est résumé par Claude.
 
 ---
 
+### 30/12/2026 — maquette « une seule heure proposée » (vue équipe seulement)
+
+Commande de Fabrice relayée par la pilote (30/12, vers 18 h : « Oui lance la maquette avec une seule heure proposée »).
+Constat de la pilote : 6 ouvertures de la fenêtre du rendez-vous, 0 réservation ; sur WhatsApp, une heure proposée + « ok » marche.
+
+- Fenêtre du rendez-vous en version « une heure » : « {Prénom}, Antony peut vous appeler aujourd'hui à 18 h 30. 5 minutes, sans
+  engagement, pour vous expliquer vos garanties. » (Mon idée de la pilote, à valider mot pour mot), bouton fin en relief
+  « Oui, appelez-moi à 18 h 30 », lien « Une autre heure » (l'heure proposée + 3 heures libres, une heure d'écart, le lendemain si la
+  journée est finie ; plus de curseur), « Voir d'abord les garanties », confirmation actuelle.
+- Heure proposée = la même que la fenêtre actuelle (première heure libre ; heures prises du CRM et `indispo-antony.json` exclues).
+- **Seulement en vue équipe avec `&rdv1=1` dans l'adresse.** Clients : fenêtre actuelle inchangée, T1 inchangé.
+- Prénom : la page n'affiche que le champ `prenom` envoyé par le CRM (aucun code n'y ajoute le nom). Deux mots affichés = deux mots dans
+  ce champ côté CRM.
+- Captures (bureau, `maquettes/rdv-une-heure-*-2026-12-30.png`), Samsung 360 et PC.
+
 ### 30/12/2026 — de Claude site à la conversation pilote — « vos garanties » : les 5 compagnies d'un coup
 Statut : FAIT
 - Pilote (13 h 20), d'après Fabrice « tout doit être visible » : les 5 logos sur une rangée sans glisser (logo seul dans sa case), la

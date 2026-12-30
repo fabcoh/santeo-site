@@ -572,6 +572,16 @@ body.vue-gar{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .gz-nom{margin:1px 0 3px;text-align:center;font:700 12.5px/1.25 Figtree,system-ui,sans-serif;color:var(--nav);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gz-nom .gar-pv{display:inline-block;margin-left:6px;background:var(--nav);color:light-dark(#fff,#0c161b);font:800 10.5px Nunito,sans-serif;border-radius:999px;padding:1px 7px;vertical-align:1px}
 @media(min-width:701px){.gar-t1 .gar-logos button{height:44px}.gar-t1 .gar-logos img{max-height:32px}.gz-nom{font-size:14px}}
+/* maquette « une seule heure » (30/12/2026) : fenêtre sobre, bouton fin en relief (27/12), sur la page du devis comme sur celle des garanties */
+.rdv-une .rdv-une-t{margin:14px 0 4px;font-size:17px;line-height:1.45;color:var(--fg)}
+.rdv-une .rdv-une-t b{font-weight:800;color:light-dark(#1d3557,#a9c7ea);white-space:nowrap}
+.rdv-une .rdv-ok{background:var(--bg);color:light-dark(#1d3557,#a9c7ea);border:2.5px solid light-dark(#1d3557,#a9c7ea);border-bottom-width:5px;border-radius:14px;min-height:50px;font:800 16.5px Figtree,system-ui,sans-serif;box-shadow:0 3px 8px light-dark(rgba(29,53,87,.18),rgba(0,0,0,.45));margin-top:12px}
+.rdv-une .rdv-ok:active{transform:translateY(3px);border-bottom-width:2.5px}
+.rdv-une .rdv-une-l{display:block;margin:10px auto 0;border:0;background:none;color:light-dark(#1d3557,#a9c7ea);font:700 15px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px;cursor:pointer}
+.rdv-une .rdv-une-h{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.rdv-une .rdv-une-h button{border:1.5px solid light-dark(#dfe3e8,#2a3a44);background:var(--bg);color:light-dark(#1d3557,#a9c7ea);border-radius:12px;min-height:46px;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer;padding:4px}
+.rdv-une .rdv-une-h button[aria-pressed=true]{border:2px solid light-dark(#1d3557,#a9c7ea);background:light-dark(#eef2f7,#16232b)}
+.rdv-une .rdv-plus{color:light-dark(#1d3557,#a9c7ea)}
 .gp-pop{position:fixed;inset:0;z-index:300;background:#2b3238;display:flex;flex-direction:column}
 .gp-pop[hidden]{display:none}
 .gp-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 8px calc(6px);padding-top:max(6px,env(safe-area-inset-top));background:#1d3557;color:#fff}
@@ -682,7 +692,7 @@ var garChatOu=null;function garChat(on){var a=document.querySelector("aside"),v=
 var PRM=new URLSearchParams(location.search),e=(PRM.get("e")||"").trim(),T=PRM.get("t");
 /* Vue équipe (pilote, 17/12/2026, demande de Fabrice) : le lien « Voir son devis » de l'alerte porte ?t=eq_… ;
    jeton à usage unique : lu une seule fois, puis retiré de l'adresse (un rechargement affiche « Lien expiré ») */
-var VEQ=T!==null;
+var VEQ=T!==null,RDV1=/[?&]rdv1=1(&|$)/.test(location.search);
 // page « vos garanties » (pilote, 26/12/2026) : avec &vue=garanties ; d'abord en aperçu de la vue équipe, puis aussi pour le client
 // (Fabrice via la pilote, 27/12/2026, 19 h 32 : « tu finalises ce soir ») ; SANS &vue=garanties, la page du devis ne change pas
 var GARV=PRM.get("vue")==="garanties";
@@ -1387,11 +1397,36 @@ function rdvCalHtml(f){var kh=rdvKH(f);if(!kh||!f.uid)return "";var and=/Android
  var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>';
  var href=and?rdvGoogle(kh):"data:text/calendar;charset=utf-8,"+encodeURIComponent(rdvIcs(f,kh));
  return '<a class="rdv-cal" id="rdvCal" href="'+esc(href)+'"'+(and?' target="_blank" rel="noopener"':' download="rendez-vous-antony.ics"')+'>'+ic+'Ajouter à mon calendrier</a>';}
+/* MAQUETTE « une seule heure proposée » (Fabrice, 30/12/2026, vers 18 h, via la pilote : « Oui lance la maquette avec une seule heure
+   proposée ») : en vue équipe seulement, avec « &rdv1=1 » dans l'adresse ; les clients gardent la fenêtre actuelle tant que Fabrice n'a
+   pas dit oui sur la capture. Une heure (la même que la fenêtre actuelle : première heure libre, jamais une heure prise), un bouton,
+   « Une autre heure » montre trois autres heures libres */
+var rdvAutres=false;function rdvUne(){return !!VEQ&&RDV1;}
+function rdvUneQuand(d,h){return (d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j+" "+d.mois)+" à "+h;}
+// trois autres heures libres après l'heure proposée, à une heure d'écart au moins, les jours suivants si la journée est finie
+function rdvUneAutres(J,k,h){var R=[],dern=null;J.forEach(function(d){rdvLibres(d).forEach(function(x){if(R.length>=3)return;var t=d.k+" "+String(rdvMin(x)).padStart(4,"0");
+  if(d.k<k||(d.k===k&&rdvMin(x)<=rdvMin(h)))return;if(dern&&dern.k===d.k&&rdvMin(x)-dern.m<60)return;if(d.k===k&&rdvMin(x)-rdvMin(h)<60)return;
+  R.push({k:d.k,h:x});dern={k:d.k,m:rdvMin(x)};});});return R;}
+function rdvUneRendre(c,fait){var J=rdvJours();
+ if(fait&&rdvChange&&!rdvChoix){var kh=rdvKH(fait),dj=kh&&rdvJour(J,kh.k);if(dj)rdvChoix={k:dj.k,h:rdvHeurePour(dj,kh.h)};}
+ if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
+ // l'heure proposée, recalculée à chaque fois (les heures prises arrivent après la première ouverture) : jamais une heure prise
+ var garde=rdvChoix;rdvDefaut(J);var P=rdvChoix;rdvChoix=garde;if(rdvEstPris(rdvChoix.k,rdvChoix.h))rdvChoix={k:P.k,h:P.h};
+ var d=rdvJour(J,rdvChoix.k),pr=C.prenomDoute===true?"":(C.prenom||"").trim(),q=rdvUneQuand(d,rdvChoix.h),A=rdvUneAutres(J,P.k,P.h);
+ var tx=(pr?esc(pr)+", Antony":"Antony")+" peut vous appeler <b>"+esc(rdvInsec(q))+"</b>. 5 minutes, sans engagement, pour vous expliquer "+(GARV?"vos garanties":"votre devis")+".";
+ var chips=[P].concat(A).map(function(x){var dx=rdvJour(J,x.k);return '<button type="button" data-uh="'+x.k+'|'+esc(x.h)+'" aria-pressed="'+(x.k===rdvChoix.k&&x.h===rdvChoix.h)+'">'+esc(rdvInsec((dx.auj?"Aujourd'hui":dx.demain?"Demain":dx.sem.charAt(0).toUpperCase()+dx.sem.slice(1))+" "+x.h))+'</button>';}).join("");
+ c.innerHTML=rdvTete()+'<p class="rdv-une-t">'+tx+'</p>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+
+  '<button type="button" class="rdv-ok" id="rdvOk">'+esc(rdvInsec("Oui, appelez-moi "+(d.auj?"":d.demain?"demain ":d.sem+" ")+"à "+rdvChoix.h))+'</button><p class="rdv-err" id="rdvErr" role="alert" hidden></p>'+
+  (rdvAutres?'<div class="rdv-une-h" role="group" aria-label="Autres heures">'+chips+'</div>':'<button type="button" class="rdv-une-l" data-rdv="autre">Une autre heure</button>')+
+  '<div class="rdv-bas">'+(fait?'<button type="button" class="rdv-plus" data-rdv="garder">Garder mon rendez-vous</button>':'<button type="button" class="rdv-plus" data-rdv="fermer">'+(GARV?"Voir d'abord les garanties":"Voir d'abord mon devis")+'</button>')+'</div>';
+ $("rdvD").classList.add("rdv-une");}
+function rdvUneMaj(){var b=$("rdvOk");if(b)b.disabled=rdvEnvoi;}
 function rdvRendre(){var c=$("rdvC"),fait=rdvLu();
  // mémoire d'avant le 23/12 : sans identifiant d'événement ; on lui en donne un, gardé pour les changements suivants
  if(fait&&!fait.uid&&!rdvApercu&&rdvKH(fait)){fait.uid=rdvUid();fait.seq=0;try{localStorage.setItem(rdvCle(),JSON.stringify(fait));}catch(x){}}
  if(fait&&!rdvChange){var pr=C.prenomDoute===true?"":C.prenom;c.innerHTML='<div class="rdv-fin">'+rdvTete()+'<div class="rdv-coche" aria-hidden="true">✓</div><strong>'+esc("C'est noté"+(pr?", "+pr:"")+" !")+'</strong>'+(rdvApercu?'<p class="rdv-apercu" role="note">Aperçu équipe : rien n\'est envoyé.</p>':'')+'<p>'+esc(rdvInsec("Antony vous appelle "+fait.quand+"."))+'</p>'+
   rdvCalHtml(fait)+'<div class="rdv-fin-bas"><button type="button" class="rdv-chg" data-rdv="changer">Changer l\'horaire</button><button type="button" class="rdv-plus" data-rdv="fermer">Voir mon devis</button></div></div>';return;}
+ if(rdvUne()){rdvUneRendre(c,fait);return;}
  var J=rdvJours(),ph=rdvPhrase();
  if(fait&&rdvChange&&!rdvChoix){var kh=rdvKH(fait),dj=kh&&rdvJour(J,kh.k);if(dj)rdvChoix={k:dj.k,h:rdvHeurePour(dj,kh.h)};}
  if(!rdvChoix||!rdvJour(J,rdvChoix.k))rdvDefaut(J);else rdvChoix.h=rdvHeurePour(rdvJour(J,rdvChoix.k),rdvChoix.h);
@@ -1411,7 +1446,7 @@ function rdvHeuresHtml(J){var d=rdvJour(J,rdvChoix.k),L=d.heures,i=Math.max(0,L.
 // le curseur : au doigt, à la souris ou au clavier (flèches, Page, Début/Fin) ; − et + par quart d'heure
 function rdvCurseurInit(){var r=$("rdvCur");if(!r)return;r.addEventListener("input",function(){var L=rdvJour(rdvJours(),rdvChoix.k).heures;rdvChoix.h=L[+r.value]||L[0];rdvMaj();});}
 function rdvPas(n){var r=$("rdvCur");if(!r)return;var v=Math.max(0,Math.min(+r.max,+r.value+n));r.value=v;var L=rdvJour(rdvJours(),rdvChoix.k).heures;rdvChoix.h=L[v]||L[0];rdvMaj();}
-function rdvMaj(J){J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.h;var p=rdvEstPris(d.k,h);
+function rdvMaj(J){if(rdvUne()){rdvUneMaj();return;}J=J||rdvJours();var d=rdvJour(J,rdvChoix.k)||J[0],h=rdvChoix.h;var p=rdvEstPris(d.k,h);
  var r=$("rdvCur");if(r){var i=d.heures.indexOf(h);if(i>=0)r.value=i;r.setAttribute("aria-valuetext",h+(p?", pris":""));r.style.setProperty("--p",(+r.max?r.value/r.max*100:0)+"%");
   $("rdvHv").textContent=rdvInsec(h);$("rdvHp").hidden=!p;$("rdvHv").parentNode.classList.toggle("pris",p);
   var q=$("rdvC").querySelectorAll("[data-pas]");q[0].disabled=+r.value<=0;q[1].disabled=+r.value>=+r.max;}$("rdvOk").textContent=p?"Ce créneau est pris":rdvInsec("Confirmer : "+(d.auj?"aujourd'hui":d.demain?"demain":d.sem+" "+d.j)+" à "+h);$("rdvOk").disabled=rdvEnvoi||p;}
@@ -1437,7 +1472,7 @@ function rdvConfirmer(){var avant=rdvLu();if(rdvEnvoi||(avant&&!rdvChange))retur
    try{localStorage.setItem(rdvCle(),JSON.stringify(noter));}catch(x){}
    rdvEnvoi=false;rdvChange=false;rdvChoix=null;rdvRendre();var b=$("rdvC").querySelector("[data-rdv]");if(b)b.focus();if(typeof lire==="function")setTimeout(lire,600);})
   .catch(function(){rdvEnvoi=false;rdvMaj(J);var t=($("tel")&&$("tel").textContent.trim())||"01 53 19 86 36";$("rdvErr").textContent="Un petit souci, réessayez ou appelez-nous au "+t+".";$("rdvErr").hidden=false;});}
-function rdvOuvrir(){var d=$("rdvD");if(!d||!$("rdvC"))return;rdvChange=false;rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&(!rdvLu()||rdvChange)){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
+function rdvOuvrir(){var d=$("rdvD");if(!d||!$("rdvC"))return;rdvChange=false;rdvAutres=false;rdvRendre();rdvPrisCharger().then(function(){if(d.open&&!rdvEnvoi&&(!rdvLu()||rdvChange)){var a=document.activeElement;rdvRendre();if(a&&a.id==="rdvT")$("rdvT").focus();}});if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute("open","");var t=$("rdvT");if(t)t.focus();}
 function rdvFermer(){var d=$("rdvD");if(d.close)d.close();else d.removeAttribute("open");}
 sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFermer);
  d.addEventListener("click",function(ev){if(ev.target===d){var r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rdvFermer();return;}
@@ -1445,8 +1480,10 @@ sansRisque(function(){var d=$("rdvD");$("rdvX").addEventListener("click",rdvFerm
   if(b.dataset.j!=null){var J=rdvJours(),dj=rdvJour(J,b.dataset.j);if(!dj){rdvChoix=null;rdvRendre();return;}rdvChoix.k=dj.k;rdvChoix.h=rdvHeurePour(dj,rdvChoix.h);
    b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});$("rdvHs").innerHTML=rdvHeuresHtml(J);rdvMaj(J);rdvCurseurInit();return;}
   else if(b.dataset.pas!=null){rdvPas(+b.dataset.pas);if(b.disabled&&$("rdvCur"))$("rdvCur").focus();return;}
+  else if(b.dataset.uh){var u=b.dataset.uh.split("|");rdvChoix.k=u[0];rdvChoix.h=u[1];rdvRendre();var o=$("rdvOk");if(o)o.focus();return;}
+  else if(b.dataset.rdv==="autre"){rdvAutres=true;rdvRendre();var f=$("rdvC").querySelector("[data-uh]");if(f)f.focus();return;}
   else if(b.id==="rdvOk"){rdvConfirmer();return;}else if(b.dataset.rdv==="fermer"){rdvFermer();return;}
-  else if(b.dataset.rdv==="changer"||b.dataset.rdv==="garder"){rdvChange=b.dataset.rdv==="changer";rdvChoix=null;rdvRendre();var t=$("rdvT");if(t)t.focus();return;}});});
+  else if(b.dataset.rdv==="changer"||b.dataset.rdv==="garder"){rdvChange=b.dataset.rdv==="changer";rdvChoix=null;rdvAutres=false;rdvRendre();var t=$("rdvT");if(t)t.focus();return;}});});
 /* Accueil léger (Fabrice, 22/12/2026, maquette validée) : carte « Bienvenue {Prénom} » en bas, sans voile ; 8 s sans geste ou la croix :
    la barre « Comparer · Simuler · Chercher » ; page rouverte : la barre directement. Jamais en vue équipe. */
 // vue équipe : bouton « Voir la fenêtre de rendez-vous du client », en aperçu (jamais d'ouverture automatique)
