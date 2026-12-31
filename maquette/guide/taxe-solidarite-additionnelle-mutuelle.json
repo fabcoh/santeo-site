@@ -1,0 +1,33 @@
+{
+ "slug": "taxe-solidarite-additionnelle-mutuelle",
+ "chapitre": "choisir",
+ "lien": "Taxe de solidarité additionnelle (TSA)",
+ "ordre": 78,
+ "publie": "2026-12-31",
+ "maj": "2026-12-31",
+ "titre_page": "Taxe de solidarité additionnelle (TSA) sur la mutuelle",
+ "description": "TSA : 13,27 % pour un contrat responsable et solidaire, 20,27 % sinon. Qui la paie, à quoi elle sert et la contribution de 2,05 % de 2026.",
+ "h1": "Taxe de solidarité additionnelle (TSA) : la taxe comprise dans votre mutuelle en 2026",
+ "faq": [
+  {
+   "q": "Quel est le taux de la taxe sur une mutuelle santé ?",
+   "r": "Pour la plupart des contrats, la taxe de solidarité additionnelle est de 13,27 % si le contrat est responsable et solidaire, et de 20,27 % sinon. Quelques contrats plus rares ont un autre taux, par exemple 6,27 % pour les contrats responsables des agriculteurs."
+  },
+  {
+   "q": "Qui paie la taxe de solidarité additionnelle ?",
+   "r": "Elle est à la charge de l'assuré : elle est calculée sur la cotisation hors taxes et comprise dans le prix que vous payez. C'est l'organisme qui la déclare et la verse à l'Urssaf. Vous n'avez aucune démarche à faire."
+  },
+  {
+   "q": "À quoi sert la TSA ?",
+   "r": "Elle finance d'abord la Complémentaire santé solidaire, l'aide à la complémentaire santé des personnes aux ressources modestes. Le reste va à l'Assurance maladie."
+  },
+  {
+   "q": "Le taux de la TSA a-t-il changé en 2026 ?",
+   "r": "Non. Ce qui est nouveau en 2026 est une contribution exceptionnelle de 2,05 %, distincte de la TSA. Elle est due par les organismes complémentaires, pas par les assurés."
+  },
+  {
+   "q": "Pourquoi un contrat non responsable est-il plus taxé ?",
+   "r": "Le taux réduit de 13,27 % encourage les contrats qui respectent le cahier des charges du contrat responsable et qui ne tiennent pas compte de l'état de santé. Un contrat qui ne respecte pas ces conditions supporte 20,27 %."
+  }
+ ]
+}
