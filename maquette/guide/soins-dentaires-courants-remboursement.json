@@ -1,0 +1,33 @@
+{
+ "slug": "soins-dentaires-courants-remboursement",
+ "chapitre": "soins",
+ "lien": "Soins dentaires courants",
+ "ordre": 77,
+ "publie": "2026-12-31",
+ "maj": "2026-12-31",
+ "titre_page": "Soins dentaires courants : le remboursement",
+ "description": "Consultation, détartrage, carie, dévitalisation, extraction : remboursés à 60 % du tarif conventionnel. Reste à payer et rôle de la mutuelle.",
+ "h1": "Soins dentaires courants : ce que rembourse l'Assurance maladie et la mutuelle",
+ "faq": [
+  {
+   "q": "Combien rembourse l'Assurance maladie pour un détartrage ?",
+   "r": "Le tarif conventionnel d'un détartrage est de 28,92 €. L'Assurance maladie en rembourse 60 %, soit 17,35 €. Il reste 11,57 € à payer, que peut couvrir votre complémentaire santé."
+  },
+  {
+   "q": "Combien coûte une consultation chez le dentiste ?",
+   "r": "Le tarif conventionnel est de 23 €, remboursé à 60 %, soit 13,80 € par l'Assurance maladie. Il reste 9,20 € à payer sans complémentaire."
+  },
+  {
+   "q": "La participation forfaitaire de 2 € s'applique-t-elle chez le dentiste ?",
+   "r": "En règle générale, non. Elle s'applique seulement si les soins sont faits par un médecin, comme un stomatologiste ou un chirurgien oral."
+  },
+  {
+   "q": "Une mutuelle responsable rembourse-t-elle les soins dentaires courants ?",
+   "r": "Oui. Un contrat responsable prend en charge 100 % de la base de remboursement pour les consultations et les soins courants, comme un détartrage ou une carie. Au tarif conventionnel, il ne reste rien à payer."
+  },
+  {
+   "q": "Le remboursement est-il différent en Alsace-Moselle ?",
+   "r": "Oui. Le régime local rembourse les honoraires des chirurgiens-dentistes à 90 %, au lieu de 60 % dans le cas général."
+  }
+ ]
+}
