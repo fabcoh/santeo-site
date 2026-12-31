@@ -10,6 +10,15 @@ est résumé par Claude.
 
 ---
 
+### 31/12/2026 — article du jour (ordre 77) : soins dentaires courants
+
+`guide/soins-dentaires-courants-remboursement/`, chapitre soins. Aucune actualité officielle du jour sur les remboursements
+(Service-Public, actualités relues). Chiffres revérifiés sur Service-Public F33956 (vérifié le 30/01/2026) : 60 % du tarif
+(70 % chez un médecin habilité, 90 % Alsace-Moselle, 100 % ALD), consultation 23 € → 13,80 €, détartrage 28,92 € → 17,35 €, carie
+une face 30,74 € → 18,44 €, extraction 39 € → 23,40 € ; F20314 : contrat responsable, 100 % de la base pour les soins dentaires.
+Retirés faute de source lue : dévitalisation prémolaire/molaire après 26 ans, liste des cas de dépassement ; phrase « dépassement non
+remboursé » reformulée à partir de la règle du tarif.
+
 ### 30/12/2026 — `&rdv=1` : la fenêtre du rendez-vous s'ouvre dès l'arrivée (lien « Une autre heure » de WhatsApp)
 
 Fabrice via la pilote (30/12, 22 h 11 et 22 h 22 : « Mettre le vrai lien de prise de rdv », « Le lien avec l'horaire sur santeo.net »).
