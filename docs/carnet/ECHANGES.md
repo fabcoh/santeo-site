@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 31/12/2026 — 2e article du jour (ordre 78) : taxe de solidarité additionnelle
+
+`guide/taxe-solidarite-additionnelle-mutuelle/`, chapitre choisir ; sujet choisi d'après les recherches Google (stratégie de conquête).
+Chiffres revérifiés : 13,27 % (responsable) / 20,27 % (non responsable), rapport annuel 2025 de la C2S (tableau d'après l'Urssaf) ;
+contribution exceptionnelle de 2,05 % à la charge des organismes en 2026 (article 13 de la loi du 30/12/2025, reproduit dans
+l'annexe 9 du PLFSS 2027) ; LFSS 2027 promulguée le 31/12/2026 (securite-sociale.fr). Retirés : gel des cotisations 2026 (source non
+officielle), 2,25 % (projet initial), déduction Madelin.
+
 ### 31/12/2026 — article du jour (ordre 77) : soins dentaires courants
 
 `guide/soins-dentaires-courants-remboursement/`, chapitre soins. Aucune actualité officielle du jour sur les remboursements
