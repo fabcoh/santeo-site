@@ -7,6 +7,17 @@ envoie le lien chaque jour ? », il a répondu : « Oui fais automatiquemt un ar
 
 Ce fichier est la procédure. Il ne dépend d'aucune conversation : une conversation qui reprend le travail le lit d'abord.
 
+## Stratégie de conquête (Fabrice, 31/12/2026, ses mots)
+« tu devrais suivre ces indice pour mieux choisir tes articles et aussi vérifier les mots clefs les plus rechercher et tenter de faire
+le plus d'article possible pour avoir une stratégie de on,quete ».
+- **Le sujet se choisit d'abord d'après les recherches Google** qui affichent déjà le site (Search Console, onglet « Requêtes ») :
+  une recherche qui touche la santé ou la mutuelle, vue souvent, sans article qui lui soit consacré, passe avant la liste ci-dessous.
+  Ensuite seulement : actualité officielle, puis la liste.
+- **Les chiffres de la Search Console restent privés** (dépôt public) : la liste des recherches et leurs chiffres se tiennent dans le
+  bureau commun (`carnets/recherches-google-santeo-net.md`), jamais ici ni dans le carnet du dépôt. Ici, on écrit seulement
+  « sujet choisi d'après les recherches Google ».
+- Une page vue souvent mais peu cliquée : revoir son titre et sa description (lot à part, avec l'accord de Fabrice).
+
 ## Chaque jour
 1. **Choisir le sujet** dans la liste « Sujets » ci-dessous (le premier non fait), ou une actualité officielle du
    moment (Service-Public, rubrique actualités) qui touche les remboursements ou la complémentaire santé. Vérifier
