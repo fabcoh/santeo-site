@@ -1,0 +1,33 @@
+{
+ "slug": "implant-dentaire-remboursement",
+ "chapitre": "soins",
+ "lien": "Implant dentaire",
+ "ordre": 80,
+ "publie": "2027-01-01",
+ "maj": "2027-01-01",
+ "titre_page": "Implant dentaire : remboursement et rôle de la mutuelle",
+ "description": "Implant dentaire : ce que rembourse l'Assurance maladie (cas rares), ce qui reste à payer, la couronne, le devis et les forfaits de la mutuelle.",
+ "h1": "Implant dentaire : ce que rembourse l'Assurance maladie et le rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "L'Assurance maladie rembourse-t-elle un implant dentaire ?",
+   "r": "En règle générale, non. Le tableau officiel de la C2S range les implants dentaires parmi les soins non pris en charge, sans part de la Sécurité sociale. Seules les personnes atteintes d'agénésies dentaires multiples liées à une maladie rare peuvent bénéficier d'une prise en charge, après un protocole de soins."
+  },
+  {
+   "q": "La couronne posée sur un implant est-elle remboursée ?",
+   "r": "La couronne est une prothèse, distincte de l'implant. Le devis remis par le dentiste doit indiquer le montant remboursé par l'Assurance maladie. Votre complémentaire peut ensuite compléter, selon votre contrat."
+  },
+  {
+   "q": "Comment une mutuelle rembourse-t-elle un implant ?",
+   "r": "Seulement si le contrat le prévoit. La garantie peut prendre la forme d'un forfait en euros, par implant ou par an. Regardez aussi s'il existe un plafond annuel."
+  },
+  {
+   "q": "La complémentaire santé solidaire prend-elle en charge les implants ?",
+   "r": "Non. Les implants figurent parmi les exemples de soins non pris en charge par la C2S. Votre organisme peut vous proposer des garanties facultatives, à votre charge, qui les couvrent."
+  },
+  {
+   "q": "Peut-il y avoir un délai de carence sur les implants ?",
+   "r": "C'est le contrat qui décide s'il y a un délai de carence et sur quelles garanties. Vérifiez-le dans les conditions générales avant de signer."
+  }
+ ]
+}

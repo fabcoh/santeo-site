@@ -10,6 +10,16 @@ est résumé par Claude.
 
 ---
 
+### 01/01/2027 — 2e article du jour (ordre 80) : implant dentaire ; taux dentaires 2027 signalés
+
+`guide/implant-dentaire-remboursement/`, chapitre soins. Implant rangé par le tableau officiel de la C2S (oct. 2026) dans les
+soins non pris en charge ; devis obligatoire (F33956) ; la complémentaire peut rembourser des dépenses non remboursées selon le contrat
+(F20314). Retirés faute de source lue : taux 2027, base de la couronne sur implant, prix moyen, avis HAS 2024.
+**Changement officiel repéré** : F33956 (lue le 01/01/2027) annonce qu'un arrêté du 18/12/2026 modifie au 1er janvier 2027 le taux
+de certains soins dentaires (page « en cours de mise à jour », nouveau taux non publié). Encadré ajouté dans
+soins-dentaires-courants-remboursement et protheses-dentaires-remboursement. **À faire dès la publication** : corriger les taux de ces
+articles, des autres articles qui citent 60 % en dentaire, et du simulateur (`maquette/simulateur/actes.json`, taux 0.6 dentaire).
+
 ### 01/01/2027 — article du jour (ordre 79) : ce qui change au 1er janvier 2027
 
 `guide/ce-qui-change-janvier-2027-sante-mutuelle/`, chapitre comprendre. Synthèse de 7 articles déjà vérifiés (liens) + LFSS 2027
