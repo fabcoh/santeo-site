@@ -122,3 +122,4 @@ complémentaire peut apporter, sans promesse. Après le 23/11, reprendre la list
 - [x] Taxe de solidarité additionnelle (TSA) : 13,27 % / 20,27 %, qui la paie, à quoi elle sert, contribution exceptionnelle de 2,05 % des organismes en 2026 (sujet choisi d'après les recherches Google, 31/12/2026, 2e article)
 - [x] Actualité : santé et mutuelle, ce qui change au 1er janvier 2027 (synthèse + LFSS 2027 promulguée le 31/12/2026, communiqué de la DSS, 01/01/2027)
 - [x] Implant dentaire : non pris en charge dans le cas général (tableau C2S), devis, forfaits de la mutuelle, changement des taux dentaires au 1er janvier 2027 signalé sans taux (recherche fréquente, 01/01/2027, 2e article)
+- [x] Pédicure-podologue et semelles orthopédiques : séances prises en charge pour les diabétiques seulement (tableau C2S), semelles = orthèses de la LPP, taux non écrit (ticket modérateur des dispositifs médicaux prévu à 50 % au PLFSS 2027) (02/01/2027)
