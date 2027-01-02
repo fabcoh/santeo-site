@@ -1,0 +1,33 @@
+{
+ "slug": "podologue-semelles-orthopediques-remboursement",
+ "chapitre": "soins",
+ "lien": "Podologue et semelles",
+ "ordre": 81,
+ "publie": "2027-01-02",
+ "maj": "2027-01-02",
+ "titre_page": "Podologue et semelles orthopédiques : remboursement",
+ "description": "Podologue et semelles orthopédiques : ce que rembourse l'Assurance maladie, le cas du diabète, le reste à payer et les forfaits de la mutuelle.",
+ "h1": "Pédicure-podologue et semelles orthopédiques : remboursement et rôle de la mutuelle",
+ "faq": [
+  {
+   "q": "Une séance chez le pédicure-podologue est-elle remboursée ?",
+   "r": "Seulement dans des cas précis. L'Assurance maladie prend en charge les soins et les actes de prévention des pédicures-podologues conventionnés pour les patients diabétiques dont les pieds présentent des risques élevés de lésions. Les autres séances ne sont pas remboursées par l'Assurance maladie."
+  },
+  {
+   "q": "Combien de séances sont prises en charge pour une personne diabétique ?",
+   "r": "Le nombre de séances du forfait annuel dépend du grade de risque de vos pieds, fixé par votre médecin. Demandez-lui votre grade et le nombre de séances auquel vous avez droit avant la première séance."
+  },
+  {
+   "q": "Les semelles orthopédiques sont-elles remboursées sans diabète ?",
+   "r": "Oui, sur prescription. Ce sont des dispositifs médicaux inscrits sur la liste des produits et prestations remboursables. L'Assurance maladie rembourse un pourcentage de la base de remboursement, pas du prix facturé."
+  },
+  {
+   "q": "Le diabète en ALD change-t-il le remboursement ?",
+   "r": "Oui. Le diabète fait partie des ALD exonérantes : les soins liés sont pris en charge à 100 % de la base de remboursement, avec un protocole de soins établi par le médecin. La participation forfaitaire et les franchises médicales restent dues."
+  },
+  {
+   "q": "Comment une mutuelle rembourse-t-elle le podologue ?",
+   "r": "Pour les séances remboursables, elle complète la part de l'Assurance maladie selon le contrat. Pour les séances non remboursées, elle intervient seulement si le contrat prévoit un forfait, souvent en euros par an."
+  }
+ ]
+}

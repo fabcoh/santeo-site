@@ -10,6 +10,14 @@ est résumé par Claude.
 
 ---
 
+### 02/01/2027 — article du jour (ordre 81) : pédicure-podologue et semelles orthopédiques
+
+`guide/podologue-semelles-orthopediques-remboursement/`, chapitre soins. Séances : seuls les diabétiques à risque élevé de lésion
+(tableau C2S oct. 2026, note 8 : 60 % Sécurité sociale + 40 % C2S) ; ALD exonérante à 100 % de la base (F34068) ; affichage des
+tarifs (F19948) ; semelles = orthèses de la LPP titre II (CCSS). Retirés : nombre de séances du forfait diabétique et grades
+(seulement vus dans la recherche web sur ameli.fr), taux des semelles en 2027 (PLFSS 2027 prévoyait 50 % sur les dispositifs
+médicaux, texte final non lu), bases par pointure, tarif d'une séance. F33956 toujours « en cours de mise à jour » (taux dentaires).
+
 ### 01/01/2027 — 2e article du jour (ordre 80) : implant dentaire ; taux dentaires 2027 signalés
 
 `guide/implant-dentaire-remboursement/`, chapitre soins. Implant rangé par le tableau officiel de la C2S (oct. 2026) dans les
